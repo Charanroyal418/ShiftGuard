@@ -109,7 +109,6 @@ print("\n=== AUC PER HOSPITAL, LOGREG ===")
 print(use[use["model"] == "LogReg"].groupby(["scenario", "site"])["auc"]
       .mean().unstack().round(3).loc[[s for s in SCENARIOS if s in ab.index]])
 
-# ---- Plot ----
 fig, ax = plt.subplots(figsize=(8, 4.5))
 x = np.arange(len(auc))
 w = 0.27
