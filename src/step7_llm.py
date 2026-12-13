@@ -7,24 +7,14 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 from load_data import load_all
 from pipeline import FEATURES
-from kernel_svm import make_weighted_svm
+from kernel_svm import make_weighted_svm, load_llm_weights
 
 os.makedirs("results", exist_ok=True)
 B = 500
 rng = np.random.default_rng(0)
 
-# ---- LLM ratings (0-10), written directly in the script ----
-# PLACEHOLDER values: replace with real ratings from a fresh LLM chat.
-ratings = {"age": 6, "sex": 5, "cp": 9, "trestbps": 5, "chol": 5, "fbs": 3,
-           "restecg": 4, "thalach": 7, "exang": 8, "oldpeak": 8, "slope": 6,
-           "ca": 9, "thal": 8}
-
-missing = [c for c in FEATURES if c not in ratings]
-assert not missing, f"Missing features in ratings: {missing}"
-
-r = np.array([float(ratings[c]) for c in FEATURES])
-w_llm = {c: max(v / r.mean(), 0.05) for c, v in zip(FEATURES, r)}      # mean 1
-w_soft = {c: 0.5 + 0.5 * w_llm[c] for c in FEATURES}                   # blend with uniform
+# ---- Load documented LLM ratings from data/raw/llm_ratings.json ----
+ratings, w_llm, w_soft = load_llm_weights("data/raw/llm_ratings.json", FEATURES)
 
 CONFIGS = {
     "uniform":  ("uniform", None),

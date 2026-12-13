@@ -10,38 +10,35 @@ from rag import Index, load_docs
 os.makedirs("results", exist_ok=True)
 
 # (question, keywords). A retrieved chunk counts as correct if its file
-# name contains ANY keyword. Edit questions to match your real files.
+# name contains ANY keyword. Every query maps to the real files in data/docs/.
 QUERIES = [
-    # angina
-    ("What does chest tightness when climbing stairs suggest?", ["angina"]),
-    ("What is the difference between stable and unstable angina?", ["angina"]),
-    ("Which treatments are used when the heart muscle gets too little blood?", ["angina"]),
-    ("Why does chest discomfort sometimes go away with rest?", ["angina"]),
-    # chest pain
-    ("What are the possible causes of pain in the chest?", ["chest_pain"]),
-    ("When is chest pain an emergency?", ["chest_pain"]),
-    ("Can stomach problems cause chest pain?", ["chest_pain"]),
-    ("Which symptoms with chest pain need a call to emergency services?", ["chest_pain"]),
-    # stress test
-    ("How is heart fitness checked on a treadmill?", ["stress_test"]),
-    ("Why do doctors monitor the heart while I exercise?", ["stress_test"]),
-    ("What preparation is needed before an exercise heart test?", ["stress_test"]),
-    ("What does an abnormal exercise test result mean?", ["stress_test"]),
-    # ECG
-    ("How is the electrical activity of the heart recorded?", ["ecg", "electro"]),
-    ("What are the sticky patches on the skin used for in a heart test?", ["ecg", "electro"]),
-    ("Can a heart tracing show an old heart attack?", ["ecg", "electro"]),
-    ("Does an ECG hurt?", ["ecg", "electro"]),
-    # prevention / risk factors
-    ("Which risk factors can a person not change?", ["prevent"]),
-    ("How much sleep should adults get for heart health?", ["prevent"]),
-    ("How does diabetes affect the heart?", ["prevent"]),
-    ("How much alcohol is considered safe for men and women?", ["prevent"]),
-    ("Which family history raises the risk of early heart disease?", ["prevent"]),
-    ("Why does being overweight raise heart risk?", ["prevent"]),
-    # HHS short page
-    ("Can high blood pressure and cholesterol exist without symptoms?", ["hhs", "prevent"]),
-    ("How much can controlling risks reduce heart attack or stroke risk?", ["hhs"]),
+    # medlineplus_angina.txt
+    ("What causes angina chest pain or pressure?", ["angina"]),
+    ("What is the difference between stable, unstable, and variant angina?", ["angina"]),
+    ("Which angina type is most dangerous and does not go away with rest?", ["angina"]),
+    ("What is coronary artery disease plaque buildup?", ["angina", "cholesterol"]),
+    # medlineplus_cholesterol.txt
+    ("What is the difference between LDL bad cholesterol and HDL good cholesterol?", ["cholesterol"]),
+    ("What total cholesterol, LDL, and HDL levels are considered healthy for adults?", ["cholesterol"]),
+    ("How often should adults get a cholesterol lipid panel blood test?", ["cholesterol"]),
+    ("How do triglycerides and VLDL relate to atherosclerosis and plaque?", ["cholesterol"]),
+    # cdc_prevention.txt
+    ("How much weekly moderate-intensity physical activity is recommended for adults?", ["cdc_prevention"]),
+    ("How can diet, sodium reduction, and limiting saturated fat prevent heart disease?", ["cdc_prevention"]),
+    ("How does cigarette smoking affect heart disease risk and quitting?", ["cdc_prevention", "risk_factors"]),
+    ("How often should blood pressure and cholesterol be checked by a health care team?", ["cdc_prevention"]),
+    # medlineplus_risk_factors.txt
+    ("How many hours of sleep per night should adults get, and how does sleep apnea affect the heart?", ["risk_factors"]),
+    ("What are the recommended daily alcohol limits for men and women to avoid high blood pressure?", ["risk_factors"]),
+    ("How does diabetes affect heart disease risk and blood vessels?", ["risk_factors", "cdc_prevention"]),
+    ("How do stress and the DASH diet influence blood pressure and heart health?", ["risk_factors"]),
+    # hhs_risks.txt
+    ("Can high blood pressure and high cholesterol exist without symptoms?", ["hhs"]),
+    ("How much can controlling preventable risks reduce heart attack or stroke risk?", ["hhs"]),
+    ("How many heart attacks and strokes happen each year in the United States?", ["hhs"]),
+    ("Which groups have higher rates of high blood pressure or stroke risk?", ["hhs"]),
+    # medlineplus_prevent.txt
+    ("Which heart disease risk factors can be changed versus those that cannot?", ["medlineplus_prevent", "hhs"]),
 ]
 
 docs = load_docs()
@@ -67,7 +64,7 @@ except Exception:
 
 rows = []
 for backend, size, overlap in itertools.product(BACKENDS, SIZES, OVERLAPS):
-    idx = Index(backend=backend, size=size, overlap=overlap)
+    idx = Index(backend=backend, size=size, overlap=overlap, use_faiss=True)
     ranks = []
     for q, kws in QUERIES:
         res = idx.search(q, k=max(KS))
@@ -77,11 +74,12 @@ for backend, size, overlap in itertools.product(BACKENDS, SIZES, OVERLAPS):
     for k in KS:
         hits = [r is not None and r <= k for r in ranks]
         mrr = [1 / r if (r is not None and r <= k) else 0 for r in ranks]
-        rows.append(dict(backend=backend, chunk_size=size, overlap=overlap, k=k,
+        rows.append(dict(backend=backend, vector_engine=idx.vector_engine,
+                         chunk_size=size, overlap=overlap, k=k,
                          n_chunks=len(idx.chunks),
                          hit_at_k=round(np.mean(hits), 3),
                          mrr=round(np.mean(mrr), 3)))
-    print("Done", backend, size, overlap)
+    print("Done", backend, size, overlap, f"(engine={idx.vector_engine})")
 
 res = pd.DataFrame(rows)
 res.to_csv("results/step11_rag_sensitivity_real.csv", index=False)

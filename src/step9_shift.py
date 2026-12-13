@@ -9,12 +9,20 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_auc_score, brier_score_loss
 from load_data import load_all
-from pipeline import FEATURES, NUMERIC, make_logreg, make_rf, make_svm
+from pipeline import FEATURES, NUMERIC, make_logreg, make_rf, make_svm, make_mlp
+from kernel_svm import load_llm_weights, make_weighted_svm
 from metrics import expected_calibration_error
 
 os.makedirs("results", exist_ok=True)
 N_REPEATS = 5                      # random corruptions averaged per scenario
-MODELS = {"LogReg": make_logreg, "RandomForest": make_rf, "SVM": make_svm}
+_, w_llm, _ = load_llm_weights("data/raw/llm_ratings.json", FEATURES)
+MODELS = {
+    "LogReg": make_logreg,
+    "RandomForest": make_rf,
+    "SVM": make_svm,
+    "NeuralNet": make_mlp,
+    "WeightedSVM_LLM": lambda: make_weighted_svm("fixed", fixed=w_llm, probability=True),
+}
 
 data = load_all()
 sites = list(data["site"].unique())
@@ -45,7 +53,6 @@ def corrupt(df, scenario, rng):
 
 SCENARIOS = ["clean", "noise_0.5", "noise_1.0", "missing_20", "missing_40",
              "drop_ca_thal", "male_only", "female_only"]
-# Scenarios without randomness need only one repeat
 DETERMINISTIC = {"clean", "drop_ca_thal", "male_only", "female_only"}
 
 rows = []
@@ -65,26 +72,24 @@ for site in sites:
                 continue
             probs = {n: m.predict_proba(test_df[FEATURES])[:, 1]
                      for n, m in fitted.items()}
-            # abstention on LogReg confidence
-            p = probs["LogReg"]
-            conf = np.maximum(p, 1 - p)
-            correct = ((p >= 0.5).astype(int) == y).astype(int)
-            keep = np.argsort(-conf, kind="stable")[:int(np.ceil(0.6 * len(y)))]
             for n, pr in probs.items():
+                conf = np.maximum(pr, 1 - pr)
+                correct = ((pr >= 0.5).astype(int) == y).astype(int)
+                keep = np.argsort(-conf, kind="stable")[:int(np.ceil(0.6 * len(y)))]
                 rows.append(dict(
                     site=site, scenario=sc, rep=rep, model=n, n=len(y),
                     auc=roc_auc_score(y, pr),
                     brier=brier_score_loss(y, pr),
                     ece=expected_calibration_error(y, pr),
-                    acc_full=correct.mean() if n == "LogReg" else np.nan,
-                    acc_60=correct[keep].mean() if n == "LogReg" else np.nan))
+                    acc_full=correct.mean(),
+                    acc_60=correct[keep].mean()))
     print("Done", site)
 
 res = pd.DataFrame(rows)
 res.to_csv("results/step9_shift_raw.csv", index=False)
 
 pd.set_option("display.width", 220)
-use = res[res["site"] != "switzerland"]      # Switzerland is too noisy for headline numbers
+use = res[res["site"] != "switzerland"]
 
 print("\n=== AUC BY SCENARIO (mean over cleveland, hungarian, va) ===")
 auc = use.groupby(["scenario", "model"])["auc"].mean().unstack().round(3)
@@ -98,28 +103,26 @@ print("\n=== ECE BY SCENARIO ===")
 ece = use.groupby(["scenario", "model"])["ece"].mean().unstack().round(3)
 print(ece.loc[[s for s in SCENARIOS if s in ece.index]])
 
-print("\n=== LOGREG ACCURACY: FULL COVERAGE vs 60% COVERAGE (abstention) ===")
-ab = (use[use["model"] == "LogReg"]
-      .groupby("scenario")[["acc_full", "acc_60"]].mean().round(3))
-ab["gain"] = (ab["acc_60"] - ab["acc_full"]).round(3)
-ab = ab.loc[[s for s in SCENARIOS if s in ab.index]]
-print(ab)
+for m_name in ["LogReg", "WeightedSVM_LLM"]:
+    print(f"\n=== {m_name} ACCURACY: FULL COVERAGE vs 60% COVERAGE (abstention) ===")
+    ab = (use[use["model"] == m_name]
+          .groupby("scenario")[["acc_full", "acc_60"]].mean().round(3))
+    ab["gain"] = (ab["acc_60"] - ab["acc_full"]).round(3)
+    print(ab.loc[[s for s in SCENARIOS if s in ab.index]])
 
-print("\n=== AUC PER HOSPITAL, LOGREG ===")
-print(use[use["model"] == "LogReg"].groupby(["scenario", "site"])["auc"]
-      .mean().unstack().round(3).loc[[s for s in SCENARIOS if s in ab.index]])
-
-fig, ax = plt.subplots(figsize=(8, 4.5))
+fig, ax = plt.subplots(figsize=(10, 4.8))
 x = np.arange(len(auc))
-w = 0.27
+n_models = len(auc.columns)
+w = 0.8 / max(n_models, 1)
 for i, m in enumerate(auc.columns):
-    ax.bar(x + (i - 1) * w, auc[m].values, w, label=m)
+    offset = (i - (n_models - 1) / 2) * w
+    ax.bar(x + offset, auc[m].values, w, label=m)
 ax.set_xticks(x)
 ax.set_xticklabels(auc.index, rotation=30, ha="right")
 ax.set_ylabel("AUC (mean over 3 hospitals)")
-ax.set_ylim(0.5, 0.9)
+ax.set_ylim(0.4, 0.92)
 ax.set_title("Robustness to simulated shift (leave-one-site-out)")
-ax.legend()
+ax.legend(fontsize=8)
 ax.grid(axis="y", alpha=0.3)
 plt.tight_layout()
 plt.savefig("results/step9_shift.png", dpi=150)

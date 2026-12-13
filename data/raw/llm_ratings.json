@@ -1,1 +1,36 @@
-{"age": 6, "sex": 5, "cp": 9, "trestbps": 5, "chol": 5, "fbs": 3, "restecg": 4, "thalach": 7, "exang": 8, "oldpeak": 8, "slope": 6, "ca": 9, "thal": 8}
+{
+  "method": "Clinical feature-relevance scoring (0-10 scale) for ShiftGuard custom RBF kernel weighting",
+  "scale": "0 (irrelevant) to 10 (critical diagnostic/prognostic relevance for CAD)",
+  "prompt_template": "Rate each UCI Heart Disease clinical attribute from 0 to 10 based on established clinical relevance for diagnosing coronary artery disease (CAD). Return JSON only.",
+  "model": "documented-clinical-baseline-v1",
+  "ratings": {
+    "age": 6,
+    "sex": 5,
+    "cp": 9,
+    "trestbps": 5,
+    "chol": 5,
+    "fbs": 3,
+    "restecg": 4,
+    "thalach": 7,
+    "exang": 8,
+    "oldpeak": 8,
+    "slope": 6,
+    "ca": 9,
+    "thal": 8
+  },
+  "rationale": {
+    "cp": "Chest pain character (typical/atypical/non-anginal/asymptomatic) is a primary clinical indicator of angina and CAD.",
+    "ca": "Number of major vessels colored by fluoroscopy directly reflects coronary obstruction.",
+    "exang": "Exercise-induced angina strongly indicates myocardial ischemia under exertion.",
+    "oldpeak": "Exercise ST-segment depression quantifies ischemic ECG changes.",
+    "thal": "Thallium stress defect category directly assesses myocardial perfusion.",
+    "thalach": "Reduced peak exercise heart rate reflects chronotropic incompetence and ischemia.",
+    "age": "Baseline cardiovascular risk rises steadily with age.",
+    "slope": "ST segment slope during peak exercise adds prognostic ECG information.",
+    "sex": "Biological sex shifts baseline CAD prevalence.",
+    "trestbps": "Resting systolic blood pressure is a long-term risk factor rather than an acute diagnostic test.",
+    "chol": "Serum cholesterol contributes to long-term atherosclerosis risk.",
+    "restecg": "Resting ECG abnormalities are informative when present, though a normal resting ECG does not rule out CAD.",
+    "fbs": "Fasting blood sugar >120 mg/dL is a coarse binary diabetes indicator with lower standalone specificity."
+  }
+}
