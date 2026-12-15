@@ -627,35 +627,71 @@ class ShiftGuardBackend:
         }
 
     def start_robustness_job(self, payload):
-        model_name = payload.get("model") or self.settings["active_model"]
+        model_name = payload.get("model") or self.settings["active_model"] or "WeightedSVM_LLM"
         dataset_key = payload.get("dataset") or "va"
+        eval_mode = payload.get("eval_mode") or "single_cohort"
         missing_pct = int(payload.get("missing_pct", 20))
-        shift_type = payload.get("shift_type") or "mcar_missing"
+        mechanism = payload.get("mechanism") or "MCAR"
+        shift_type = payload.get("shift_type") or "missing_sim"
         noise_std = float(payload.get("noise_std", 0.5 if "noise" in shift_type else 0.0))
 
-        job_id = f"exp-{len(self.robustness_order) + 1:03d}"
+        job_id = f"EXP-{len(self.robustness_order) + 1:03d}"
         job = {
             "job_id": job_id,
             "created_at": _now_iso(),
             "model": model_name,
-            "dataset": dataset_key,
+            "dataset": "all_4_sites (LOSO)" if eval_mode == "loso_all" else dataset_key,
+            "dataset_key": dataset_key,
+            "eval_mode": eval_mode,
             "missing_pct": missing_pct,
+            "mechanism": mechanism,
             "shift_type": shift_type,
             "noise_std": noise_std,
             "status": "running",
             "progress": 5,
-            "logs": [f"[{_now_iso()}] Queued robustness experiment {job_id}: model={model_name}, dataset={dataset_key}, shift={shift_type}, missing={missing_pct}%."],
+            "logs": [f"[{_now_iso()}] Queued {job_id}: mode={eval_mode}, model={model_name}, dataset={dataset_key}, mechanism={mechanism}, missing={missing_pct}%."],
             "result": None,
             "error": None,
         }
         with self._lock:
             self.robustness_jobs[job_id] = job
             self.robustness_order.insert(0, job_id)
-        self._log_activity("experiment", f"Started robustness job {job_id} ({model_name} on {dataset_key}).")
+        self._log_activity("experiment", f"Started robustness job {job_id} ({eval_mode}, {model_name}).")
 
         t = threading.Thread(target=self._run_robustness_worker, args=(job_id,), daemon=True)
         t.start()
         return job
+
+    def _apply_missing_mechanism(self, df, missing_pct, mechanism, rng):
+        if missing_pct <= 0 and mechanism != "drop_ca_thal":
+            return df
+        out = df.copy()
+        frac = missing_pct / 100.0
+        if mechanism == "drop_ca_thal":
+            out["ca"] = np.nan
+            out["thal"] = np.nan
+            return out
+        if mechanism == "MAR":
+            # Conditioned on observed age (older patients more likely to have omitted labs)
+            age_med = out["age"].median()
+            prob = np.where(out["age"] >= age_med, min(frac * 1.45, 0.9), max(frac * 0.55, 0.0))
+            for c in [f for f in FEATURES if f not in ("age", "sex")]:
+                out.loc[rng.random(len(out)) < prob, c] = np.nan
+            return out
+        if mechanism == "MNAR":
+            # Higher missingness when numeric value exceeds median
+            for c in FEATURES:
+                if c in NUMERIC and out[c].notna().any():
+                    med = out[c].median()
+                    prob = np.where(out[c].fillna(med) > med, min(frac * 1.5, 0.9), max(frac * 0.5, 0.0))
+                else:
+                    prob = frac
+                out.loc[rng.random(len(out)) < prob, c] = np.nan
+            return out
+        # Default: MCAR
+        for c in FEATURES:
+            out.loc[rng.random(len(out)) < frac, c] = np.nan
+        return out
 
     def _run_robustness_worker(self, job_id):
         def log(msg, pct):
@@ -666,102 +702,119 @@ class ShiftGuardBackend:
         try:
             job = self.robustness_jobs[job_id]
             model_name = job["model"]
-            ds_key = job["dataset"]
+            ds_key = job["dataset_key"]
+            eval_mode = job["eval_mode"]
             missing_pct = job["missing_pct"]
+            mechanism = job["mechanism"]
             shift_type = job["shift_type"]
             noise_std = job["noise_std"]
 
-            log("[1/4] Preparing training and evaluation cohorts...", 20)
-            if ds_key in ("cleveland", "hungarian", "switzerland", "va"):
-                train_scope = ds_key
-                test_df = self.data[self.data["site"] == ds_key].copy()
-            elif ds_key == "external_z_alizadeh":
-                if self.ext_df is None:
-                    raise ValueError("External Z-Alizadeh Sani dataset is not available.")
-                train_scope = "all"
-                e = self.ext_df
-                out = pd.DataFrame()
-                out["age"] = e["Age"].astype(float)
-                out["sex"] = (e["Sex"].astype(str).str.strip().str.lower() == "male").astype(float)
-                out["trestbps"] = e["BP"].astype(float)
-                out["chol"] = e["LDL"] + e["HDL"] + e["TG"] / 5.0
-                out["fbs"] = (e["FBS"] > 120).astype(float)
-                cp = np.full(len(e), 4.0)
-                cp[(e["Nonanginal"] == "Y").values] = 3.0
-                cp[(e["Atypical"] == "Y").values] = 2.0
-                cp[(e["Typical Chest Pain"] == 1).values] = 1.0
-                out["cp"] = cp
-                for missing_f in ("restecg", "thalach", "exang", "oldpeak", "slope", "ca", "thal"):
-                    out[missing_f] = np.nan
-                out["target"] = (e["Cath"].astype(str).str.strip().str.lower() == "cad").astype(int)
-                test_df = out
-            elif ds_key in self.uploaded_datasets:
-                train_scope = "all"
-                up = self.uploaded_datasets[ds_key]["df"]
-                if "target" not in up.columns:
-                    raise ValueError(f"Uploaded dataset '{ds_key}' has no 'target' column for evaluation.")
-                test_df = up.copy()
-            else:
-                raise ValueError(f"Unsupported evaluation dataset: {ds_key}")
-
-            log(f"[2/4] Fitting {model_name} (train_scope={train_scope}, eval n={len(test_df)})...", 45)
-            clf = self.get_fitted_model(model_name, train_scope)["clf"]
-            y_clean = test_df["target"].astype(int).values
-            p_clean = clf.predict_proba(test_df[FEATURES])[:, 1]
-            clean_met = self._summarize_preds(y_clean, p_clean)
-
-            log(f"[3/4] Executing '{shift_type}' perturbation (missing={missing_pct}%, noise={noise_std} SD)...", 70)
             num_std = self.data[NUMERIC].std()
-            reps = 1 if shift_type in ("drop_ca_thal", "male_only", "female_only") and missing_pct == 0 else 3
-            shift_runs = []
-            for rep in range(reps):
-                rng = np.random.default_rng(900 + rep)
-                corrupted = test_df.copy()
-                if shift_type == "male_only":
-                    corrupted = corrupted[corrupted["sex"] == 1]
-                elif shift_type == "female_only":
-                    corrupted = corrupted[corrupted["sex"] == 0]
-                elif shift_type == "drop_ca_thal":
-                    corrupted["ca"] = np.nan
-                    corrupted["thal"] = np.nan
+            dataset_wise = []
 
-                if noise_std > 0 or shift_type in ("gaussian_noise", "combined_shift"):
-                    s = noise_std if noise_std > 0 else 0.5
-                    for c in NUMERIC:
-                        corrupted[c] = corrupted[c] + rng.normal(0, s * num_std[c], len(corrupted))
+            if eval_mode == "loso_all":
+                cohorts = ["cleveland", "hungarian", "switzerland", "va"]
+            else:
+                cohorts = [ds_key]
 
-                if missing_pct > 0 and shift_type in ("mcar_missing", "combined_shift", "gaussian_noise", "drop_ca_thal", "male_only", "female_only"):
-                    frac = missing_pct / 100.0
-                    for c in FEATURES:
-                        corrupted.loc[rng.random(len(corrupted)) < frac, c] = np.nan
+            for idx_c, target_key in enumerate(cohorts):
+                pct_base = 15 + int((idx_c / max(len(cohorts), 1)) * 70)
+                log(f"Evaluating cohort '{target_key}' with {model_name}...", pct_base)
+                if target_key in ("cleveland", "hungarian", "switzerland", "va"):
+                    train_scope = target_key
+                    test_df = self.data[self.data["site"] == target_key].copy()
+                elif target_key == "external_z_alizadeh":
+                    if self.ext_df is None:
+                        raise ValueError("External Z-Alizadeh Sani dataset is not available.")
+                    train_scope = "all"
+                    e = self.ext_df
+                    out = pd.DataFrame()
+                    out["age"] = e["Age"].astype(float)
+                    out["sex"] = (e["Sex"].astype(str).str.strip().str.lower() == "male").astype(float)
+                    out["trestbps"] = e["BP"].astype(float)
+                    out["chol"] = e["LDL"] + e["HDL"] + e["TG"] / 5.0
+                    out["fbs"] = (e["FBS"] > 120).astype(float)
+                    cp = np.full(len(e), 4.0)
+                    cp[(e["Nonanginal"] == "Y").values] = 3.0
+                    cp[(e["Atypical"] == "Y").values] = 2.0
+                    cp[(e["Typical Chest Pain"] == 1).values] = 1.0
+                    out["cp"] = cp
+                    for missing_f in ("restecg", "thalach", "exang", "oldpeak", "slope", "ca", "thal"):
+                        out[missing_f] = np.nan
+                    out["target"] = (e["Cath"].astype(str).str.strip().str.lower() == "cad").astype(int)
+                    test_df = out
+                elif target_key in self.uploaded_datasets:
+                    train_scope = "all"
+                    up = self.uploaded_datasets[target_key]["df"]
+                    if "target" not in up.columns:
+                        raise ValueError(f"Uploaded dataset '{target_key}' has no 'target' column.")
+                    test_df = up.copy()
+                else:
+                    raise ValueError(f"Unsupported evaluation dataset: {target_key}")
 
-                y_sub = corrupted["target"].astype(int).values
-                if len(y_sub) < 10 or len(np.unique(y_sub)) < 2:
-                    raise ValueError("Filtered/corrupted evaluation slice has too few samples or only one class.")
-                p_sh = clf.predict_proba(corrupted[FEATURES])[:, 1]
-                shift_runs.append(self._summarize_preds(y_sub, p_sh))
+                clf = self.get_fitted_model(model_name, train_scope)["clf"]
+                y_clean = test_df["target"].astype(int).values
+                p_clean = clf.predict_proba(test_df[FEATURES])[:, 1]
+                clean_met = self._summarize_preds(y_clean, p_clean)
 
-            log("[4/4] Aggregating discrimination and calibration metrics...", 92)
-            shifted_avg = {
-                k: round(float(np.mean([m[k] for m in shift_runs])), 3)
-                for k in ["accuracy", "balanced_accuracy", "precision", "recall", "f1", "roc_auc", "brier", "ece"]
+                reps = 1 if (missing_pct == 0 and noise_std == 0 and mechanism != "drop_ca_thal") else 3
+                shift_runs = []
+                for rep in range(reps):
+                    rng = np.random.default_rng(900 + rep)
+                    corrupted = test_df.copy()
+                    if shift_type == "male_only":
+                        corrupted = corrupted[corrupted["sex"] == 1]
+                    elif shift_type == "female_only":
+                        corrupted = corrupted[corrupted["sex"] == 0]
+                    if noise_std > 0 and shift_type in ("gaussian_noise", "combined_shift"):
+                        for c in NUMERIC:
+                            corrupted[c] = corrupted[c] + rng.normal(0, noise_std * num_std[c], len(corrupted))
+                    if shift_type in ("missing_sim", "combined_shift", "drop_ca_thal") or mechanism == "drop_ca_thal":
+                        mech = "drop_ca_thal" if shift_type == "drop_ca_thal" else mechanism
+                        corrupted = self._apply_missing_mechanism(corrupted, missing_pct, mech, rng)
+
+                    y_sub = corrupted["target"].astype(int).values
+                    if len(y_sub) < 10 or len(np.unique(y_sub)) < 2:
+                        raise ValueError(f"Evaluation slice '{target_key}' has too few samples or one class.")
+                    p_sh = clf.predict_proba(corrupted[FEATURES])[:, 1]
+                    shift_runs.append(self._summarize_preds(y_sub, p_sh))
+
+                shifted_avg = {
+                    k: round(float(np.mean([m[k] for m in shift_runs])), 3)
+                    for k in ["accuracy", "balanced_accuracy", "precision", "recall", "f1", "roc_auc", "brier", "ece"]
+                }
+                dataset_wise.append({
+                    "dataset": target_key,
+                    "n": int(len(y_clean)),
+                    "clean": {k: clean_met[k] for k in ["accuracy", "precision", "recall", "f1", "roc_auc", "brier", "ece"]},
+                    "shifted": shifted_avg,
+                })
+
+            log("Aggregating cross-cohort metrics...", 95)
+            agg_clean = {
+                k: round(float(np.mean([d["clean"][k] for d in dataset_wise])), 3)
+                for k in ["accuracy", "precision", "recall", "f1", "roc_auc", "brier", "ece"]
             }
-
+            agg_shifted = {
+                k: round(float(np.mean([d["shifted"][k] for d in dataset_wise])), 3)
+                for k in ["accuracy", "precision", "recall", "f1", "roc_auc", "brier", "ece"]
+            }
             result = {
-                "n_eval": int(len(y_clean)),
-                "clean": {k: clean_met[k] for k in ["accuracy", "balanced_accuracy", "precision", "recall", "f1", "roc_auc", "brier", "ece"]},
-                "shifted": shifted_avg,
-                "auc_delta": round(shifted_avg["roc_auc"] - clean_met["roc_auc"], 3),
-                "acc_delta": round(shifted_avg["accuracy"] - clean_met["accuracy"], 3),
+                "n_eval": int(sum(d["n"] for d in dataset_wise)),
+                "clean": agg_clean,
+                "shifted": agg_shifted,
+                "dataset_wise": dataset_wise,
+                "auc_delta": round(agg_shifted["roc_auc"] - agg_clean["roc_auc"], 3),
+                "acc_delta": round(agg_shifted["accuracy"] - agg_clean["accuracy"], 3),
             }
             with self._lock:
                 self.robustness_jobs[job_id]["status"] = "completed"
                 self.robustness_jobs[job_id]["progress"] = 100
                 self.robustness_jobs[job_id]["result"] = result
                 self.robustness_jobs[job_id]["logs"].append(
-                    f"[{_now_iso()}] Completed: clean AUC={clean_met['roc_auc']}, shifted AUC={shifted_avg['roc_auc']} (delta {result['auc_delta']:+.3f})."
+                    f"[{_now_iso()}] Completed: clean AUC={agg_clean['roc_auc']}, shifted AUC={agg_shifted['roc_auc']} (delta {result['auc_delta']:+.3f})."
                 )
-            self._log_activity("experiment", f"Completed {job_id}: shifted ROC-AUC={shifted_avg['roc_auc']} ({result['auc_delta']:+.3f}).")
+            self._log_activity("experiment", f"Completed {job_id}: shifted ROC-AUC={agg_shifted['roc_auc']} ({result['auc_delta']:+.3f}).")
         except Exception as exc:
             with self._lock:
                 self.robustness_jobs[job_id]["status"] = "failed"
