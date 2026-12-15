@@ -18,7 +18,8 @@ ShiftGuard investigates whether combining **clinical feature relevance**, **cust
 - **Simulated Shift & Missingness (`src/step9_shift.py`):** Benchmarks all models across Gaussian measurement noise (`noise_0.5`, `noise_1.0`), random missingness (`missing_20`, `missing_40`), dropped diagnostic tests (`drop_ca_thal`), and demographic subgroup shifts (`male_only`, `female_only`).
 - **External Validation (`src/step12_external.py`):** Tests UCI-trained models on the external Z-Alizadeh Sani CAD cohort (`data/external/z_alizadeh_sani.xlsx`).
 - **RAG + FAISS Retrieval & Sensitivity (`src/rag.py`, `src/rag_demo.py`, `src/step11_rag_sensitivity.py`):** Indexes clinical documents in `data/docs/` using TF-IDF or SBERT embeddings with `faiss.IndexFlatIP` (falling back to NumPy if FAISS is unavailable), generates evidence-grounded explanations with abstention safety gates, and measures Hit@k / MRR across chunk sizes and overlaps.
-- **Interactive Dashboard (`app.py`):** Streamlit app combining dataset exploration, experiment charts, live risk + abstention prediction, and RAG evidence retrieval.
+- **ShiftGuard Web Application (`ui_server.py`, `api_fastapi.py`, `ui_backend.py`, `ui/`):** Operational research workbench with Workspace overview, Patient Prediction + imputation tracking, Shapley Explainability selector, async Robustness Lab jobs with live logs, Uncertainty Lab with calibration & threshold recalculation, CSV Dataset Management, Model Registry & training controls, and FAISS Research Assistant.
+- **Lightweight Streamlit Prototype (`app.py`):** Alternative single-file Streamlit explorer.
 
 ---
 
@@ -33,6 +34,21 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+### Launch ShiftGuard Web Application
+
+```powershell
+python ui_server.py
+```
+Then open `http://127.0.0.1:8000` in your browser.
+
+*(Optional FastAPI backend if `fastapi` and `uvicorn` are installed: `uvicorn api_fastapi:app --host 127.0.0.1 --port 8000`)*
+
+### Launch Lightweight Streamlit Dashboard
+
+```powershell
+python -m streamlit run app.py
+```
+
 ### Run Experiments
 
 ```powershell
@@ -43,10 +59,4 @@ python src/step9_shift.py
 python src/step11_rag_sensitivity.py
 python src/step12_external.py
 python src/rag_demo.py
-```
-
-### Launch Dashboard
-
-```powershell
-python -m streamlit run app.py
 ```

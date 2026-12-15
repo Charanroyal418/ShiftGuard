@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShiftGuard — Cardiovascular Prediction &amp; Reliability Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div id="rail-backdrop" class="rail-backdrop" hidden></div>
+
+    <!-- Compact Workspace Rail -->
+    <aside id="rail" class="rail" aria-label="Workspace navigation">
+      <div class="rail-header">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">SG</span>
+          <div>
+            <div class="brand-title">ShiftGuard</div>
+            <div class="brand-meta">Clinical ML Workbench</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="rail-nav">
+        <div class="rail-section">Operations</div>
+        <button class="rail-item active" data-view="workspace">Workspace</button>
+        <button class="rail-item" data-view="predict">Patient Prediction</button>
+        <button class="rail-item" data-view="explainability">Explainability</button>
+
+        <div class="rail-section">Evaluation Labs</div>
+        <button class="rail-item" data-view="robustness">Robustness Lab</button>
+        <button class="rail-item" data-view="uncertainty">Uncertainty Lab</button>
+
+        <div class="rail-section">Resources</div>
+        <button class="rail-item" data-view="datasets">Dataset Management</button>
+        <button class="rail-item" data-view="models">Model Management</button>
+        <button class="rail-item" data-view="assistant">Research Assistant</button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="env-badge">Research Prototype · Non-Diagnostic</div>
+        <div class="env-sub">Charan Royal · v1.2.0</div>
+      </div>
+    </aside>
+
+    <!-- Main Workbench -->
+    <div class="workbench">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="rail-toggle" class="btn-icon mobile-only" type="button" aria-label="Toggle menu">Menu</button>
+          <div class="breadcrumb">
+            <span class="crumb-root">ShiftGuard</span>
+            <span class="crumb-sep">/</span>
+            <span id="topbar-view-title" class="crumb-cur">Workspace</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-pill" id="top-active-model">Model: —</div>
+          <div class="status-pill" id="top-active-dataset">Dataset: —</div>
+          <button class="btn btn-primary btn-xs" type="button" data-goto="predict">New Prediction</button>
+        </div>
+      </header>
+
+      <div id="global-loading" class="status-bar" hidden>
+        <span class="spinner"></span>
+        <span>Initializing models, UCI &amp; external datasets, and FAISS vector index...</span>
+      </div>
+      <div id="global-error" class="banner banner-error banner-row" hidden>
+        <span id="global-error-text"></span>
+        <button id="retry-init-btn" class="btn btn-secondary btn-xs" type="button">Retry Connection</button>
+      </div>
+
+      <main class="main">
+        <!-- 1. WORKSPACE / OVERVIEW -->
+        <section id="view-workspace" class="view active">
+          <div class="view-head">
+            <div>
+              <h1>Workspace</h1>
+              <p class="sub">Active configuration, evaluation artifacts, recent runs, and system operations.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-goto="robustness">Open Robustness Lab</button>
+              <button class="btn btn-primary btn-sm" type="button" data-goto="predict">Run Prediction</button>
+            </div>
+          </div>
+
+          <!-- Compact State Strip (not oversized marketing cards) -->
+          <div class="kv-strip">
+            <div class="kv-cell">
+              <span class="kv-label">Active Model</span>
+              <strong id="ws-active-model" class="kv-val">—</strong>
+              <span id="ws-model-ver" class="kv-sub">—</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Loaded Dataset</span>
+              <strong id="ws-active-dataset" class="kv-val">—</strong>
+              <span id="ws-dataset-sub" class="kv-sub">—</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Last Experiment Run</span>
+              <strong id="ws-last-exp" class="kv-val">None in session</strong>
+              <span id="ws-last-exp-sub" class="kv-sub">Start a job in Robustness Lab</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Model Evaluation Status</span>
+              <strong id="ws-eval-status" class="kv-val">—</strong>
+              <span id="ws-eval-sub" class="kv-sub">—</span>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Recent Predictions</h2>
+                <button class="link-btn" type="button" data-goto="predict">+ New</button>
+              </div>
+              <div id="ws-recent-preds"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Recent Experiment Runs</h2>
+                <button class="link-btn" type="button" data-goto="robustness">Manage &rarr;</button>
+              </div>
+              <div id="ws-recent-exps"></div>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="panel">
+              <div class="panel-head"><h2>System Activity</h2></div>
+              <div id="ws-activity" class="log-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Pending / Diagnostic Notices &amp; Saved Artifacts</h2></div>
+              <div id="ws-pending" class="log-list"></div>
+              <div id="ws-artifacts" class="table-wrap" style="margin-top: 12px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PATIENT PREDICTION -->
+        <section id="view-predict" class="view">
+          <div class="view-head">
+            <div>
+              <h1>Patient Prediction</h1>
+              <p class="sub">Structured clinical input workflow with schema validation, missing-data imputation tracking, and selective abstention.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-secondary btn-xs" id="preset-high">Preset: High-Risk</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="preset-uncertain">Preset: Uncertain / Missing</button>
+              <button type="button" class="btn btn-secondary btn-xs" id="preset-low">Preset: Low-Risk</button>
+            </div>
+          </div>
+
+          <div class="predict-layout">
+            <form id="prediction-form" class="panel" novalidate>
+              <div class="panel-head">
+                <h2>Clinical Features (13 Attributes)</h2>
+                <span class="mono">Leave optional labs blank to test imputation</span>
+              </div>
+
+              <div class="form-section-title">Demographics &amp; Symptoms</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-age">Age (years) *</label>
+                  <input id="f-age" name="age" type="number" min="18" max="105" step="1" required value="58" />
+                </div>
+                <div class="field">
+                  <label for="f-sex">Sex *</label>
+                  <select id="f-sex" name="sex">
+                    <option value="1" selected>1 · Male</option>
+                    <option value="0">0 · Female</option>
+                  </select>
+                </div>
+                <div class="field field-2">
+                  <label for="f-cp">Chest Pain Type (cp) *</label>
+                  <select id="f-cp" name="cp">
+                    <option value="1" selected>1 · Typical Angina</option>
+                    <option value="2">2 · Atypical Angina</option>
+                    <option value="3">3 · Non-anginal Pain</option>
+                    <option value="4">4 · Asymptomatic</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-section-title">Vitals &amp; Labs</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-trestbps">Resting BP (mmHg)</label>
+                  <input id="f-trestbps" name="trestbps" type="number" min="60" max="260" step="1" value="142" />
+                </div>
+                <div class="field">
+                  <label for="f-chol">Cholesterol (mg/dL)</label>
+                  <input id="f-chol" name="chol" type="number" min="70" max="700" step="1" value="248" />
+                </div>
+                <div class="field">
+                  <label for="f-fbs">Fasting Blood Sugar &gt; 120</label>
+                  <select id="f-fbs" name="fbs">
+                    <option value="0" selected>0 · No (&le; 120 mg/dL)</option>
+                    <option value="1">1 · Yes (&gt; 120 mg/dL)</option>
+                    <option value="">Missing</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-restecg">Resting ECG</label>
+                  <select id="f-restecg" name="restecg">
+                    <option value="0">0 · Normal</option>
+                    <option value="1">1 · ST-T abnormality</option>
+                    <option value="2" selected>2 · LV hypertrophy</option>
+                    <option value="">Missing</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-section-title">Exercise &amp; Imaging</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-thalach">Max Heart Rate (bpm)</label>
+                  <input id="f-thalach" name="thalach" type="number" min="50" max="240" step="1" value="132" />
+                </div>
+                <div class="field">
+                  <label for="f-exang">Exercise Angina (exang)</label>
+                  <select id="f-exang" name="exang">
+                    <option value="1" selected>1 · Yes</option>
+                    <option value="0">0 · No</option>
+                    <option value="">Missing</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-oldpeak">ST Depression (oldpeak)</label>
+                  <input id="f-oldpeak" name="oldpeak" type="number" min="-3" max="8" step="0.1" value="2.1" />
+                </div>
+                <div class="field">
+                  <label for="f-slope">ST Slope</label>
+                  <select id="f-slope" name="slope">
+                    <option value="1">1 · Upsloping</option>
+                    <option value="2" selected>2 · Flat</option>
+                    <option value="3">3 · Downsloping</option>
+                    <option value="">Missing</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-ca">Major Vessels (ca)</label>
+                  <select id="f-ca" name="ca">
+                    <option value="0">0</option>
+                    <option value="1" selected>1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="">Missing</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-thal">Thallium Defect (thal)</label>
+                  <select id="f-thal" name="thal">
+                    <option value="3">3 · Normal</option>
+                    <option value="6">6 · Fixed defect</option>
+                    <option value="7" selected>7 · Reversible defect</option>
+                    <option value="">Missing</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-section-title">Inference Configuration</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-model">Model</label>
+                  <select id="f-model" name="model">
+                    <option value="WeightedSVM_LLM">WeightedSVM_LLM (v1.2.0)</option>
+                    <option value="LogReg">LogReg (v1.0.0)</option>
+                    <option value="RandomForest">RandomForest (v1.0.0 · uncalibrated)</option>
+                    <option value="SVM">SVM (v1.0.0)</option>
+                    <option value="NeuralNet">NeuralNet (v1.0.0 · uncalibrated)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-scope">Training Split</label>
+                  <select id="f-scope" name="train_scope">
+                    <option value="all">All 4 UCI Sites (n=887)</option>
+                    <option value="va">Leave-out VA Long Beach</option>
+                    <option value="cleveland">Leave-out Cleveland</option>
+                    <option value="hungarian">Leave-out Hungarian</option>
+                    <option value="switzerland">Leave-out Switzerland</option>
+                  </select>
+                </div>
+                <div class="field field-2">
+                  <label for="f-threshold">Abstention Confidence Threshold: <span id="f-thresh-label" class="mono">0.70</span></label>
+                  <input id="f-threshold" name="threshold" type="range" min="0.50" max="0.95" step="0.01" value="0.70" />
+                </div>
+              </div>
+
+              <div id="predict-error" class="banner banner-error" hidden></div>
+
+              <div class="form-footer">
+                <button type="button" id="clear-form-btn" class="btn btn-secondary btn-sm">Clear</button>
+                <button type="submit" id="submit-predict-btn" class="btn btn-primary btn-sm">Run Prediction</button>
+              </div>
+            </form>
+
+            <!-- Live Prediction Output Inspector -->
+            <div class="panel" id="predict-output-panel">
+              <div class="panel-head">
+                <h2>Prediction Output &amp; Inspection</h2>
+                <span id="pred-out-id" class="mono">—</span>
+              </div>
+
+              <div id="pred-empty" class="empty-box">
+                <p>Submit clinical features to run inference, inspect calibrated probability / abstention status, and review imputed values.</p>
+              </div>
+
+              <div id="pred-loading" class="empty-box" hidden>
+                <span class="spinner"></span>
+                <p>Running pipeline, Monte Carlo Shapley attributions, and FAISS evidence lookup...</p>
+              </div>
+
+              <div id="pred-result" hidden>
+                <div id="pred-status-banner" class="banner"></div>
+
+                <div class="kv-grid-2" style="margin-top: 12px;">
+                  <div class="kv-box">
+                    <span class="kv-label">Decision / Category</span>
+                    <strong id="pred-category">—</strong>
+                  </div>
+                  <div class="kv-box">
+                    <span class="kv-label">Calibrated Probability</span>
+                    <strong id="pred-prob">—</strong>
+                    <span id="pred-cal-note" class="kv-sub"></span>
+                  </div>
+                  <div class="kv-box">
+                    <span class="kv-label">Confidence / Entropy</span>
+                    <strong id="pred-conf">—</strong>
+                    <span id="pred-unc-meta" class="kv-sub"></span>
+                  </div>
+                  <div class="kv-box">
+                    <span class="kv-label">Abstention Gate</span>
+                    <strong id="pred-gate">—</strong>
+                    <span id="pred-gate-meta" class="kv-sub"></span>
+                  </div>
+                </div>
+
+                <div class="subpanel">
+                  <div class="subpanel-head">
+                    <h3>Top Feature Attributions</h3>
+                    <button class="link-btn" type="button" data-goto="explainability">Inspect Full SHAP &rarr;</button>
+                  </div>
+                  <div id="pred-mini-shap"></div>
+                </div>
+
+                <div class="subpanel" id="pred-impute-box" hidden>
+                  <div class="subpanel-head"><h3>Missing-Value Imputation Log</h3></div>
+                  <div id="pred-impute-list" class="mono-block"></div>
+                </div>
+
+                <div class="subpanel">
+                  <div class="subpanel-head"><h3>Evidence Context &amp; Safety Notice</h3></div>
+                  <pre id="pred-explanation" class="pre-box"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. EXPLAINABILITY -->
+        <section id="view-explainability" class="view">
+          <div class="view-head">
+            <div>
+              <h1>Explainability</h1>
+              <p class="sub">Select any session prediction to inspect Monte Carlo Shapley attributions, positive/negative drivers, and baseline comparisons.</p>
+            </div>
+            <div class="head-actions">
+              <select id="exp-pred-select" class="select-ctrl"></select>
+              <button type="button" id="exp-sample-btn" class="btn btn-secondary btn-sm">Run Sample Prediction</button>
+            </div>
+          </div>
+
+          <div class="banner banner-neutral">
+            <strong>Statistical Association vs. Causation:</strong> Shapley values measure how each input alters this model's output relative to the training cohort baseline; they do not establish clinical causation.
+          </div>
+
+          <div id="exp-empty" class="panel empty-box">
+            <p>No predictions in session yet. Run a prediction or click "Run Sample Prediction" to inspect local SHAP values.</p>
+          </div>
+
+          <div id="exp-body" hidden>
+            <div class="split-2">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>SHAP Feature Contributions</h2>
+                  <span id="exp-method-tag" class="mono">—</span>
+                </div>
+                <div id="exp-shap-chart"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head"><h2>Individual Prediction Summary</h2></div>
+                <div id="exp-summary-list" class="log-list"></div>
+                <div class="panel-head" style="margin-top: 14px;"><h2>Global LLM Priors vs. Data Importance</h2></div>
+                <div id="exp-global-chart"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Feature Contribution Table</h2></div>
+              <div id="exp-table" class="table-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ROBUSTNESS LAB -->
+        <section id="view-robustness" class="view">
+          <div class="view-head">
+            <div>
+              <h1>Robustness Lab</h1>
+              <p class="sub">Configure and execute distribution-shift and missing-data experiments, monitor live job logs, and compare runs.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Experiment Configuration</h2></div>
+            <div class="controls-bar">
+              <div class="field">
+                <label for="rob-model">Trained Model</label>
+                <select id="rob-model">
+                  <option value="WeightedSVM_LLM">WeightedSVM_LLM</option>
+                  <option value="LogReg">LogReg</option>
+                  <option value="RandomForest">RandomForest</option>
+                  <option value="SVM">SVM</option>
+                  <option value="NeuralNet">NeuralNet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rob-dataset">Evaluation Dataset</label>
+                <select id="rob-dataset"></select>
+              </div>
+              <div class="field">
+                <label for="rob-shift">Shift Protocol</label>
+                <select id="rob-shift">
+                  <option value="mcar_missing">MCAR Missingness</option>
+                  <option value="gaussian_noise">Gaussian Measurement Noise</option>
+                  <option value="combined_shift">Combined Noise + Missingness</option>
+                  <option value="drop_ca_thal">Drop Invasive Tests (ca, thal)</option>
+                  <option value="male_only">Subgroup Shift: Male Only</option>
+                  <option value="female_only">Subgroup Shift: Female Only</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rob-missing">Missing Data %</label>
+                <select id="rob-missing">
+                  <option value="0">0%</option>
+                  <option value="5">5%</option>
+                  <option value="10">10%</option>
+                  <option value="20" selected>20%</option>
+                  <option value="30">30%</option>
+                  <option value="40">40%</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rob-noise">Noise SD</label>
+                <select id="rob-noise">
+                  <option value="0.0">0.0 SD</option>
+                  <option value="0.5" selected>0.5 SD</option>
+                  <option value="1.0">1.0 SD</option>
+                </select>
+              </div>
+              <div class="field field-action">
+                <button id="rob-start-btn" type="button" class="btn btn-primary btn-sm">Start Experiment</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Execution Progress &amp; Logs</h2>
+                <span id="rob-job-badge" class="mono">Idle</span>
+              </div>
+              <div class="progress-track"><div id="rob-progress-bar" class="progress-fill" style="width: 0%;"></div></div>
+              <pre id="rob-logs" class="pre-box log-console">No active experiment job. Configure parameters and click Start Experiment.</pre>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Saved Benchmark Summary (Pre-computed CSVs)</h2>
+                <span class="mono">Simulated vs. External</span>
+              </div>
+              <div id="rob-benchmark-table" class="table-wrap"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Experiment Run Comparison (Actual Session Executions)</h2></div>
+            <div id="rob-runs-table" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 5. UNCERTAINTY LAB -->
+        <section id="view-uncertainty" class="view">
+          <div class="view-head">
+            <div>
+              <h1>Uncertainty Lab</h1>
+              <p class="sub">Evaluate probability calibration, risk–coverage tradeoffs, and threshold-based selective abstention.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="controls-bar">
+              <div class="field">
+                <label for="unc-model">Model</label>
+                <select id="unc-model">
+                  <option value="WeightedSVM_LLM">WeightedSVM_LLM</option>
+                  <option value="LogReg">LogReg</option>
+                  <option value="RandomForest">RandomForest</option>
+                  <option value="SVM">SVM</option>
+                  <option value="NeuralNet">NeuralNet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="unc-regime">Evaluation Split</label>
+                <select id="unc-regime">
+                  <option value="loso_cross_site">Leave-One-Site-Out (Cross-Site Shift)</option>
+                  <option value="pooled_cv">Pooled 5-Fold Stratified CV</option>
+                </select>
+              </div>
+              <div class="field field-grow">
+                <label for="unc-threshold">Abstention Threshold: <span id="unc-thresh-val" class="mono">0.70</span></label>
+                <input id="unc-threshold" type="range" min="0.50" max="0.95" step="0.01" value="0.70" />
+              </div>
+              <div class="field field-action">
+                <button id="unc-recalc-btn" type="button" class="btn btn-primary btn-sm">Recalculate Evaluation</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kv-strip">
+            <div class="kv-cell">
+              <span class="kv-label">Accepted Predictions</span>
+              <strong id="unc-accepted" class="kv-val">—</strong>
+              <span id="unc-cov" class="kv-sub">—</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Rejected (Abstained)</span>
+              <strong id="unc-rejected" class="kv-val">—</strong>
+              <span class="kv-sub">Flagged for clinician review</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Accepted Accuracy / Risk</span>
+              <strong id="unc-acc" class="kv-val">—</strong>
+              <span id="unc-gain" class="kv-sub">—</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Calibration (Brier / ECE)</span>
+              <strong id="unc-cal" class="kv-val">—</strong>
+              <span id="unc-cal-sub" class="kv-sub">—</span>
+            </div>
+          </div>
+
+          <div class="split-3">
+            <div class="panel">
+              <div class="panel-head"><h2>Confidence Distribution</h2></div>
+              <div id="unc-hist-chart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Risk–Coverage Curve</h2></div>
+              <div id="unc-rc-chart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Calibration Curve (Reliability)</h2></div>
+              <div id="unc-cal-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. DATASET MANAGEMENT -->
+        <section id="view-datasets" class="view">
+          <div class="view-head">
+            <div>
+              <h1>Dataset Management</h1>
+              <p class="sub">Upload CSV cohorts, validate schema against the 13 clinical features, inspect missingness, and preview records.</p>
+            </div>
+            <div class="head-actions">
+              <select id="ds-select" class="select-ctrl"></select>
+              <button id="ds-set-active-btn" class="btn btn-secondary btn-sm" type="button">Set Active Dataset</button>
+              <label class="btn btn-primary btn-sm upload-btn">
+                Upload CSV
+                <input id="ds-upload-input" type="file" accept=".csv" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div id="ds-status-banner" class="banner banner-neutral" hidden></div>
+
+          <div class="kv-strip">
+            <div class="kv-cell">
+              <span class="kv-label">Dataset Title</span>
+              <strong id="ds-title" class="kv-val kv-sm">—</strong>
+              <span id="ds-source" class="kv-sub">—</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Shape</span>
+              <strong id="ds-shape" class="kv-val">—</strong>
+              <span class="kv-sub">Rows × Columns</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Schema Validation</span>
+              <strong id="ds-schema-status" class="kv-val kv-sm">—</strong>
+              <span id="ds-schema-sub" class="kv-sub">—</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Target Distribution</span>
+              <strong id="ds-target-dist" class="kv-val kv-sm">—</strong>
+              <span class="kv-sub">Negative (0) / Positive (1)</span>
+            </div>
+          </div>
+
+          <div class="split-2">
+            <div class="panel">
+              <div class="panel-head"><h2>Feature Schema, Types &amp; Missing Values</h2></div>
+              <div id="ds-schema-table" class="table-wrap"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Supported Datasets Comparison &amp; Processing Logs</h2></div>
+              <div id="ds-compare-table" class="table-wrap"></div>
+              <div class="panel-head" style="margin-top: 14px;"><h2>Data-Processing Logs</h2></div>
+              <pre id="ds-logs" class="pre-box log-console"></pre>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Record Preview (First 20 Rows)</h2></div>
+            <div id="ds-preview-table" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 7. MODEL MANAGEMENT -->
+        <section id="view-models" class="view">
+          <div class="view-head">
+            <div>
+              <h1>Model Management</h1>
+              <p class="sub">Inspect model versions, calibration metadata, training status, evaluation history, and ROC/PR diagnostics.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Model Registry &amp; Training Controls</h2>
+              <button id="mod-unload-btn" class="btn btn-secondary btn-xs" type="button">Unload Active Model</button>
+            </div>
+            <div id="mod-registry-table" class="table-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="controls-bar">
+              <div class="field">
+                <label for="mod-inspect-sel">Inspect Evaluation Details</label>
+                <select id="mod-inspect-sel">
+                  <option value="WeightedSVM_LLM">WeightedSVM_LLM</option>
+                  <option value="LogReg">LogReg</option>
+                  <option value="RandomForest">RandomForest</option>
+                  <option value="SVM">SVM</option>
+                  <option value="NeuralNet">NeuralNet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mod-regime-sel">Evaluation Regime</label>
+                <select id="mod-regime-sel">
+                  <option value="loso_cross_site">Leave-One-Site-Out (Cross-Site Shift)</option>
+                  <option value="pooled_cv">Pooled 5-Fold CV</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-3">
+            <div class="panel">
+              <div class="panel-head"><h2>Confusion Matrix</h2></div>
+              <div id="mod-cm"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>ROC Curve</h2></div>
+              <div id="mod-roc"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Precision–Recall Curve</h2></div>
+              <div id="mod-pr"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. RESEARCH ASSISTANT -->
+        <section id="view-assistant" class="view">
+          <div class="view-head">
+            <div>
+              <h1>Research Assistant</h1>
+              <p class="sub">FAISS-backed retrieval over medical reference documents. Strictly separated from ML diagnostic decisions.</p>
+            </div>
+            <div class="head-actions">
+              <select id="rag-backend-sel" class="select-ctrl">
+                <option value="tfidf">TF-IDF + FAISS</option>
+                <option value="sbert">SBERT + FAISS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kv-strip">
+            <div class="kv-cell">
+              <span class="kv-label">Indexed Documents</span>
+              <strong id="rag-doc-count" class="kv-val">—</strong>
+              <span class="kv-sub">CDC, HHS, MedlinePlus corpus</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Vector Engine</span>
+              <strong id="rag-engine-status" class="kv-val kv-sm">—</strong>
+              <span id="rag-chunk-count" class="kv-sub">—</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">SBERT Embeddings</span>
+              <strong id="rag-sbert-status" class="kv-val kv-sm">—</strong>
+              <span class="kv-sub">all-MiniLM-L6-v2</span>
+            </div>
+            <div class="kv-cell">
+              <span class="kv-label">Session Queries</span>
+              <strong id="rag-query-count" class="kv-val">0</strong>
+              <span class="kv-sub">Logged in retrieval history</span>
+            </div>
+          </div>
+
+          <div class="split-2-wide">
+            <div class="panel chat-panel">
+              <div class="chip-row">
+                <button type="button" class="chip" data-rag-q="Why are cholesterol and resting blood pressure relevant to cardiovascular risk?">Cholesterol &amp; blood pressure</button>
+                <button type="button" class="chip" data-rag-q="What is the difference between stable and unstable angina?">Stable vs. unstable angina</button>
+                <button type="button" class="chip" data-rag-q="How does diabetes affect heart disease risk?">Diabetes &amp; CAD</button>
+              </div>
+              <div id="rag-messages" class="chat-feed">
+                <div class="msg msg-assistant">
+                  <div class="msg-head">ShiftGuard RAG Service</div>
+                  <div>Ask a cardiovascular research question. Responses cite retrieved passages from indexed documents without fabricating references.</div>
+                </div>
+              </div>
+              <form id="rag-form" class="chat-input-bar">
+                <input id="rag-input" type="text" placeholder="Query indexed medical documents..." required />
+                <button type="submit" class="btn btn-primary btn-sm">Retrieve</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>Retrieved Sources &amp; Citations</h2></div>
+              <div id="rag-citations" class="log-list">
+                <div class="empty-box"><p>Submit a query to inspect ranked source passages and similarity scores.</p></div>
+              </div>
+              <div class="panel-head" style="margin-top: 14px;"><h2>Indexed Corpus &amp; Retrieval History</h2></div>
+              <div id="rag-docs-list" class="log-list"></div>
+              <div id="rag-history-list" class="log-list" style="margin-top: 10px;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Document Modal -->
+  <div id="doc-modal" class="modal" hidden>
+    <div class="modal-bg" id="doc-modal-bg"></div>
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 id="doc-modal-title">Document</h2>
+        <button id="doc-modal-close" class="btn btn-secondary btn-xs" type="button">Close</button>
+      </div>
+      <pre id="doc-modal-content" class="pre-box doc-pre"></pre>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
