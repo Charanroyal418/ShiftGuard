@@ -9,7 +9,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from ui_backend import ShiftGuardBackend
+from ui_backend import ShiftGuardBackend, assess_acute_symptoms
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UI_DIR = os.path.join(ROOT, "ui")
@@ -76,6 +76,34 @@ async def train_model(request: Request):
         raise HTTPException(status_code=400, detail=str(exc))
 
 
+@app.post("/api/models/tune")
+async def tune_model(request: Request):
+    try:
+        return BACKEND.tune_model_action(await request.json())
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/cardiac/acute-assess")
+async def acute_assess(request: Request):
+    try:
+        res = assess_acute_symptoms(await request.json())
+        BACKEND._log_activity("safety", f"Acute symptom safety check: {res['triage_level']}.")
+        return res
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@app.post("/api/history/clear")
+def clear_history():
+    BACKEND.storage.clear_history()
+    BACKEND.prediction_history = []
+    BACKEND.robustness_jobs = {}
+    BACKEND.robustness_order = []
+    BACKEND._log_activity("system", "Cleared persisted prediction and experiment history.")
+    return {"ok": True}
+
+
 @app.post("/api/rag")
 async def rag_chat(request: Request):
     try:
@@ -102,6 +130,7 @@ async def update_settings(request: Request):
         BACKEND.settings["threshold"] = float(payload["threshold"])
     if "rag_top_k" in payload:
         BACKEND.settings["rag_top_k"] = int(payload["rag_top_k"])
+    BACKEND.storage.save_settings(BACKEND.settings)
     return JSONResponse({"settings": BACKEND.settings})
 
 

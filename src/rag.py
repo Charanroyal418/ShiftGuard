@@ -79,7 +79,7 @@ class Index:
             self.faiss_index = idx
             self.vector_engine = "faiss"
 
-    def search(self, query, k=3):
+    def search(self, query, k=3, min_score=None):
         if self.backend == "tfidf":
             q = self.vec.transform([query]).toarray().astype(np.float32)
         else:
@@ -93,14 +93,18 @@ class Index:
             sims, top = self.faiss_index.search(q, k_eff)
             sims = sims[0]
             top = top[0]
-            return [
+            results = [
                 {**self.chunks[int(i)], "score": round(float(s), 3)}
                 for i, s in zip(top, sims) if i >= 0
             ]
+        else:
+            sims = (self.matrix @ q[0]).ravel()
+            top = np.argsort(-sims)[:k_eff]
+            results = [{**self.chunks[i], "score": round(float(sims[i]), 3)} for i in top]
 
-        sims = (self.matrix @ q[0]).ravel()
-        top = np.argsort(-sims)[:k_eff]
-        return [{**self.chunks[i], "score": round(float(sims[i]), 3)} for i in top]
+        if min_score is not None:
+            results = [r for r in results if r["score"] >= min_score]
+        return results
 
 
 CP_TEXT = {

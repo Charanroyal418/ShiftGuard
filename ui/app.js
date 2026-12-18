@@ -1,4 +1,4 @@
-/* ShiftGuard — Premium Clinical ML Research Platform (React 18 + HTM) */
+/* ShiftGuard — Clinical ML & Model Reliability Research Platform (React 18 + HTM) */
 (function () {
   const { useState, useEffect, useMemo, useRef } = window.React;
   const { createRoot } = window.ReactDOM;
@@ -37,7 +37,10 @@
       items: [
         { id: "datasets", label: "Dataset Management", icon: "dataset" },
         { id: "models", label: "Model Management", icon: "model" },
+        { id: "cardiac", label: "Cardiac Investigations", icon: "cardiac" },
         { id: "assistant", label: "Research Assistant", icon: "assistant" },
+        { id: "history", label: "Experiment History", icon: "history" },
+        { id: "settings", label: "Settings", icon: "settings" },
       ],
     },
   ];
@@ -71,7 +74,6 @@
     const pEval = activeModel ? pooledEvals[activeModel] : null;
     const lastJob = jobs[0] || null;
 
-    // Combine live session jobs + clearly labelled pre-computed baseline benchmark preview if session has 0 runs
     const runRows = useMemo(() => {
       if (jobs.length) {
         return jobs.map((j) => ({
@@ -90,7 +92,7 @@
         return [
           {
             id: "BENCH-S7",
-            experiment: "Pre-computed LOSO kernel benchmark (saved CSV)",
+            experiment: "Saved LOSO kernel benchmark (CSV artifact)",
             model: "WeightedSVM_LLM",
             dataset: "4 UCI cohorts",
             status: "Saved CSV",
@@ -119,12 +121,12 @@
             <p className="page-sub">Monitor model configurations, inspect experiment activity and assess prediction reliability.</p>
           </div>
           <div className="head-actions">
+            <button type="button" className="btn btn-secondary btn-sm" onClick=${() => onNavigate("cardiac")}>Cardiac Investigations</button>
             <button type="button" className="btn btn-secondary btn-sm" onClick=${() => onNavigate("robustness")}>Open Robustness Lab</button>
             <button type="button" className="btn btn-primary btn-sm" onClick=${() => onNavigate("predict")}>New Prediction</button>
           </div>
         </div>
 
-        <!-- Active Configuration Ledger -->
         <div className="ledger-strip">
           <div className="ledger-cell">
             <span className="cell-label">Active Model</span>
@@ -137,30 +139,29 @@
             <span className="cell-sub">${activeModel && catalog[activeModel]?.calibrated ? "Calibrated output" : activeModel ? "Uncalibrated" : "Pending"}</span>
           </div>
           <div className="ledger-cell">
-            <span className="cell-label">Selected Dataset</span>
+            <span className="cell-label">Active Dataset</span>
             <span className="cell-val">${activeDataset || "No dataset selected"}</span>
             <span className="cell-sub">${ws.dataset_rows ? `${ws.dataset_rows} UCI cohort rows` : "Select in Dataset Management"}</span>
           </div>
           <div className="ledger-cell">
-            <span className="cell-label">Last Experiment</span>
-            <span className="cell-val">${lastJob ? `${lastJob.job_id} · ${lastJob.status}` : "None in session"}</span>
+            <span className="cell-label">Latest Experiment</span>
+            <span className="cell-val">${lastJob ? `${lastJob.job_id} · ${lastJob.status}` : "None in database"}</span>
             <span className="cell-sub">${lastJob ? `${lastJob.model} on ${lastJob.dataset}` : "Run protocol in Robustness Lab"}</span>
           </div>
           <div className="ledger-cell">
-            <span className="cell-label">Evaluation Status</span>
+            <span className="cell-label">Evaluation Summary</span>
             <span className="cell-val">${backendError ? "Backend offline" : mEval ? `LOSO AUC ${mEval.roc_auc}` : "Pending evaluation"}</span>
             <span className="cell-sub">${pEval && mEval ? `Pooled ${pEval.roc_auc} · ECE ${mEval.ece}` : "Awaiting active model"}</span>
           </div>
         </div>
 
-        <!-- Recent Experiment Runs -->
         <div className="panel">
           <div className="panel-head">
             <div>
               <h2>Recent Experiment Runs</h2>
-              <span className="cell-sub">Live Robustness Lab executions and saved benchmark reference</span>
+              <span className="cell-sub">Persisted SQLite experiment jobs and saved baseline artifacts</span>
             </div>
-            <button type="button" className="link-btn" onClick=${() => onNavigate("robustness")}>Configure Experiment →</button>
+            <button type="button" className="link-btn" onClick=${() => onNavigate("history")}>Full Experiment History →</button>
           </div>
           <${SortableTable}
             columns=${[
@@ -187,11 +188,10 @@
         </div>
 
         <div className="grid-2">
-          <!-- Dataset Overview -->
           <div className="panel">
             <div className="panel-head">
-              <h2>Dataset Overview (UCI Multi-Hospital Cohorts)</h2>
-              <button type="button" className="link-btn" onClick=${() => onNavigate("datasets")}>Manage →</button>
+              <h2>Dataset Overview (UCI Cohorts)</h2>
+              <button type="button" className="link-btn" onClick=${() => onNavigate("datasets")}>Dataset Audit →</button>
             </div>
             <${SortableTable}
               columns=${[
@@ -205,31 +205,37 @@
             />
           </div>
 
-          <!-- Research Activity Timeline -->
           <div className="panel">
             <div className="panel-head">
-              <h2>Research Activity</h2>
+              <h2>Recent Activities &amp; Pending Integrations</h2>
               <span className="mono">${(ws.activity_log || []).length} events</span>
             </div>
-            ${(ws.activity_log || []).length === 0
-              ? html`<${EmptyState} description="No workspace events recorded yet." />`
-              : html`<div className="timeline">
-                  ${(ws.activity_log || []).slice(0, 7).map((a, idx) => html`
-                    <div key=${idx} className="timeline-item">
-                      <div style=${{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
-                        <strong>${a.type}</strong>
-                        <span className="mono">${a.time}</span>
-                      </div>
-                      <div style=${{ color: "#534F4C", marginTop: "2px" }}>${a.message}</div>
+            <div className="timeline">
+              ${(ws.activity_log || []).slice(0, 5).map((a, idx) => html`
+                <div key=${idx} className="timeline-item">
+                  <div style=${{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
+                    <strong>${a.type}</strong>
+                    <span className="mono">${a.time}</span>
+                  </div>
+                  <div style=${{ color: "#534F4C", marginTop: "2px" }}>${a.message}</div>
+                </div>`)}
+            </div>
+            ${(ws.pending_ops || []).length
+              ? html`<div style=${{ marginTop: "12px", paddingTop: "10px", borderTop: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: "6px" }}>
+                  ${(ws.pending_ops || []).slice(0, 3).map((p, i) => html`
+                    <div key=${i} style=${{ fontSize: "12px", color: "var(--grey)" }}>
+                      <${StatusBadge} tone=${p.severity === "error" ? "blush" : p.severity === "warn" ? "amber" : "neutral"}>${p.severity}</${StatusBadge}>
+                      <span style=${{ marginLeft: "6px" }}>${p.item}</span>
                     </div>`)}
-                </div>`}
+                </div>`
+              : null}
           </div>
         </div>
 
         ${predictions.length > 0
           ? html`<div className="panel">
               <div className="panel-head">
-                <h2>Recent Prediction Activity</h2>
+                <h2>Recent Predictions</h2>
                 <button type="button" className="link-btn" onClick=${() => onNavigate("predict")}>Patient Prediction →</button>
               </div>
               <${SortableTable}
@@ -248,11 +254,11 @@
   }
 
   /* ============================================================
-     2. PATIENT PREDICTION
+     2. PATIENT PREDICTION (5 CLINICAL GROUPS)
      ============================================================ */
   const DEFAULT_PATIENT = {
-    age: 58, sex: "1", trestbps: 142, chol: 248, fbs: "0", thalach: 132,
-    cp: "1", restecg: "2", exang: "1", oldpeak: 2.1, slope: "2", ca: "1", thal: "7",
+    age: 58, sex: "1", trestbps: 142, thalach: 132, chol: 248, fbs: "0",
+    cp: "1", exang: "1", restecg: "2", oldpeak: 2.1, slope: "2", ca: "1", thal: "7",
   };
 
   function PatientPredictionPage({ boot, predictions, onNewPrediction, onOpenExplain }) {
@@ -273,14 +279,9 @@
       setForm((prev) => ({ ...prev, [k]: v }));
     }
 
-    function applyPreset(preset) {
-      setError(null);
-      setForm(preset);
-    }
-
     function clearForm() {
       setError(null);
-      setForm({ age: "", sex: "1", trestbps: "", chol: "", fbs: "", thalach: "", cp: "1", restecg: "", exang: "", oldpeak: "", slope: "", ca: "", thal: "" });
+      setForm({ age: "", sex: "1", trestbps: "", thalach: "", chol: "", fbs: "", cp: "1", exang: "", restecg: "", oldpeak: "", slope: "", ca: "", thal: "" });
     }
 
     async function handleSubmit(e) {
@@ -324,30 +325,31 @@
         <div className="page-head">
           <div>
             <h1 className="page-title">Patient Prediction</h1>
-            <p className="page-sub">Non-diagnostic academic research prototype. Submit structured UCI clinical parameters to evaluate risk probability, uncertainty, and abstention.</p>
+            <p className="page-sub">Non-diagnostic academic research prototype. Only Age, Sex, and Chest Pain are marked; optional lab/imaging inputs may be left blank without silent fabrication.</p>
           </div>
           <div className="head-actions">
-            <button type="button" className="btn btn-secondary btn-xs" onClick=${() => applyPreset({ age: 62, sex: "1", trestbps: 152, chol: 274, fbs: "1", thalach: 118, cp: "4", restecg: "2", exang: "1", oldpeak: 2.6, slope: "2", ca: "2", thal: "7" })}>Sample: High-Risk</button>
-            <button type="button" className="btn btn-secondary btn-xs" onClick=${() => applyPreset({ age: 51, sex: "0", trestbps: 126, chol: "", fbs: "", thalach: 150, cp: "3", restecg: "0", exang: "0", oldpeak: 0.9, slope: "", ca: "", thal: "" })}>Sample: Uncertain / Missing</button>
-            <button type="button" className="btn btn-secondary btn-xs" onClick=${() => applyPreset({ age: 41, sex: "0", trestbps: 116, chol: 188, fbs: "0", thalach: 174, cp: "2", restecg: "0", exang: "0", oldpeak: 0.0, slope: "1", ca: "0", thal: "3" })}>Sample: Lower-Risk</button>
+            <button type="button" className="btn btn-secondary btn-xs" onClick=${() => setForm({ age: 62, sex: "1", trestbps: 152, thalach: 118, chol: 274, fbs: "1", cp: "4", exang: "1", restecg: "2", oldpeak: 2.6, slope: "2", ca: "2", thal: "7" })}>Sample: High-Risk</button>
+            <button type="button" className="btn btn-secondary btn-xs" onClick=${() => setForm({ age: 51, sex: "0", trestbps: 126, thalach: 150, chol: "", fbs: "", cp: "3", exang: "0", restecg: "0", oldpeak: 0.9, slope: "", ca: "", thal: "" })}>Sample: Uncertain / Missing</button>
+            <button type="button" className="btn btn-secondary btn-xs" onClick=${() => setForm({ age: 41, sex: "0", trestbps: 116, thalach: 174, chol: 188, fbs: "0", cp: "2", exang: "0", restecg: "0", oldpeak: 0.0, slope: "1", ca: "0", thal: "3" })}>Sample: Lower-Risk</button>
           </div>
         </div>
 
         <div className="grid-pred">
           <form className="panel" onSubmit=${handleSubmit} noValidate>
             <div className="panel-head">
-              <h2>Clinical Data Entry</h2>
-              <span className="mono">Blank optional fields simulate missingness</span>
+              <h2>Structured Clinical Input</h2>
+              <span className="mono">UCI 13-feature schema</span>
             </div>
 
-            <div className="section-divider">Patient Information</div>
+            <div className="section-divider">1. Personal Information</div>
             <div className="form-grid">
               <div className="field">
                 <label>Age (years) *</label>
                 <input type="number" min="18" max="105" step="1" value=${form.age} onInput=${(e) => updateField("age", e.target.value)} required />
+                <span className="field-hint">Required (18–105 years)</span>
               </div>
               <div className="field">
-                <label>Sex *</label>
+                <label>Biological Sex *</label>
                 <select value=${form.sex} onChange=${(e) => updateField("sex", e.target.value)}>
                   <option value="1">Male (1)</option>
                   <option value="0">Female (0)</option>
@@ -355,31 +357,38 @@
               </div>
             </div>
 
-            <div className="section-divider">Clinical Measurements</div>
+            <div className="section-divider">2. Vital Signs</div>
             <div className="form-grid">
               <div className="field">
-                <label>Resting Blood Pressure (mmHg)</label>
+                <label>Resting Systolic BP (mmHg)</label>
                 <input type="number" min="60" max="260" value=${form.trestbps} onInput=${(e) => updateField("trestbps", e.target.value)} />
-              </div>
-              <div className="field">
-                <label>Serum Cholesterol (mg/dL)</label>
-                <input type="number" min="70" max="700" value=${form.chol} onInput=${(e) => updateField("chol", e.target.value)} />
-              </div>
-              <div className="field">
-                <label>Fasting Blood Sugar &gt; 120 mg/dL</label>
-                <select value=${form.fbs} onChange=${(e) => updateField("fbs", e.target.value)}>
-                  <option value="0">No (0)</option>
-                  <option value="1">Yes (1)</option>
-                  <option value="">Missing</option>
-                </select>
+                <span className="field-hint">Optional; blank triggers train-median imputation</span>
               </div>
               <div className="field">
                 <label>Maximum Heart Rate (bpm)</label>
                 <input type="number" min="50" max="240" value=${form.thalach} onInput=${(e) => updateField("thalach", e.target.value)} />
+                <span className="field-hint">Peak exercise heart rate</span>
               </div>
             </div>
 
-            <div className="section-divider">Cardiac Indicators</div>
+            <div className="section-divider">3. Blood Investigations</div>
+            <div className="form-grid">
+              <div className="field">
+                <label>Total Serum Cholesterol (mg/dL)</label>
+                <input type="number" min="70" max="700" value=${form.chol} onInput=${(e) => updateField("chol", e.target.value)} />
+                <span className="field-hint">HDL/LDL/Troponin/HbA1c unavailable in UCI</span>
+              </div>
+              <div className="field">
+                <label>Fasting Blood Sugar &gt; 120 mg/dL</label>
+                <select value=${form.fbs} onChange=${(e) => updateField("fbs", e.target.value)}>
+                  <option value="0">No (&le; 120 mg/dL)</option>
+                  <option value="1">Yes (&gt; 120 mg/dL)</option>
+                  <option value="">Missing</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="section-divider">4. Medical History &amp; Symptoms</div>
             <div className="form-grid">
               <div className="field">
                 <label>Chest Pain Type (cp) *</label>
@@ -391,6 +400,18 @@
                 </select>
               </div>
               <div className="field">
+                <label>Exercise-Induced Angina (exang)</label>
+                <select value=${form.exang} onChange=${(e) => updateField("exang", e.target.value)}>
+                  <option value="1">Yes (1)</option>
+                  <option value="0">No (0)</option>
+                  <option value="">Missing</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="section-divider">5. Cardiac Investigation Results</div>
+            <div className="form-grid">
+              <div className="field">
                 <label>Resting ECG (restecg)</label>
                 <select value=${form.restecg} onChange=${(e) => updateField("restecg", e.target.value)}>
                   <option value="0">0 · Normal</option>
@@ -400,19 +421,11 @@
                 </select>
               </div>
               <div className="field">
-                <label>Exercise-Induced Angina (exang)</label>
-                <select value=${form.exang} onChange=${(e) => updateField("exang", e.target.value)}>
-                  <option value="1">Yes (1)</option>
-                  <option value="0">No (0)</option>
-                  <option value="">Missing</option>
-                </select>
-              </div>
-              <div className="field">
-                <label>ST Depression (oldpeak)</label>
+                <label>ST Depression (oldpeak, mm)</label>
                 <input type="number" min="-3" max="8" step="0.1" value=${form.oldpeak} onInput=${(e) => updateField("oldpeak", e.target.value)} />
               </div>
               <div className="field">
-                <label>ST Slope (slope)</label>
+                <label>Peak ST Slope (slope)</label>
                 <select value=${form.slope} onChange=${(e) => updateField("slope", e.target.value)}>
                   <option value="1">1 · Upsloping</option>
                   <option value="2">2 · Flat</option>
@@ -421,14 +434,14 @@
                 </select>
               </div>
               <div className="field">
-                <label>Major Vessels (ca)</label>
+                <label>Major Vessels (ca, 0–3)</label>
                 <select value=${form.ca} onChange=${(e) => updateField("ca", e.target.value)}>
                   <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
                   <option value="">Missing</option>
                 </select>
               </div>
               <div className="field field-span">
-                <label>Thalassemia (thal)</label>
+                <label>Thallium Stress Result (thal)</label>
                 <select value=${form.thal} onChange=${(e) => updateField("thal", e.target.value)}>
                   <option value="3">3 · Normal</option><option value="6">6 · Fixed Defect</option><option value="7">7 · Reversible Defect</option>
                   <option value="">Missing</option>
@@ -436,7 +449,7 @@
               </div>
             </div>
 
-            <div className="section-divider">Model &amp; Gate Configuration</div>
+            <div className="section-divider">Pipeline &amp; Gate Settings</div>
             <div className="form-grid">
               <div className="field">
                 <label>Model</label>
@@ -445,6 +458,7 @@
                   <option value="LogReg">Logistic Regression</option>
                   <option value="RandomForest">Random Forest (Uncalibrated)</option>
                   <option value="SVM">RBF SVM</option>
+                  <option value="GradBoost">Histogram GradBoost</option>
                   <option value="NeuralNet">Compact Neural Net (Uncalibrated)</option>
                 </select>
               </div>
@@ -475,16 +489,15 @@
             </div>
           </form>
 
-          <!-- Result & History Panel -->
           <div style=${{ display: "flex", flexDirection: "column", gap: "16px" }}>
             <div className="panel">
               <div className="panel-head">
-                <h2>Prediction Result</h2>
+                <h2>Prediction Output</h2>
                 ${latest ? html`<span className="mono">${latest.id} · ${latest.model} v${latest.model_version}</span>` : null}
               </div>
 
               ${loading
-                ? html`<${EmptyState} title="Running inference pipeline" description="Fitting/evaluating model, computing Monte Carlo Shapley attributions, and querying FAISS medical evidence..." />`
+                ? html`<${EmptyState} title="Running inference pipeline" description="Applying train-fitted preprocessing, computing Monte Carlo Shapley + LIME-style attributions, and querying FAISS..." />`
                 : !latest
                 ? html`<${EmptyState} title="No prediction executed" description="Submit patient measurements on the left to inspect calibrated probability, uncertainty, and selective abstention." />`
                 : html`
@@ -516,14 +529,20 @@
                       </div>
                     </div>
 
+                    ${latest.imputation_report?.length
+                      ? html`<div className="banner banner-amber" style=${{ marginBottom: "12px", fontSize: "12px" }}>
+                          <span><strong>Missing values imputed (not observed):</strong> ${latest.imputation_report.map((i) => `${i.feature}→${i.imputed_with}`).join(", ")}</span>
+                        </div>`
+                      : null}
+
                     <div style=${{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                      <h3>Top Shapley Drivers</h3>
+                      <h3>Influential Features (SHAP)</h3>
                       <button type="button" className="link-btn" onClick=${() => onOpenExplain(latest.id)}>Open Explainability →</button>
                     </div>
                     <${ShapBarChart} items=${latest.shap} limit=${5} />
 
                     <div style=${{ marginTop: "12px" }}>
-                      <h3 style=${{ marginBottom: "6px" }}>Evidence Context &amp; Disclaimer</h3>
+                      <h3 style=${{ marginBottom: "6px" }}>Evidence Context &amp; Safety Notice</h3>
                       <pre className="pre-box">${latest.explanation}</pre>
                     </div>
                   </div>`}
@@ -531,7 +550,7 @@
 
             <div className="panel">
               <div className="panel-head">
-                <h2>Prediction History</h2>
+                <h2>Prediction History (Persisted)</h2>
                 <span className="mono">${predictions.length} records</span>
               </div>
               <${SortableTable}
@@ -543,7 +562,7 @@
                 ]}
                 rows=${predictions}
                 onRowClick=${(p) => setLatest(p)}
-                emptyText="No session predictions recorded yet."
+                emptyText="No predictions recorded yet."
               />
             </div>
           </div>
@@ -562,7 +581,7 @@
         <div className="page-head">
           <div>
             <h1 className="page-title">Explainability</h1>
-            <p className="page-sub">Inspect actual Shapley feature attributions computed from the trained model for an individual prediction.</p>
+            <p className="page-sub">Inspect actual Shapley feature attributions and LIME-style local surrogate weights computed from the trained pipeline.</p>
           </div>
           ${predictions.length
             ? html`<div className="head-actions">
@@ -574,14 +593,14 @@
         </div>
 
         <div className="banner banner-neutral">
-          <span><strong>Model Association vs. Causation:</strong> Positive and negative feature contributions reflect model sensitivity relative to the cohort median/mode baseline, not biological causation.</span>
+          <span><strong>Limitations &amp; Causation Warning:</strong> Feature importance and SHAP/LIME attributions quantify statistical sensitivity within the UCI training cohort; they never prove biological causation.</span>
         </div>
 
         ${!active
           ? html`<div className="panel">
               <${EmptyState}
                 title="No SHAP results available yet"
-                description="Shapley attributions are computed per prediction. Submit a patient record in Patient Prediction to view actual positive and negative feature contributions."
+                description="Submit a patient record in Patient Prediction to compute actual positive and negative Shapley contributions."
                 actionLabel="Go to Patient Prediction"
                 onAction=${() => onNavigate("predict")}
               />
@@ -590,7 +609,7 @@
             <div className="ledger-strip ledger-strip-4">
               <div className="ledger-cell"><span className="cell-label">Prediction ID</span><span className="cell-val mono">${active.id}</span></div>
               <div className="ledger-cell"><span className="cell-label">Model &amp; Version</span><span className="cell-val">${active.model} <span className="mono">v${active.model_version}</span></span></div>
-              <div className="ledger-cell"><span className="cell-label">Prediction Context</span><span className="cell-val">${active.train_scope} (n=${active.train_rows})</span></div>
+              <div className="ledger-cell"><span className="cell-label">Context</span><span className="cell-val">${active.train_scope} (n=${active.train_rows})</span></div>
               <div className="ledger-cell"><span className="cell-label">Base → Output Score</span><span className="cell-val mono">${(active.baseline_probability * 100).toFixed(1)}% → ${(active.probability * 100).toFixed(1)}%</span></div>
             </div>
 
@@ -614,14 +633,14 @@
             </div>
 
             <div className="panel">
-              <div className="panel-head"><h2>Feature Importance &amp; Attribution Ranking</h2></div>
+              <div className="panel-head"><h2>SHAP vs. LIME-Style Surrogate &amp; LLM Prior Table</h2></div>
               <${SortableTable}
                 columns=${[
                   { key: "label", label: "Feature", sortable: true, render: (s) => html`<span><strong>${s.label}</strong> <span className="mono">${s.feature}</span></span>` },
-                  { key: "value", label: "Patient Value", sortable: true, render: (s) => s.value === null ? html`<span className="mono">Missing</span>` : `${s.value} ${s.unit}` },
-                  { key: "baseline", label: "Cohort Baseline", sortable: true },
+                  { key: "value", label: "Input", sortable: true, render: (s) => s.value === null ? html`<span className="mono">Missing</span>` : `${s.value} ${s.unit}` },
+                  { key: "baseline", label: "Baseline", sortable: true },
                   { key: "contribution", label: "SHAP Value", sortable: true, render: (s) => html`<span className="mono" style=${{ color: s.contribution >= 0 ? "#783744" : "#2C4E39" }}>${s.contribution >= 0 ? "+" : ""}${s.contribution.toFixed(4)}</span>` },
-                  { key: "abs_contribution", label: "|SHAP| Importance", sortable: true, render: (s) => html`<span className="mono">${s.abs_contribution.toFixed(4)}</span>` },
+                  { key: "lime_effect", label: "LIME Surrogate", sortable: true, render: (s) => html`<span className="mono">${s.lime_effect >= 0 ? "+" : ""}${Number(s.lime_effect ?? 0).toFixed(4)}</span>` },
                   { key: "llm_weight", label: "LLM Kernel Prior", sortable: true },
                 ]}
                 rows=${active.shap}
@@ -675,7 +694,7 @@
         <div className="page-head">
           <div>
             <h1 className="page-title">Robustness Lab</h1>
-            <p className="page-sub">Configure Leave-One-Site-Out, cross-dataset, and missing-data perturbation protocols. All outputs are computed live on execution.</p>
+            <p className="page-sub">Execute Leave-One-Site-Out, cross-dataset, and controlled missing-data experiments with KS distribution-shift tests.</p>
           </div>
         </div>
 
@@ -689,6 +708,7 @@
                 <option value="LogReg">Logistic Regression</option>
                 <option value="RandomForest">Random Forest</option>
                 <option value="SVM">RBF SVM</option>
+                <option value="GradBoost">Histogram GradBoost</option>
                 <option value="NeuralNet">Compact Neural Net</option>
               </select>
             </div>
@@ -758,46 +778,37 @@
 
           <div className="panel">
             <div className="panel-head">
-              <h2>Dataset-Wise Breakdown</h2>
+              <h2>Dataset-Wise &amp; KS Shift Diagnostics</h2>
               <span className="mono">${activeJob ? activeJob.job_id : "—"}</span>
             </div>
             ${activeJob?.result?.dataset_wise
-              ? html`<${SortableTable}
-                  columns=${[
-                    { key: "dataset", label: "Cohort", sortable: true },
-                    { key: "n", label: "N", sortable: true },
-                    { key: "clean_auc", label: "Clean AUC", render: (d) => d.clean.roc_auc },
-                    { key: "sh_auc", label: "Shifted AUC", render: (d) => html`<strong>${d.shifted.roc_auc}</strong>` },
-                    { key: "sh_acc", label: "Shifted Acc", render: (d) => d.shifted.accuracy },
-                    { key: "sh_ece", label: "Shifted ECE", render: (d) => d.shifted.ece },
-                  ]}
-                  rows=${activeJob.result.dataset_wise}
-                />`
-              : html`<${EmptyState} description="Run an experiment to inspect cohort-level clean vs. shifted discrimination and calibration." />`}
+              ? html`<div style=${{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <${SortableTable}
+                    columns=${[
+                      { key: "dataset", label: "Cohort", sortable: true },
+                      { key: "n", label: "N", sortable: true },
+                      { key: "clean_auc", label: "Clean AUC", render: (d) => d.clean.roc_auc },
+                      { key: "sh_auc", label: "Shifted AUC", render: (d) => html`<strong>${d.shifted.roc_auc}</strong>` },
+                      { key: "sh_acc", label: "Shifted Acc", render: (d) => d.shifted.accuracy },
+                      { key: "sh_ece", label: "Shifted ECE", render: (d) => d.shifted.ece },
+                    ]}
+                    rows=${activeJob.result.dataset_wise}
+                  />
+                  ${activeJob.result.ks_shift_stats?.length
+                    ? html`<${SortableTable}
+                        columns=${[
+                          { key: "feature", label: "Feature (KS-Test)" },
+                          { key: "train_mean", label: "Train Mean" },
+                          { key: "eval_mean", label: "Eval Mean" },
+                          { key: "ks_stat", label: "KS Stat" },
+                          { key: "shifted", label: "p < 0.05", render: (s) => s.shifted === null ? "—" : html`<${StatusBadge} tone=${s.shifted ? "blush" : "sage"}>${s.shifted ? "shifted" : "stable"}</${StatusBadge}>` },
+                        ]}
+                        rows=${activeJob.result.ks_shift_stats}
+                      />`
+                    : null}
+                </div>`
+              : html`<${EmptyState} description="Run an experiment to inspect cohort-level clean vs. shifted metrics and Kolmogorov–Smirnov distribution shift statistics." />`}
           </div>
-        </div>
-
-        <div className="panel">
-          <div className="panel-head"><h2>Evaluation Comparison (Session Runs)</h2></div>
-          <${SortableTable}
-            columns=${[
-              { key: "job_id", label: "ID", sortable: true, render: (j) => html`<span className="mono">${j.job_id}</span>` },
-              { key: "model", label: "Model", sortable: true },
-              { key: "eval_mode", label: "Mode", sortable: true },
-              { key: "mechanism", label: "Mech.", sortable: true },
-              { key: "missing_pct", label: "Miss %", sortable: true, render: (j) => `${j.missing_pct}%` },
-              { key: "status", label: "Status", sortable: true, render: (j) => html`<${StatusBadge} tone=${j.status === "completed" ? "sage" : j.status === "failed" ? "blush" : "amber"}>${j.status}</${StatusBadge}>` },
-              { key: "roc_auc", label: "Shifted AUC", sortable: true, sortValue: (j) => j.result?.shifted?.roc_auc, render: (j) => j.result ? html`<strong>${j.result.shifted.roc_auc}</strong>` : "—" },
-              { key: "accuracy", label: "Acc", render: (j) => j.result ? j.result.shifted.accuracy : "—" },
-              { key: "precision", label: "Prec", render: (j) => j.result ? j.result.shifted.precision : "—" },
-              { key: "recall", label: "Recall", render: (j) => j.result ? j.result.shifted.recall : "—" },
-              { key: "f1", label: "F1", render: (j) => j.result ? j.result.shifted.f1 : "—" },
-              { key: "ece", label: "ECE", render: (j) => j.result ? j.result.shifted.ece : "—" },
-            ]}
-            rows=${jobs}
-            onRowClick=${(j) => onSelectJob(j.job_id)}
-            emptyText="No robustness runs executed in this session yet."
-          />
         </div>
       </div>`;
   }
@@ -843,6 +854,7 @@
                 <option value="LogReg">Logistic Regression</option>
                 <option value="RandomForest">Random Forest</option>
                 <option value="SVM">RBF SVM</option>
+                <option value="GradBoost">Histogram GradBoost</option>
                 <option value="NeuralNet">Compact Neural Net</option>
               </select>
             </div>
@@ -866,7 +878,7 @@
           : html`
             <div className="ledger-strip ledger-strip-4">
               <div className="ledger-cell"><span className="cell-label">Accepted Predictions</span><span className="cell-val">${data.accepted} / ${data.n}</span><span className="cell-sub">${(data.coverage * 100).toFixed(1)}% coverage</span></div>
-              <div className="ledger-cell"><span className="cell-label">Rejected / Abstained</span><span className="cell-val">${data.rejected}</span><span className="cell-sub">Referred for human review</span></div>
+              <div className="ledger-cell"><span className="cell-label">Rejected / Abstained</span><span className="cell-val">${data.rejected}</span><span className="cell-sub">Abstention rate ${(100 - data.coverage * 100).toFixed(1)}%</span></div>
               <div className="ledger-cell"><span className="cell-label">Accepted Accuracy / Risk</span><span className="cell-val">${data.accepted_accuracy === null ? "N/A" : `${(data.accepted_accuracy * 100).toFixed(1)}% / ${(data.selective_risk * 100).toFixed(1)}%`}</span><span className="cell-sub">${data.accuracy_gain === null ? "0 accepted" : `${data.accuracy_gain >= 0 ? "+" : ""}${(data.accuracy_gain * 100).toFixed(1)} pts vs. 100%`}</span></div>
               <div className="ledger-cell"><span className="cell-label">Brier Score / ECE</span><span className="cell-val">${data.brier_full} / ${data.ece_full}</span><span className="cell-sub">${data.ece_accepted !== null ? `Accepted ECE: ${data.ece_accepted}` : "—"}</span></div>
             </div>
@@ -893,7 +905,7 @@
                 />
               </div>
               <div className="panel">
-                <div className="panel-head"><h2>Calibration Assessment</h2></div>
+                <div className="panel-head"><h2>Calibration Curve</h2></div>
                 <${SvgLineChart}
                   series=${[{ label: `${data.model} Reliability`, color: COLORS.burgundy, points: data.cal_bins.map((b) => [b.pred_mean, b.obs_rate]), dots: true }]}
                   diagonal=${true}
@@ -916,13 +928,14 @@
     const external = boot?.results?.step12_external || [];
     const runtime = boot?.models?.runtime || {};
 
-    const compareRows = ["LogReg", "RandomForest", "SVM", "WeightedSVM_LLM", "NeuralNet"]
+    const compareRows = Object.keys(boot?.models?.catalog || {})
       .filter((k) => pooled[k] && loso[k])
       .map((k) => ({
         model: k,
         pooled_auc: pooled[k].roc_auc,
         loso_auc: loso[k].roc_auc,
-        loso_acc: loso[k].balanced_accuracy,
+        loso_recall: loso[k].recall,
+        loso_spec: loso[k].specificity,
         loso_f1: loso[k].f1,
         pooled_ece: pooled[k].ece,
         loso_ece: loso[k].ece,
@@ -937,7 +950,7 @@
         <div className="page-head">
           <div>
             <h1 className="page-title">Model Performance</h1>
-            <p className="page-sub">Measured comparison of Logistic Regression, Random Forest, RBF SVM, and Proposed Weighted SVM across validation regimes.</p>
+            <p className="page-sub">Measured discrimination, sensitivity, specificity, and calibration across all evaluated classifiers.</p>
           </div>
         </div>
 
@@ -959,12 +972,13 @@
                 columns=${[
                   { key: "model", label: "Model", sortable: true, render: (r) => html`<strong>${r.model}</strong>` },
                   { key: "pooled_auc", label: "Pooled AUC", sortable: true },
-                  { key: "loso_auc", label: "Cross-Site AUC", sortable: true },
-                  { key: "loso_acc", label: "Cross-Site Bal. Acc", sortable: true },
-                  { key: "loso_f1", label: "Cross-Site F1", sortable: true },
+                  { key: "loso_auc", label: "LOSO AUC", sortable: true },
+                  { key: "loso_recall", label: "Recall (Sens.)", sortable: true },
+                  { key: "loso_spec", label: "Specificity", sortable: true },
+                  { key: "loso_f1", label: "F1", sortable: true },
                   { key: "pooled_ece", label: "Pooled ECE", sortable: true },
-                  { key: "loso_ece", label: "Cross-Site ECE", sortable: true },
-                  { key: "loso_brier", label: "Cross-Site Brier", sortable: true },
+                  { key: "loso_ece", label: "LOSO ECE", sortable: true },
+                  { key: "loso_brier", label: "LOSO Brier", sortable: true },
                 ]}
                 rows=${compareRows}
                 defaultSortKey="loso_auc"
@@ -977,13 +991,9 @@
               <div>
                 <div className="controls-bar" style=${{ marginBottom: "14px" }}>
                   <div className="field">
-                    <label>Inspect Model Diagnostics (${tab === "pooled" ? "Pooled 5-Fold CV" : "Leave-One-Site-Out"})</label>
+                    <label>Inspect Diagnostics (${tab === "pooled" ? "Pooled 5-Fold CV" : "Leave-One-Site-Out"})</label>
                     <select value=${selectedModel} onChange=${(e) => setSelectedModel(e.target.value)}>
-                      <option value="WeightedSVM_LLM">Proposed Weighted SVM</option>
-                      <option value="LogReg">Logistic Regression</option>
-                      <option value="RandomForest">Random Forest</option>
-                      <option value="SVM">RBF SVM</option>
-                      <option value="NeuralNet">Compact Neural Net</option>
+                      ${Object.keys(boot?.models?.catalog || {}).map((k) => html`<option key=${k} value=${k}>${k}</option>`)}
                     </select>
                   </div>
                 </div>
@@ -1029,8 +1039,8 @@
                   columns=${[
                     { key: "model", label: "Model", sortable: true },
                     { key: "pooled_ece", label: "Pooled ECE", sortable: true },
-                    { key: "loso_ece", label: "Cross-Site ECE", sortable: true },
-                    { key: "loso_brier", label: "Cross-Site Brier", sortable: true },
+                    { key: "loso_ece", label: "LOSO ECE", sortable: true },
+                    { key: "loso_brier", label: "LOSO Brier", sortable: true },
                   ]}
                   rows=${compareRows}
                 />
@@ -1047,9 +1057,10 @@
             ? html`<${SortableTable}
                 columns=${[
                   { key: "model", label: "Model" },
-                  { key: "status", label: "Runtime Status", render: (r) => html`<${StatusBadge} tone=${r.status === "fitted" ? "sage" : "neutral"}>${r.status}</${StatusBadge}>` },
-                  { key: "last_trained", label: "Last Fitted", render: (r) => html`<span className="mono">${r.last_trained || "On-demand"}</span>` },
-                  { key: "fit_ms", label: "Fit Time", render: (r) => r.fit_ms ? `${r.fit_ms} ms` : "—" },
+                  { key: "status", label: "Runtime Status", render: (r) => html`<${StatusBadge} tone=${r.status === "tuned" || r.status === "fitted" ? "sage" : "neutral"}>${r.status}</${StatusBadge}>` },
+                  { key: "last_trained", label: "Last Updated", render: (r) => html`<span className="mono">${r.last_trained || "On-demand"}</span>` },
+                  { key: "fit_ms", label: "Time", render: (r) => r.fit_ms ? `${r.fit_ms} ms` : "—" },
+                  { key: "best_params", label: "Best Params", render: (r) => html`<span className="mono">${r.best_params ? JSON.stringify(r.best_params) : "Default"}</span>` },
                 ]}
                 rows=${Object.entries(runtime).map(([k, v]) => ({ model: k, ...v }))}
               />`
@@ -1059,10 +1070,11 @@
   }
 
   /* ============================================================
-     7. DATASET MANAGEMENT
+     7. DATASET MANAGEMENT (WITH COMPLETE DATASET AUDIT)
      ============================================================ */
   function DatasetManagementPage({ boot, onDatasetActivated, onDatasetUploaded }) {
     const options = boot?.datasets?.options || [];
+    const audit = boot?.datasets?.audit || null;
     const [selectedKey, setSelectedKey] = useState(boot?.workspace?.active_dataset || "uci_all");
     const [detail, setDetail] = useState(boot?.datasets?.default_inspection || null);
     const [banner, setBanner] = useState(null);
@@ -1116,8 +1128,8 @@
       <div className="page">
         <div className="page-head">
           <div>
-            <h1 className="page-title">Dataset Management</h1>
-            <p className="page-sub">Upload CSV cohorts, inspect feature compatibility, analyze missing values, and preview patient records.</p>
+            <h1 className="page-title">Dataset Management &amp; Audit</h1>
+            <p className="page-sub">Inspect schemas, missing-value profiles, duplicates, IQR outliers, leakage checks, and missing clinical attribute gaps.</p>
           </div>
           <div className="head-actions">
             <select value=${selectedKey} onChange=${(e) => inspect(e.target.value)}>
@@ -1136,14 +1148,14 @@
           : html`
             <div className="ledger-strip ledger-strip-4">
               <div className="ledger-cell"><span className="cell-label">Dataset</span><span className="cell-val">${detail.title}</span><span className="cell-sub">${detail.source}</span></div>
-              <div className="ledger-cell"><span className="cell-label">Dimensions</span><span className="cell-val mono">${detail.rows} × ${detail.cols}</span><span className="cell-sub">Records × Columns</span></div>
+              <div className="ledger-cell"><span className="cell-label">Dimensions</span><span className="cell-val mono">${detail.rows} × ${detail.cols}</span><span className="cell-sub">${audit ? `${audit.duplicate_rows} exact duplicates` : "Records × Columns"}</span></div>
               <div className="ledger-cell"><span className="cell-label">Feature Compatibility</span><span className="cell-val">${detail.schema_valid ? "Compatible (13/13)" : "Partial Schema"}</span><span className="cell-sub">${detail.schema_valid ? "All clinical inputs present" : `Missing: ${detail.missing_required_cols.join(", ")}`}</span></div>
               <div className="ledger-cell"><span className="cell-label">Target Distribution</span><span className="cell-val">${detail.target_dist ? `${detail.target_dist.negative_0} (0) / ${detail.target_dist.positive_1} (1)` : "Unlabeled"}</span><span className="cell-sub">Negative / Positive CAD</span></div>
             </div>
 
             <div className="grid-2">
               <div className="panel">
-                <div className="panel-head"><h2>Schema, Data Types &amp; Missingness</h2></div>
+                <div className="panel-head"><h2>Schema, Types &amp; Missing Values</h2></div>
                 <${SortableTable}
                   columns=${[
                     { key: "column", label: "Column", sortable: true, render: (c) => html`<span className="mono">${c.column}</span>` },
@@ -1158,10 +1170,48 @@
               </div>
 
               <div className="panel">
-                <div className="panel-head"><h2>Data-Processing Logs</h2></div>
-                <pre className="pre-box">${(detail.logs || []).join("\n")}</pre>
+                <div className="panel-head"><h2>Data Quality &amp; Leakage Audit</h2></div>
+                ${audit
+                  ? html`<div style=${{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "12px" }}>
+                      ${audit.leakage_checks.map((lk, i) => html`
+                        <div key=${i} style=${{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "4px", fontSize: "12px" }}>
+                          <div style=${{ display: "flex", justifyContent: "space-between", marginBottom: "2px" }}>
+                            <strong>${lk.check}</strong>
+                            <${StatusBadge} tone=${lk.status === "pass" ? "sage" : "amber"}>${lk.status}</${StatusBadge}>
+                          </div>
+                          <div style=${{ color: "var(--grey)" }}>${lk.detail}</div>
+                        </div>`)}
+                    </div>`
+                  : null}
+                <h3 style=${{ marginBottom: "6px" }}>IQR Outliers (Numeric Features)</h3>
+                ${audit?.outliers_iqr?.length
+                  ? html`<${SortableTable}
+                      columns=${[
+                        { key: "feature", label: "Feature", render: (o) => html`<span className="mono">${o.feature}</span>` },
+                        { key: "q1", label: "Q1" },
+                        { key: "q3", label: "Q3" },
+                        { key: "iqr_outliers", label: "Outliers" },
+                        { key: "outlier_pct", label: "%", render: (o) => `${o.outlier_pct}%` },
+                      ]}
+                      rows=${audit.outliers_iqr}
+                    />`
+                  : null}
               </div>
             </div>
+
+            ${audit?.missing_clinical_groups
+              ? html`<div className="panel">
+                  <div className="panel-head"><h2>Clinical Feature Gap Analysis &amp; Integration Plan</h2></div>
+                  <${SortableTable}
+                    columns=${[
+                      { key: "group", label: "Clinical Feature Group", render: (g) => html`<strong>${g.group}</strong>` },
+                      { key: "missing_attributes", label: "Unavailable Attributes (Not Fabricated)", render: (g) => g.missing_attributes.join(", ") },
+                      { key: "status", label: "Integration Status", render: (g) => html`<${StatusBadge}>${g.status}</${StatusBadge}>` },
+                    ]}
+                    rows=${audit.missing_clinical_groups}
+                  />
+                </div>`
+              : null}
 
             <div className="panel">
               <div className="panel-head"><h2>Dataset Preview (First 20 Records)</h2></div>
@@ -1181,7 +1231,7 @@
   }
 
   /* ============================================================
-     8. MODEL MANAGEMENT
+     8. MODEL MANAGEMENT (FIT, PERSIST, TUNE)
      ============================================================ */
   function ModelManagementPage({ boot, onModelLoaded, onModelFitted }) {
     const catalog = boot?.models?.catalog || {};
@@ -1196,26 +1246,21 @@
       const ev = evals[k];
       let stage = "Registered";
       if (k === activeModel) stage = "Loaded (Active)";
-      else if (rt.status === "fitted") stage = "Loaded";
+      else if (rt.status === "fitted" || rt.status === "tuned" || rt.status === "loaded_from_disk") stage = "Loaded";
       else if (ev) stage = "Evaluated";
-      return {
-        key: k,
-        ...catalog[k],
-        rt,
-        ev,
-        stage,
-      };
+      return { key: k, ...catalog[k], rt, ev, stage };
     });
 
-    async function fitModel(key) {
-      setBusyModel(key);
+    async function fitOrTune(key, endpoint) {
+      setBusyModel(`${key}:${endpoint}`);
       setNotice(null);
       try {
-        const res = await api("/api/models/train", {
+        const res = await api(endpoint, {
           method: "POST",
-          body: JSON.stringify({ model: key, train_scope: boot?.settings?.train_scope || "all" }),
+          body: JSON.stringify({ model: key, train_scope: boot?.settings?.train_scope || "all", persist: true }),
         });
-        setNotice({ tone: "sage", text: `Fitted ${key} in ${res.meta.fit_ms} ms (n=${res.meta.train_rows}).` });
+        const extra = res.meta.cv_best_roc_auc ? ` | 5-fold CV AUC=${res.meta.cv_best_roc_auc}` : "";
+        setNotice({ tone: "sage", text: `${endpoint.includes("tune") ? "Tuned" : "Fitted"} & saved ${key}.joblib (${res.meta.fit_ms} ms${extra}).` });
         onModelFitted(key, res.meta);
       } catch (err) {
         setNotice({ tone: "blush", text: err.message });
@@ -1240,7 +1285,7 @@
         <div className="page-head">
           <div>
             <h1 className="page-title">Model Management</h1>
-            <p className="page-sub">Manage registered, loaded, and evaluated models, inspect pipeline configurations, and fit estimators.</p>
+            <p className="page-sub">Manage registered, loaded, persisted (.joblib), and CV-tuned models without test-set leakage.</p>
           </div>
           <div className="head-actions">
             <button type="button" className="btn btn-secondary btn-sm" onClick=${() => selectModel(null)}>Unload Active Model</button>
@@ -1255,16 +1300,16 @@
             columns=${[
               { key: "name", label: "Model", sortable: true, render: (r) => html`<strong>${r.name}</strong>` },
               { key: "version", label: "Version", sortable: true, render: (r) => html`<span className="mono">v${r.version}</span>` },
-              { key: "stage", label: "Lifecycle State", sortable: true, render: (r) => html`<${StatusBadge} tone=${r.key === activeModel ? "blush" : r.rt.status === "fitted" ? "sage" : "neutral"}>${r.stage}</${StatusBadge}>` },
+              { key: "stage", label: "Lifecycle", sortable: true, render: (r) => html`<${StatusBadge} tone=${r.key === activeModel ? "blush" : r.rt.artifact_saved ? "sage" : "neutral"}>${r.stage}</${StatusBadge}>` },
               { key: "calibrated", label: "Calibration", render: (r) => html`<${StatusBadge} tone=${r.calibrated ? "sage" : "amber"}>${r.calibrated ? "calibrated" : "uncalibrated"}</${StatusBadge}>` },
-              { key: "config", label: "Configuration" },
-              { key: "fit", label: "Training Metadata", render: (r) => html`<span className="mono">${r.rt.last_trained ? `${r.rt.fit_ms} ms (${r.rt.train_scope})` : "On-demand fit"}</span>` },
+              { key: "artifact", label: "Disk Artifact", render: (r) => html`<span className="mono">${r.rt.artifact_saved ? `${r.key}.joblib` : "In-memory"}</span>` },
               { key: "auc", label: "LOSO AUC", render: (r) => r.ev ? r.ev.roc_auc : "Pending" },
               {
                 key: "actions",
                 label: "Actions",
                 render: (r) => html`<div className="head-actions">
-                  <button type="button" className="btn btn-secondary btn-xs" disabled=${busyModel === r.key} onClick=${() => fitModel(r.key)}>${busyModel === r.key ? "Fitting..." : "Fit"}</button>
+                  <button type="button" className="btn btn-secondary btn-xs" disabled=${!!busyModel} onClick=${() => fitOrTune(r.key, "/api/models/train")}>${busyModel === `${r.key}:/api/models/train` ? "Fitting..." : "Fit & Save"}</button>
+                  <button type="button" className="btn btn-secondary btn-xs" disabled=${!!busyModel} onClick=${() => fitOrTune(r.key, "/api/models/tune")}>${busyModel === `${r.key}:/api/models/tune` ? "Tuning..." : "Tune (5-CV)"}</button>
                   <button type="button" className="btn btn-primary btn-xs" disabled=${r.key === activeModel} onClick=${() => selectModel(r.key)}>${r.key === activeModel ? "Loaded" : "Load"}</button>
                 </div>`,
               },
@@ -1276,7 +1321,135 @@
   }
 
   /* ============================================================
-     9. RESEARCH ASSISTANT
+     9. CARDIAC INVESTIGATIONS & ACUTE SAFETY MODULE
+     ============================================================ */
+  function CardiacInvestigationsPage({ boot }) {
+    const modalities = boot?.cardiac_modalities || [];
+    const [sym, setSym] = useState({
+      chest_discomfort: false,
+      breathlessness: false,
+      sweating: false,
+      dizziness: false,
+      palpitations: false,
+      fainting: false,
+      onset_minutes: "",
+      ecg_interpreted: false,
+      troponin_interpreted: false,
+    });
+    const [result, setResult] = useState(null);
+    const [busy, setBusy] = useState(false);
+
+    async function runSafetyCheck(e) {
+      e.preventDefault();
+      setBusy(true);
+      try {
+        const res = await api("/api/cardiac/acute-assess", {
+          method: "POST",
+          body: JSON.stringify({
+            ...sym,
+            onset_minutes: sym.onset_minutes === "" ? null : Number(sym.onset_minutes),
+          }),
+        });
+        setResult(res);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    return html`
+      <div className="page">
+        <div className="page-head">
+          <div>
+            <h1 className="page-title">Cardiac Investigations &amp; Acute Safety Module</h1>
+            <p className="page-sub">Modality integration status (ECG, ECHO, TMT, Holter, Biomarkers) and safety-isolated acute symptom support.</p>
+          </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel-head">
+            <h2>Cardiac Modality Pipeline Registry</h2>
+            <span className="mono">Incompatible targets &amp; modalities remain isolated</span>
+          </div>
+          <${SortableTable}
+            columns=${[
+              { key: "name", label: "Modality Pipeline", render: (m) => html`<strong>${m.name}</strong>` },
+              {
+                key: "status",
+                label: "Integration Status",
+                render: (m) => html`<${StatusBadge} tone=${m.status === "implemented" ? "sage" : m.status === "experimental_schema" ? "amber" : "neutral"}>${m.status}</${StatusBadge}>`,
+              },
+              { key: "attributes", label: "Features / Schema", render: (m) => m.attributes.join(", ") },
+              { key: "dataset", label: "Dataset Requirement" },
+            ]}
+            rows=${modalities}
+            emptyText="Modality registry unavailable."
+          />
+        </div>
+
+        <div className="grid-2">
+          <form className="panel" onSubmit=${runSafetyCheck}>
+            <div className="panel-head">
+              <h2>Acute Cardiac Symptom Safety Check</h2>
+              <${StatusBadge} tone="blush">Safety Isolated</${StatusBadge}>
+            </div>
+            <p className="cell-sub" style=${{ marginBottom: "12px" }}>
+              Research-oriented clinical decision support only. Never uses the chronic CAD model to rule out acute myocardial infarction, and never diagnoses a panic attack by exclusion.
+            </p>
+            <div className="form-grid">
+              ${[
+                ["chest_discomfort", "Chest discomfort / pressure"],
+                ["breathlessness", "Breathlessness / dyspnea"],
+                ["sweating", "Sweating (diaphoresis)"],
+                ["dizziness", "Dizziness / lightheadedness"],
+                ["palpitations", "Palpitations"],
+                ["fainting", "Fainting (syncope)"],
+                ["ecg_interpreted", "12-lead ECG interpreted by clinician"],
+                ["troponin_interpreted", "Serial troponin interpreted by clinician"],
+              ].map(([k, lbl]) => html`
+                <label key=${k} style=${{ display: "flex", alignItems: "center", gap: "8px", padding: "7px 9px", border: "1px solid var(--border)", borderRadius: "4px", cursor: "pointer" }}>
+                  <input type="checkbox" checked=${sym[k]} onChange=${(e) => setSym((s) => ({ ...s, [k]: e.target.checked }))} />
+                  <span>${lbl}</span>
+                </label>`)}
+              <div className="field field-span">
+                <label>Symptom Onset Duration (minutes, optional)</label>
+                <input type="number" min="0" value=${sym.onset_minutes} onInput=${(e) => setSym((s) => ({ ...s, onset_minutes: e.target.value }))} />
+              </div>
+            </div>
+            <div className="form-footer">
+              <span className="mono">ECG &amp; serial troponin require clinician review</span>
+              <button type="submit" className="btn btn-primary btn-sm" disabled=${busy}>${busy ? "Checking..." : "Evaluate Safety Guidance"}</button>
+            </div>
+          </form>
+
+          <div className="panel">
+            <div className="panel-head"><h2>Safety Assessment Output</h2></div>
+            ${!result
+              ? html`<${EmptyState} title="No symptom check submitted" description="Select any acute symptoms on the left to inspect triage safety guidance and mandatory clinician-review invariants." />`
+              : html`<div>
+                  <div className=${`banner ${result.triage_level === "urgent_emergency_guidance" ? "banner-blush" : result.triage_level === "clinical_evaluation_advised" ? "banner-amber" : "banner-sage"}`} style=${{ marginBottom: "12px" }}>
+                    <strong>${result.headline}</strong>
+                    <${StatusBadge} tone=${result.triage_level === "urgent_emergency_guidance" ? "blush" : "neutral"}>${result.triage_level}</${StatusBadge}>
+                  </div>
+                  <p style=${{ marginBottom: "12px", fontSize: "13px" }}>${result.guidance}</p>
+                  ${result.pending_clinical_checks.length
+                    ? html`<div style=${{ marginBottom: "10px" }}>
+                        <strong>Pending Clinical Interpretation:</strong>
+                        <ul style=${{ margin: "6px 0 0 18px", padding: 0 }}>
+                          ${result.pending_clinical_checks.map((c, i) => html`<li key=${i}>${c}</li>`)}
+                        </ul>
+                      </div>`
+                    : null}
+                  <div className="banner banner-neutral" style=${{ fontSize: "12px" }}>
+                    <span>${result.safety_invariants.join(" · ")}</span>
+                  </div>
+                </div>`}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* ============================================================
+     10. RESEARCH ASSISTANT
      ============================================================ */
   function ResearchAssistantPage({ boot, onOpenDoc }) {
     const idxStatus = boot?.rag?.index_status;
@@ -1287,7 +1460,7 @@
       {
         role: "assistant",
         meta: "ShiftGuard Literature Workspace · Non-Diagnostic",
-        text: "Ask a cardiovascular research question. Responses retrieve and cite passages strictly from indexed medical reference documents.",
+        text: "Ask a cardiovascular research question. If the local 6-document corpus lacks sufficient evidence, the assistant explicitly states so instead of fabricating citations.",
       },
     ]);
     const [citations, setCitations] = useState([]);
@@ -1323,7 +1496,7 @@
         <div className="page-head">
           <div>
             <h1 className="page-title">Research Assistant</h1>
-            <p className="page-sub">Evidence-grounded medical literature retrieval backed by FAISS. Strictly separate from clinical risk prediction.</p>
+            <p className="page-sub">FAISS-indexed retrieval over verified public-health documents. Never fabricates citations or alters ML risk predictions.</p>
           </div>
           <div className="head-actions">
             <select value=${backend} onChange=${(e) => setBackend(e.target.value)}>
@@ -1369,7 +1542,7 @@
             <div className="panel">
               <div className="panel-head"><h2>Retrieved Passages &amp; Citations</h2></div>
               ${citations.length === 0
-                ? html`<${EmptyState} description="Submit a query to view retrieved source passages and similarity scores." />`
+                ? html`<${EmptyState} description="No citations above relevance threshold for the current query yet." />`
                 : html`<div style=${{ display: "flex", flexDirection: "column", gap: "8px" }}>
                     ${citations.map((c) => html`
                       <div key=${c.id} className="panel" style=${{ padding: "10px 12px", background: "#F8F7F4" }}>
@@ -1399,6 +1572,173 @@
   }
 
   /* ============================================================
+     11. EXPERIMENT HISTORY
+     ============================================================ */
+  function ExperimentHistoryPage({ jobs, predictions, onSelectJob, onInspectPred, onCleared }) {
+    const [clearing, setClearing] = useState(false);
+
+    async function clearAll() {
+      setClearing(true);
+      try {
+        await api("/api/history/clear", { method: "POST", body: "{}" });
+        onCleared();
+      } finally {
+        setClearing(false);
+      }
+    }
+
+    return html`
+      <div className="page">
+        <div className="page-head">
+          <div>
+            <h1 className="page-title">Experiment History</h1>
+            <p className="page-sub">SQLite-persisted robustness experiments and session prediction logs across restarts.</p>
+          </div>
+          <button type="button" className="btn btn-secondary btn-sm" disabled=${clearing} onClick=${clearAll}>${clearing ? "Clearing..." : "Clear Persisted History"}</button>
+        </div>
+
+        <div className="panel">
+          <div className="panel-head"><h2>Persisted Robustness Runs</h2></div>
+          <${SortableTable}
+            columns=${[
+              { key: "job_id", label: "ID", sortable: true, render: (j) => html`<span className="mono">${j.job_id}</span>` },
+              { key: "created_at", label: "Created", sortable: true, render: (j) => html`<span className="mono">${j.created_at}</span>` },
+              { key: "model", label: "Model", sortable: true },
+              { key: "eval_mode", label: "Mode", sortable: true },
+              { key: "mechanism", label: "Mech.", sortable: true },
+              { key: "missing_pct", label: "Miss %", sortable: true, render: (j) => `${j.missing_pct}%` },
+              { key: "status", label: "Status", sortable: true, render: (j) => html`<${StatusBadge} tone=${j.status === "completed" ? "sage" : j.status === "failed" ? "blush" : "amber"}>${j.status}</${StatusBadge}>` },
+              { key: "roc_auc", label: "Shifted AUC", render: (j) => j.result ? html`<strong>${j.result.shifted.roc_auc}</strong>` : "—" },
+              { key: "ece", label: "Shifted ECE", render: (j) => j.result ? j.result.shifted.ece : "—" },
+              { key: "act", label: "", render: (j) => html`<button type="button" className="link-btn" onClick=${() => onSelectJob(j.job_id)}>Open in Lab</button>` },
+            ]}
+            rows=${jobs}
+            filterPlaceholder="Filter experiments..."
+            emptyText="No experiments stored in SQLite yet."
+          />
+        </div>
+
+        <div className="panel">
+          <div className="panel-head"><h2>Persisted Patient Predictions</h2></div>
+          <${SortableTable}
+            columns=${[
+              { key: "id", label: "Prediction ID", sortable: true, render: (p) => html`<span className="mono">${p.id}</span>` },
+              { key: "timestamp", label: "Timestamp", sortable: true, render: (p) => html`<span className="mono">${p.timestamp}</span>` },
+              { key: "model", label: "Model", sortable: true },
+              { key: "status", label: "Gate", sortable: true, render: (p) => html`<${StatusBadge} tone=${p.status === "abstained" ? "blush" : p.status === "high_uncertainty" ? "amber" : "sage"}>${p.status}</${StatusBadge}>` },
+              { key: "confidence", label: "Confidence", sortable: true, render: (p) => `${(p.confidence * 100).toFixed(1)}%` },
+              { key: "missing_count", label: "Missing", sortable: true, render: (p) => `${p.missing_count}/13` },
+              { key: "act", label: "", render: (p) => html`<button type="button" className="link-btn" onClick=${() => onInspectPred(p.id)}>Explainability</button>` },
+            ]}
+            rows=${predictions}
+            filterPlaceholder="Filter predictions..."
+            emptyText="No predictions stored in SQLite yet."
+          />
+        </div>
+      </div>`;
+  }
+
+  /* ============================================================
+     12. SETTINGS PAGE
+     ============================================================ */
+  function SettingsPage({ boot, onSaved }) {
+    const s = boot?.settings || {};
+    const caps = boot?.workspace?.capabilities || {};
+    const [thresh, setThresh] = useState(s.threshold ?? 0.70);
+    const [topK, setTopK] = useState(s.rag_top_k ?? 3);
+    const [ragBackend, setRagBackend] = useState(s.rag_backend || "tfidf");
+    const [trainScope, setTrainScope] = useState(s.train_scope || "all");
+    const [saving, setSaving] = useState(false);
+    const [msg, setMsg] = useState(null);
+
+    async function save(e) {
+      e.preventDefault();
+      setSaving(true);
+      setMsg(null);
+      try {
+        const res = await api("/api/settings", {
+          method: "POST",
+          body: JSON.stringify({
+            threshold: Number(thresh),
+            rag_top_k: Number(topK),
+            rag_backend: ragBackend,
+            train_scope: trainScope,
+          }),
+        });
+        onSaved(res.settings);
+        setMsg("Settings saved to SQLite.");
+      } finally {
+        setSaving(false);
+      }
+    }
+
+    return html`
+      <div className="page">
+        <div className="page-head">
+          <div>
+            <h1 className="page-title">Settings</h1>
+            <p className="page-sub">Configure inference thresholds, RAG retrieval settings, and inspect backend environment capabilities.</p>
+          </div>
+        </div>
+
+        <div className="grid-2">
+          <form className="panel" onSubmit=${save}>
+            <div className="panel-head"><h2>Platform Configuration</h2></div>
+            <div className="form-grid">
+              <div className="field">
+                <label>Default Abstention Threshold</label>
+                <input type="number" min="0.50" max="0.95" step="0.05" value=${thresh} onInput=${(e) => setThresh(e.target.value)} />
+              </div>
+              <div className="field">
+                <label>Default Training Scope</label>
+                <select value=${trainScope} onChange=${(e) => setTrainScope(e.target.value)}>
+                  <option value="all">All 4 UCI Sites</option>
+                  <option value="va">Hold out VA</option>
+                  <option value="cleveland">Hold out Cleveland</option>
+                  <option value="hungarian">Hold out Hungarian</option>
+                  <option value="switzerland">Hold out Switzerland</option>
+                </select>
+              </div>
+              <div className="field">
+                <label>Default RAG Backend</label>
+                <select value=${ragBackend} onChange=${(e) => setRagBackend(e.target.value)}>
+                  <option value="tfidf">TF-IDF + FAISS</option>
+                  <option value="sbert" disabled=${!caps.sbert}>SBERT + FAISS</option>
+                </select>
+              </div>
+              <div className="field">
+                <label>RAG Passages Retrieved (top_k)</label>
+                <input type="number" min="1" max="5" step="1" value=${topK} onInput=${(e) => setTopK(e.target.value)} />
+              </div>
+            </div>
+            <div className="form-footer">
+              <span className="mono">${msg || "Persisted via SQLite"}</span>
+              <button type="submit" className="btn btn-primary btn-sm" disabled=${saving}>${saving ? "Saving..." : "Save Settings"}</button>
+            </div>
+          </form>
+
+          <div className="panel">
+            <div className="panel-head"><h2>Runtime &amp; Integration Capabilities</h2></div>
+            <${SortableTable}
+              columns=${[
+                { key: "component", label: "Component" },
+                { key: "available", label: "Status", render: (r) => html`<${StatusBadge} tone=${r.available ? "sage" : "neutral"}>${r.available ? "connected" : "pending / fallback"}</${StatusBadge}>` },
+              ]}
+              rows=${[
+                { component: "FAISS Vector Index", available: !!caps.faiss },
+                { component: "Sentence-Transformers (SBERT)", available: !!caps.sbert },
+                { component: "SQLite Persistence (`data/shiftguard.db`)", available: !!caps.sqlite_persistence },
+                { component: "FastAPI Adapter (`api_fastapi.py`)", available: !!caps.fastapi },
+                { component: "External `shap` Library (fallback: MC Shapley)", available: !!caps.shap_pkg },
+                { component: "External `xgboost` (fallback: HistGradBoost)", available: !!caps.xgboost },
+              ]}
+            />
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* ============================================================
      ROOT APPLICATION
      ============================================================ */
   function App() {
@@ -1412,7 +1752,6 @@
     const [selectedJobId, setSelectedJobId] = useState(null);
     const [mobileMenu, setMobileMenu] = useState(false);
     const [notifOpen, setNotifOpen] = useState(false);
-    const [settingsOpen, setSettingsOpen] = useState(false);
     const [docModal, setDocModal] = useState(null);
 
     async function loadBootstrap() {
@@ -1422,7 +1761,7 @@
         const res = await api("/api/bootstrap");
         if (!res || !res.workspace) {
           setBoot(null);
-          setBackendError("Backend schema mismatch: restart 'python ui_server.py' to serve API v2.0.");
+          setBackendError("Backend schema mismatch: restart 'python ui_server.py' to serve API v2.1.");
         } else {
           setBoot(res);
           setPredictions(res.predictions || []);
@@ -1459,7 +1798,7 @@
         const res = await api("/api/robustness/jobs");
         setJobs(res.jobs || []);
       } catch {
-        // handled by job state
+        // handled in job logs
       }
     }
 
@@ -1512,10 +1851,6 @@
           </nav>
 
           <div className="sidebar-bottom">
-            <button type="button" className="nav-btn" onClick=${() => setSettingsOpen(true)}>
-              <${Icon} name="settings" size=${14} />
-              <span>Workspace settings</span>
-            </button>
             <div className="proto-indicator">
               <strong>RESEARCH PROTOTYPE</strong>
               <span>Non-diagnostic evaluation platform</span>
@@ -1577,7 +1912,7 @@
           </header>
 
           ${loading
-            ? html`<div style=${{ padding: "14px 26px 0" }}><div className="banner banner-neutral"><span>Initializing ShiftGuard backend, cross-site evaluations, and FAISS index...</span></div></div>`
+            ? html`<div style=${{ padding: "14px 26px 0" }}><div className="banner banner-neutral"><span>Initializing ShiftGuard backend, dataset audit, cross-site evaluations, and FAISS index...</span></div></div>`
             : null}
 
           ${backendError
@@ -1661,61 +1996,31 @@
               />`
             : null}
 
+          ${page === "cardiac" ? html`<${CardiacInvestigationsPage} boot=${boot} />` : null}
           ${page === "assistant" ? html`<${ResearchAssistantPage} boot=${boot} onOpenDoc=${openDoc} />` : null}
+
+          ${page === "history"
+            ? html`<${ExperimentHistoryPage}
+                jobs=${jobs}
+                predictions=${predictions}
+                onSelectJob=${(jid) => { setSelectedJobId(jid); setPage("robustness"); }}
+                onInspectPred=${(id) => { setSelectedPredId(id); setPage("explainability"); }}
+                onCleared=${() => { setJobs([]); setPredictions([]); }}
+              />`
+            : null}
+
+          ${page === "settings"
+            ? html`<${SettingsPage}
+                boot=${boot}
+                onSaved=${(s) => setBoot((b) => b ? { ...b, settings: s, workspace: { ...b.workspace, active_model: s.active_model, active_dataset: s.active_dataset } } : b)}
+              />`
+            : null}
         </div>
 
         <${Modal} open=${!!docModal} title=${docModal?.name || ""} subtitle="Indexed Clinical Reference Document" onClose=${() => setDocModal(null)}>
           <pre className="pre-box" style=${{ maxHeight: "65vh", fontFamily: "'DM Sans', sans-serif", fontSize: "13px" }}>${docModal?.text}</pre>
         </${Modal}>
-
-        <${Modal} open=${settingsOpen} title="Workspace Settings" subtitle="Session Inference & Retrieval Defaults" onClose=${() => setSettingsOpen(false)}>
-          <${SettingsForm} boot=${boot} onSaved=${(s) => { setBoot((b) => b ? { ...b, settings: s, workspace: { ...b.workspace, active_model: s.active_model, active_dataset: s.active_dataset } } : b); setSettingsOpen(false); }} />
-        </${Modal}>
       </div>`;
-  }
-
-  function SettingsForm({ boot, onSaved }) {
-    const s = boot?.settings || {};
-    const [thresh, setThresh] = useState(s.threshold ?? 0.70);
-    const [topK, setTopK] = useState(s.rag_top_k ?? 3);
-    const [ragBackend, setRagBackend] = useState(s.rag_backend || "tfidf");
-    const [saving, setSaving] = useState(false);
-
-    async function save(e) {
-      e.preventDefault();
-      setSaving(true);
-      try {
-        const res = await api("/api/settings", {
-          method: "POST",
-          body: JSON.stringify({ threshold: Number(thresh), rag_top_k: Number(topK), rag_backend: ragBackend }),
-        });
-        onSaved(res.settings);
-      } finally {
-        setSaving(false);
-      }
-    }
-
-    return html`
-      <form onSubmit=${save} className="form-grid">
-        <div className="field">
-          <label>Default Abstention Threshold</label>
-          <input type="number" min="0.50" max="0.95" step="0.05" value=${thresh} onInput=${(e) => setThresh(e.target.value)} />
-        </div>
-        <div className="field">
-          <label>RAG Passages Retrieved (top_k)</label>
-          <input type="number" min="1" max="5" step="1" value=${topK} onInput=${(e) => setTopK(e.target.value)} />
-        </div>
-        <div className="field field-span">
-          <label>Default RAG Backend</label>
-          <select value=${ragBackend} onChange=${(e) => setRagBackend(e.target.value)}>
-            <option value="tfidf">TF-IDF + FAISS</option>
-            <option value="sbert">SBERT + FAISS</option>
-          </select>
-        </div>
-        <div className="field field-span" style=${{ flexDirection: "row", justifyContent: "flex-end", marginTop: "8px" }}>
-          <button type="submit" className="btn btn-primary btn-sm" disabled=${saving}>${saving ? "Saving..." : "Save Settings"}</button>
-        </div>
-      </form>`;
   }
 
   const root = createRoot(document.getElementById("root"));

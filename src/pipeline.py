@@ -1,11 +1,12 @@
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.svm import SVC
 
 NUMERIC = ["age", "trestbps", "chol", "thalach", "oldpeak", "ca"]
 CATEGORICAL = ["sex", "cp", "fbs", "restecg", "exang", "slope", "thal"]
@@ -41,6 +42,14 @@ def make_rf(seed=42):
     ])
 
 
+def make_rf_calibrated(seed=42):
+    base = RandomForestClassifier(n_estimators=300, random_state=seed)
+    return Pipeline([
+        ("prep", make_preprocessor()),
+        ("model", CalibratedClassifierCV(estimator=base, method="sigmoid", cv=3)),
+    ])
+
+
 def make_svm(seed=42):
     return Pipeline([
         ("prep", make_preprocessor()),
@@ -48,11 +57,18 @@ def make_svm(seed=42):
     ])
 
 
+def make_gb(seed=42):
+    return Pipeline([
+        ("prep", make_preprocessor()),
+        ("model", HistGradientBoostingClassifier(max_iter=120, max_depth=4, learning_rate=0.06, random_state=seed)),
+    ])
+
+
 def make_mlp(seed=42):
     return Pipeline([
         ("prep", make_preprocessor()),
-        ("model", MLPClassifier(hidden_layer_sizes=(16, 8), max_iter=2000,
-                                random_state=seed)),
+        ("model", MLPClassifier(hidden_layer_sizes=(16, 8), early_stopping=True,
+                                max_iter=2000, random_state=seed)),
     ])
 
 
@@ -60,5 +76,6 @@ MODELS = {
     "LogReg": make_logreg,
     "RandomForest": make_rf,
     "SVM": make_svm,
+    "GradBoost": make_gb,
     "NeuralNet": make_mlp,
 }

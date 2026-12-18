@@ -18,7 +18,9 @@ ShiftGuard investigates whether combining **clinical feature relevance**, **cust
 - **Simulated Shift & Missingness (`src/step9_shift.py`):** Benchmarks all models across Gaussian measurement noise (`noise_0.5`, `noise_1.0`), random missingness (`missing_20`, `missing_40`), dropped diagnostic tests (`drop_ca_thal`), and demographic subgroup shifts (`male_only`, `female_only`).
 - **External Validation (`src/step12_external.py`):** Tests UCI-trained models on the external Z-Alizadeh Sani CAD cohort (`data/external/z_alizadeh_sani.xlsx`).
 - **RAG + FAISS Retrieval & Sensitivity (`src/rag.py`, `src/rag_demo.py`, `src/step11_rag_sensitivity.py`):** Indexes clinical documents in `data/docs/` using TF-IDF or SBERT embeddings with `faiss.IndexFlatIP` (falling back to NumPy if FAISS is unavailable), generates evidence-grounded explanations with abstention safety gates, and measures Hit@k / MRR across chunk sizes and overlaps.
-- **ShiftGuard Web Application (`ui_server.py`, `api_fastapi.py`, `ui_backend.py`, `ui/`):** Operational research workbench with Workspace overview, Patient Prediction + imputation tracking, Shapley Explainability selector, async Robustness Lab jobs with live logs, Uncertainty Lab with calibration & threshold recalculation, CSV Dataset Management, Model Registry & training controls, and FAISS Research Assistant.
+- **ShiftGuard Clinical ML Workbench (`ui_server.py`, `api_fastapi.py`, `ui_backend.py`, `ui/`):** 12-section React 18 application covering Workspace, 5-group Patient Prediction, Explainability (Monte Carlo Shapley + LIME-style Ridge surrogate), Robustness Lab (LOSO + MCAR/MAR/MNAR + KS-test), Uncertainty Lab, Model Performance, Dataset Management & Audit, Model Management (`.joblib` persistence & 5-fold GridSearchCV tuning), Cardiac Investigations & Acute Symptom Safety, FAISS Research Assistant, SQLite Experiment History, and Settings.
+- **Data Audit, Persistence & Safety (`src/audit.py`, `src/storage.py`, `src/cardiac_modules.py`):** Automated duplicate/IQR-outlier/leakage checks, SQLite persistence (`data/shiftguard.db`), and safety-isolated acute cardiac triage support.
+- **Automated Test Suite (`tests/test_shiftguard.py`):** Covers dataset audit, leak-free preprocessing, missing/invalid inputs, persistence/tuning, uncertainty, KS shift, acute safety invariants, RAG abstention, and bootstrap contracts.
 - **Lightweight Streamlit Prototype (`app.py`):** Alternative single-file Streamlit explorer.
 
 ---
@@ -32,6 +34,12 @@ python -m venv .venv
 
 # 2. Install dependencies
 pip install -r requirements.txt
+```
+
+### Run Tests
+
+```powershell
+python -m unittest discover -s tests -v
 ```
 
 ### Launch ShiftGuard Web Application

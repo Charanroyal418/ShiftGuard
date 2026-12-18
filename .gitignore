@@ -6,3 +6,7 @@ venv/
 .env
 .DS_Store
 Thumbs.db
+data/shiftguard.db
+models/*.joblib
+models/*.meta.json
+

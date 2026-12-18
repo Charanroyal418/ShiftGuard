@@ -7,8 +7,10 @@ import time
 import warnings
 from datetime import datetime, timezone
 
+import joblib
 import numpy as np
 import pandas as pd
+from sklearn.linear_model import Ridge
 from sklearn.metrics import (
     accuracy_score,
     average_precision_score,
@@ -23,7 +25,7 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.neighbors import NearestNeighbors
 
 warnings.filterwarnings("ignore")
@@ -33,26 +35,29 @@ SRC_DIR = os.path.join(ROOT, "src")
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
+from audit import audit_uci_dataset, compute_distribution_shift_stats
+from cardiac_modules import CARDIAC_MODALITIES, assess_acute_symptoms
 from kernel_svm import load_llm_weights, make_weighted_svm
 from load_data import load_all
 from metrics import expected_calibration_error
-from pipeline import CATEGORICAL, FEATURES, NUMERIC, make_logreg, make_mlp, make_rf, make_svm
+from pipeline import CATEGORICAL, FEATURES, NUMERIC, make_gb, make_logreg, make_mlp, make_rf, make_svm
 from rag import HAS_FAISS, Index, generate_explanation, load_docs, patient_query, summarize_patient_signals
+from storage import ShiftGuardStorage
 
 FEATURE_META = {
-    "age": {"label": "Age", "unit": "years", "type": "float", "min": 18, "max": 105, "desc": "Patient age in years"},
-    "sex": {"label": "Biological Sex", "unit": "0/1", "type": "categorical", "min": 0, "max": 1, "desc": "1 = Male, 0 = Female"},
-    "cp": {"label": "Chest Pain Type", "unit": "1-4", "type": "categorical", "min": 1, "max": 4, "desc": "1 Typical angina, 2 Atypical, 3 Non-anginal, 4 Asymptomatic"},
-    "trestbps": {"label": "Resting Blood Pressure", "unit": "mmHg", "type": "float", "min": 60, "max": 260, "desc": "Resting systolic blood pressure at admission"},
-    "chol": {"label": "Serum Cholesterol", "unit": "mg/dL", "type": "float", "min": 70, "max": 700, "desc": "Total serum cholesterol"},
-    "fbs": {"label": "Fasting Blood Sugar > 120", "unit": "0/1", "type": "categorical", "min": 0, "max": 1, "desc": "1 = >120 mg/dL, 0 = <=120 mg/dL"},
-    "restecg": {"label": "Resting ECG", "unit": "0-2", "type": "categorical", "min": 0, "max": 2, "desc": "0 Normal, 1 ST-T wave abnormality, 2 LV hypertrophy"},
-    "thalach": {"label": "Max Heart Rate", "unit": "bpm", "type": "float", "min": 50, "max": 240, "desc": "Maximum heart rate achieved during exercise"},
-    "exang": {"label": "Exercise-Induced Angina", "unit": "0/1", "type": "categorical", "min": 0, "max": 1, "desc": "1 = Yes, 0 = No"},
-    "oldpeak": {"label": "ST Depression (Oldpeak)", "unit": "mm", "type": "float", "min": -3, "max": 8, "desc": "Exercise-induced ST depression relative to rest"},
-    "slope": {"label": "Peak Exercise ST Slope", "unit": "1-3", "type": "categorical", "min": 1, "max": 3, "desc": "1 Upsloping, 2 Flat, 3 Downsloping"},
-    "ca": {"label": "Major Vessels (Fluoroscopy)", "unit": "0-3", "type": "float", "min": 0, "max": 3, "desc": "Major vessels colored by fluoroscopy"},
-    "thal": {"label": "Thallium Stress Result", "unit": "3/6/7", "type": "categorical", "min": 3, "max": 7, "desc": "3 Normal, 6 Fixed defect, 7 Reversible defect"},
+    "age": {"label": "Age", "unit": "years", "type": "float", "min": 18, "max": 105, "group": "Personal Information", "desc": "Patient age in years"},
+    "sex": {"label": "Biological Sex", "unit": "0/1", "type": "categorical", "min": 0, "max": 1, "group": "Personal Information", "desc": "1 = Male, 0 = Female"},
+    "trestbps": {"label": "Resting Blood Pressure", "unit": "mmHg", "type": "float", "min": 60, "max": 260, "group": "Vital Signs", "desc": "Resting systolic blood pressure at admission"},
+    "thalach": {"label": "Max Heart Rate", "unit": "bpm", "type": "float", "min": 50, "max": 240, "group": "Vital Signs", "desc": "Maximum heart rate achieved during exercise"},
+    "chol": {"label": "Serum Cholesterol", "unit": "mg/dL", "type": "float", "min": 70, "max": 700, "group": "Blood Investigations", "desc": "Total serum cholesterol"},
+    "fbs": {"label": "Fasting Blood Sugar > 120", "unit": "0/1", "type": "categorical", "min": 0, "max": 1, "group": "Blood Investigations", "desc": "1 = >120 mg/dL, 0 = <=120 mg/dL"},
+    "cp": {"label": "Chest Pain Type", "unit": "1-4", "type": "categorical", "min": 1, "max": 4, "group": "Medical History & Symptoms", "desc": "1 Typical angina, 2 Atypical, 3 Non-anginal, 4 Asymptomatic"},
+    "exang": {"label": "Exercise-Induced Angina", "unit": "0/1", "type": "categorical", "min": 0, "max": 1, "group": "Cardiac Investigation Results", "desc": "1 = Yes, 0 = No"},
+    "restecg": {"label": "Resting ECG", "unit": "0-2", "type": "categorical", "min": 0, "max": 2, "group": "Cardiac Investigation Results", "desc": "0 Normal, 1 ST-T wave abnormality, 2 LV hypertrophy"},
+    "oldpeak": {"label": "ST Depression (Oldpeak)", "unit": "mm", "type": "float", "min": -3, "max": 8, "group": "Cardiac Investigation Results", "desc": "Exercise-induced ST depression relative to rest"},
+    "slope": {"label": "Peak Exercise ST Slope", "unit": "1-3", "type": "categorical", "min": 1, "max": 3, "group": "Cardiac Investigation Results", "desc": "1 Upsloping, 2 Flat, 3 Downsloping"},
+    "ca": {"label": "Major Vessels (Fluoroscopy)", "unit": "0-3", "type": "float", "min": 0, "max": 3, "group": "Cardiac Investigation Results", "desc": "Major vessels colored by fluoroscopy"},
+    "thal": {"label": "Thallium Stress Result", "unit": "3/6/7", "type": "categorical", "min": 3, "max": 7, "group": "Cardiac Investigation Results", "desc": "3 Normal, 6 Fixed defect, 7 Reversible defect"},
 }
 
 MODEL_CATALOG = {
@@ -88,13 +93,21 @@ MODEL_CATALOG = {
         "calibration_method": "Platt sigmoid scaling (5-fold internal CV)",
         "config": "kernel='rbf', gamma='scale', probability=True",
     },
+    "GradBoost": {
+        "name": "GradBoost",
+        "version": "1.0.0",
+        "family": "Histogram Gradient Boosting",
+        "calibrated": False,
+        "calibration_method": "Empirical tree boosting score (check ECE before thresholding)",
+        "config": "max_iter=120, max_depth=4, learning_rate=0.06",
+    },
     "NeuralNet": {
         "name": "NeuralNet",
         "version": "1.0.0",
         "family": "Compact Multi-Layer Perceptron",
         "calibrated": False,
         "calibration_method": "Uncalibrated sigmoid output (high cross-site ECE)",
-        "config": "hidden_layer_sizes=(16, 8), max_iter=2000",
+        "config": "hidden_layer_sizes=(16, 8), early_stopping=True",
     },
 }
 
@@ -104,10 +117,14 @@ def _now_iso():
 
 
 class ShiftGuardBackend:
-    """Thread-safe service layer for ShiftGuard ML, Shapley, robustness jobs, datasets, and RAG."""
+    """Thread-safe service layer for ShiftGuard ML, Shapley, LIME-surrogate, robustness jobs, datasets, cardiac safety, and RAG."""
 
-    def __init__(self):
+    def __init__(self, db_path: str | None = None, models_dir: str | None = None):
         self._lock = threading.Lock()
+        self.models_dir = models_dir or os.path.join(ROOT, "models")
+        os.makedirs(self.models_dir, exist_ok=True)
+        self.storage = ShiftGuardStorage(db_path or os.path.join(ROOT, "data", "shiftguard.db"))
+
         self.init_error = None
         try:
             self.data = load_all(os.path.join(ROOT, "data", "raw"))
@@ -134,14 +151,26 @@ class ShiftGuardBackend:
 
         self._rag_cache = {}
         self._model_cache = {}
-        self._model_meta = {k: {"status": "ready", "last_trained": None, "train_rows": None, "fit_ms": None} for k in MODEL_CATALOG}
+        self._model_meta = {
+            k: {
+                "status": "persisted" if os.path.exists(self._artifact_path(k)) else "ready",
+                "last_trained": None,
+                "train_rows": None,
+                "fit_ms": None,
+                "artifact_saved": os.path.exists(self._artifact_path(k)),
+                "best_params": None,
+            }
+            for k in MODEL_CATALOG
+        }
         self._eval_cache = None
 
-        self.prediction_history = []
-        self.robustness_jobs = {}
-        self.robustness_order = []
+        self.prediction_history = self.storage.load_predictions(25)
+        persisted_jobs = self.storage.load_experiments(30)
+        self.robustness_jobs = {j["job_id"]: j for j in persisted_jobs}
+        self.robustness_order = [j["job_id"] for j in persisted_jobs]
         self.rag_history = []
         self.uploaded_datasets = {}
+
         self.dataset_logs = (
             [f"[{_now_iso()}] ERROR loading UCI cohort: {self.init_error}"]
             if self.init_error
@@ -150,14 +179,18 @@ class ShiftGuardBackend:
                 f"[{_now_iso()}] Replaced impossible zeros in chol and trestbps with NaN.",
             ]
         )
-        self.activity_log = [
+
+        saved_activity = self.storage.load_activity(40)
+        self.activity_log = saved_activity or [
             {
                 "time": _now_iso(),
                 "type": "error" if self.init_error else "system",
-                "message": self.init_error or f"ShiftGuard backend initialized with {len(self.data)} UCI records and {len(self.docs)} medical documents.",
-            },
+                "message": self.init_error or f"ShiftGuard initialized with {len(self.data)} UCI records and {len(self.docs)} reference docs.",
+            }
         ]
-        self.settings = {
+
+        saved_settings = self.storage.load_settings()
+        default_settings = {
             "active_model": None if self.init_error else "WeightedSVM_LLM",
             "active_dataset": None if self.init_error else "uci_all",
             "train_scope": "all",
@@ -165,11 +198,25 @@ class ShiftGuardBackend:
             "rag_backend": "tfidf",
             "rag_top_k": 3,
         }
+        if saved_settings:
+            default_settings.update(saved_settings)
+        if self.init_error:
+            default_settings["active_model"] = None
+            default_settings["active_dataset"] = None
+        self.settings = default_settings
 
         self.ext_df = self._try_load_external()
-        self._has_sbert = self._check_sbert()
+        self._has_sbert = self._check_pkg("sentence_transformers")
         self._has_shap_pkg = self._check_pkg("shap")
+        self._has_xgboost = self._check_pkg("xgboost")
+        self._has_lightgbm = self._check_pkg("lightgbm")
         self._has_fastapi = self._check_pkg("fastapi")
+
+    def _artifact_path(self, model_name: str) -> str:
+        return os.path.join(self.models_dir, f"{model_name}.joblib")
+
+    def _meta_path(self, model_name: str) -> str:
+        return os.path.join(self.models_dir, f"{model_name}.meta.json")
 
     def _check_pkg(self, name):
         try:
@@ -177,9 +224,6 @@ class ShiftGuardBackend:
             return True
         except Exception:
             return False
-
-    def _check_sbert(self):
-        return self._check_pkg("sentence_transformers")
 
     def _try_load_external(self):
         ext_path = os.path.join(ROOT, "data", "external", "z_alizadeh_sani.xlsx")
@@ -194,9 +238,11 @@ class ShiftGuardBackend:
             return None
 
     def _log_activity(self, kind, message):
+        ts = _now_iso()
         with self._lock:
-            self.activity_log.insert(0, {"time": _now_iso(), "type": kind, "message": message})
+            self.activity_log.insert(0, {"time": ts, "type": kind, "message": message})
             self.activity_log = self.activity_log[:40]
+        self.storage.append_activity(ts, kind, message)
 
     def _model_factory(self, model_name):
         factories = {
@@ -204,28 +250,45 @@ class ShiftGuardBackend:
             "LogReg": make_logreg,
             "RandomForest": make_rf,
             "SVM": make_svm,
+            "GradBoost": make_gb,
             "NeuralNet": make_mlp,
         }
         if model_name not in factories:
             raise ValueError(f"Unknown model: {model_name}")
         return factories[model_name]()
 
-    def get_fitted_model(self, model_name, train_scope="all", force=False):
+    def _save_model_artifact(self, model_name: str, clf, meta: dict):
+        joblib.dump({"pipeline": clf, "features": FEATURES, "version": MODEL_CATALOG[model_name]["version"]}, self._artifact_path(model_name))
+        with open(self._meta_path(model_name), "w", encoding="utf-8") as f:
+            json.dump(meta, f, indent=2)
+
+    def get_fitted_model(self, model_name, train_scope="all", force=False, persist=False):
+        if len(self.data) == 0:
+            raise ValueError("No training dataset is loaded.")
         key = (model_name, train_scope)
         with self._lock:
             if not force and key in self._model_cache:
                 return self._model_cache[key]
 
         t0 = time.perf_counter()
-        if train_scope == "all":
-            train_df = self.data
-        else:
-            train_df = self.data[self.data["site"] != train_scope]
+        train_df = self.data if train_scope == "all" else self.data[self.data["site"] != train_scope]
 
-        clf = self._model_factory(model_name)
-        clf.fit(train_df[FEATURES], train_df["target"])
+        clf = None
+        loaded_from_disk = False
+        if not force and train_scope == "all" and os.path.exists(self._artifact_path(model_name)):
+            try:
+                saved = joblib.load(self._artifact_path(model_name))
+                if saved.get("features") == FEATURES:
+                    clf = saved["pipeline"]
+                    loaded_from_disk = True
+            except Exception:
+                clf = None
+
+        if clf is None:
+            clf = self._model_factory(model_name)
+            clf.fit(train_df[FEATURES], train_df["target"])
+
         fit_ms = round((time.perf_counter() - t0) * 1000, 1)
-
         prep = clf.named_steps["prep"]
         X_tr = prep.transform(train_df[FEATURES])
         nn = NearestNeighbors(n_neighbors=5).fit(X_tr)
@@ -237,6 +300,19 @@ class ShiftGuardBackend:
             mode = train_df[col].mode(dropna=True)
             baseline[col] = float(mode.iloc[0]) if len(mode) else 0.0
 
+        meta = {
+            "status": "loaded_from_disk" if loaded_from_disk else "fitted",
+            "last_trained": _now_iso(),
+            "train_rows": int(len(train_df)),
+            "train_scope": train_scope,
+            "fit_ms": fit_ms,
+            "artifact_saved": os.path.exists(self._artifact_path(model_name)),
+            "best_params": self._model_meta.get(model_name, {}).get("best_params"),
+        }
+        if persist and train_scope == "all":
+            self._save_model_artifact(model_name, clf, meta)
+            meta["artifact_saved"] = True
+
         bundle = {
             "clf": clf,
             "nn": nn,
@@ -245,24 +321,79 @@ class ShiftGuardBackend:
         }
         with self._lock:
             self._model_cache[key] = bundle
-            self._model_meta[model_name] = {
-                "status": "fitted",
-                "last_trained": _now_iso(),
-                "train_rows": int(len(train_df)),
-                "train_scope": train_scope,
-                "fit_ms": fit_ms,
-            }
+            self._model_meta[model_name] = meta
         return bundle
 
     def train_model_action(self, payload):
         model_name = payload.get("model") or self.settings["active_model"]
+        if not model_name:
+            raise ValueError("No model specified.")
         train_scope = payload.get("train_scope") or self.settings["train_scope"]
-        bundle = self.get_fitted_model(model_name, train_scope, force=True)
+        persist = bool(payload.get("persist", True))
+        bundle = self.get_fitted_model(model_name, train_scope, force=True, persist=persist)
         self._log_activity(
             "model",
-            f"Fitted {model_name} (scope={train_scope}, n={bundle['train_rows']}) in {self._model_meta[model_name]['fit_ms']} ms.",
+            f"Fitted & persisted {model_name} (scope={train_scope}, n={bundle['train_rows']}) in {self._model_meta[model_name]['fit_ms']} ms.",
         )
         return {"model": model_name, "meta": self._model_meta[model_name]}
+
+    def tune_model_action(self, payload):
+        """Run leak-free Stratified 5-Fold GridSearchCV on training data only."""
+        model_name = payload.get("model") or "WeightedSVM_LLM"
+        train_scope = payload.get("train_scope") or "all"
+        train_df = self.data if train_scope == "all" else self.data[self.data["site"] != train_scope]
+        X, y = train_df[FEATURES], train_df["target"]
+
+        grids = {
+            "LogReg": {"model__C": [0.1, 0.5, 1.0, 2.0, 5.0]},
+            "SVM": {"model__C": [0.5, 1.0, 2.0, 5.0], "model__gamma": ["scale", 0.05, 0.1]},
+            "WeightedSVM_LLM": {"model__C": [0.5, 1.0, 2.0, 5.0], "model__gamma": ["scale", 0.05, 0.1]},
+            "RandomForest": {"model__n_estimators": [150, 300], "model__max_depth": [None, 6, 10]},
+            "GradBoost": {"model__max_depth": [3, 4, 5], "model__learning_rate": [0.03, 0.06, 0.1]},
+            "NeuralNet": {"model__alpha": [0.0001, 0.005, 0.02]},
+        }
+        if model_name not in grids:
+            raise ValueError(f"Unsupported model for tuning: {model_name}")
+
+        t0 = time.perf_counter()
+        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+        gs = GridSearchCV(self._model_factory(model_name), grids[model_name], cv=cv, scoring="roc_auc", n_jobs=1)
+        gs.fit(X, y)
+        fit_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+        best_clf = gs.best_estimator_
+        meta = {
+            "status": "tuned",
+            "last_trained": _now_iso(),
+            "train_rows": int(len(train_df)),
+            "train_scope": train_scope,
+            "fit_ms": fit_ms,
+            "cv_best_roc_auc": round(float(gs.best_score_), 4),
+            "best_params": gs.best_params_,
+            "artifact_saved": False,
+        }
+        if train_scope == "all":
+            self._save_model_artifact(model_name, best_clf, meta)
+            meta["artifact_saved"] = True
+
+        prep = best_clf.named_steps["prep"]
+        nn = NearestNeighbors(n_neighbors=5).fit(prep.transform(X))
+        baseline = {col: float(train_df[col].median()) for col in NUMERIC}
+        for col in CATEGORICAL:
+            mode = train_df[col].mode(dropna=True)
+            baseline[col] = float(mode.iloc[0]) if len(mode) else 0.0
+
+        with self._lock:
+            self._model_cache[(model_name, train_scope)] = {
+                "clf": best_clf,
+                "nn": nn,
+                "train_rows": int(len(train_df)),
+                "baseline": baseline,
+            }
+            self._model_meta[model_name] = meta
+
+        self._log_activity("model", f"Tuned {model_name} via 5-fold GridSearchCV: best CV AUC={meta['cv_best_roc_auc']} ({gs.best_params_}).")
+        return {"model": model_name, "meta": meta}
 
     def get_rag_index(self, backend="tfidf", size=200, overlap=40):
         key = (backend, size, overlap)
@@ -295,7 +426,7 @@ class ShiftGuardBackend:
         return {"exists": True, "mtime": ts}
 
     def _compute_shapley(self, clf, baseline, row_dict, n_perms=40):
-        """Monte Carlo Shapley values relative to training median/mode baseline."""
+        """Monte Carlo Shapley values + local linear surrogate (LIME-style) sensitivity."""
         rng = np.random.default_rng(42)
         base_vals = [baseline[f] for f in FEATURES]
         patient_vals = [row_dict.get(f, np.nan) for f in FEATURES]
@@ -324,8 +455,20 @@ class ShiftGuardBackend:
                 contribs[f_idx] += cur_p - prev_p
                 prev_p = cur_p
                 pos += 1
-
         contribs /= n_perms
+
+        # Local binary-mask surrogate (LIME-style Ridge regression on feature presence)
+        n_lime = 120
+        masks = rng.integers(0, 2, size=(n_lime, len(FEATURES)))
+        lime_rows = []
+        for m in masks:
+            lime_rows.append([patient_vals[j] if m[j] == 1 else base_vals[j] for j in range(len(FEATURES))])
+        lime_probs = clf.predict_proba(pd.DataFrame(lime_rows, columns=FEATURES))[:, 1]
+        dists = np.sqrt(((1 - masks) ** 2).sum(axis=1))
+        weights = np.exp(-(dists ** 2) / (2 * (3.5 ** 2)))
+        ridge = Ridge(alpha=1.0).fit(masks, lime_probs, sample_weight=weights)
+        lime_coefs = ridge.coef_
+
         ranked = []
         for i, f in enumerate(FEATURES):
             val = row_dict.get(f, np.nan)
@@ -337,6 +480,7 @@ class ShiftGuardBackend:
                 "baseline": round(float(baseline[f]), 3),
                 "contribution": round(float(contribs[i]), 4),
                 "abs_contribution": round(float(abs(contribs[i])), 4),
+                "lime_effect": round(float(lime_coefs[i]), 4),
                 "llm_weight": round(float(self.w_llm[f]), 3),
             })
         ranked.sort(key=lambda x: x["abs_contribution"], reverse=True)
@@ -344,7 +488,9 @@ class ShiftGuardBackend:
 
     def predict(self, payload):
         patient = payload.get("patient", {})
-        model_name = payload.get("model") or self.settings["active_model"]
+        model_name = payload.get("model") or self.settings.get("active_model")
+        if not model_name:
+            raise ValueError("No active model loaded. Select or load a model first.")
         train_scope = payload.get("train_scope") or self.settings["train_scope"]
         threshold = float(payload.get("threshold", self.settings["threshold"]))
         rag_backend = payload.get("rag_backend") or self.settings["rag_backend"]
@@ -386,7 +532,7 @@ class ShiftGuardBackend:
         ]
 
         ens_probs = {}
-        for m_name in ["LogReg", "RandomForest", "SVM", "WeightedSVM_LLM"]:
+        for m_name in ["LogReg", "RandomForest", "SVM", "GradBoost", "WeightedSVM_LLM"]:
             b = self.get_fitted_model(m_name, train_scope)
             ens_probs[m_name] = float(b["clf"].predict_proba(X_one)[0, 1])
         disagreement = float(np.std(list(ens_probs.values())))
@@ -406,11 +552,18 @@ class ShiftGuardBackend:
         base_prob, shap_ranked = self._compute_shapley(clf, bundle["baseline"], row_dict)
 
         q = patient_query(row_dict)
-        try:
-            idx = self.get_rag_index(backend=rag_backend)
-        except Exception:
-            idx = self.get_rag_index(backend="tfidf")
-        hits = idx.search(q, k=int(self.settings["rag_top_k"]))
+        hits = []
+        rag_engine = "unavailable"
+        rag_b_used = rag_backend
+        if self.docs:
+            try:
+                idx = self.get_rag_index(backend=rag_backend)
+            except Exception:
+                idx = self.get_rag_index(backend="tfidf")
+            hits = idx.search(q, k=int(self.settings["rag_top_k"]), min_score=0.05)
+            rag_engine = idx.vector_engine
+            rag_b_used = idx.backend
+
         explanation_text = generate_explanation(
             "elevated heart disease risk" if p >= 0.5 else "lower heart disease risk",
             conf,
@@ -446,11 +599,11 @@ class ShiftGuardBackend:
             "imputation_report": imputation_report,
             "ensemble_probs": {k: round(v, 4) for k, v in ens_probs.items()},
             "signals": summarize_patient_signals(row_dict),
-            "shap_method": "Monte Carlo Shapley (n_perms=40)",
+            "shap_method": "Monte Carlo Shapley (40 perms) + LIME-style Ridge surrogate",
             "shap": shap_ranked,
             "rag_query": q,
-            "rag_engine": idx.vector_engine,
-            "rag_backend": idx.backend,
+            "rag_engine": rag_engine,
+            "rag_backend": rag_b_used,
             "retrieved": hits,
             "explanation": explanation_text,
             "patient": {k: (None if pd.isna(v) else v) for k, v in row_dict.items()},
@@ -459,6 +612,7 @@ class ShiftGuardBackend:
         with self._lock:
             self.prediction_history.insert(0, result)
             self.prediction_history = self.prediction_history[:25]
+        self.storage.save_prediction(result)
         self._log_activity(
             "prediction",
             f"{result['id']} via {model_name} (scope={train_scope}): {status}, conf={result['confidence']:.2f}, missing={len(missing_features)}.",
@@ -474,11 +628,11 @@ class ShiftGuardBackend:
     def _summarize_preds(self, y, p):
         pred = (p >= 0.5).astype(int)
         cm = confusion_matrix(y, pred, labels=[0, 1])
+        tn, fp, fn, tp = cm.ravel()
         fpr, tpr, _ = roc_curve(y, p)
         prec_c, rec_c, _ = precision_recall_curve(y, p)
         rep = classification_report(y, pred, output_dict=True, zero_division=0)
 
-        # Calibration curve (10 bins)
         edges = np.linspace(0, 1, 11)
         bin_ids = np.digitize(p, edges[1:-1])
         cal_bins = []
@@ -498,6 +652,7 @@ class ShiftGuardBackend:
             "balanced_accuracy": round(float(balanced_accuracy_score(y, pred)), 3),
             "precision": round(float(precision_score(y, pred, zero_division=0)), 3),
             "recall": round(float(recall_score(y, pred, zero_division=0)), 3),
+            "specificity": round(float(tn / (tn + fp)) if (tn + fp) > 0 else 0.0, 3),
             "f1": round(float(f1_score(y, pred, zero_division=0)), 3),
             "roc_auc": round(float(roc_auc_score(y, p)), 3),
             "pr_auc": round(float(average_precision_score(y, p)), 3),
@@ -521,7 +676,7 @@ class ShiftGuardBackend:
                 return self._eval_cache
 
         df = self.data
-        models = ["LogReg", "RandomForest", "SVM", "NeuralNet", "WeightedSVM_LLM"]
+        models = list(MODEL_CATALOG.keys())
         skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
         eval_out = {"pooled_cv": {}, "loso_cross_site": {}, "raw_preds": {}}
 
@@ -556,7 +711,7 @@ class ShiftGuardBackend:
         return eval_out
 
     def evaluate_uncertainty(self, payload):
-        model = payload.get("model") or self.settings["active_model"]
+        model = payload.get("model") or self.settings.get("active_model") or "WeightedSVM_LLM"
         regime = payload.get("regime") or "loso_cross_site"
         threshold = float(payload.get("threshold", self.settings["threshold"]))
 
@@ -567,8 +722,7 @@ class ShiftGuardBackend:
             raise ValueError(f"Unknown regime: {regime}")
 
         raw = evals["raw_preds"][model][regime]
-        y = raw["y"]
-        p = raw["p"]
+        y, p = raw["y"], raw["p"]
         conf = np.maximum(p, 1.0 - p)
         correct = ((p >= 0.5).astype(int) == y).astype(int)
 
@@ -627,7 +781,7 @@ class ShiftGuardBackend:
         }
 
     def start_robustness_job(self, payload):
-        model_name = payload.get("model") or self.settings["active_model"] or "WeightedSVM_LLM"
+        model_name = payload.get("model") or self.settings.get("active_model") or "WeightedSVM_LLM"
         dataset_key = payload.get("dataset") or "va"
         eval_mode = payload.get("eval_mode") or "single_cohort"
         missing_pct = int(payload.get("missing_pct", 20))
@@ -656,6 +810,7 @@ class ShiftGuardBackend:
         with self._lock:
             self.robustness_jobs[job_id] = job
             self.robustness_order.insert(0, job_id)
+        self.storage.save_experiment(job)
         self._log_activity("experiment", f"Started robustness job {job_id} ({eval_mode}, {model_name}).")
 
         t = threading.Thread(target=self._run_robustness_worker, args=(job_id,), daemon=True)
@@ -672,14 +827,12 @@ class ShiftGuardBackend:
             out["thal"] = np.nan
             return out
         if mechanism == "MAR":
-            # Conditioned on observed age (older patients more likely to have omitted labs)
             age_med = out["age"].median()
             prob = np.where(out["age"] >= age_med, min(frac * 1.45, 0.9), max(frac * 0.55, 0.0))
             for c in [f for f in FEATURES if f not in ("age", "sex")]:
                 out.loc[rng.random(len(out)) < prob, c] = np.nan
             return out
         if mechanism == "MNAR":
-            # Higher missingness when numeric value exceeds median
             for c in FEATURES:
                 if c in NUMERIC and out[c].notna().any():
                     med = out[c].median()
@@ -688,7 +841,6 @@ class ShiftGuardBackend:
                     prob = frac
                 out.loc[rng.random(len(out)) < prob, c] = np.nan
             return out
-        # Default: MCAR
         for c in FEATURES:
             out.loc[rng.random(len(out)) < frac, c] = np.nan
         return out
@@ -711,22 +863,21 @@ class ShiftGuardBackend:
 
             num_std = self.data[NUMERIC].std()
             dataset_wise = []
-
-            if eval_mode == "loso_all":
-                cohorts = ["cleveland", "hungarian", "switzerland", "va"]
-            else:
-                cohorts = [ds_key]
+            cohorts = ["cleveland", "hungarian", "switzerland", "va"] if eval_mode == "loso_all" else [ds_key]
+            shift_ks_summary = []
 
             for idx_c, target_key in enumerate(cohorts):
                 pct_base = 15 + int((idx_c / max(len(cohorts), 1)) * 70)
                 log(f"Evaluating cohort '{target_key}' with {model_name}...", pct_base)
                 if target_key in ("cleveland", "hungarian", "switzerland", "va"):
                     train_scope = target_key
+                    train_ref = self.data[self.data["site"] != target_key]
                     test_df = self.data[self.data["site"] == target_key].copy()
                 elif target_key == "external_z_alizadeh":
                     if self.ext_df is None:
                         raise ValueError("External Z-Alizadeh Sani dataset is not available.")
                     train_scope = "all"
+                    train_ref = self.data
                     e = self.ext_df
                     out = pd.DataFrame()
                     out["age"] = e["Age"].astype(float)
@@ -745,6 +896,7 @@ class ShiftGuardBackend:
                     test_df = out
                 elif target_key in self.uploaded_datasets:
                     train_scope = "all"
+                    train_ref = self.data
                     up = self.uploaded_datasets[target_key]["df"]
                     if "target" not in up.columns:
                         raise ValueError(f"Uploaded dataset '{target_key}' has no 'target' column.")
@@ -759,6 +911,7 @@ class ShiftGuardBackend:
 
                 reps = 1 if (missing_pct == 0 and noise_std == 0 and mechanism != "drop_ca_thal") else 3
                 shift_runs = []
+                last_corrupted = test_df
                 for rep in range(reps):
                     rng = np.random.default_rng(900 + rep)
                     corrupted = test_df.copy()
@@ -778,6 +931,10 @@ class ShiftGuardBackend:
                         raise ValueError(f"Evaluation slice '{target_key}' has too few samples or one class.")
                     p_sh = clf.predict_proba(corrupted[FEATURES])[:, 1]
                     shift_runs.append(self._summarize_preds(y_sub, p_sh))
+                    last_corrupted = corrupted
+
+                if idx_c == 0:
+                    shift_ks_summary = compute_distribution_shift_stats(train_ref, last_corrupted)
 
                 shifted_avg = {
                     k: round(float(np.mean([m[k] for m in shift_runs])), 3)
@@ -804,6 +961,7 @@ class ShiftGuardBackend:
                 "clean": agg_clean,
                 "shifted": agg_shifted,
                 "dataset_wise": dataset_wise,
+                "ks_shift_stats": shift_ks_summary,
                 "auc_delta": round(agg_shifted["roc_auc"] - agg_clean["roc_auc"], 3),
                 "acc_delta": round(agg_shifted["accuracy"] - agg_clean["accuracy"], 3),
             }
@@ -814,6 +972,7 @@ class ShiftGuardBackend:
                 self.robustness_jobs[job_id]["logs"].append(
                     f"[{_now_iso()}] Completed: clean AUC={agg_clean['roc_auc']}, shifted AUC={agg_shifted['roc_auc']} (delta {result['auc_delta']:+.3f})."
                 )
+            self.storage.save_experiment(self.robustness_jobs[job_id])
             self._log_activity("experiment", f"Completed {job_id}: shifted ROC-AUC={agg_shifted['roc_auc']} ({result['auc_delta']:+.3f}).")
         except Exception as exc:
             with self._lock:
@@ -821,6 +980,7 @@ class ShiftGuardBackend:
                 self.robustness_jobs[job_id]["progress"] = 100
                 self.robustness_jobs[job_id]["error"] = str(exc)
                 self.robustness_jobs[job_id]["logs"].append(f"[{_now_iso()}] FAILED: {exc}")
+            self.storage.save_experiment(self.robustness_jobs[job_id])
             self._log_activity("error", f"Robustness job {job_id} failed: {exc}")
 
     def get_robustness_jobs(self):
@@ -840,8 +1000,7 @@ class ShiftGuardBackend:
         logs = [f"[{_now_iso()}] Parsed '{filename}' ({len(df)} rows, {len(df.columns)} columns)."]
         for c in FEATURES:
             df[c] = pd.to_numeric(df[c], errors="coerce")
-        has_target = "target" in df.columns
-        if has_target:
+        if "target" in df.columns:
             df["target"] = pd.to_numeric(df["target"], errors="coerce")
             logs.append(f"[{_now_iso()}] Target column detected (positive rate={df['target'].mean():.2%}).")
         else:
@@ -850,8 +1009,7 @@ class ShiftGuardBackend:
         key = f"upload:{filename}"
         with self._lock:
             self.uploaded_datasets[key] = {"name": filename, "df": df, "logs": logs}
-            self.dataset_logs = logs + self.dataset_logs
-            self.dataset_logs = self.dataset_logs[:40]
+            self.dataset_logs = (logs + self.dataset_logs)[:40]
         self._log_activity("dataset", f"Uploaded and validated CSV '{filename}' ({len(df)} rows).")
         return self.inspect_dataset(key)
 
@@ -916,31 +1074,44 @@ class ShiftGuardBackend:
         query = (payload.get("query") or "").strip()
         if not query:
             raise ValueError("Query cannot be empty.")
+        if not self.docs:
+            raise ValueError("No medical documents are indexed in data/docs.")
         backend = payload.get("backend") or self.settings["rag_backend"]
         top_k = int(payload.get("top_k") or self.settings["rag_top_k"])
         try:
             idx = self.get_rag_index(backend=backend)
         except Exception:
             idx = self.get_rag_index(backend="tfidf")
-        hits = idx.search(query, k=top_k)
 
-        lines = []
-        for h in hits:
-            sent = h["text"].split(". ")[0].strip()
-            if not sent.endswith("."):
-                sent += "."
-            lines.append(f"[{h['id']}] {sent}")
-        answer = (
-            "Grounded evidence excerpts retrieved from the local medical corpus:\n\n"
-            + "\n".join(f"• {l}" for l in lines)
-            + "\n\nNote: Retrieved passages support literature context only and are not a clinical diagnosis."
-        )
+        min_score = 0.08 if idx.backend == "tfidf" else 0.25
+        hits = idx.search(query, k=top_k, min_score=min_score)
+
+        if not hits:
+            answer = (
+                "Insufficient supporting evidence found in the indexed local corpus (6 CDC/HHS/MedlinePlus documents) "
+                f"above similarity threshold {min_score}. No passages or citations were fabricated.\n\n"
+                "Topics covered locally include angina, cholesterol/lipids, blood pressure, diabetes risk, resting ECG overview, and cardiovascular prevention."
+            )
+        else:
+            lines = []
+            for h in hits:
+                sent = h["text"].split(". ")[0].strip()
+                if not sent.endswith("."):
+                    sent += "."
+                lines.append(f"[{h['id']}] {sent}")
+            answer = (
+                "Grounded evidence excerpts retrieved from the local medical corpus:\n\n"
+                + "\n".join(f"• {l}" for l in lines)
+                + "\n\nNote: Retrieved passages provide medical literature context only, do not alter the ML model, and are not a clinical diagnosis."
+            )
+
         entry = {
             "time": _now_iso(),
             "query": query,
             "backend": idx.backend,
             "vector_engine": idx.vector_engine,
             "n_chunks": len(idx.chunks),
+            "insufficient_evidence": len(hits) == 0,
             "answer": answer,
             "sources": hits,
         }
@@ -983,11 +1154,12 @@ class ShiftGuardBackend:
         if not self.settings.get("active_dataset"):
             pending_ops.append({"severity": "warn", "item": "No dataset selected. Choose or upload a dataset in Dataset Management."})
         if not self._has_shap_pkg:
-            pending_ops.append({"severity": "info", "item": "`shap` package not installed; using built-in Monte Carlo Shapley attributions."})
+            pending_ops.append({"severity": "info", "item": "`shap` package not installed; using built-in Monte Carlo Shapley + LIME-style Ridge surrogate."})
+        if not self._has_xgboost:
+            pending_ops.append({"severity": "info", "item": "`xgboost` not installed; using scikit-learn HistGradientBoostingClassifier (`GradBoost`)."})
         if not self._has_fastapi:
-            pending_ops.append({"severity": "info", "item": "Running via built-in Python HTTP server (FastAPI adapter `api_fastapi.py` available when `fastapi` is installed)."})
-        failed_jobs = [j for j in self.get_robustness_jobs() if j["status"] == "failed"]
-        for fj in failed_jobs:
+            pending_ops.append({"severity": "info", "item": "Running via built-in Python HTTP server (`api_fastapi.py` adapter ready if `fastapi` is installed)."})
+        for fj in [j for j in self.get_robustness_jobs() if j["status"] == "failed"]:
             pending_ops.append({"severity": "error", "item": f"Experiment {fj['job_id']} failed: {fj['error']}"})
 
         sites = []
@@ -1039,8 +1211,10 @@ class ShiftGuardBackend:
             except Exception:
                 default_insp = None
 
+        dataset_audit = audit_uci_dataset(self.data, self.ext_df) if len(self.data) > 0 else None
+
         return {
-            "api_version": "2.0",
+            "api_version": "2.1",
             "workspace": {
                 "active_model": active_m,
                 "active_model_version": active_ver,
@@ -1054,7 +1228,10 @@ class ShiftGuardBackend:
                     "faiss": HAS_FAISS,
                     "sbert": self._has_sbert,
                     "shap_pkg": self._has_shap_pkg,
+                    "xgboost": self._has_xgboost,
+                    "lightgbm": self._has_lightgbm,
                     "fastapi": self._has_fastapi,
+                    "sqlite_persistence": True,
                 },
             },
             "models": {
@@ -1067,7 +1244,9 @@ class ShiftGuardBackend:
                 "options": dataset_options,
                 "sites": sites,
                 "default_inspection": default_insp,
+                "audit": dataset_audit,
             },
+            "cardiac_modalities": CARDIAC_MODALITIES,
             "results": {
                 "step7_summary": self._read_csv_safe("results/step7_summary.csv"),
                 "step7_weights": self._read_csv_safe("results/step7_weights.csv"),

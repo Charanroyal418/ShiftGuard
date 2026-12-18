@@ -4,7 +4,7 @@ import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
-from ui_backend import ShiftGuardBackend
+from ui_backend import ShiftGuardBackend, assess_acute_symptoms
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UI_DIR = os.path.join(ROOT, "ui")
@@ -89,6 +89,22 @@ class ShiftGuardHandler(BaseHTTPRequestHandler):
             if path == "/api/models/train":
                 self._send_json(BACKEND.train_model_action(payload))
                 return
+            if path == "/api/models/tune":
+                self._send_json(BACKEND.tune_model_action(payload))
+                return
+            if path == "/api/cardiac/acute-assess":
+                res = assess_acute_symptoms(payload)
+                BACKEND._log_activity("safety", f"Acute symptom safety check: {res['triage_level']}.")
+                self._send_json(res)
+                return
+            if path == "/api/history/clear":
+                BACKEND.storage.clear_history()
+                BACKEND.prediction_history = []
+                BACKEND.robustness_jobs = {}
+                BACKEND.robustness_order = []
+                BACKEND._log_activity("system", "Cleared persisted prediction and experiment history.")
+                self._send_json({"ok": True})
+                return
             if path == "/api/rag":
                 self._send_json(BACKEND.rag_chat(payload))
                 return
@@ -100,6 +116,7 @@ class ShiftGuardHandler(BaseHTTPRequestHandler):
                     BACKEND.settings["threshold"] = float(payload["threshold"])
                 if "rag_top_k" in payload:
                     BACKEND.settings["rag_top_k"] = int(payload["rag_top_k"])
+                BACKEND.storage.save_settings(BACKEND.settings)
                 BACKEND._log_activity(
                     "settings",
                     f"Updated active_model={BACKEND.settings['active_model'] or 'None'}, active_dataset={BACKEND.settings['active_dataset'] or 'None'}.",
