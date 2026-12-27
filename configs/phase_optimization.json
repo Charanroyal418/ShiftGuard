@@ -1,0 +1,40 @@
+{
+  "optimization_version": "shiftguard-opt-v2.0",
+  "random_seed": 42,
+  "default_mode": "full",
+  "modes": {
+    "quick": {
+      "tabular_cv_folds": 5,
+      "tabular_cv_repeats": 1,
+      "ptbxl_cv_folds": 3,
+      "n_random_iter": 4,
+      "bootstrap_resamples": 250
+    },
+    "full": {
+      "tabular_cv_folds": 5,
+      "tabular_cv_repeats": 3,
+      "ptbxl_cv_folds": 3,
+      "n_random_iter": 10,
+      "bootstrap_resamples": 400
+    }
+  },
+  "min_sensitivity_by_task": {
+    "heart_disease_cleveland": 0.80,
+    "heart_disease_multisite": 0.78,
+    "heart_disease_harmonized_external": 0.78,
+    "z_alizadeh_sani_cad": 0.85,
+    "ecg_abnormality_ptbxl": 0.82,
+    "echo_post_mi_survival_baseline": 0.75
+  },
+  "paths": {
+    "reports_dir": "reports/optimization",
+    "plots_dir": "reports/optimization/plots",
+    "experiments_csv": "reports/optimization/optimization_experiments.csv",
+    "experiments_json": "reports/optimization/optimization_experiments.json",
+    "baseline_snapshot": "reports/optimization/baseline_snapshot.json",
+    "audit_json": "reports/optimization/data_quality_and_baseline_audit.json",
+    "audit_md": "reports/optimization/data_quality_and_baseline_audit.md",
+    "comparison_md": "reports/optimization/before_after_comparison.md",
+    "comparison_json": "reports/optimization/before_after_comparison.json"
+  }
+}

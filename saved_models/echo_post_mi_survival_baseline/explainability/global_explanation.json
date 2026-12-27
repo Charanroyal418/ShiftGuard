@@ -1,0 +1,437 @@
+{
+  "n_eval_samples": 11,
+  "permutation_scoring": "roc_auc",
+  "explainer_method": "shap_tree_explainer",
+  "output_scale": "probability",
+  "native_importance_kind": "tree_gini_or_gain_importance",
+  "agreement_metrics": {
+    "shap_vs_permutation_spearman": 0.9307,
+    "shap_vs_permutation_top5_jaccard": 1.0,
+    "shap_vs_native_spearman": 0.9901
+  },
+  "top_grouped_original_features": [
+    {
+      "feature": "wall_motion_score",
+      "mean_abs_shap": 0.196129,
+      "permutation_importance_sum": 0.03125
+    },
+    {
+      "feature": "wall_motion_index",
+      "mean_abs_shap": 0.131989,
+      "permutation_importance_sum": 0.3125
+    },
+    {
+      "feature": "lvdd",
+      "mean_abs_shap": 0.046301,
+      "permutation_importance_sum": 0.036458
+    },
+    {
+      "feature": "epss",
+      "mean_abs_shap": 0.025994,
+      "permutation_importance_sum": 0.151042
+    },
+    {
+      "feature": "age_at_heart_attack",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "fractional_shortening",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "pericardial_effusion",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
+    }
+  ],
+  "top_transformed_features": [
+    {
+      "transformed_feature": "num__wall_motion_score",
+      "original_feature": "wall_motion_score",
+      "mean_abs_shap": 0.196129,
+      "permutation_importance": 0.03125,
+      "native_importance": 0.616025
+    },
+    {
+      "transformed_feature": "num__wall_motion_index",
+      "original_feature": "wall_motion_index",
+      "mean_abs_shap": 0.131989,
+      "permutation_importance": 0.3125,
+      "native_importance": 0.154705
+    },
+    {
+      "transformed_feature": "num__lvdd",
+      "original_feature": "lvdd",
+      "mean_abs_shap": 0.046301,
+      "permutation_importance": 0.036458,
+      "native_importance": 0.21627
+    },
+    {
+      "transformed_feature": "num__epss",
+      "original_feature": "epss",
+      "mean_abs_shap": 0.025994,
+      "permutation_importance": 0.151042,
+      "native_importance": 0.012999
+    },
+    {
+      "transformed_feature": "num__age_at_heart_attack",
+      "original_feature": "age_at_heart_attack",
+      "mean_abs_shap": 0.0,
+      "permutation_importance": 0.0,
+      "native_importance": 0.0
+    },
+    {
+      "transformed_feature": "num__fractional_shortening",
+      "original_feature": "fractional_shortening",
+      "mean_abs_shap": 0.0,
+      "permutation_importance": 0.0,
+      "native_importance": 0.0
+    },
+    {
+      "transformed_feature": "num__missingindicator_age_at_heart_attack",
+      "original_feature": "age_at_heart_attack",
+      "mean_abs_shap": 0.0,
+      "permutation_importance": 0.0,
+      "native_importance": 0.0
+    },
+    {
+      "transformed_feature": "num__missingindicator_fractional_shortening",
+      "original_feature": "fractional_shortening",
+      "mean_abs_shap": 0.0,
+      "permutation_importance": 0.0,
+      "native_importance": 0.0
+    }
+  ],
+  "all_grouped_original_features": [
+    {
+      "feature": "wall_motion_score",
+      "mean_abs_shap": 0.196129,
+      "permutation_importance_sum": 0.03125
+    },
+    {
+      "feature": "wall_motion_index",
+      "mean_abs_shap": 0.131989,
+      "permutation_importance_sum": 0.3125
+    },
+    {
+      "feature": "lvdd",
+      "mean_abs_shap": 0.046301,
+      "permutation_importance_sum": 0.036458
+    },
+    {
+      "feature": "epss",
+      "mean_abs_shap": 0.025994,
+      "permutation_importance_sum": 0.151042
+    },
+    {
+      "feature": "age_at_heart_attack",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "fractional_shortening",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "pericardial_effusion",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
+    }
+  ],
+  "pdp_ice": [
+    {
+      "feature_index": 4,
+      "transformed_feature": "num__wall_motion_score",
+      "original_feature": "wall_motion_score",
+      "grid_values": [
+        -1.3313,
+        -0.8068,
+        -0.6319,
+        -0.4571,
+        -0.312,
+        -0.2822,
+        -0.1074,
+        0.0674,
+        1.1165
+      ],
+      "average": [
+        0.18236,
+        0.18236,
+        0.18236,
+        0.18236,
+        0.18236,
+        0.18236,
+        0.18236,
+        0.18236,
+        0.81818
+      ],
+      "individual": [
+        [
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5
+        ],
+        [
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          1.0
+        ],
+        [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          1.0
+        ],
+        [
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "feature_index": 5,
+      "transformed_feature": "num__wall_motion_index",
+      "original_feature": "wall_motion_index",
+      "grid_values": [
+        -0.9534,
+        -0.6582,
+        -0.3209,
+        -0.2513,
+        -0.1522,
+        -0.0046,
+        0.4592,
+        1.155
+      ],
+      "average": [
+        0.10227,
+        0.10227,
+        0.10227,
+        0.10227,
+        0.42641,
+        0.42641,
+        0.42641,
+        0.42641
+      ],
+      "individual": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714,
+          0.5714285714285714
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ]
+      ]
+    }
+  ],
+  "limitations": [
+    "High importance scores reflect statistical model reliance, NOT clinical causation.",
+    "Correlated cardiovascular features share attribution weight across correlated predictors."
+  ]
+}

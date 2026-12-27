@@ -1,0 +1,33 @@
+{
+  "source_id": "PMC13869121",
+  "title": "Development and internal validation of an interpretable model for predicting observed treatment decisions in pregnancy-associated appendicitis.",
+  "authors": [
+    "Qiu J",
+    "Huang P",
+    "Yusan A",
+    "Xiao L",
+    "Xiao Y."
+  ],
+  "publication_date": "2026-12-14",
+  "publisher_or_journal": "PloS one",
+  "doi": "10.1371/journal.pone.0364260",
+  "pmid": "43185982",
+  "pmcid": "PMC13869121",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869121/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2026-12-14",
+  "content_sha256": "0b6019445b37ce5c0f95b40a26a8c361aa750cb9bcc45d4fecf95009af07fa50",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "distribution_shift_healthcare_ml"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Background Pregnancy-associated appendicitis presents unique diagnostic challenges due to physiological changes during gestation and concerns surrounding surgical intervention. Current clinical decision-making regarding surgery versus conservative treatment lacks robust, data-driven support. This study aimed to develop an interpretable machine-learning model integrating clinical, laboratory, and imaging features to characterize and predict observed clinical decisions between surgical and conservative management, rather than to determine the optimal treatment strategy. Methods A retrospective cohort of 355 pregnant patients diagnosed with appendicitis was analyzed. Missing data were handled by generating 20 multiply imputed datasets using an iterative imputation procedure with Bayesian ridge regression and posterior sampling. During cross-validation and internal holdout evaluation, the imputation model and StandardScaler were fitted exclusively within the corresponding training partition and were then applied to the validation or test partition to reduce information leakage. A stratified 70%/30% split was retained for internal holdout evaluation, and stratified five-fold cross-validation was used to generate pooled out-of-fold predictions. Six machine-learning algorithms-decision tree, random forest, multilayer perceptron (MLP), adaptive boosting (AdaBoost), Light Gradient Boosting Machine (LightGBM), and Extreme Gradient Boosting (XGBoost)-were developed with hyperparameter tuning. For each patient, predicted probabilities were averaged across the 20 matched imputed datasets. Model performance was assessed using the area under the receiver operating characteristic curve (AUC), sensitivity, specificity, positive predictive value, negative predictive value, accuracy, and F1 score.Probability accuracy and calibration were additionally assessed using the Brier score, scaled Brier score, calibration intercept and slope, and five-group calibration curves with 1,000 stratified patient-level bootstrap resamples. Exploratory decision-curve analysis was performed across threshold probabilities from 0.05 to 0.95. SHAP values were used to interpret the contributions of individual features. Findings Using pooled five-fold out-of-fold predictions, the random forest model showed moderate discriminative performance, with an AUC 0.707, sensitivity 88.6%, specificity 31.1% at a classification threshold of 0.5. MLP achieved the lowest Brier score (0.208), followed closely by random forest (0.210). For random forest, the calibration intercept was -0.010 and the calibration slope was 1.394. At the classification threshold of 0.5, random forest achieved the highest exploratory net benefit among the six models (0.287), compared with 0.239 for the treat-all strategy and 0 for the treat-none strategy.SHAP analysis identified gestational age, white blood cell count, and appendiceal abscess as the three most influential features contributing to the model predictions. Interpretation The random forest model demonstrated moderate discriminative performance, with high sensitivity but limited specificity.Its internal probability accuracy and overall calibration were acceptable, and it showed favorable exploratory net benefit at the prespecified classification threshold of 0.5. These findings support the feasibility of using interpretable machine learning to characterize treatment decisions in pregnancy-associated appendicitis. However, the model should be regarded as exploratory and requires external and prospective validation before it can be considered for clinical application."
+    }
+  ]
+}

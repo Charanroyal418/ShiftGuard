@@ -1,0 +1,30 @@
+{
+  "source_id": "PMC13842214",
+  "title": "Beyond black-box detection: a survey of explainable artificial intelligence for trustworthy intrusion detection across classical and quantum paradigms.",
+  "authors": [
+    "Kalaiarasi C",
+    "Jerlin MA."
+  ],
+  "publication_date": "2026-11-23",
+  "publisher_or_journal": "Frontiers in artificial intelligence",
+  "doi": "10.3389/frai.2026.1929727",
+  "pmid": "43151533",
+  "pmcid": "PMC13842214",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13842214/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2026-11-23",
+  "content_sha256": "a2a6de1bd31bf4bbd9119387d90a9810793fa3c67294b03337277158b230d200",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "explainable_ai_shap_limitations"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Machine learning (ML) and deep learning (DL) have improved the performance of intrusion detection systems (IDS); however, the growing complexity of these techniques makes it challenging to validate and ensure that IDS results are transparent and reliable. Current research on explainable artificial intelligence (XAI)-IDS is fragmented in terms of detection architectures, application domains within cybersecurity, federated learning, graph-based approaches, and cross-domain settings. This survey provides a structured and systematic comparative analysis of XAI-enabled IDS based on four criteria: detection effectiveness, explanation quality, cross-domain portability, and deployment limitations. Detection effectiveness is evaluated using accuracy, precision, recall, F1-score, ROC-AUC, false-positive rate, and latency, while explanation quality is assessed, where reported, using fidelity, faithfulness, stability, sparsity, comprehensibility, and actionability. The survey consolidates the literature on XAI in IDSs into four artifacts: a seven-dimensional comparison of previous XAI-IDS surveys, a contemporary taxonomy of attacks associated with XAI-specific properties and datasets, a definition of causal XAI for cross-domain portability, and a decision matrix for XAI-IDS practitioners related to nine types of deployments. Reported performance varies with dataset; the reported deep learning accuracy is 99.98%, while XG-NID demonstrates F1-scores of 97%, 93%, and 76% for three cross-domain datasets. A single causal discovery-based study (CIADA) reports 97.52% cross-domain accuracy and a 9.62% average gain from adding causal inference; however, this result has not been independently reproduced, and the causal transferability criterion proposed here is formal rather than empirically validated. Federated XAI-based IDSs achieve an accuracy of 85-88.40%. However, direct comparisons are limited due to heterogeneous datasets and a lack of explanation-related evaluations. Consequently, no single XAI approach has been shown to be superior across IDS deployment contexts."
+    }
+  ]
+}

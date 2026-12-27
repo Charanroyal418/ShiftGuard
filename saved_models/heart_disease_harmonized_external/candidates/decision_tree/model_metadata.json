@@ -1,0 +1,64 @@
+{
+  "task_id": "heart_disease_harmonized_external",
+  "model_name": "decision_tree",
+  "model_version": "phase4-quick-161f995e",
+  "raw_input_columns": [
+    "age",
+    "trestbps",
+    "sex",
+    "fbs_gt_120",
+    "exertional_or_exercise_angina"
+  ],
+  "feature_count": 11,
+  "label_mapping": {
+    "0": "no_cad",
+    "1": "cad_present"
+  },
+  "selected_threshold": 0.5,
+  "score_kind": "probability",
+  "dataset_fingerprint": "161f995e0115586b",
+  "hyperparameters": {
+    "max_depth": 3,
+    "min_samples_leaf": 5
+  },
+  "random_seed": 42,
+  "selection_status": "baseline_candidate",
+  "probability_calibration_status": "uncalibrated_raw_scores_phase5_pending",
+  "research_notice": "Academic research prototype only; uncalibrated and not clinically validated.",
+  "saved_at_utc": "2026-12-21T14:04:18Z",
+  "dependency_versions": {
+    "python": "3.13.7",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "joblib": "1.5.3"
+  },
+  "mode": "quick",
+  "cv_roc_auc_mean": 0.764673,
+  "validation_metrics": {
+    "n_samples": 156,
+    "positive_support": 94,
+    "negative_support": 62,
+    "accuracy": 0.705128,
+    "balanced_accuracy": 0.727865,
+    "precision": 0.852941,
+    "recall_sensitivity": 0.617021,
+    "specificity": 0.83871,
+    "f1": 0.716049,
+    "roc_auc": 0.803706,
+    "pr_auc": 0.821146,
+    "mcc": 0.449751,
+    "confusion_matrix": {
+      "tn": 52,
+      "fp": 10,
+      "fn": 36,
+      "tp": 58
+    }
+  },
+  "train_duration_sec": 0.077,
+  "limitations": [
+    "Restricted to 5 harmonized non-invasive variables (age, sex, trestbps, fbs>120, exertional/exercise angina).",
+    "Excludes stress ECG slope/oldpeak and thallium/fluoroscopy unavailable in Z-Alizadeh Sani.",
+    "High variance on small datasets unless strictly depth-regularized."
+  ]
+}

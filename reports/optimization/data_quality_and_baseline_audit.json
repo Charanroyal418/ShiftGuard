@@ -1,0 +1,845 @@
+{
+  "generated_at_utc": "2026-12-27T04:24:17Z",
+  "baseline_snapshot": {
+    "heart_disease_cleveland": {
+      "model_name": "random_forest",
+      "model_version": "phase4-quick-4fce4fa2",
+      "selected_threshold": 0.535993,
+      "split_counts": {
+        "train": 212,
+        "val": 45,
+        "test": 46,
+        "total": 303
+      },
+      "cv_roc_auc_mean": 0.898948,
+      "validation_metrics": {
+        "n_samples": 45,
+        "positive_support": 21,
+        "negative_support": 24,
+        "accuracy": 0.911111,
+        "balanced_accuracy": 0.907738,
+        "precision": 0.947368,
+        "recall_sensitivity": 0.857143,
+        "specificity": 0.958333,
+        "f1": 0.9,
+        "roc_auc": 0.962302,
+        "pr_auc": 0.967614,
+        "mcc": 0.823689,
+        "confusion_matrix": {
+          "tn": 23,
+          "fp": 1,
+          "fn": 3,
+          "tp": 18
+        }
+      },
+      "test_metrics": {
+        "n_samples": 46,
+        "positive_support": 21,
+        "negative_support": 25,
+        "accuracy": 0.869565,
+        "balanced_accuracy": 0.864762,
+        "precision": 0.894737,
+        "recall_sensitivity": 0.809524,
+        "specificity": 0.92,
+        "f1": 0.85,
+        "roc_auc": 0.906667,
+        "pr_auc": 0.908101,
+        "mcc": 0.738007,
+        "confusion_matrix": {
+          "tn": 23,
+          "fp": 2,
+          "fn": 4,
+          "tp": 17
+        }
+      },
+      "external_validation_metrics": null
+    },
+    "heart_disease_multisite": {
+      "model_name": "logistic_regression",
+      "model_version": "phase4-quick-a34112b1",
+      "selected_threshold": 0.550304,
+      "split_counts": {
+        "train": 613,
+        "val": 153,
+        "test": 154,
+        "total": 920
+      },
+      "cv_roc_auc_mean": 0.8934,
+      "validation_metrics": {
+        "n_samples": 153,
+        "positive_support": 84,
+        "negative_support": 69,
+        "accuracy": 0.797386,
+        "balanced_accuracy": 0.798654,
+        "precision": 0.835443,
+        "recall_sensitivity": 0.785714,
+        "specificity": 0.811594,
+        "f1": 0.809816,
+        "roc_auc": 0.889406,
+        "pr_auc": 0.92337,
+        "mcc": 0.594749,
+        "confusion_matrix": {
+          "tn": 56,
+          "fp": 13,
+          "fn": 18,
+          "tp": 66
+        }
+      },
+      "test_metrics": {
+        "n_samples": 154,
+        "positive_support": 86,
+        "negative_support": 68,
+        "accuracy": 0.785714,
+        "balanced_accuracy": 0.789672,
+        "precision": 0.844156,
+        "recall_sensitivity": 0.755814,
+        "specificity": 0.823529,
+        "f1": 0.797546,
+        "roc_auc": 0.909542,
+        "pr_auc": 0.928187,
+        "mcc": 0.575372,
+        "confusion_matrix": {
+          "tn": 56,
+          "fp": 12,
+          "fn": 21,
+          "tp": 65
+        }
+      },
+      "external_validation_metrics": null
+    },
+    "heart_disease_harmonized_external": {
+      "model_name": "gradient_boosting",
+      "model_version": "phase4-quick-161f995e",
+      "selected_threshold": 0.513887,
+      "split_counts": {
+        "train": 612,
+        "val": 156,
+        "test": 152
+      },
+      "cv_roc_auc_mean": 0.809322,
+      "validation_metrics": {
+        "n_samples": 156,
+        "positive_support": 94,
+        "negative_support": 62,
+        "accuracy": 0.762821,
+        "balanced_accuracy": 0.75652,
+        "precision": 0.813187,
+        "recall_sensitivity": 0.787234,
+        "specificity": 0.725806,
+        "f1": 0.8,
+        "roc_auc": 0.833905,
+        "pr_auc": 0.882739,
+        "mcc": 0.509254,
+        "confusion_matrix": {
+          "tn": 45,
+          "fp": 17,
+          "fn": 20,
+          "tp": 74
+        }
+      },
+      "test_metrics": {
+        "n_samples": 152,
+        "positive_support": 77,
+        "negative_support": 75,
+        "accuracy": 0.796053,
+        "balanced_accuracy": 0.796623,
+        "precision": 0.828571,
+        "recall_sensitivity": 0.753247,
+        "specificity": 0.84,
+        "f1": 0.789116,
+        "roc_auc": 0.861558,
+        "pr_auc": 0.841161,
+        "mcc": 0.595053,
+        "confusion_matrix": {
+          "tn": 63,
+          "fp": 12,
+          "fn": 19,
+          "tp": 58
+        }
+      },
+      "external_validation_metrics": {
+        "n_samples": 303,
+        "positive_support": 216,
+        "negative_support": 87,
+        "accuracy": 0.551155,
+        "balanced_accuracy": 0.616539,
+        "precision": 0.833333,
+        "recall_sensitivity": 0.462963,
+        "specificity": 0.770115,
+        "f1": 0.595238,
+        "roc_auc": 0.648813,
+        "pr_auc": 0.809234,
+        "mcc": 0.215611,
+        "confusion_matrix": {
+          "tn": 67,
+          "fp": 20,
+          "fn": 116,
+          "tp": 100
+        }
+      }
+    },
+    "z_alizadeh_sani_cad": {
+      "model_name": "logistic_regression",
+      "model_version": "phase4-quick-b552a4bf",
+      "selected_threshold": 0.5,
+      "split_counts": {
+        "train": 212,
+        "val": 45,
+        "test": 46,
+        "total": 303
+      },
+      "cv_roc_auc_mean": 0.916793,
+      "validation_metrics": {
+        "n_samples": 45,
+        "positive_support": 32,
+        "negative_support": 13,
+        "accuracy": 0.911111,
+        "balanced_accuracy": 0.891827,
+        "precision": 0.9375,
+        "recall_sensitivity": 0.9375,
+        "specificity": 0.846154,
+        "f1": 0.9375,
+        "roc_auc": 0.915865,
+        "pr_auc": 0.955977,
+        "mcc": 0.783654,
+        "confusion_matrix": {
+          "tn": 11,
+          "fp": 2,
+          "fn": 2,
+          "tp": 30
+        }
+      },
+      "test_metrics": {
+        "n_samples": 46,
+        "positive_support": 33,
+        "negative_support": 13,
+        "accuracy": 0.891304,
+        "balanced_accuracy": 0.831002,
+        "precision": 0.888889,
+        "recall_sensitivity": 0.969697,
+        "specificity": 0.692308,
+        "f1": 0.927536,
+        "roc_auc": 0.911422,
+        "pr_auc": 0.962624,
+        "mcc": 0.722667,
+        "confusion_matrix": {
+          "tn": 9,
+          "fp": 4,
+          "fn": 1,
+          "tp": 32
+        }
+      },
+      "external_validation_metrics": null
+    },
+    "ecg_abnormality_ptbxl": {
+      "model_name": "xgboost",
+      "model_version": "phase4-quick-cdca3fe0",
+      "selected_threshold": 0.66621,
+      "split_counts": {
+        "train": 17414,
+        "val": 2183,
+        "test": 2198,
+        "total_matched": 21795
+      },
+      "cv_roc_auc_mean": 0.943548,
+      "validation_metrics": {
+        "n_samples": 2183,
+        "positive_support": 1228,
+        "negative_support": 955,
+        "accuracy": 0.854787,
+        "balanced_accuracy": 0.85731,
+        "precision": 0.897817,
+        "recall_sensitivity": 0.837134,
+        "specificity": 0.877487,
+        "f1": 0.866414,
+        "roc_auc": 0.927547,
+        "pr_auc": 0.949113,
+        "mcc": 0.709864,
+        "confusion_matrix": {
+          "tn": 838,
+          "fp": 117,
+          "fn": 200,
+          "tp": 1028
+        }
+      },
+      "test_metrics": {
+        "n_samples": 2198,
+        "positive_support": 1235,
+        "negative_support": 963,
+        "accuracy": 0.844859,
+        "balanced_accuracy": 0.856111,
+        "precision": 0.948795,
+        "recall_sensitivity": 0.765182,
+        "specificity": 0.94704,
+        "f1": 0.847154,
+        "roc_auc": 0.926786,
+        "pr_auc": 0.952237,
+        "mcc": 0.709873,
+        "confusion_matrix": {
+          "tn": 912,
+          "fp": 51,
+          "fn": 290,
+          "tp": 945
+        }
+      },
+      "external_validation_metrics": null
+    },
+    "echo_post_mi_survival_baseline": {
+      "model_name": "decision_tree",
+      "model_version": "phase4-quick-75aab7a1",
+      "selected_threshold": 0.125,
+      "split_counts": {
+        "train": 51,
+        "val": 11,
+        "test": 12,
+        "total_labeled": 74
+      },
+      "cv_roc_auc_mean": 0.727273,
+      "validation_metrics": {
+        "n_samples": 11,
+        "positive_support": 3,
+        "negative_support": 8,
+        "accuracy": 0.818182,
+        "balanced_accuracy": 0.770833,
+        "precision": 0.666667,
+        "recall_sensitivity": 0.666667,
+        "specificity": 0.875,
+        "f1": 0.666667,
+        "roc_auc": 0.833333,
+        "pr_auc": 0.644444,
+        "mcc": 0.541667,
+        "confusion_matrix": {
+          "tn": 7,
+          "fp": 1,
+          "fn": 1,
+          "tp": 2
+        }
+      },
+      "test_metrics": {
+        "n_samples": 12,
+        "positive_support": 4,
+        "negative_support": 8,
+        "accuracy": 0.666667,
+        "balanced_accuracy": 0.75,
+        "precision": 0.5,
+        "recall_sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.666667,
+        "roc_auc": 0.78125,
+        "pr_auc": 0.55,
+        "mcc": 0.5,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 4,
+          "fn": 0,
+          "tp": 4
+        }
+      },
+      "external_validation_metrics": null
+    }
+  },
+  "task_data_quality": {
+    "heart_disease_cleveland": {
+      "n_train": 212,
+      "n_val": 45,
+      "n_test": 46,
+      "n_transformed_features": 29,
+      "train_pos_rate": 0.4575,
+      "val_pos_rate": 0.4667,
+      "test_pos_rate": 0.4565,
+      "leakage_checks": {
+        "patient_uid_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "high_collinearity_pairs_ge_085": 8,
+      "sample_high_corr_pairs": [
+        {
+          "f1": "num__thalach",
+          "f2": "num__pct_predicted_max_hr",
+          "pearson_r": 0.9278
+        },
+        {
+          "f1": "num__oldpeak",
+          "f2": "num__st_depression_hr_ratio",
+          "pearson_r": 0.981
+        },
+        {
+          "f1": "cat__sex_0.0",
+          "f2": "cat__sex_1.0",
+          "pearson_r": -1.0
+        },
+        {
+          "f1": "cat__fbs_0.0",
+          "f2": "cat__fbs_1.0",
+          "pearson_r": -1.0
+        },
+        {
+          "f1": "cat__restecg_0.0",
+          "f2": "cat__restecg_2.0",
+          "pearson_r": -0.9906
+        }
+      ],
+      "near_zero_variance_features": [],
+      "missing_indicator_count": 0,
+      "baseline_test": {
+        "n_samples": 46,
+        "positive_support": 21,
+        "negative_support": 25,
+        "accuracy": 0.869565,
+        "balanced_accuracy": 0.864762,
+        "precision": 0.894737,
+        "recall_sensitivity": 0.809524,
+        "specificity": 0.92,
+        "f1": 0.85,
+        "roc_auc": 0.906667,
+        "pr_auc": 0.908101,
+        "mcc": 0.738007,
+        "confusion_matrix": {
+          "tn": 23,
+          "fp": 2,
+          "fn": 4,
+          "tp": 17
+        }
+      }
+    },
+    "heart_disease_multisite": {
+      "n_train": 613,
+      "n_val": 153,
+      "n_test": 154,
+      "n_transformed_features": 41,
+      "train_pos_rate": 0.553,
+      "val_pos_rate": 0.549,
+      "test_pos_rate": 0.5584,
+      "leakage_checks": {
+        "patient_uid_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "high_collinearity_pairs_ge_085": 25,
+      "sample_high_corr_pairs": [
+        {
+          "f1": "num__thalach",
+          "f2": "num__pct_predicted_max_hr",
+          "pearson_r": 0.9479
+        },
+        {
+          "f1": "num__oldpeak",
+          "f2": "num__st_depression_hr_ratio",
+          "pearson_r": 0.968
+        },
+        {
+          "f1": "num__missingindicator_trestbps",
+          "f2": "num__missingindicator_thalach",
+          "pearson_r": 0.9572
+        },
+        {
+          "f1": "num__missingindicator_trestbps",
+          "f2": "num__missingindicator_oldpeak",
+          "pearson_r": 0.8908
+        },
+        {
+          "f1": "num__missingindicator_trestbps",
+          "f2": "num__missingindicator_pct_predicted_max_hr",
+          "pearson_r": 0.9572
+        }
+      ],
+      "near_zero_variance_features": [],
+      "missing_indicator_count": 8,
+      "baseline_test": {
+        "n_samples": 154,
+        "positive_support": 86,
+        "negative_support": 68,
+        "accuracy": 0.785714,
+        "balanced_accuracy": 0.789672,
+        "precision": 0.844156,
+        "recall_sensitivity": 0.755814,
+        "specificity": 0.823529,
+        "f1": 0.797546,
+        "roc_auc": 0.909542,
+        "pr_auc": 0.928187,
+        "mcc": 0.575372,
+        "confusion_matrix": {
+          "tn": 56,
+          "fp": 12,
+          "fn": 21,
+          "tp": 65
+        }
+      }
+    },
+    "heart_disease_harmonized_external": {
+      "n_train": 612,
+      "n_val": 156,
+      "n_test": 152,
+      "n_transformed_features": 11,
+      "train_pos_rate": 0.5523,
+      "val_pos_rate": 0.6026,
+      "test_pos_rate": 0.5066,
+      "leakage_checks": {},
+      "high_collinearity_pairs_ge_085": 3,
+      "sample_high_corr_pairs": [
+        {
+          "f1": "num__missingindicator_trestbps",
+          "f2": "cat__exertional_or_exercise_angina_MISSING",
+          "pearson_r": 0.9423
+        },
+        {
+          "f1": "cat__sex_0.0",
+          "f2": "cat__sex_1.0",
+          "pearson_r": -1.0
+        },
+        {
+          "f1": "cat__exertional_or_exercise_angina_0.0",
+          "f2": "cat__exertional_or_exercise_angina_1.0",
+          "pearson_r": -0.865
+        }
+      ],
+      "near_zero_variance_features": [],
+      "missing_indicator_count": 1,
+      "baseline_test": {
+        "n_samples": 152,
+        "positive_support": 77,
+        "negative_support": 75,
+        "accuracy": 0.796053,
+        "balanced_accuracy": 0.796623,
+        "precision": 0.828571,
+        "recall_sensitivity": 0.753247,
+        "specificity": 0.84,
+        "f1": 0.789116,
+        "roc_auc": 0.861558,
+        "pr_auc": 0.841161,
+        "mcc": 0.595053,
+        "confusion_matrix": {
+          "tn": 63,
+          "fp": 12,
+          "fn": 19,
+          "tp": 58
+        }
+      }
+    },
+    "z_alizadeh_sani_cad": {
+      "n_train": 212,
+      "n_val": 45,
+      "n_test": 46,
+      "n_transformed_features": 82,
+      "train_pos_rate": 0.7123,
+      "val_pos_rate": 0.7111,
+      "test_pos_rate": 0.7174,
+      "leakage_checks": {
+        "patient_uid_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "high_collinearity_pairs_ge_085": 20,
+      "sample_high_corr_pairs": [
+        {
+          "f1": "num__TG",
+          "f2": "num__tg_hdl_ratio",
+          "pearson_r": 0.9143
+        },
+        {
+          "f1": "num__LDL",
+          "f2": "num__friedewald_non_hdl_chol",
+          "pearson_r": 0.8826
+        },
+        {
+          "f1": "num__Lymph",
+          "f2": "num__Neut",
+          "pearson_r": -0.9144
+        },
+        {
+          "f1": "cat__Sex_female",
+          "f2": "cat__Sex_male",
+          "pearson_r": -1.0
+        },
+        {
+          "f1": "cat__Obesity_n",
+          "f2": "cat__Obesity_y",
+          "pearson_r": -1.0
+        }
+      ],
+      "near_zero_variance_features": [
+        "cat__CHF_n",
+        "cat__Exertional CP_n"
+      ],
+      "missing_indicator_count": 0,
+      "baseline_test": {
+        "n_samples": 46,
+        "positive_support": 33,
+        "negative_support": 13,
+        "accuracy": 0.891304,
+        "balanced_accuracy": 0.831002,
+        "precision": 0.888889,
+        "recall_sensitivity": 0.969697,
+        "specificity": 0.692308,
+        "f1": 0.927536,
+        "roc_auc": 0.911422,
+        "pr_auc": 0.962624,
+        "mcc": 0.722667,
+        "confusion_matrix": {
+          "tn": 9,
+          "fp": 4,
+          "fn": 1,
+          "tp": 32
+        }
+      }
+    },
+    "ecg_abnormality_ptbxl": {
+      "n_train": 17414,
+      "n_val": 2183,
+      "n_test": 2198,
+      "n_transformed_features": 279,
+      "train_pos_rate": 0.5638,
+      "val_pos_rate": 0.5625,
+      "test_pos_rate": 0.5619,
+      "leakage_checks": {
+        "patient_id_overlap": 0,
+        "ecg_id_overlap": 0,
+        "missingness_threshold_fitted_on": "train_only",
+        "dropped_high_missing_cols_in_train": [
+          "height",
+          "weight"
+        ],
+        "preprocessor_fitted_on": "train_only"
+      },
+      "high_collinearity_pairs_ge_085": 617,
+      "sample_high_corr_pairs": [
+        {
+          "f1": "num__HR__Global",
+          "f2": "num__HR_Sinus_Global",
+          "pearson_r": 0.9989
+        },
+        {
+          "f1": "num__HR__Global",
+          "f2": "num__HR_Ventr_Global",
+          "pearson_r": 0.9976
+        },
+        {
+          "f1": "num__HR__Global",
+          "f2": "num__RR_Mean_Global",
+          "pearson_r": -0.9377
+        },
+        {
+          "f1": "num__HR__Global",
+          "f2": "num__qtc_method_spread_ms",
+          "pearson_r": 0.9739
+        },
+        {
+          "f1": "num__HR_Sinus_Global",
+          "f2": "num__HR_Ventr_Global",
+          "pearson_r": 0.9965
+        }
+      ],
+      "near_zero_variance_features": [],
+      "missing_indicator_count": 113,
+      "baseline_test": {
+        "n_samples": 2198,
+        "positive_support": 1235,
+        "negative_support": 963,
+        "accuracy": 0.844859,
+        "balanced_accuracy": 0.856111,
+        "precision": 0.948795,
+        "recall_sensitivity": 0.765182,
+        "specificity": 0.94704,
+        "f1": 0.847154,
+        "roc_auc": 0.926786,
+        "pr_auc": 0.952237,
+        "mcc": 0.709873,
+        "confusion_matrix": {
+          "tn": 912,
+          "fp": 51,
+          "fn": 290,
+          "tp": 945
+        }
+      }
+    },
+    "echo_post_mi_survival_baseline": {
+      "n_train": 51,
+      "n_val": 11,
+      "n_test": 12,
+      "n_transformed_features": 12,
+      "train_pos_rate": 0.3333,
+      "val_pos_rate": 0.2727,
+      "test_pos_rate": 0.3333,
+      "leakage_checks": {
+        "echo_record_id_overlap": 0,
+        "excluded_leaky_or_admin_columns": [
+          "echo_record_id",
+          "survival_months",
+          "still_alive",
+          "mult",
+          "group",
+          "alive_at_1"
+        ],
+        "preprocessor_fitted_on": "train_only"
+      },
+      "high_collinearity_pairs_ge_085": 1,
+      "sample_high_corr_pairs": [
+        {
+          "f1": "cat__pericardial_effusion_0",
+          "f2": "cat__pericardial_effusion_1",
+          "pearson_r": -1.0
+        }
+      ],
+      "near_zero_variance_features": [],
+      "missing_indicator_count": 4,
+      "baseline_test": {
+        "n_samples": 12,
+        "positive_support": 4,
+        "negative_support": 8,
+        "accuracy": 0.666667,
+        "balanced_accuracy": 0.75,
+        "precision": 0.5,
+        "recall_sensitivity": 1.0,
+        "specificity": 0.5,
+        "f1": 0.666667,
+        "roc_auc": 0.78125,
+        "pr_auc": 0.55,
+        "mcc": 0.5,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 4,
+          "fn": 0,
+          "tp": 4
+        }
+      }
+    }
+  },
+  "multisite_hospital_heterogeneity": {
+    "cleveland": {
+      "n": 303,
+      "cad_rate": 0.4587,
+      "chol_missing_pct": 0.0,
+      "ca_missing_pct": 1.3,
+      "thal_missing_pct": 0.7
+    },
+    "hungarian": {
+      "n": 294,
+      "cad_rate": 0.3605,
+      "chol_missing_pct": 7.8,
+      "ca_missing_pct": 99.0,
+      "thal_missing_pct": 90.5
+    },
+    "switzerland": {
+      "n": 123,
+      "cad_rate": 0.935,
+      "chol_missing_pct": 100.0,
+      "ca_missing_pct": 95.9,
+      "thal_missing_pct": 42.3
+    },
+    "va_long_beach": {
+      "n": 200,
+      "cad_rate": 0.745,
+      "chol_missing_pct": 28.0,
+      "ca_missing_pct": 99.0,
+      "thal_missing_pct": 83.0
+    }
+  },
+  "external_domain_shift_audit": {
+    "source_train_n": 612,
+    "external_tehran_n": 303,
+    "source_cad_prevalence": 0.5523,
+    "tehran_cad_prevalence_report_only": 0.7129,
+    "covariate_shifts": [
+      {
+        "feature": "num__age",
+        "uci_train_mean": 0.0,
+        "tehran_mean": 0.5313,
+        "ks_stat": 0.1978,
+        "ks_pvalue": 0.0,
+        "psi": 0.2631
+      },
+      {
+        "feature": "num__trestbps",
+        "uci_train_mean": -0.0,
+        "tehran_mean": -0.1991,
+        "ks_stat": 0.1264,
+        "ks_pvalue": 0.002747,
+        "psi": 0.3188
+      },
+      {
+        "feature": "num__missingindicator_trestbps",
+        "uci_train_mean": 0.0,
+        "tehran_mean": -0.2917,
+        "ks_stat": 0.0784,
+        "ks_pvalue": 0.154436,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__sex_0.0",
+        "uci_train_mean": 0.2092,
+        "tehran_mean": 0.4191,
+        "ks_stat": 0.21,
+        "ks_pvalue": 0.0,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__sex_1.0",
+        "uci_train_mean": 0.7908,
+        "tehran_mean": 0.5809,
+        "ks_stat": 0.21,
+        "ks_pvalue": 0.0,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__fbs_gt_120_0.0",
+        "uci_train_mean": 0.7533,
+        "tehran_mean": 0.7096,
+        "ks_stat": 0.0437,
+        "ks_pvalue": 0.812124,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__fbs_gt_120_1.0",
+        "uci_train_mean": 0.1601,
+        "tehran_mean": 0.2904,
+        "ks_stat": 0.1303,
+        "ks_pvalue": 0.001812,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__fbs_gt_120_MISSING",
+        "uci_train_mean": 0.0866,
+        "tehran_mean": 0.0,
+        "ks_stat": 0.0866,
+        "ks_pvalue": 0.088749,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__exertional_or_exercise_angina_0.0",
+        "uci_train_mean": 0.5507,
+        "tehran_mean": 1.0,
+        "ks_stat": 0.4493,
+        "ks_pvalue": 0.0,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__exertional_or_exercise_angina_1.0",
+        "uci_train_mean": 0.3791,
+        "tehran_mean": 0.0,
+        "ks_stat": 0.3791,
+        "ks_pvalue": 0.0,
+        "psi": 0.0
+      },
+      {
+        "feature": "cat__exertional_or_exercise_angina_MISSING",
+        "uci_train_mean": 0.0703,
+        "tehran_mean": 0.0,
+        "ks_stat": 0.0703,
+        "ks_pvalue": 0.254194,
+        "psi": 0.0
+      }
+    ],
+    "root_causes": [
+      "Label/cohort prevalence shift: Tehran referral angiography cohort has 71.3% CAD vs ~55% in pooled UCI.",
+      "Measurement definition mismatch: UCI 'exang' captures exercise stress-test angina (~33% positive), while Tehran 'Exertional CP' captures outpatient symptom history (~60% positive).",
+      "Missingness artifact mismatch: UCI has missing 'fbs_gt_120' indicators whereas Tehran has 0% missingness; tree models splitting on missingness/age boundaries fail to transfer."
+    ]
+  }
+}

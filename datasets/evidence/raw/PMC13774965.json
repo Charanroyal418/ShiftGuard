@@ -1,0 +1,35 @@
+{
+  "source_id": "PMC13774965",
+  "title": "Chest Pain in Children and Adolescents in the Emergency Department: A State-of-the-Art Narrative Review of Epidemiology, Risk Stratification, and Evidence-Based Management.",
+  "authors": [
+    "Rath S",
+    "Akoum A",
+    "Keithley R",
+    "Fahmy K",
+    "Aponte Y",
+    "Shehadeh MH",
+    "Alsabri M."
+  ],
+  "publication_date": "2026-11-17",
+  "publisher_or_journal": "International journal of pediatrics",
+  "doi": "10.1155/ijpe/8821317",
+  "pmid": "43048001",
+  "pmcid": "PMC13774965",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13774965/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2026-11-17",
+  "content_sha256": "fa055546cae14501e45465d5c8ee4549e0f28beba5899b313cb808cb0cac5880",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "coronary_artery_disease_diagnosis"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Background Chest pain accounts for approximately 0.5%-1% of pediatric emergency department (ED) visits and is a frequent source of anxiety for families and clinicians. Although concern for cardiac disease often drives evaluation, true cardiac etiologies are rare, typically representing only 1%-2.5% of cases. The challenge in pediatric emergency care lies in distinguishing the small subset of patients with potentially life-threatening conditions from the large majority with benign causes, while avoiding unnecessary testing and radiation exposure. Methods We conducted a state-of-the-art narrative review synthesizing contemporary literature on the epidemiology, differential diagnosis, cardiac risk stratification, diagnostic testing, and emerging technologies relevant to pediatric chest pain evaluation in the ED. Emphasis was placed on structured clinical assessment and evidence-based use of diagnostic modalities. Results Most pediatric chest pain is noncardiac, with musculoskeletal causes predominating, followed by psychogenic, pulmonary, and gastrointestinal etiologies. Cardiac causes remain uncommon but require systematic identification through careful history, focused physical examination, and electrocardiography. High-risk features include exertional pain, syncope, abnormal examination findings, concerning family history, and abnormal ECG results. Standardized clinical pathways reduce unnecessary imaging and cardiac testing without compromising diagnostic safety. Chest radiography and troponin testing have limited utility when used indiscriminately, whereas point-of-care ultrasound offers a radiation-free adjunct in selected cases. Emerging tools such as teletriage and artificial intelligence-assisted diagnostics show promise but require further validation in pediatric populations. Conclusion Pediatric chest pain is usually benign but necessitates structured, risk-stratified evaluation to safely exclude serious disease. Judicious testing guided by clinical assessment improves efficiency, minimizes radiation exposure, and supports high-value, patient-centered emergency care."
+    }
+  ]
+}

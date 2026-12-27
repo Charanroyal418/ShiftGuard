@@ -1,0 +1,1358 @@
+{
+  "experiment_id": "REL-438A2A8D",
+  "timestamp_utc": "2026-12-21T14:31:37Z",
+  "task_id": "heart_disease_harmonized_external",
+  "mode": "quick",
+  "model_name": "gradient_boosting",
+  "model_version": "phase4-quick-161f995e",
+  "dataset_fingerprint": "161f995e0115586b",
+  "evaluation_protocol_disclosure": "Calibrators fitted on OOF(train); OOD/abstention thresholds tuned strictly on validation; final reliability stages evaluated as exploratory assessment on previously evaluated Phase 4 test split plus fresh external Tehran cohort.",
+  "calibration": {
+    "selected_method": "temperature_scaling",
+    "validation_comparison": {
+      "uncalibrated": {
+        "n_samples": 156,
+        "brier_score": 0.167278,
+        "log_loss": 0.505333,
+        "ece_confidence": 0.089935,
+        "ece_positive_class": 0.093569,
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 16,
+            "mean_pred_prob": 0.1373,
+            "empirical_positive_rate": 0.0625
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 23,
+            "mean_pred_prob": 0.2462,
+            "empirical_positive_rate": 0.3913
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 20,
+            "mean_pred_prob": 0.3598,
+            "empirical_positive_rate": 0.35
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 6,
+            "mean_pred_prob": 0.4528,
+            "empirical_positive_rate": 0.5
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 24,
+            "mean_pred_prob": 0.5408,
+            "empirical_positive_rate": 0.6667
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 14,
+            "mean_pred_prob": 0.6508,
+            "empirical_positive_rate": 0.7857
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 9,
+            "mean_pred_prob": 0.7651,
+            "empirical_positive_rate": 0.6667
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 41,
+            "mean_pred_prob": 0.8407,
+            "empirical_positive_rate": 0.9268
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 3,
+            "mean_pred_prob": 0.9144,
+            "empirical_positive_rate": 1.0
+          }
+        ]
+      },
+      "platt_sigmoid": {
+        "n_samples": 156,
+        "brier_score": 0.166902,
+        "log_loss": 0.502701,
+        "ece_confidence": 0.084838,
+        "ece_positive_class": 0.09245,
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 3,
+            "mean_pred_prob": 0.0852,
+            "empirical_positive_rate": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 19,
+            "mean_pred_prob": 0.1468,
+            "empirical_positive_rate": 0.1579
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 17,
+            "mean_pred_prob": 0.24,
+            "empirical_positive_rate": 0.4118
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 20,
+            "mean_pred_prob": 0.3467,
+            "empirical_positive_rate": 0.35
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 6,
+            "mean_pred_prob": 0.4472,
+            "empirical_positive_rate": 0.5
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 22,
+            "mean_pred_prob": 0.5372,
+            "empirical_positive_rate": 0.6818
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 16,
+            "mean_pred_prob": 0.655,
+            "empirical_positive_rate": 0.75
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 4,
+            "mean_pred_prob": 0.7491,
+            "empirical_positive_rate": 0.25
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 45,
+            "mean_pred_prob": 0.852,
+            "empirical_positive_rate": 0.9333
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 4,
+            "mean_pred_prob": 0.9256,
+            "empirical_positive_rate": 1.0
+          }
+        ]
+      },
+      "temperature_scaling": {
+        "n_samples": 156,
+        "brier_score": 0.166764,
+        "log_loss": 0.50237,
+        "ece_confidence": 0.084646,
+        "ece_positive_class": 0.091531,
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 3,
+            "mean_pred_prob": 0.0859,
+            "empirical_positive_rate": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 19,
+            "mean_pred_prob": 0.1477,
+            "empirical_positive_rate": 0.1579
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 17,
+            "mean_pred_prob": 0.2413,
+            "empirical_positive_rate": 0.4118
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 20,
+            "mean_pred_prob": 0.3482,
+            "empirical_positive_rate": 0.35
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 6,
+            "mean_pred_prob": 0.4487,
+            "empirical_positive_rate": 0.5
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 22,
+            "mean_pred_prob": 0.5386,
+            "empirical_positive_rate": 0.6818
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 16,
+            "mean_pred_prob": 0.6562,
+            "empirical_positive_rate": 0.75
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 4,
+            "mean_pred_prob": 0.75,
+            "empirical_positive_rate": 0.25
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 45,
+            "mean_pred_prob": 0.8525,
+            "empirical_positive_rate": 0.9333
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 4,
+            "mean_pred_prob": 0.9258,
+            "empirical_positive_rate": 1.0
+          }
+        ]
+      },
+      "isotonic": {
+        "n_samples": 156,
+        "brier_score": 0.173661,
+        "log_loss": 0.51546,
+        "ece_confidence": 0.054157,
+        "ece_positive_class": 0.08321,
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 13,
+            "mean_pred_prob": 0.0238,
+            "empirical_positive_rate": 0.0
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 23,
+            "mean_pred_prob": 0.1951,
+            "empirical_positive_rate": 0.3913
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 23,
+            "mean_pred_prob": 0.3405,
+            "empirical_positive_rate": 0.3478
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 28,
+            "mean_pred_prob": 0.4742,
+            "empirical_positive_rate": 0.6429
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 2,
+            "mean_pred_prob": 0.5556,
+            "empirical_positive_rate": 0.5
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 6,
+            "mean_pred_prob": 0.6585,
+            "empirical_positive_rate": 0.8333
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 8,
+            "mean_pred_prob": 0.7487,
+            "empirical_positive_rate": 0.75
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 51,
+            "mean_pred_prob": 0.8412,
+            "empirical_positive_rate": 0.8824
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 2,
+            "mean_pred_prob": 1.0,
+            "empirical_positive_rate": 1.0
+          }
+        ]
+      }
+    },
+    "test_before_uncalibrated": {
+      "n_samples": 152,
+      "brier_score": 0.152376,
+      "log_loss": 0.476867,
+      "ece_confidence": 0.053592,
+      "ece_positive_class": 0.071046,
+      "reliability_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 5,
+          "mean_pred_prob": 0.0996,
+          "empirical_positive_rate": 0.0
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 12,
+          "mean_pred_prob": 0.1393,
+          "empirical_positive_rate": 0.0833
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 36,
+          "mean_pred_prob": 0.2402,
+          "empirical_positive_rate": 0.1389
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 11,
+          "mean_pred_prob": 0.3534,
+          "empirical_positive_rate": 0.4545
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 13,
+          "mean_pred_prob": 0.4398,
+          "empirical_positive_rate": 0.4615
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 15,
+          "mean_pred_prob": 0.5191,
+          "empirical_positive_rate": 0.5333
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 9,
+          "mean_pred_prob": 0.6537,
+          "empirical_positive_rate": 1.0
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 15,
+          "mean_pred_prob": 0.7624,
+          "empirical_positive_rate": 0.8
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 32,
+          "mean_pred_prob": 0.8328,
+          "empirical_positive_rate": 0.8438
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 4,
+          "mean_pred_prob": 0.9145,
+          "empirical_positive_rate": 1.0
+        }
+      ]
+    },
+    "test_after_selected": {
+      "n_samples": 152,
+      "brier_score": 0.150829,
+      "log_loss": 0.472131,
+      "ece_confidence": 0.040346,
+      "ece_positive_class": 0.06156,
+      "reliability_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "count": 6,
+          "mean_pred_prob": 0.0839,
+          "empirical_positive_rate": 0.0
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "count": 23,
+          "mean_pred_prob": 0.1586,
+          "empirical_positive_rate": 0.087
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "count": 24,
+          "mean_pred_prob": 0.2387,
+          "empirical_positive_rate": 0.1667
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "count": 11,
+          "mean_pred_prob": 0.3414,
+          "empirical_positive_rate": 0.4545
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "count": 13,
+          "mean_pred_prob": 0.4345,
+          "empirical_positive_rate": 0.4615
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "count": 15,
+          "mean_pred_prob": 0.5207,
+          "empirical_positive_rate": 0.5333
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "count": 7,
+          "mean_pred_prob": 0.6527,
+          "empirical_positive_rate": 1.0
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "count": 11,
+          "mean_pred_prob": 0.753,
+          "empirical_positive_rate": 0.8182
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "count": 37,
+          "mean_pred_prob": 0.8427,
+          "empirical_positive_rate": 0.8378
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "count": 5,
+          "mean_pred_prob": 0.9266,
+          "empirical_positive_rate": 1.0
+        }
+      ]
+    },
+    "external_cohort": {
+      "uncalibrated": {
+        "n_samples": 303,
+        "brier_score": 0.264166,
+        "log_loss": 0.729297,
+        "ece_confidence": 0.073311,
+        "ece_positive_class": 0.261875,
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 32,
+            "mean_pred_prob": 0.1899,
+            "empirical_positive_rate": 0.5
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 22,
+            "mean_pred_prob": 0.2683,
+            "empirical_positive_rate": 0.6818
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 73,
+            "mean_pred_prob": 0.3323,
+            "empirical_positive_rate": 0.6301
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 46,
+            "mean_pred_prob": 0.4561,
+            "empirical_positive_rate": 0.6739
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 35,
+            "mean_pred_prob": 0.5327,
+            "empirical_positive_rate": 0.8
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 95,
+            "mean_pred_prob": 0.6399,
+            "empirical_positive_rate": 0.8421
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          }
+        ]
+      },
+      "calibrated": {
+        "n_samples": 303,
+        "brier_score": 0.267171,
+        "log_loss": 0.738019,
+        "ece_confidence": 0.121341,
+        "ece_positive_class": 0.264965,
+        "reliability_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 32,
+            "mean_pred_prob": 0.1711,
+            "empirical_positive_rate": 0.5
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 44,
+            "mean_pred_prob": 0.2718,
+            "empirical_positive_rate": 0.75
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 53,
+            "mean_pred_prob": 0.3327,
+            "empirical_positive_rate": 0.5472
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 44,
+            "mean_pred_prob": 0.455,
+            "empirical_positive_rate": 0.6818
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 35,
+            "mean_pred_prob": 0.5356,
+            "empirical_positive_rate": 0.8
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 81,
+            "mean_pred_prob": 0.6423,
+            "empirical_positive_rate": 0.8519
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 14,
+            "mean_pred_prob": 0.7043,
+            "empirical_positive_rate": 0.7857
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
+          }
+        ]
+      }
+    }
+  },
+  "uncertainty": {
+    "test_entropy_summary": {
+      "n_samples": 152,
+      "mean_entropy_norm_all": 0.7505,
+      "mean_entropy_norm_correct": 0.7264,
+      "mean_entropy_norm_errors": 0.8448,
+      "mean_max_prob_all": 0.7513,
+      "mean_margin_all": 0.5025
+    },
+    "ensemble_disagreement": {
+      "status": "skipped_in_quick_mode",
+      "mean_disagreement_rate": null,
+      "mean_std": null
+    }
+  },
+  "ood_detection": {
+    "synthetic_covariate_shift": {
+      "shift_label": "SYNTHETIC_2.5SD_SHIFT",
+      "n_in_distribution": 152,
+      "n_ood": 152,
+      "threshold": 4.042389,
+      "auroc": 1.0,
+      "average_precision": 1.0,
+      "false_positive_rate_id": 0.0526,
+      "true_positive_rate_ood": 1.0
+    },
+    "genuine_external_tehran_cohort": {
+      "shift_label": "GENUINE_EXTERNAL_TEHRAN_OOD",
+      "n_in_distribution": 152,
+      "n_ood": 303,
+      "threshold": 4.042389,
+      "auroc": 1.0,
+      "average_precision": 1.0,
+      "false_positive_rate_id": 0.0526,
+      "true_positive_rate_ood": 1.0
+    }
+  },
+  "conformal_prediction": {
+    "id_test": {
+      "n_samples": 152,
+      "target_coverage": 0.9,
+      "empirical_coverage": 0.9211,
+      "coverage_class_0": 0.9067,
+      "coverage_class_1": 0.9351,
+      "avg_set_size": 1.3618,
+      "singleton_rate": 0.6382,
+      "ambiguous_two_class_rate": 0.3618,
+      "empty_set_rate": 0.0,
+      "qhat": 0.748216,
+      "exchangeability_assumption_note": "Coverage guarantees assume exchangeability with the calibration split and can break under hospital/population distribution shift."
+    },
+    "genuine_external_shift": {
+      "n_samples": 303,
+      "target_coverage": 0.9,
+      "empirical_coverage": 0.934,
+      "coverage_class_0": 1.0,
+      "coverage_class_1": 0.9074,
+      "avg_set_size": 1.868,
+      "singleton_rate": 0.132,
+      "ambiguous_two_class_rate": 0.868,
+      "empty_set_rate": 0.0,
+      "qhat": 0.748216,
+      "exchangeability_assumption_note": "Coverage guarantees assume exchangeability with the calibration split and can break under hospital/population distribution shift."
+    }
+  },
+  "selective_prediction_validation": {
+    "entropy_threshold_norm": 0.881316,
+    "selection_rationale": "Validation selective risk reduced from 0.2372 to 0.1702 at 60.3% coverage (min_target_coverage=0.60).",
+    "validation_selected_operating_point": {
+      "entropy_threshold": 0.881316,
+      "coverage": 0.6026,
+      "abstention_rate": 0.3974,
+      "accepted_count": 94,
+      "selective_risk_error": 0.1702,
+      "selective_accuracy": 0.8298,
+      "selective_sensitivity": 0.830508,
+      "selective_specificity": 0.828571,
+      "abstention_rate_class_0": 0.4355,
+      "abstention_rate_class_1": 0.3723
+    },
+    "validation_full_coverage_baseline": {
+      "entropy_threshold": 0.999994,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "accepted_count": 156,
+      "selective_risk_error": 0.2372,
+      "selective_accuracy": 0.7628,
+      "selective_sensitivity": 0.787234,
+      "selective_specificity": 0.725806,
+      "abstention_rate_class_0": 0.0,
+      "abstention_rate_class_1": 0.0
+    },
+    "validation_risk_coverage_curve": [
+      {
+        "entropy_threshold": 0.575066,
+        "coverage": 0.2115,
+        "abstention_rate": 0.7885,
+        "accepted_count": 33,
+        "selective_risk_error": 0.0,
+        "selective_accuracy": 1.0,
+        "selective_sensitivity": 1.0,
+        "selective_specificity": 1.0,
+        "abstention_rate_class_0": 0.7903,
+        "abstention_rate_class_1": 0.7872
+      },
+      {
+        "entropy_threshold": 0.593298,
+        "coverage": 0.2949,
+        "abstention_rate": 0.7051,
+        "accepted_count": 46,
+        "selective_risk_error": 0.0435,
+        "selective_accuracy": 0.9565,
+        "selective_sensitivity": 1.0,
+        "selective_specificity": 0.866667,
+        "abstention_rate_class_0": 0.7581,
+        "abstention_rate_class_1": 0.6702
+      },
+      {
+        "entropy_threshold": 0.60148,
+        "coverage": 0.3013,
+        "abstention_rate": 0.6987,
+        "accepted_count": 47,
+        "selective_risk_error": 0.0426,
+        "selective_accuracy": 0.9574,
+        "selective_sensitivity": 1.0,
+        "selective_specificity": 0.866667,
+        "abstention_rate_class_0": 0.7581,
+        "abstention_rate_class_1": 0.6596
+      },
+      {
+        "entropy_threshold": 0.646869,
+        "coverage": 0.3462,
+        "abstention_rate": 0.6538,
+        "accepted_count": 54,
+        "selective_risk_error": 0.0556,
+        "selective_accuracy": 0.9444,
+        "selective_sensitivity": 1.0,
+        "selective_specificity": 0.823529,
+        "abstention_rate_class_0": 0.7258,
+        "abstention_rate_class_1": 0.6064
+      },
+      {
+        "entropy_threshold": 0.667964,
+        "coverage": 0.3782,
+        "abstention_rate": 0.6218,
+        "accepted_count": 59,
+        "selective_risk_error": 0.0678,
+        "selective_accuracy": 0.9322,
+        "selective_sensitivity": 0.97619,
+        "selective_specificity": 0.823529,
+        "abstention_rate_class_0": 0.7258,
+        "abstention_rate_class_1": 0.5532
+      },
+      {
+        "entropy_threshold": 0.700844,
+        "coverage": 0.4167,
+        "abstention_rate": 0.5833,
+        "accepted_count": 65,
+        "selective_risk_error": 0.0769,
+        "selective_accuracy": 0.9231,
+        "selective_sensitivity": 0.955556,
+        "selective_specificity": 0.85,
+        "abstention_rate_class_0": 0.6774,
+        "abstention_rate_class_1": 0.5213
+      },
+      {
+        "entropy_threshold": 0.710365,
+        "coverage": 0.4359,
+        "abstention_rate": 0.5641,
+        "accepted_count": 68,
+        "selective_risk_error": 0.0882,
+        "selective_accuracy": 0.9118,
+        "selective_sensitivity": 0.93617,
+        "selective_specificity": 0.857143,
+        "abstention_rate_class_0": 0.6613,
+        "abstention_rate_class_1": 0.5
+      },
+      {
+        "entropy_threshold": 0.75817,
+        "coverage": 0.4679,
+        "abstention_rate": 0.5321,
+        "accepted_count": 73,
+        "selective_risk_error": 0.0822,
+        "selective_accuracy": 0.9178,
+        "selective_sensitivity": 0.938776,
+        "selective_specificity": 0.875,
+        "abstention_rate_class_0": 0.6129,
+        "abstention_rate_class_1": 0.4787
+      },
+      {
+        "entropy_threshold": 0.774589,
+        "coverage": 0.5,
+        "abstention_rate": 0.5,
+        "accepted_count": 78,
+        "selective_risk_error": 0.1026,
+        "selective_accuracy": 0.8974,
+        "selective_sensitivity": 0.901961,
+        "selective_specificity": 0.888889,
+        "abstention_rate_class_0": 0.5645,
+        "abstention_rate_class_1": 0.4574
+      },
+      {
+        "entropy_threshold": 0.812826,
+        "coverage": 0.5321,
+        "abstention_rate": 0.4679,
+        "accepted_count": 83,
+        "selective_risk_error": 0.1566,
+        "selective_accuracy": 0.8434,
+        "selective_sensitivity": 0.867925,
+        "selective_specificity": 0.8,
+        "abstention_rate_class_0": 0.5161,
+        "abstention_rate_class_1": 0.4362
+      },
+      {
+        "entropy_threshold": 0.832124,
+        "coverage": 0.5641,
+        "abstention_rate": 0.4359,
+        "accepted_count": 88,
+        "selective_risk_error": 0.1705,
+        "selective_accuracy": 0.8295,
+        "selective_sensitivity": 0.836364,
+        "selective_specificity": 0.818182,
+        "abstention_rate_class_0": 0.4677,
+        "abstention_rate_class_1": 0.4149
+      },
+      {
+        "entropy_threshold": 0.881316,
+        "coverage": 0.6026,
+        "abstention_rate": 0.3974,
+        "accepted_count": 94,
+        "selective_risk_error": 0.1702,
+        "selective_accuracy": 0.8298,
+        "selective_sensitivity": 0.830508,
+        "selective_specificity": 0.828571,
+        "abstention_rate_class_0": 0.4355,
+        "abstention_rate_class_1": 0.3723
+      },
+      {
+        "entropy_threshold": 0.902221,
+        "coverage": 0.6474,
+        "abstention_rate": 0.3526,
+        "accepted_count": 101,
+        "selective_risk_error": 0.1881,
+        "selective_accuracy": 0.8119,
+        "selective_sensitivity": 0.790323,
+        "selective_specificity": 0.846154,
+        "abstention_rate_class_0": 0.371,
+        "abstention_rate_class_1": 0.3404
+      },
+      {
+        "entropy_threshold": 0.902483,
+        "coverage": 0.6795,
+        "abstention_rate": 0.3205,
+        "accepted_count": 106,
+        "selective_risk_error": 0.1981,
+        "selective_accuracy": 0.8019,
+        "selective_sensitivity": 0.8,
+        "selective_specificity": 0.804878,
+        "abstention_rate_class_0": 0.3387,
+        "abstention_rate_class_1": 0.3085
+      },
+      {
+        "entropy_threshold": 0.925528,
+        "coverage": 0.6987,
+        "abstention_rate": 0.3013,
+        "accepted_count": 109,
+        "selective_risk_error": 0.1927,
+        "selective_accuracy": 0.8073,
+        "selective_sensitivity": 0.80597,
+        "selective_specificity": 0.809524,
+        "abstention_rate_class_0": 0.3226,
+        "abstention_rate_class_1": 0.2872
+      },
+      {
+        "entropy_threshold": 0.949106,
+        "coverage": 0.7308,
+        "abstention_rate": 0.2692,
+        "accepted_count": 114,
+        "selective_risk_error": 0.193,
+        "selective_accuracy": 0.807,
+        "selective_sensitivity": 0.8,
+        "selective_specificity": 0.818182,
+        "abstention_rate_class_0": 0.2903,
+        "abstention_rate_class_1": 0.2553
+      },
+      {
+        "entropy_threshold": 0.949416,
+        "coverage": 0.7821,
+        "abstention_rate": 0.2179,
+        "accepted_count": 122,
+        "selective_risk_error": 0.1967,
+        "selective_accuracy": 0.8033,
+        "selective_sensitivity": 0.780822,
+        "selective_specificity": 0.836735,
+        "abstention_rate_class_0": 0.2097,
+        "abstention_rate_class_1": 0.2234
+      },
+      {
+        "entropy_threshold": 0.961417,
+        "coverage": 0.8013,
+        "abstention_rate": 0.1987,
+        "accepted_count": 125,
+        "selective_risk_error": 0.2,
+        "selective_accuracy": 0.8,
+        "selective_sensitivity": 0.773333,
+        "selective_specificity": 0.84,
+        "abstention_rate_class_0": 0.1935,
+        "abstention_rate_class_1": 0.2021
+      },
+      {
+        "entropy_threshold": 0.974334,
+        "coverage": 0.8333,
+        "abstention_rate": 0.1667,
+        "accepted_count": 130,
+        "selective_risk_error": 0.2077,
+        "selective_accuracy": 0.7923,
+        "selective_sensitivity": 0.779221,
+        "selective_specificity": 0.811321,
+        "abstention_rate_class_0": 0.1452,
+        "abstention_rate_class_1": 0.1809
+      },
+      {
+        "entropy_threshold": 0.982668,
+        "coverage": 0.8654,
+        "abstention_rate": 0.1346,
+        "accepted_count": 135,
+        "selective_risk_error": 0.2074,
+        "selective_accuracy": 0.7926,
+        "selective_sensitivity": 0.7875,
+        "selective_specificity": 0.8,
+        "abstention_rate_class_0": 0.1129,
+        "abstention_rate_class_1": 0.1489
+      },
+      {
+        "entropy_threshold": 0.997747,
+        "coverage": 0.8974,
+        "abstention_rate": 0.1026,
+        "accepted_count": 140,
+        "selective_risk_error": 0.2143,
+        "selective_accuracy": 0.7857,
+        "selective_sensitivity": 0.776471,
+        "selective_specificity": 0.8,
+        "abstention_rate_class_0": 0.1129,
+        "abstention_rate_class_1": 0.0957
+      },
+      {
+        "entropy_threshold": 0.999341,
+        "coverage": 0.9808,
+        "abstention_rate": 0.0192,
+        "accepted_count": 153,
+        "selective_risk_error": 0.2222,
+        "selective_accuracy": 0.7778,
+        "selective_sensitivity": 0.795699,
+        "selective_specificity": 0.75,
+        "abstention_rate_class_0": 0.0323,
+        "abstention_rate_class_1": 0.0106
+      },
+      {
+        "entropy_threshold": 0.999994,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "accepted_count": 156,
+        "selective_risk_error": 0.2372,
+        "selective_accuracy": 0.7628,
+        "selective_sensitivity": 0.787234,
+        "selective_specificity": 0.725806,
+        "abstention_rate_class_0": 0.0,
+        "abstention_rate_class_1": 0.0
+      },
+      {
+        "entropy_threshold": 1.0,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "accepted_count": 156,
+        "selective_risk_error": 0.2372,
+        "selective_accuracy": 0.7628,
+        "selective_sensitivity": 0.787234,
+        "selective_specificity": 0.725806,
+        "abstention_rate_class_0": 0.0,
+        "abstention_rate_class_1": 0.0
+      }
+    ]
+  },
+  "policy_ablation_test": {
+    "stage_1_uncalibrated_baseline": {
+      "stage": "1. Original Uncalibrated Model",
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "accepted_count": 152,
+      "selective_risk_error": 0.2039,
+      "roc_auc": 0.861558,
+      "balanced_accuracy": 0.796623,
+      "sensitivity": 0.753247,
+      "specificity": 0.84,
+      "brier_score": 0.152376,
+      "ece_positive_class": 0.071046,
+      "abstention_class_0": 0.0,
+      "abstention_class_1": 0.0
+    },
+    "stage_2_calibrated_only": {
+      "stage": "2. Calibrated Probabilities",
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "accepted_count": 152,
+      "selective_risk_error": 0.2039,
+      "roc_auc": 0.861558,
+      "balanced_accuracy": 0.796623,
+      "sensitivity": 0.753247,
+      "specificity": 0.84,
+      "brier_score": 0.150829,
+      "ece_positive_class": 0.06156,
+      "abstention_class_0": 0.0,
+      "abstention_class_1": 0.0
+    },
+    "stage_3_uncertainty_abstention": {
+      "stage": "3. Uncertainty-Based Abstention",
+      "coverage": 0.6974,
+      "abstention_rate": 0.3026,
+      "accepted_count": 106,
+      "selective_risk_error": 0.1321,
+      "roc_auc": 0.892157,
+      "balanced_accuracy": 0.868449,
+      "sensitivity": 0.882353,
+      "specificity": 0.854545,
+      "brier_score": 0.11624,
+      "ece_positive_class": 0.048505,
+      "abstention_class_0": 0.2667,
+      "abstention_class_1": 0.3377
+    },
+    "stage_4_ood_gate": {
+      "stage": "4. OOD Detection Gate",
+      "coverage": 0.9605,
+      "abstention_rate": 0.0395,
+      "accepted_count": 146,
+      "selective_risk_error": 0.1849,
+      "roc_auc": 0.863568,
+      "balanced_accuracy": 0.814366,
+      "sensitivity": 0.788732,
+      "specificity": 0.84,
+      "brier_score": 0.148279,
+      "ece_positive_class": 0.07361,
+      "abstention_class_0": 0.0,
+      "abstention_class_1": 0.0779
+    },
+    "stage_5_combined_policy": {
+      "stage": "5. Combined Reliability Policy",
+      "coverage": 0.6776,
+      "abstention_rate": 0.3224,
+      "accepted_count": 103,
+      "selective_risk_error": 0.1359,
+      "roc_auc": 0.888068,
+      "balanced_accuracy": 0.864773,
+      "sensitivity": 0.875,
+      "specificity": 0.854545,
+      "brier_score": 0.118965,
+      "ece_positive_class": 0.046112,
+      "abstention_class_0": 0.2667,
+      "abstention_class_1": 0.3766
+    }
+  },
+  "subgroup_analysis": {
+    "supported": true,
+    "subgroups": {
+      "age_group": [
+        {
+          "subgroup": "<55 years",
+          "n_total": 92,
+          "n_accepted": 67,
+          "coverage": 0.7283,
+          "abstention_rate": 0.2717,
+          "balanced_accuracy_accepted": 0.864141,
+          "roc_auc_accepted": 0.901515,
+          "low_sample_caution": false
+        },
+        {
+          "subgroup": "55-69 years",
+          "n_total": 57,
+          "n_accepted": 34,
+          "coverage": 0.5965,
+          "abstention_rate": 0.4035,
+          "balanced_accuracy_accepted": 0.679167,
+          "roc_auc_accepted": 0.7,
+          "low_sample_caution": false
+        },
+        {
+          "subgroup": ">=70 years",
+          "n_total": 3,
+          "n_accepted": 2,
+          "coverage": 0.6667,
+          "abstention_rate": 0.3333,
+          "balanced_accuracy_accepted": 1.0,
+          "roc_auc_accepted": null,
+          "low_sample_caution": true
+        }
+      ],
+      "sex": [
+        {
+          "subgroup": "female_encoded_0",
+          "n_total": 34,
+          "n_accepted": 26,
+          "coverage": 0.7647,
+          "abstention_rate": 0.2353,
+          "balanced_accuracy_accepted": 0.644928,
+          "roc_auc_accepted": 0.695652,
+          "low_sample_caution": false
+        },
+        {
+          "subgroup": "male_encoded_1",
+          "n_total": 118,
+          "n_accepted": 77,
+          "coverage": 0.6525,
+          "abstention_rate": 0.3475,
+          "balanced_accuracy_accepted": 0.846181,
+          "roc_auc_accepted": 0.860069,
+          "low_sample_caution": false
+        }
+      ],
+      "ground_truth_class": [
+        {
+          "subgroup": "class_0_negative",
+          "n_total": 75,
+          "n_accepted": 55,
+          "coverage": 0.7333,
+          "abstention_rate": 0.2667,
+          "balanced_accuracy_accepted": 0.854545,
+          "roc_auc_accepted": null,
+          "low_sample_caution": false
+        },
+        {
+          "subgroup": "class_1_positive",
+          "n_total": 77,
+          "n_accepted": 48,
+          "coverage": 0.6234,
+          "abstention_rate": 0.3766,
+          "balanced_accuracy_accepted": 0.875,
+          "roc_auc_accepted": null,
+          "low_sample_caution": false
+        }
+      ]
+    }
+  },
+  "robustness_stress_tests": [
+    {
+      "perturbation_type": "clean_baseline",
+      "severity": "0%",
+      "synthetic_stress_test": false,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.861558,
+      "roc_auc_degradation": 0.0,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.796623,
+      "balanced_acc_degradation": 0.0,
+      "mean_entropy_norm": 0.7505,
+      "mean_mahalanobis": 2.4621,
+      "abstention_rate": 0.3224,
+      "accepted_count": 103,
+      "accepted_balanced_accuracy": 0.864773,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    },
+    {
+      "perturbation_type": "missing_data_mcar",
+      "severity": "10%",
+      "synthetic_stress_test": true,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.822597,
+      "roc_auc_degradation": 0.039,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.776623,
+      "balanced_acc_degradation": 0.02,
+      "mean_entropy_norm": 0.7703,
+      "mean_mahalanobis": 4.2621,
+      "abstention_rate": 0.4474,
+      "accepted_count": 84,
+      "accepted_balanced_accuracy": 0.832479,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    },
+    {
+      "perturbation_type": "missing_data_mcar",
+      "severity": "20%",
+      "synthetic_stress_test": true,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.82026,
+      "roc_auc_degradation": 0.0413,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.769264,
+      "balanced_acc_degradation": 0.0274,
+      "mean_entropy_norm": 0.806,
+      "mean_mahalanobis": 5.9693,
+      "abstention_rate": 0.625,
+      "accepted_count": 57,
+      "accepted_balanced_accuracy": 0.861663,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    },
+    {
+      "perturbation_type": "missing_data_mcar",
+      "severity": "30%",
+      "synthetic_stress_test": true,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.821212,
+      "roc_auc_degradation": 0.0403,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.742424,
+      "balanced_acc_degradation": 0.0542,
+      "mean_entropy_norm": 0.7976,
+      "mean_mahalanobis": 6.339,
+      "abstention_rate": 0.7039,
+      "accepted_count": 45,
+      "accepted_balanced_accuracy": 0.842885,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    },
+    {
+      "perturbation_type": "measurement_noise_gaussian",
+      "severity": "0.1 SD",
+      "synthetic_stress_test": true,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.85697,
+      "roc_auc_degradation": 0.0046,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.79013,
+      "balanced_acc_degradation": 0.0065,
+      "mean_entropy_norm": 0.7527,
+      "mean_mahalanobis": 2.463,
+      "abstention_rate": 0.3224,
+      "accepted_count": 103,
+      "accepted_balanced_accuracy": 0.864701,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    },
+    {
+      "perturbation_type": "measurement_noise_gaussian",
+      "severity": "0.25 SD",
+      "synthetic_stress_test": true,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.860346,
+      "roc_auc_degradation": 0.0012,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.796277,
+      "balanced_acc_degradation": 0.0003,
+      "mean_entropy_norm": 0.7491,
+      "mean_mahalanobis": 2.4957,
+      "abstention_rate": 0.3421,
+      "accepted_count": 100,
+      "accepted_balanced_accuracy": 0.860577,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    },
+    {
+      "perturbation_type": "unknown_categorical_values",
+      "severity": "15%",
+      "synthetic_stress_test": true,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.831255,
+      "roc_auc_degradation": 0.0303,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.76329,
+      "balanced_acc_degradation": 0.0333,
+      "mean_entropy_norm": 0.8022,
+      "mean_mahalanobis": 4.9048,
+      "abstention_rate": 0.4342,
+      "accepted_count": 86,
+      "accepted_balanced_accuracy": 0.859247,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    },
+    {
+      "perturbation_type": "synthetic_covariate_age_shift",
+      "severity": "+15y age",
+      "synthetic_stress_test": true,
+      "n_evaluated": 152,
+      "clean_roc_auc": 0.861558,
+      "perturbed_roc_auc": 0.832987,
+      "roc_auc_degradation": 0.0286,
+      "clean_balanced_accuracy": 0.796623,
+      "perturbed_balanced_accuracy": 0.715584,
+      "balanced_acc_degradation": 0.081,
+      "mean_entropy_norm": 0.7862,
+      "mean_mahalanobis": 2.8426,
+      "abstention_rate": 0.4868,
+      "accepted_count": 78,
+      "accepted_balanced_accuracy": 0.837636,
+      "limitations": "Controlled synthetic stress test on copy of held-out split; not real-world clinical incidence."
+    }
+  ],
+  "policy_config": {
+    "policy_version": "shiftguard-rel-v1.0",
+    "task_id": "heart_disease_harmonized_external",
+    "model_version": "phase4-quick-161f995e",
+    "decision_threshold": 0.513887,
+    "calibration_method": "temperature_scaling",
+    "entropy_threshold_norm": 0.881316,
+    "ood_mahalanobis_threshold": 4.042389,
+    "ood_isolation_forest_threshold": 0.628633,
+    "max_missing_fraction_allowed": 0.35,
+    "max_ecg_noise_flags_allowed": 2,
+    "selection_rationale": "Validation selective risk reduced from 0.2372 to 0.1702 at 60.3% coverage (min_target_coverage=0.60).",
+    "random_seed": 42
+  },
+  "saved_reliability_dir": "saved_models\\heart_disease_harmonized_external\\reliability",
+  "plots": {
+    "calibration_and_confidence": "reports\\phase5\\plots\\heart_disease_harmonized_external_calibration.png",
+    "uncertainty_and_risk_coverage": "reports\\phase5\\plots\\heart_disease_harmonized_external_uncertainty_risk_coverage.png",
+    "ood_analysis": "reports\\phase5\\plots\\heart_disease_harmonized_external_ood.png",
+    "policy_ablation": "reports\\phase5\\plots\\heart_disease_harmonized_external_policy_ablation.png",
+    "robustness_degradation": "reports\\phase5\\plots\\heart_disease_harmonized_external_robustness.png"
+  }
+}

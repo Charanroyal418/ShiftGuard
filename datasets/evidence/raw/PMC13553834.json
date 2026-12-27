@@ -1,0 +1,31 @@
+{
+  "source_id": "PMC13553834",
+  "title": "Case Report: Atrial fibrillation as the initial presentation of an adult anomalous origin of the left coronary artery from the pulmonary artery.",
+  "authors": [
+    "He C",
+    "Ma J",
+    "Wang W."
+  ],
+  "publication_date": "2026-08-26",
+  "publisher_or_journal": "Frontiers in cardiovascular medicine",
+  "doi": "10.3389/fcvm.2026.1880512",
+  "pmid": "42719044",
+  "pmcid": "PMC13553834",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553834/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2026-08-26",
+  "content_sha256": "211437ca8624700894b7d564e9af61a2ed09490170234a96ea4c0ff67dfc788e",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "ecg_st_t_ischemia"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Anomalous origin of the left coronary artery from the pulmonary artery (ALCAPA) is a rare congenital coronary anomaly characterized by diverse clinical presentations. Atrial fibrillation (AF) as the initial presentation is exceptionally rare and often results in misdiagnosis. This report describes a rare case of adult-type ALCAPA manifesting initially as AF, detailing a comprehensive surgical strategy and long-term outcomes."
+    }
+  ]
+}

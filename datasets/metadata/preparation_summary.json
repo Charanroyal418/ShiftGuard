@@ -1,0 +1,35 @@
+{
+  "uci_heart_disease": {
+    "status": "prepared",
+    "rows": 920,
+    "sites_loaded": [
+      "cleveland",
+      "hungarian",
+      "switzerland",
+      "va_long_beach"
+    ],
+    "chol_zero_flagged": 172,
+    "trestbps_zero_flagged": 1,
+    "duplicate_feature_rows": 2,
+    "output_path": "datasets\\processed\\uci_heart_disease_cleaned.csv"
+  },
+  "external_z_alizadeh_sani": {
+    "status": "prepared",
+    "rows": 303,
+    "full_output_path": "datasets\\processed\\external_z_alizadeh_sani_cleaned.csv",
+    "harmonized_output_path": "datasets\\processed\\external_z_alizadeh_sani_harmonized.csv"
+  },
+  "ptbxl_structured": {
+    "status": "prepared",
+    "rows": 21799,
+    "unique_patients": 18869,
+    "output_path": "datasets\\processed\\ptbxl_structured_metadata.csv"
+  },
+  "uci_echocardiogram": {
+    "status": "prepared",
+    "rows": 131,
+    "malformed_quarantined": 1,
+    "quarantine_log": "datasets\\interim\\uci_echo_malformed_lines.txt",
+    "output_path": "datasets\\processed\\uci_echocardiogram_cleaned.csv"
+  }
+}

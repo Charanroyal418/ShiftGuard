@@ -1,0 +1,13 @@
+[
+  "num__age",
+  "num__trestbps",
+  "num__missingindicator_trestbps",
+  "cat__sex_0.0",
+  "cat__sex_1.0",
+  "cat__fbs_gt_120_0.0",
+  "cat__fbs_gt_120_1.0",
+  "cat__fbs_gt_120_MISSING",
+  "cat__exertional_or_exercise_angina_0.0",
+  "cat__exertional_or_exercise_angina_1.0",
+  "cat__exertional_or_exercise_angina_MISSING"
+]

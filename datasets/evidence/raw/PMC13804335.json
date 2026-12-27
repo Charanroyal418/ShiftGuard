@@ -1,0 +1,35 @@
+{
+  "source_id": "PMC13804335",
+  "title": "The Index of Cardio-Electrophysiological Balance Is Associated with Malignant Ventricular Arrhythmia and New-Onset Atrial Fibrillation in STEMI Patients.",
+  "authors": [
+    "Gençaslan M",
+    "Yucel C",
+    "Koca F",
+    "Sumbul HE",
+    "Sezici E",
+    "Bulut A",
+    "Koc M."
+  ],
+  "publication_date": "2026-11-20",
+  "publisher_or_journal": "Journal of cardiovascular development and disease",
+  "doi": "10.3390/jcdd13110614",
+  "pmid": "43083121",
+  "pmcid": "PMC13804335",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13804335/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2026-11-20",
+  "content_sha256": "e147ae89cfaea591c322cc8954472b15f8d2c15cf18eded288906e7b5bac513b",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "ecg_st_t_ischemia"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Introduction: The index of cardio-electrophysiological balance (iCEB) has been associated with various cardiac arrhythmias. However, the relationship between iCEB and ventricular arrhythmias (VA) as well as atrial fibrillation (AF) in patients with ST-segment elevation myocardial infarction (STEMI) remains unclear. In this study, we aimed to evaluate the association between iCEB and the development of malignant VA and new-onset AF in patients with STEMI. Method: A total of 250 patients presenting with STEMI (49 females, 201 males; mean age 59.3 ± 12.5 years) were included in this retrospective observational cohort study. A standard 12-lead electrocardiogram (ECG) was obtained from all patients at the time of hospital admission. In addition to routine ECG parameters, iCEB (QT/QRS) was calculated from the recorded ECGs. Patients were monitored for the occurrence of malignant VA (sustained ventricular tachycardia and ventricular fibrillation) and new-onset AF within the first 48 h. The study population was divided into groups based on the presence or absence of malignant VA and new-onset AF, and all parameters were compared between these groups. Results: QT interval, QTc interval, JT interval, iCEB, and iCEBc values were found to be significantly higher in patients with malignant VA compared to those without malignant VA. Similarly, QT interval, QTc interval, JT interval, iCEB, and iCEBc values were significantly elevated in patients with new-onset AF compared to those without new-onset AF. In logistic regression analysis, iCEB and JT interval were identified as independent predictors of malignant VA (OR = 1.051, 95% CI: 1.015-1.132, p = 0.016 and OR = 1.013, 95% CI: 1.003-1.025, p = 0.013, respectively). Likewise, iCEB and JT interval were also independent predictors of new-onset AF (OR = 1.099, 95% CI: 1.033-1.169, p = 0.003 and OR = 1.018, 95% CI: 1.006-1.030, p = 0.002, respectively). Discussion: In our study, iCEB measured at the time of admission in patients with STEMI was shown to be a significant adjunctive parameter in identifying both malignant VA and new-onset AF. Therefore, STEMI patients with elevated iCEB values should be closely monitored for the development of arrhythmias."
+    }
+  ]
+}

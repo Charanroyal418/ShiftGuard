@@ -1,0 +1,6 @@
+# Optional Iteration-2 Advanced ML Optimization & 12-Lead Waveform Dependencies
+lightgbm>=4.3.0
+catboost>=1.2.5
+optuna>=3.6.0
+torch>=2.2.0
+wfdb>=4.1.2

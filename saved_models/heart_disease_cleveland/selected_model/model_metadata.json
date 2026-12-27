@@ -1,0 +1,184 @@
+{
+  "task_id": "heart_disease_cleveland",
+  "model_name": "random_forest",
+  "model_version": "opt-v2-4fce4fa2",
+  "raw_input_columns": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "ca",
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "thal"
+  ],
+  "feature_count": 29,
+  "label_mapping": {
+    "0": "no_significant_angiographic_cad (<50% narrowing)",
+    "1": "cad_present (num > 0)"
+  },
+  "selected_threshold": 0.535993,
+  "score_kind": "probability",
+  "dataset_fingerprint": "4fce4fa2dfc1a67c",
+  "hyperparameters": {
+    "max_depth": 8,
+    "min_samples_leaf": 5,
+    "n_estimators": 150
+  },
+  "random_seed": 42,
+  "selection_status": "selected",
+  "probability_calibration_status": "uncalibrated_raw_scores_phase5_pending",
+  "research_notice": "Academic research prototype only; uncalibrated and not clinically validated.",
+  "saved_at_utc": "2026-12-26T13:59:12Z",
+  "dependency_versions": {
+    "python": "3.13.7",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "joblib": "1.5.3"
+  },
+  "mode": "optimized_full",
+  "candidate_label": "baseline_random_forest",
+  "cv_roc_auc_mean": 0.896186,
+  "cv_roc_auc_std": 0.030892,
+  "validation_metrics": {
+    "n_samples": 45,
+    "positive_support": 21,
+    "negative_support": 24,
+    "accuracy": 0.911111,
+    "balanced_accuracy": 0.907738,
+    "precision": 0.947368,
+    "recall_sensitivity": 0.857143,
+    "specificity": 0.958333,
+    "f1": 0.9,
+    "roc_auc": 0.962302,
+    "pr_auc": 0.967614,
+    "mcc": 0.823689,
+    "confusion_matrix": {
+      "tn": 23,
+      "fp": 1,
+      "fn": 3,
+      "tp": 18
+    }
+  },
+  "threshold_selection": {
+    "selected_threshold": 0.535993,
+    "default_threshold": 0.5,
+    "selection_rationale": "Validation balanced accuracy maximized (0.928571) subject to sensitivity >= 0.80 (research threshold only).",
+    "validation_at_default": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.911111,
+      "balanced_accuracy": 0.907738,
+      "precision": 0.947368,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.958333,
+      "f1": 0.9,
+      "roc_auc": 0.962302,
+      "pr_auc": 0.967614,
+      "mcc": 0.823689,
+      "confusion_matrix": {
+        "tn": 23,
+        "fp": 1,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "validation_at_selected": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.933333,
+      "balanced_accuracy": 0.928571,
+      "precision": 1.0,
+      "recall_sensitivity": 0.857143,
+      "specificity": 1.0,
+      "f1": 0.923077,
+      "roc_auc": 0.962302,
+      "pr_auc": 0.967614,
+      "mcc": 0.872872,
+      "confusion_matrix": {
+        "tn": 24,
+        "fp": 0,
+        "fn": 3,
+        "tp": 18
+      }
+    }
+  },
+  "test_metrics_at_selected_threshold": {
+    "n_samples": 46,
+    "positive_support": 21,
+    "negative_support": 25,
+    "accuracy": 0.869565,
+    "balanced_accuracy": 0.864762,
+    "precision": 0.894737,
+    "recall_sensitivity": 0.809524,
+    "specificity": 0.92,
+    "f1": 0.85,
+    "roc_auc": 0.906667,
+    "pr_auc": 0.908101,
+    "mcc": 0.738007,
+    "confusion_matrix": {
+      "tn": 23,
+      "fp": 2,
+      "fn": 4,
+      "tp": 17
+    }
+  },
+  "test_metrics_at_default_threshold": {
+    "n_samples": 46,
+    "positive_support": 21,
+    "negative_support": 25,
+    "accuracy": 0.847826,
+    "balanced_accuracy": 0.844762,
+    "precision": 0.85,
+    "recall_sensitivity": 0.809524,
+    "specificity": 0.88,
+    "f1": 0.829268,
+    "roc_auc": 0.906667,
+    "pr_auc": 0.908101,
+    "mcc": 0.692831,
+    "confusion_matrix": {
+      "tn": 22,
+      "fp": 3,
+      "fn": 4,
+      "tp": 17
+    }
+  },
+  "test_bootstrap_ci": {
+    "accuracy": {
+      "lower": 0.7826,
+      "upper": 0.9565
+    },
+    "balanced_accuracy": {
+      "lower": 0.7608,
+      "upper": 0.9564
+    },
+    "f1": {
+      "lower": 0.7026,
+      "upper": 0.9524
+    },
+    "roc_auc": {
+      "lower": 0.8129,
+      "upper": 0.9807
+    },
+    "pr_auc": {
+      "lower": 0.8059,
+      "upper": 0.9802
+    }
+  },
+  "external_validation": null,
+  "train_duration_sec": 0.0,
+  "split_counts": {
+    "train": 212,
+    "val": 45,
+    "test": 46,
+    "total": 303
+  }
+}

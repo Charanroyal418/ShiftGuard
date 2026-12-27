@@ -1,0 +1,46 @@
+{
+  "phase": 6,
+  "explainer_version": "shiftguard-xai-v1.0",
+  "random_seed": 42,
+  "default_mode": "quick",
+  "top_k_default": 8,
+  "modes": {
+    "quick": {
+      "background_size": 40,
+      "global_eval_samples": 100,
+      "local_example_count": 3,
+      "permutation_repeats": 4,
+      "stability_eval_samples": 15,
+      "run_pdp_ice": true,
+      "run_counterfactuals": false
+    },
+    "full": {
+      "background_size": 80,
+      "global_eval_samples": 250,
+      "local_example_count": 5,
+      "permutation_repeats": 8,
+      "stability_eval_samples": 30,
+      "run_pdp_ice": true,
+      "run_counterfactuals": true
+    }
+  },
+  "counterfactual": {
+    "max_features_changed": 2,
+    "grid_steps": 9,
+    "immutable_columns": [
+      "sex",
+      "Sex",
+      "age",
+      "Age",
+      "age_at_heart_attack",
+      "patient_id",
+      "patient_uid"
+    ]
+  },
+  "paths": {
+    "feature_dictionary_csv": "datasets/metadata/feature_dictionary.csv",
+    "saved_models_dir": "saved_models",
+    "reports_dir": "reports/phase6",
+    "plots_dir": "reports/phase6/plots"
+  }
+}

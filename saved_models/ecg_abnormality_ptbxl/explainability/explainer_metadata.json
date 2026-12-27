@@ -1,0 +1,22 @@
+{
+  "task_id": "ecg_abnormality_ptbxl",
+  "model_name": "xgboost",
+  "model_version": "phase4-quick-cdca3fe0",
+  "explainer_version": "shiftguard-xai-v1.0",
+  "explainer_method": "shap_tree_explainer",
+  "explained_output": "positive_class_1 (log_odds)",
+  "output_scale": "log_odds",
+  "background_reference_rows": 40,
+  "background_source": "privacy_safe_training_subset",
+  "random_seed": 42,
+  "dataset_fingerprint": "cdca3fe0fb7759d7",
+  "saved_at_utc": "2026-12-21T14:43:03Z",
+  "dependency_versions": {
+    "python": "3.13.7",
+    "shap": "0.54.1",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.4.2",
+    "joblib": "1.5.3"
+  },
+  "pii_serialized": false
+}

@@ -1,0 +1,412 @@
+[
+  {
+    "index": 0,
+    "transformed_feature": "num__age",
+    "original_feature": "age",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "years",
+    "description": "Patient age at evaluation"
+  },
+  {
+    "index": 1,
+    "transformed_feature": "num__trestbps",
+    "original_feature": "trestbps",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mmHg",
+    "description": "Resting systolic blood pressure on hospital admission"
+  },
+  {
+    "index": 2,
+    "transformed_feature": "num__chol",
+    "original_feature": "chol",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mg/dL",
+    "description": "Serum total cholesterol"
+  },
+  {
+    "index": 3,
+    "transformed_feature": "num__thalach",
+    "original_feature": "thalach",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "bpm",
+    "description": "Maximum heart rate achieved during exercise test"
+  },
+  {
+    "index": 4,
+    "transformed_feature": "num__oldpeak",
+    "original_feature": "oldpeak",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mm",
+    "description": "ST depression induced by exercise relative to rest"
+  },
+  {
+    "index": 5,
+    "transformed_feature": "num__ca",
+    "original_feature": "ca",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "count (0-3)",
+    "description": "Number of major vessels colored by fluoroscopy"
+  },
+  {
+    "index": 6,
+    "transformed_feature": "num__pct_predicted_max_hr",
+    "original_feature": "pct_predicted_max_hr",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "ratio (fraction of predicted max HR)",
+    "description": "Measures chronotropic reserve during stress testing; chronotropic incompetence is associated with myocardial ischemia."
+  },
+  {
+    "index": 7,
+    "transformed_feature": "num__st_depression_hr_ratio",
+    "original_feature": "st_depression_hr_ratio",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "mm / bpm",
+    "description": "Rate-adjusted ST-segment depression proxy normalized by achieved peak heart rate."
+  },
+  {
+    "index": 8,
+    "transformed_feature": "num__rate_pressure_proxy",
+    "original_feature": "rate_pressure_proxy",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "bpm * mmHg",
+    "description": "Proxy myocardial oxygen demand product combining peak achieved heart rate and baseline systolic BP."
+  },
+  {
+    "index": 9,
+    "transformed_feature": "num__missingindicator_trestbps",
+    "original_feature": "trestbps",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mmHg",
+    "description": "Resting systolic blood pressure on hospital admission"
+  },
+  {
+    "index": 10,
+    "transformed_feature": "num__missingindicator_chol",
+    "original_feature": "chol",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mg/dL",
+    "description": "Serum total cholesterol"
+  },
+  {
+    "index": 11,
+    "transformed_feature": "num__missingindicator_thalach",
+    "original_feature": "thalach",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "bpm",
+    "description": "Maximum heart rate achieved during exercise test"
+  },
+  {
+    "index": 12,
+    "transformed_feature": "num__missingindicator_oldpeak",
+    "original_feature": "oldpeak",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mm",
+    "description": "ST depression induced by exercise relative to rest"
+  },
+  {
+    "index": 13,
+    "transformed_feature": "num__missingindicator_ca",
+    "original_feature": "ca",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "count (0-3)",
+    "description": "Number of major vessels colored by fluoroscopy"
+  },
+  {
+    "index": 14,
+    "transformed_feature": "num__missingindicator_pct_predicted_max_hr",
+    "original_feature": "pct_predicted_max_hr",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "ratio (fraction of predicted max HR)",
+    "description": "Measures chronotropic reserve during stress testing; chronotropic incompetence is associated with myocardial ischemia."
+  },
+  {
+    "index": 15,
+    "transformed_feature": "num__missingindicator_st_depression_hr_ratio",
+    "original_feature": "st_depression_hr_ratio",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "mm / bpm",
+    "description": "Rate-adjusted ST-segment depression proxy normalized by achieved peak heart rate."
+  },
+  {
+    "index": 16,
+    "transformed_feature": "num__missingindicator_rate_pressure_proxy",
+    "original_feature": "rate_pressure_proxy",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "bpm * mmHg",
+    "description": "Proxy myocardial oxygen demand product combining peak achieved heart rate and baseline systolic BP."
+  },
+  {
+    "index": 17,
+    "transformed_feature": "cat__sex_0.0",
+    "original_feature": "sex",
+    "component_type": "one_hot_category",
+    "category_value": "0.0",
+    "is_engineered": false,
+    "unit": "1=male;0=female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 18,
+    "transformed_feature": "cat__sex_1.0",
+    "original_feature": "sex",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "1=male;0=female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 19,
+    "transformed_feature": "cat__cp_1.0",
+    "original_feature": "cp",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "1-4 code",
+    "description": "Chest pain type (1=typical angina 2=atypical angina 3=non-anginal pain 4=asymptomatic)"
+  },
+  {
+    "index": 20,
+    "transformed_feature": "cat__cp_2.0",
+    "original_feature": "cp",
+    "component_type": "one_hot_category",
+    "category_value": "2.0",
+    "is_engineered": false,
+    "unit": "1-4 code",
+    "description": "Chest pain type (1=typical angina 2=atypical angina 3=non-anginal pain 4=asymptomatic)"
+  },
+  {
+    "index": 21,
+    "transformed_feature": "cat__cp_3.0",
+    "original_feature": "cp",
+    "component_type": "one_hot_category",
+    "category_value": "3.0",
+    "is_engineered": false,
+    "unit": "1-4 code",
+    "description": "Chest pain type (1=typical angina 2=atypical angina 3=non-anginal pain 4=asymptomatic)"
+  },
+  {
+    "index": 22,
+    "transformed_feature": "cat__cp_4.0",
+    "original_feature": "cp",
+    "component_type": "one_hot_category",
+    "category_value": "4.0",
+    "is_engineered": false,
+    "unit": "1-4 code",
+    "description": "Chest pain type (1=typical angina 2=atypical angina 3=non-anginal pain 4=asymptomatic)"
+  },
+  {
+    "index": 23,
+    "transformed_feature": "cat__fbs_0.0",
+    "original_feature": "fbs",
+    "component_type": "one_hot_category",
+    "category_value": "0.0",
+    "is_engineered": false,
+    "unit": "1=(>120 mg/dL);0=(<=120 mg/dL)",
+    "description": "Fasting blood sugar > 120 mg/dL"
+  },
+  {
+    "index": 24,
+    "transformed_feature": "cat__fbs_1.0",
+    "original_feature": "fbs",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "1=(>120 mg/dL);0=(<=120 mg/dL)",
+    "description": "Fasting blood sugar > 120 mg/dL"
+  },
+  {
+    "index": 25,
+    "transformed_feature": "cat__fbs_MISSING",
+    "original_feature": "fbs",
+    "component_type": "one_hot_category",
+    "category_value": "MISSING",
+    "is_engineered": false,
+    "unit": "1=(>120 mg/dL);0=(<=120 mg/dL)",
+    "description": "Fasting blood sugar > 120 mg/dL"
+  },
+  {
+    "index": 26,
+    "transformed_feature": "cat__restecg_0.0",
+    "original_feature": "restecg",
+    "component_type": "one_hot_category",
+    "category_value": "0.0",
+    "is_engineered": false,
+    "unit": "0/1/2 code",
+    "description": "Resting ECG findings (0=normal 1=ST-T wave abnormality 2=LV hypertrophy)"
+  },
+  {
+    "index": 27,
+    "transformed_feature": "cat__restecg_1.0",
+    "original_feature": "restecg",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "0/1/2 code",
+    "description": "Resting ECG findings (0=normal 1=ST-T wave abnormality 2=LV hypertrophy)"
+  },
+  {
+    "index": 28,
+    "transformed_feature": "cat__restecg_2.0",
+    "original_feature": "restecg",
+    "component_type": "one_hot_category",
+    "category_value": "2.0",
+    "is_engineered": false,
+    "unit": "0/1/2 code",
+    "description": "Resting ECG findings (0=normal 1=ST-T wave abnormality 2=LV hypertrophy)"
+  },
+  {
+    "index": 29,
+    "transformed_feature": "cat__restecg_MISSING",
+    "original_feature": "restecg",
+    "component_type": "one_hot_category",
+    "category_value": "MISSING",
+    "is_engineered": false,
+    "unit": "0/1/2 code",
+    "description": "Resting ECG findings (0=normal 1=ST-T wave abnormality 2=LV hypertrophy)"
+  },
+  {
+    "index": 30,
+    "transformed_feature": "cat__exang_0.0",
+    "original_feature": "exang",
+    "component_type": "one_hot_category",
+    "category_value": "0.0",
+    "is_engineered": false,
+    "unit": "1=yes;0=no",
+    "description": "Exercise-induced angina"
+  },
+  {
+    "index": 31,
+    "transformed_feature": "cat__exang_1.0",
+    "original_feature": "exang",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "1=yes;0=no",
+    "description": "Exercise-induced angina"
+  },
+  {
+    "index": 32,
+    "transformed_feature": "cat__exang_MISSING",
+    "original_feature": "exang",
+    "component_type": "one_hot_category",
+    "category_value": "MISSING",
+    "is_engineered": false,
+    "unit": "1=yes;0=no",
+    "description": "Exercise-induced angina"
+  },
+  {
+    "index": 33,
+    "transformed_feature": "cat__slope_1.0",
+    "original_feature": "slope",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "1/2/3 code",
+    "description": "Slope of peak exercise ST segment (1=upsloping 2=flat 3=downsloping)"
+  },
+  {
+    "index": 34,
+    "transformed_feature": "cat__slope_2.0",
+    "original_feature": "slope",
+    "component_type": "one_hot_category",
+    "category_value": "2.0",
+    "is_engineered": false,
+    "unit": "1/2/3 code",
+    "description": "Slope of peak exercise ST segment (1=upsloping 2=flat 3=downsloping)"
+  },
+  {
+    "index": 35,
+    "transformed_feature": "cat__slope_3.0",
+    "original_feature": "slope",
+    "component_type": "one_hot_category",
+    "category_value": "3.0",
+    "is_engineered": false,
+    "unit": "1/2/3 code",
+    "description": "Slope of peak exercise ST segment (1=upsloping 2=flat 3=downsloping)"
+  },
+  {
+    "index": 36,
+    "transformed_feature": "cat__slope_MISSING",
+    "original_feature": "slope",
+    "component_type": "one_hot_category",
+    "category_value": "MISSING",
+    "is_engineered": false,
+    "unit": "1/2/3 code",
+    "description": "Slope of peak exercise ST segment (1=upsloping 2=flat 3=downsloping)"
+  },
+  {
+    "index": 37,
+    "transformed_feature": "cat__thal_3.0",
+    "original_feature": "thal",
+    "component_type": "one_hot_category",
+    "category_value": "3.0",
+    "is_engineered": false,
+    "unit": "3/6/7 code",
+    "description": "Thallium stress test defect category"
+  },
+  {
+    "index": 38,
+    "transformed_feature": "cat__thal_6.0",
+    "original_feature": "thal",
+    "component_type": "one_hot_category",
+    "category_value": "6.0",
+    "is_engineered": false,
+    "unit": "3/6/7 code",
+    "description": "Thallium stress test defect category"
+  },
+  {
+    "index": 39,
+    "transformed_feature": "cat__thal_7.0",
+    "original_feature": "thal",
+    "component_type": "one_hot_category",
+    "category_value": "7.0",
+    "is_engineered": false,
+    "unit": "3/6/7 code",
+    "description": "Thallium stress test defect category"
+  },
+  {
+    "index": 40,
+    "transformed_feature": "cat__thal_MISSING",
+    "original_feature": "thal",
+    "component_type": "one_hot_category",
+    "category_value": "MISSING",
+    "is_engineered": false,
+    "unit": "3/6/7 code",
+    "description": "Thallium stress test defect category"
+  }
+]

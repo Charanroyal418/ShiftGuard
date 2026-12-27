@@ -1,0 +1,14 @@
+[
+  "num__age_at_heart_attack",
+  "num__fractional_shortening",
+  "num__epss",
+  "num__lvdd",
+  "num__wall_motion_score",
+  "num__wall_motion_index",
+  "num__missingindicator_age_at_heart_attack",
+  "num__missingindicator_fractional_shortening",
+  "num__missingindicator_epss",
+  "num__missingindicator_lvdd",
+  "cat__pericardial_effusion_0",
+  "cat__pericardial_effusion_1"
+]

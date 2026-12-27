@@ -1,12 +1,59 @@
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
 .venv/
 venv/
+.pytest_cache/
+
+# Environment & secrets
 .env
+.env.local
+*.pem
+*.key
+
+# Databases & local artifacts
+*.db
+*.sqlite
+*.sqlite3
+saved_models/*.joblib
+saved_models/**/*.joblib
+saved_models/**/*.npy
+saved_models/**/*.pt
+saved_models/*.pkl
+catboost_info/
+mlruns/
+datasets/raw/*
+!datasets/raw/.gitkeep
+!datasets/raw/heart_disease/
+datasets/raw/heart_disease/*
+!datasets/raw/heart_disease/.gitkeep
+!datasets/raw/acute_cardiac/
+datasets/raw/acute_cardiac/*
+!datasets/raw/acute_cardiac/.gitkeep
+!datasets/raw/ecg/
+datasets/raw/ecg/*
+!datasets/raw/ecg/.gitkeep
+!datasets/raw/echo/
+datasets/raw/echo/*
+!datasets/raw/echo/.gitkeep
+!datasets/raw/external_validation/
+datasets/raw/external_validation/*
+!datasets/raw/external_validation/.gitkeep
+datasets/external/*
+datasets/interim/*
+datasets/processed/*
+!datasets/external/.gitkeep
+!datasets/interim/.gitkeep
+!datasets/processed/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & IDE
 .DS_Store
 Thumbs.db
-data/shiftguard.db
-models/*.joblib
-models/*.meta.json
-
+.vscode/
+.idea/

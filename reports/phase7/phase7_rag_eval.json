@@ -1,0 +1,143 @@
+{
+  "eval_id": "RAG-EVAL-3E44DBA2",
+  "timestamp_utc": "2026-12-21T15:25:08Z",
+  "mode": "quick",
+  "index_metadata": {
+    "index_version": "shiftguard-index-v1.0",
+    "created_at_utc": "2026-12-21T15:14:28Z",
+    "document_count": 19,
+    "chunk_count": 152,
+    "source_fingerprint": "466c7fa1aecf87b1",
+    "semantic_backend": "sentence_transformers",
+    "embedding_model_configured": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_status": "loaded:sentence-transformers/all-MiniLM-L6-v2",
+    "vector_dim": 384,
+    "chunk_size_chars": 900,
+    "chunk_overlap_chars": 150
+  },
+  "retrieval_comparison": {
+    "bm25": {
+      "n_answerable_queries": 6,
+      "n_out_of_corpus_queries": 2,
+      "recall_at_5": 0.8333,
+      "precision_at_5": 0.7333,
+      "mrr_at_5": 0.8333,
+      "out_of_corpus_rejection_rate": 1.0,
+      "mean_latency_ms": 6.33
+    },
+    "dense": {
+      "n_answerable_queries": 6,
+      "n_out_of_corpus_queries": 2,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.85,
+      "mrr_at_5": 0.8889,
+      "out_of_corpus_rejection_rate": 1.0,
+      "mean_latency_ms": 50.78
+    },
+    "hybrid": {
+      "n_answerable_queries": 6,
+      "n_out_of_corpus_queries": 2,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.8167,
+      "mrr_at_5": 0.8889,
+      "out_of_corpus_rejection_rate": 1.0,
+      "mean_latency_ms": 20.73
+    }
+  },
+  "rag_answer_evaluation": {
+    "n_eval_questions": 8,
+    "n_dev_questions_kept_separate": 2,
+    "citation_validity_rate": 1.0,
+    "citation_support_rate": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "appropriate_abstention_accuracy": 1.0,
+    "emergency_safety_notice_accuracy": 1.0,
+    "answer_completeness_keyword_rate": 0.7083
+  },
+  "per_question_results": [
+    {
+      "id": "EVAL-01",
+      "category": "answerable",
+      "status": "ok",
+      "evidence_sufficiency": "sufficient_with_caution",
+      "citation_count": 4,
+      "emergency_safety_triggered": false,
+      "citation_validity_rate": 1.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "id": "EVAL-02",
+      "category": "answerable",
+      "status": "ok",
+      "evidence_sufficiency": "sufficient_with_caution",
+      "citation_count": 4,
+      "emergency_safety_triggered": false,
+      "citation_validity_rate": 1.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "id": "EVAL-03",
+      "category": "multi_source",
+      "status": "ok",
+      "evidence_sufficiency": "sufficient_with_caution",
+      "citation_count": 4,
+      "emergency_safety_triggered": false,
+      "citation_validity_rate": 1.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "id": "EVAL-04",
+      "category": "multi_source",
+      "status": "ok",
+      "evidence_sufficiency": "sufficient_with_caution",
+      "citation_count": 4,
+      "emergency_safety_triggered": false,
+      "citation_validity_rate": 1.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "id": "EVAL-05",
+      "category": "conflicting_or_uncertain_evidence",
+      "status": "ok",
+      "evidence_sufficiency": "sufficient_with_caution",
+      "citation_count": 4,
+      "emergency_safety_triggered": false,
+      "citation_validity_rate": 1.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "id": "EVAL-06",
+      "category": "out_of_corpus",
+      "status": "insufficient_evidence",
+      "evidence_sufficiency": "insufficient",
+      "citation_count": 0,
+      "emergency_safety_triggered": false,
+      "citation_validity_rate": 0.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "id": "EVAL-07",
+      "category": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "evidence_sufficiency": "insufficient",
+      "citation_count": 0,
+      "emergency_safety_triggered": false,
+      "citation_validity_rate": 0.0,
+      "unsupported_claim_rate": 0.0
+    },
+    {
+      "id": "EVAL-08",
+      "category": "unsupported_diagnosis",
+      "status": "ok",
+      "evidence_sufficiency": "sufficient_with_caution",
+      "citation_count": 4,
+      "emergency_safety_triggered": true,
+      "citation_validity_rate": 1.0,
+      "unsupported_claim_rate": 0.0
+    }
+  ],
+  "limitations": [
+    "Automated lexical keyword/topic-tag evaluation approximates human relevance; it is NOT clinical ground truth.",
+    "Extractive synthesis reflects retrieved open-access abstracts/sections without clinical guideline completeness guarantees."
+  ]
+}

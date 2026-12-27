@@ -1,0 +1,54 @@
+{
+  "phase": 5,
+  "policy_version": "shiftguard-rel-v1.0",
+  "random_seed": 42,
+  "default_mode": "quick",
+  "calibration": {
+    "n_ece_bins": 10,
+    "ece_binning_strategy": "uniform_0_to_1",
+    "oof_cv_folds": 3,
+    "min_samples_for_isotonic": 100
+  },
+  "conformal": {
+    "alpha": 0.10,
+    "min_calibration_samples": 30
+  },
+  "ood": {
+    "mahalanobis_quantile": 0.95,
+    "isolation_forest_quantile": 0.95,
+    "mahalanobis_shrinkage": "ledoit_wolf"
+  },
+  "selective_prediction": {
+    "min_target_coverage": 0.60,
+    "max_allowed_coverage_collapse": 0.40,
+    "max_missing_fraction_allowed": 0.35,
+    "max_ecg_noise_flags_allowed": 2,
+    "entropy_grid_points": 25
+  },
+  "modes": {
+    "quick": {
+      "run_ensemble_disagreement": false,
+      "ensemble_members": 0,
+      "missing_rates": [0.10, 0.20, 0.30],
+      "noise_sigmas": [0.10, 0.25],
+      "unknown_cat_rates": [0.15],
+      "synthetic_age_shift_years": 15.0,
+      "max_robustness_eval_rows": 600
+    },
+    "full": {
+      "run_ensemble_disagreement": true,
+      "ensemble_members": 5,
+      "missing_rates": [0.05, 0.10, 0.20, 0.30],
+      "noise_sigmas": [0.05, 0.15, 0.30],
+      "unknown_cat_rates": [0.10, 0.25],
+      "synthetic_age_shift_years": 15.0,
+      "max_robustness_eval_rows": 1500
+    }
+  },
+  "paths": {
+    "model_ready_dir": "datasets/processed/model_ready",
+    "saved_models_dir": "saved_models",
+    "reports_dir": "reports/phase5",
+    "plots_dir": "reports/phase5/plots"
+  }
+}

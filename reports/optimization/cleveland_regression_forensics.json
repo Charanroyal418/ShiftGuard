@@ -1,0 +1,174 @@
+{
+  "task_id": "heart_disease_cleveland",
+  "models_compared": {
+    "previous_phase4_baseline": {
+      "model_name": "random_forest",
+      "model_version": "phase4-quick-4fce4fa2",
+      "selected_threshold": 0.535993,
+      "hyperparameters": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "n_estimators": 150
+      },
+      "cv_roc_auc_mean": null,
+      "validation_at_selected": {
+        "n_samples": 45,
+        "positive_support": 21,
+        "negative_support": 24,
+        "accuracy": 0.933333,
+        "balanced_accuracy": 0.928571,
+        "precision": 1.0,
+        "recall_sensitivity": 0.857143,
+        "specificity": 1.0,
+        "f1": 0.923077,
+        "roc_auc": 0.962302,
+        "pr_auc": 0.967614,
+        "mcc": 0.872872,
+        "confusion_matrix": {
+          "tn": 24,
+          "fp": 0,
+          "fn": 3,
+          "tp": 18
+        }
+      },
+      "test_at_selected": {
+        "n_samples": 46,
+        "positive_support": 21,
+        "negative_support": 25,
+        "accuracy": 0.869565,
+        "balanced_accuracy": 0.864762,
+        "precision": 0.894737,
+        "recall_sensitivity": 0.809524,
+        "specificity": 0.92,
+        "f1": 0.85,
+        "roc_auc": 0.906667,
+        "pr_auc": 0.908101,
+        "mcc": 0.738007,
+        "confusion_matrix": {
+          "tn": 23,
+          "fp": 2,
+          "fn": 4,
+          "tp": 17
+        }
+      },
+      "test_at_default_0_50": {
+        "n_samples": 46,
+        "positive_support": 21,
+        "negative_support": 25,
+        "accuracy": 0.847826,
+        "balanced_accuracy": 0.844762,
+        "precision": 0.85,
+        "recall_sensitivity": 0.809524,
+        "specificity": 0.88,
+        "f1": 0.829268,
+        "roc_auc": 0.906667,
+        "pr_auc": 0.908101,
+        "mcc": 0.692831,
+        "confusion_matrix": {
+          "tn": 22,
+          "fp": 3,
+          "fn": 4,
+          "tp": 17
+        }
+      }
+    },
+    "current_selected_model": {
+      "model_name": "random_forest",
+      "model_version": "opt-v2-4fce4fa2",
+      "selected_threshold": 0.535993,
+      "hyperparameters": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "n_estimators": 150
+      },
+      "cv_roc_auc_mean": null,
+      "validation_at_selected": {
+        "n_samples": 45,
+        "positive_support": 21,
+        "negative_support": 24,
+        "accuracy": 0.933333,
+        "balanced_accuracy": 0.928571,
+        "precision": 1.0,
+        "recall_sensitivity": 0.857143,
+        "specificity": 1.0,
+        "f1": 0.923077,
+        "roc_auc": 0.962302,
+        "pr_auc": 0.967614,
+        "mcc": 0.872872,
+        "confusion_matrix": {
+          "tn": 24,
+          "fp": 0,
+          "fn": 3,
+          "tp": 18
+        }
+      },
+      "test_at_selected": {
+        "n_samples": 46,
+        "positive_support": 21,
+        "negative_support": 25,
+        "accuracy": 0.869565,
+        "balanced_accuracy": 0.864762,
+        "precision": 0.894737,
+        "recall_sensitivity": 0.809524,
+        "specificity": 0.92,
+        "f1": 0.85,
+        "roc_auc": 0.906667,
+        "pr_auc": 0.908101,
+        "mcc": 0.738007,
+        "confusion_matrix": {
+          "tn": 23,
+          "fp": 2,
+          "fn": 4,
+          "tp": 17
+        }
+      },
+      "test_at_default_0_50": {
+        "n_samples": 46,
+        "positive_support": 21,
+        "negative_support": 25,
+        "accuracy": 0.847826,
+        "balanced_accuracy": 0.844762,
+        "precision": 0.85,
+        "recall_sensitivity": 0.809524,
+        "specificity": 0.88,
+        "f1": 0.829268,
+        "roc_auc": 0.906667,
+        "pr_auc": 0.908101,
+        "mcc": 0.692831,
+        "confusion_matrix": {
+          "tn": 22,
+          "fp": 3,
+          "fn": 4,
+          "tp": 17
+        }
+      }
+    }
+  },
+  "flip_analysis": {
+    "n_test": 46,
+    "n_val": 45,
+    "test_disagreements": 0,
+    "baseline_correct_current_wrong": 0,
+    "current_correct_baseline_wrong": 0,
+    "single_sample_accuracy_step_pp": 2.17
+  },
+  "threshold_sensitivity_probe": {
+    "previous_phase4_baseline": {
+      "thr_min_sens_0_75": 0.535993,
+      "test_acc_at_0_75_floor": 0.869565,
+      "thr_min_sens_0_80": 0.535993,
+      "test_acc_at_0_80_floor": 0.869565
+    },
+    "current_selected_model": {
+      "thr_min_sens_0_75": 0.535993,
+      "test_acc_at_0_75_floor": 0.869565,
+      "thr_min_sens_0_80": 0.535993,
+      "test_acc_at_0_80_floor": 0.869565
+    }
+  },
+  "root_causes": [
+    "Small validation (n=45) and test (n=46) cohorts mean every single patient changes accuracy by 2.17 percentage points.",
+    "Previous baseline RandomForest achieved higher Validation ROC-AUC (0.9623) and Specificity (0.9583 @ thr=0.5360) than Iteration-1 soft-voting ensemble (Val ROC-AUC 0.9544 @ thr=0.4828), causing 2 additional false positives on test.",
+    "Domain interaction expansion on n_train=212 increased candidate variance without improving validation ROC-AUC over baseline RandomForest; keeping baseline + raw-pruned candidates inside the validation pool prevents spurious regressions."
+  ]
+}

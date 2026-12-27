@@ -1,0 +1,73 @@
+{
+  "task_id": "heart_disease_cleveland",
+  "model_name": "xgboost",
+  "model_version": "phase4-quick-4fce4fa2",
+  "raw_input_columns": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "ca",
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "thal"
+  ],
+  "feature_count": 29,
+  "label_mapping": {
+    "0": "no_significant_angiographic_cad (<50% narrowing)",
+    "1": "cad_present (num > 0)"
+  },
+  "selected_threshold": 0.5,
+  "score_kind": "probability",
+  "dataset_fingerprint": "4fce4fa2dfc1a67c",
+  "hyperparameters": {
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "n_estimators": 80
+  },
+  "random_seed": 42,
+  "selection_status": "baseline_candidate",
+  "probability_calibration_status": "uncalibrated_raw_scores_phase5_pending",
+  "research_notice": "Academic research prototype only; uncalibrated and not clinically validated.",
+  "saved_at_utc": "2026-12-21T14:03:38Z",
+  "dependency_versions": {
+    "python": "3.13.7",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "joblib": "1.5.3"
+  },
+  "mode": "quick",
+  "cv_roc_auc_mean": 0.900215,
+  "validation_metrics": {
+    "n_samples": 45,
+    "positive_support": 21,
+    "negative_support": 24,
+    "accuracy": 0.822222,
+    "balanced_accuracy": 0.818452,
+    "precision": 0.842105,
+    "recall_sensitivity": 0.761905,
+    "specificity": 0.875,
+    "f1": 0.8,
+    "roc_auc": 0.924603,
+    "pr_auc": 0.919318,
+    "mcc": 0.643319,
+    "confusion_matrix": {
+      "tn": 21,
+      "fp": 3,
+      "fn": 5,
+      "tp": 16
+    }
+  },
+  "train_duration_sec": 1.275,
+  "limitations": [
+    "Small sample size (train=212, val=45, test=46) increases test variance.",
+    "Referral angiography population; not representative of undifferentiated ED chest pain or acute AMI.",
+    "Requires careful shallow-depth regularization on n=212 tabular cohorts to avoid overfitting."
+  ]
+}

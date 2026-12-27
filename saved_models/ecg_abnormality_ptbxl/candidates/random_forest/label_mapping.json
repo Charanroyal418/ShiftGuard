@@ -1,0 +1,4 @@
+{
+  "0": "NORM (normal resting ECG statement)",
+  "1": "ABNORMAL_ECG (MI, STTC, CD, HYP, or non-NORM diagnostic class)"
+}

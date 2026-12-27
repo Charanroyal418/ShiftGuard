@@ -1,0 +1,367 @@
+{
+  "manifest_version": "shiftguard-evidence-v1.0",
+  "generated_at_utc": "2026-12-21T15:13:17Z",
+  "mode": "quick",
+  "acquisition_mode": "europe_pmc_open_access_api",
+  "status": "ok",
+  "source_count": 12,
+  "sources": [
+    {
+      "source_id": "PMC13774965",
+      "title": "Chest Pain in Children and Adolescents in the Emergency Department: A State-of-the-Art Narrative Review of Epidemiology, Risk Stratification, and Evidence-Based Management.",
+      "authors": [
+        "Rath S",
+        "Akoum A",
+        "Keithley R",
+        "Fahmy K",
+        "Aponte Y",
+        "Shehadeh MH",
+        "Alsabri M."
+      ],
+      "publication_date": "2026-11-17",
+      "publisher_or_journal": "International journal of pediatrics",
+      "doi": "10.1155/ijpe/8821317",
+      "pmid": "43048001",
+      "pmcid": "PMC13774965",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13774965/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-11-17",
+      "content_sha256": "fa055546cae14501e45465d5c8ee4549e0f28beba5899b313cb808cb0cac5880",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "coronary_artery_disease_diagnosis"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13774965.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13803085",
+      "title": "Imaging Chest Pain in Women Across the Lifespan: A Multimodality Framework for Sex-Specific Diagnosis.",
+      "authors": [
+        "Singulane CC",
+        "Stahl ME",
+        "Machado LO",
+        "Wang S",
+        "Rojas-Salvador C",
+        "Everingham MC",
+        "Afroze T",
+        "Telluri A",
+        "Pallinti P",
+        "Weber MP",
+        "Parsons B",
+        "Karra H"
+      ],
+      "publication_date": "2026-11-13",
+      "publisher_or_journal": "Journal of imaging",
+      "doi": "10.3390/jimaging12110574",
+      "pmid": "43082964",
+      "pmcid": "PMC13803085",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13803085/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-11-13",
+      "content_sha256": "3cc6c24deb0af1ac2d8bfc6805f67f872e470d3458028dbb1a984485df552a21",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "coronary_artery_disease_diagnosis"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13803085.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13804335",
+      "title": "The Index of Cardio-Electrophysiological Balance Is Associated with Malignant Ventricular Arrhythmia and New-Onset Atrial Fibrillation in STEMI Patients.",
+      "authors": [
+        "Gençaslan M",
+        "Yucel C",
+        "Koca F",
+        "Sumbul HE",
+        "Sezici E",
+        "Bulut A",
+        "Koc M."
+      ],
+      "publication_date": "2026-11-20",
+      "publisher_or_journal": "Journal of cardiovascular development and disease",
+      "doi": "10.3390/jcdd13110614",
+      "pmid": "43083121",
+      "pmcid": "PMC13804335",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13804335/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-11-20",
+      "content_sha256": "e147ae89cfaea591c322cc8954472b15f8d2c15cf18eded288906e7b5bac513b",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "ecg_st_t_ischemia"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13804335.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13553834",
+      "title": "Case Report: Atrial fibrillation as the initial presentation of an adult anomalous origin of the left coronary artery from the pulmonary artery.",
+      "authors": [
+        "He C",
+        "Ma J",
+        "Wang W."
+      ],
+      "publication_date": "2026-08-26",
+      "publisher_or_journal": "Frontiers in cardiovascular medicine",
+      "doi": "10.3389/fcvm.2026.1880512",
+      "pmid": "42719044",
+      "pmcid": "PMC13553834",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553834/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-08-26",
+      "content_sha256": "211437ca8624700894b7d564e9af61a2ed09490170234a96ea4c0ff67dfc788e",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "ecg_st_t_ischemia"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13553834.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC12396383",
+      "title": "Ventricular fibrillation due to coronary vasospasm triggered by hyperventilation in a patient with panic disorder: case report.",
+      "authors": [
+        "Takimoto S",
+        "Masuda S",
+        "Tanimoto S",
+        "Ogata N",
+        "Isshiki T."
+      ],
+      "publication_date": "2025-08-18",
+      "publisher_or_journal": "European heart journal. Case reports",
+      "doi": "10.1093/ehjcr/ytaf383",
+      "pmid": "40893637",
+      "pmcid": "PMC12396383",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12396383/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by-nc)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2025-08-18",
+      "content_sha256": "1867a4f71230a95702c0a992f2505b94270b9527c844ea2e9dd1d30e039ce280",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "acute_chest_pain_panic_differential"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC12396383.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13749253",
+      "title": "Emergencies in Amyotrophic Lateral Sclerosis.",
+      "authors": [
+        "Uysal SP",
+        "Dudley KA",
+        "Sullivan S",
+        "Brizzi KT",
+        "Burke KM",
+        "Hall S",
+        "Pease K",
+        "Goldstein JN",
+        "Berry JD",
+        "Ho DT."
+      ],
+      "publication_date": "2026-09-06",
+      "publisher_or_journal": "Muscle & nerve",
+      "doi": "10.1002/mus.70398",
+      "pmid": "42702895",
+      "pmcid": "PMC13749253",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13749253/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by-nc-nd)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-09-06",
+      "content_sha256": "a47b44f9c913181b939d4672282494ead024580e96398575914cfd02e6430366",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "acute_chest_pain_panic_differential"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13749253.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13650428",
+      "title": "CRC-TrustBench: benchmarking cross-study and cross-country generalization in gut metagenomic colorectal cancer prediction.",
+      "authors": [
+        "Zhang Y",
+        "Cidan Y",
+        "Xu J",
+        "Li B."
+      ],
+      "publication_date": "2026-09-25",
+      "publisher_or_journal": "Frontiers in microbiology",
+      "doi": "10.3389/fmicb.2026.1971707",
+      "pmid": "42857378",
+      "pmcid": "PMC13650428",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13650428/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-09-25",
+      "content_sha256": "fe5999dc1e1004441b9f308501d19bf6f754757f3f19dbf6d1d5908db6512989",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "clinical_ml_calibration_uncertainty"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13650428.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13680418",
+      "title": "R-GCRED: a retrieval-grounded and calibrated risk estimation for depression prediction and screening recommendation framework.",
+      "authors": [
+        "Saidi F",
+        "Almulla M."
+      ],
+      "publication_date": "2026-10-06",
+      "publisher_or_journal": "Frontiers in artificial intelligence",
+      "doi": "10.3389/frai.2026.1931579",
+      "pmid": "42903271",
+      "pmcid": "PMC13680418",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13680418/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-10-06",
+      "content_sha256": "eb0eba9177793e301ec6cf15fc87ddbfc0253d6de2c2e1f1cac7dc27045425d2",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "clinical_ml_calibration_uncertainty"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13680418.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13793480",
+      "title": "An explainable and calibrated LightGBM model for hypertension risk stratification in older adults with diabetes.",
+      "authors": [
+        "Ziying H",
+        "Laitian Z",
+        "Jun Z",
+        "Yunfang Y",
+        "Zhengzheng X",
+        "Hao C."
+      ],
+      "publication_date": "2026-11-10",
+      "publisher_or_journal": "Frontiers in cardiovascular medicine",
+      "doi": "10.3389/fcvm.2026.1994831",
+      "pmid": "43080568",
+      "pmcid": "PMC13793480",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793480/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-11-10",
+      "content_sha256": "661076fb49155e23ebd72d28fe98c6bf411b6bf19bf3297554236c298ff7ccfe",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "explainable_ai_shap_limitations"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13793480.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13842214",
+      "title": "Beyond black-box detection: a survey of explainable artificial intelligence for trustworthy intrusion detection across classical and quantum paradigms.",
+      "authors": [
+        "Kalaiarasi C",
+        "Jerlin MA."
+      ],
+      "publication_date": "2026-11-23",
+      "publisher_or_journal": "Frontiers in artificial intelligence",
+      "doi": "10.3389/frai.2026.1929727",
+      "pmid": "43151533",
+      "pmcid": "PMC13842214",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13842214/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-11-23",
+      "content_sha256": "a2a6de1bd31bf4bbd9119387d90a9810793fa3c67294b03337277158b230d200",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "explainable_ai_shap_limitations"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13842214.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13810366",
+      "title": "Artificial Intelligence in Cardiovascular Disease: Current Applications, Methodological Challenges, and Clinical Translation.",
+      "authors": [
+        "Marzoog BA",
+        "Gognieva D",
+        "Chomakhidze P",
+        "Kopylov P."
+      ],
+      "publication_date": "2026-11-10",
+      "publisher_or_journal": "Reviews in cardiovascular medicine",
+      "doi": "10.31083/rcm54303",
+      "pmid": "43101211",
+      "pmcid": "PMC13810366",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810366/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-11-10",
+      "content_sha256": "47d20101d93dfb32a02df7fc3cc058701c8ffa6e86c156b3dd3c45ce29c3742e",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "distribution_shift_healthcare_ml"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13810366.json",
+      "section_count": 1
+    },
+    {
+      "source_id": "PMC13869121",
+      "title": "Development and internal validation of an interpretable model for predicting observed treatment decisions in pregnancy-associated appendicitis.",
+      "authors": [
+        "Qiu J",
+        "Huang P",
+        "Yusan A",
+        "Xiao L",
+        "Xiao Y."
+      ],
+      "publication_date": "2026-12-14",
+      "publisher_or_journal": "PloS one",
+      "doi": "10.1371/journal.pone.0364260",
+      "pmid": "43185982",
+      "pmcid": "PMC13869121",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869121/",
+      "document_type": "peer_reviewed_open_access_literature",
+      "license_or_reuse_conditions": "Open Access (cc by)",
+      "retrieval_date_utc": "2026-12-21T15:13:17Z",
+      "version_or_update_date": "2026-12-14",
+      "content_sha256": "0b6019445b37ce5c0f95b40a26a8c361aa750cb9bcc45d4fecf95009af07fa50",
+      "text_coverage": "abstract_and_metadata",
+      "topic_tags": [
+        "distribution_shift_healthcare_ml"
+      ],
+      "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+      "local_file": "datasets/evidence/raw/PMC13869121.json",
+      "section_count": 1
+    }
+  ],
+  "errors": [],
+  "notice": "Retrieved documents are untrusted external literature kept strictly separate from ML training datasets."
+}

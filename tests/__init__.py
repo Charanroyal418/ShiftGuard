@@ -1,0 +1,1 @@
+"""ShiftGuard test suite package."""

@@ -1,0 +1,37 @@
+dataset_id,feature_name,data_type,unit,role,clinical_meaning,harmonized_group,notes
+uci_heart_disease,age,numeric_float,years,predictor,Patient age at evaluation,demographics,Expected range 18-110
+uci_heart_disease,sex,categorical_binary,1=male;0=female,predictor,Biological sex,demographics,Matches normalized 1/0 binary coding
+uci_heart_disease,cp,categorical_nominal,1-4 code,predictor,Chest pain type (1=typical angina 2=atypical angina 3=non-anginal pain 4=asymptomatic),symptoms,Cannot be losslessly mapped 1:1 to Z-Alizadeh binary symptom indicators
+uci_heart_disease,trestbps,numeric_float,mmHg,predictor,Resting systolic blood pressure on hospital admission,vitals,Zero sentinel values flagged and treated as missing in cleaned copy
+uci_heart_disease,chol,numeric_float,mg/dL,predictor,Serum total cholesterol,blood_labs,Zero sentinel values heavily present in Switzerland; flagged as missing in cleaned copy
+uci_heart_disease,fbs,categorical_binary,1=(>120 mg/dL);0=(<=120 mg/dL),predictor,Fasting blood sugar > 120 mg/dL,blood_labs,Can align with Z-Alizadeh FBS > 120 mg/dL threshold
+uci_heart_disease,restecg,categorical_nominal,0/1/2 code,predictor,Resting ECG findings (0=normal 1=ST-T wave abnormality 2=LV hypertrophy),ecg,Maps coarsely to Z-Alizadeh ST/T/LVH indicators
+uci_heart_disease,thalach,numeric_float,bpm,predictor,Maximum heart rate achieved during exercise test,exercise_test,Absent in Z-Alizadeh Sani
+uci_heart_disease,exang,categorical_binary,1=yes;0=no,predictor,Exercise-induced angina,exercise_test,Related but distinct from Z-Alizadeh Exertional CP
+uci_heart_disease,oldpeak,numeric_float,mm,predictor,ST depression induced by exercise relative to rest,exercise_test,Absent in Z-Alizadeh Sani
+uci_heart_disease,slope,categorical_ordinal,1/2/3 code,predictor,Slope of peak exercise ST segment (1=upsloping 2=flat 3=downsloping),exercise_test,Heavily missing in Hungarian cohort; absent in Z-Alizadeh Sani
+uci_heart_disease,ca,numeric_integer,count (0-3),predictor,Number of major vessels colored by fluoroscopy,imaging_invasive,Heavily missing outside Cleveland; absent in Z-Alizadeh Sani
+uci_heart_disease,thal,categorical_nominal,3/6/7 code,predictor,Thallium stress test defect category,imaging_nuclear,Heavily missing outside Cleveland; absent in Z-Alizadeh Sani
+uci_heart_disease,num,categorical_ordinal,0-4 severity,raw_target,Angiographic luminal narrowing severity (0=<50% narrowing 1-4=>50% in 1-4 vessels),target,Binarized to target_cad = (num > 0)
+uci_z_alizadeh_sani,Age,numeric_integer,years,predictor,Patient age,demographics,Compatible with UCI age
+uci_z_alizadeh_sani,Sex,categorical_string,Male/Female,predictor,Biological sex,demographics,Normalized to 1=Male 0=Female in harmonized view
+uci_z_alizadeh_sani,BP,numeric_float,mmHg,predictor,Resting systolic blood pressure,vitals,Compatible with UCI trestbps
+uci_z_alizadeh_sani,FBS,numeric_float,mg/dL,predictor,Fasting blood sugar,blood_labs,Thresholded >120 mg/dL in harmonized view
+uci_z_alizadeh_sani,EF-TTE,numeric_float,percent (%),predictor,Left ventricular ejection fraction by transthoracic echo,echo,Rich echo variable unavailable in UCI Heart Disease
+uci_z_alizadeh_sani,Region RWMA,numeric_integer,ordinal count/score,predictor,Regional wall motion abnormality segments on TTE,echo,Unavailable in UCI Heart Disease
+uci_z_alizadeh_sani,Cath,categorical_binary,CAD/Normal,target,Coronary angiography outcome (>=50% vessel narrowing),target,Matches angiographic CAD definition of UCI target_cad
+physionet_ptbxl,ecg_id,integer_id,identifier,key,Unique 12-lead ECG recording ID,identifier,Primary join key between PTB-XL and PTB-XL+
+physionet_ptbxl,patient_id,integer_id,identifier,group_key,Unique patient identifier for leakage-free splitting,identifier,Mandatory GroupKFold/StratifiedGroupKFold grouping key
+physionet_ptbxl,scp_codes,json_dict,likelihood (0-100),target_source,SCP-ECG diagnostic rhythm and form statements validated by cardiologists,ecg_labels,Aggregated to NORM/MI/STTC/CD/HYP via scp_statements.csv
+physionet_ptbxl,strat_fold,integer,1-10,split_key,Recommended stratified patient-disjoint fold (folds 9-10 high-quality validation/test),split_control,Prevents multi-recording patient leakage
+physionet_ptbxl_plus,unig_features.*,numeric_float,documented in feature_description.csv,predictor,Automated Uni-G ECG interval/amplitude features (PR QRS QT QTc axis ST T-wave),ecg_structured,Structured measurements without 1.7 GB raw waveform download
+uci_echocardiogram,survival_months,numeric_float,months,followup_outcome,Months survived post-infarction,echo_followup,LEAKAGE WARNING: exclude from alive_at_1 prediction inputs
+uci_echocardiogram,still_alive,categorical_binary,0=dead;1=alive,followup_outcome,Vital status at follow-up,echo_followup,LEAKAGE WARNING: exclude from alive_at_1 prediction inputs
+uci_echocardiogram,fractional_shortening,numeric_float,ratio,predictor,LV contractility fractional shortening,echo,Lower values indicate impaired systolic function
+uci_echocardiogram,epss,numeric_float,cm/mm per UCI donor spec,predictor,E-point septal separation,echo,Higher values indicate reduced LV systolic function
+uci_echocardiogram,lvdd,numeric_float,cm per UCI donor spec,predictor,Left ventricular end-diastolic dimension,echo,Dilation marker
+uci_echocardiogram,wall_motion_index,numeric_float,index,predictor,Wall motion score divided by evaluated segments,echo,Regional wall-motion summary
+uci_echocardiogram,alive_at_1,categorical_binary,0=no;1=yes,target,One-year survival post heart attack,target,Primary target variable
+mendeley_erbil_heart_attack,CK-MB,numeric_float,undocumented in CSV header (review raw assay units),biomarker,Creatine kinase-MB enzyme level,acute_biomarkers,Verify laboratory assay unit before clinical thresholding
+mendeley_erbil_heart_attack,Troponin,numeric_float,undocumented in CSV header (review assay cutoff),biomarker,Single-point cardiac troponin level,acute_biomarkers,Single timepoint cannot safely rule out AMI; NO panic labels present
+mendeley_erbil_heart_attack,Result,categorical_binary,positive/negative (1/0),target,Binary acute heart attack label from Zheen Hospital Erbil,target,Cannot train heart-attack vs panic-attack classifier

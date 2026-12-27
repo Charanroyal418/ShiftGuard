@@ -1,0 +1,963 @@
+{
+  "experiment_id": "XAI-C060FCB5",
+  "timestamp_utc": "2026-12-21T14:43:06Z",
+  "task_id": "echo_post_mi_survival_baseline",
+  "mode": "quick",
+  "model_name": "decision_tree",
+  "model_version": "phase4-quick-75aab7a1",
+  "dataset_fingerprint": "75aab7a16144075c",
+  "explainer_method": "shap_tree_explainer",
+  "output_scale": "probability",
+  "global_explanation": {
+    "n_eval_samples": 11,
+    "permutation_scoring": "roc_auc",
+    "explainer_method": "shap_tree_explainer",
+    "output_scale": "probability",
+    "native_importance_kind": "tree_gini_or_gain_importance",
+    "agreement_metrics": {
+      "shap_vs_permutation_spearman": 0.9307,
+      "shap_vs_permutation_top5_jaccard": 1.0,
+      "shap_vs_native_spearman": 0.9901
+    },
+    "top_grouped_original_features": [
+      {
+        "feature": "wall_motion_score",
+        "mean_abs_shap": 0.196129,
+        "permutation_importance_sum": 0.03125
+      },
+      {
+        "feature": "wall_motion_index",
+        "mean_abs_shap": 0.131989,
+        "permutation_importance_sum": 0.3125
+      },
+      {
+        "feature": "lvdd",
+        "mean_abs_shap": 0.046301,
+        "permutation_importance_sum": 0.036458
+      },
+      {
+        "feature": "epss",
+        "mean_abs_shap": 0.025994,
+        "permutation_importance_sum": 0.151042
+      },
+      {
+        "feature": "age_at_heart_attack",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "fractional_shortening",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "pericardial_effusion",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      }
+    ],
+    "top_transformed_features": [
+      {
+        "transformed_feature": "num__wall_motion_score",
+        "original_feature": "wall_motion_score",
+        "mean_abs_shap": 0.196129,
+        "permutation_importance": 0.03125,
+        "native_importance": 0.616025
+      },
+      {
+        "transformed_feature": "num__wall_motion_index",
+        "original_feature": "wall_motion_index",
+        "mean_abs_shap": 0.131989,
+        "permutation_importance": 0.3125,
+        "native_importance": 0.154705
+      },
+      {
+        "transformed_feature": "num__lvdd",
+        "original_feature": "lvdd",
+        "mean_abs_shap": 0.046301,
+        "permutation_importance": 0.036458,
+        "native_importance": 0.21627
+      },
+      {
+        "transformed_feature": "num__epss",
+        "original_feature": "epss",
+        "mean_abs_shap": 0.025994,
+        "permutation_importance": 0.151042,
+        "native_importance": 0.012999
+      },
+      {
+        "transformed_feature": "num__age_at_heart_attack",
+        "original_feature": "age_at_heart_attack",
+        "mean_abs_shap": 0.0,
+        "permutation_importance": 0.0,
+        "native_importance": 0.0
+      },
+      {
+        "transformed_feature": "num__fractional_shortening",
+        "original_feature": "fractional_shortening",
+        "mean_abs_shap": 0.0,
+        "permutation_importance": 0.0,
+        "native_importance": 0.0
+      },
+      {
+        "transformed_feature": "num__missingindicator_age_at_heart_attack",
+        "original_feature": "age_at_heart_attack",
+        "mean_abs_shap": 0.0,
+        "permutation_importance": 0.0,
+        "native_importance": 0.0
+      },
+      {
+        "transformed_feature": "num__missingindicator_fractional_shortening",
+        "original_feature": "fractional_shortening",
+        "mean_abs_shap": 0.0,
+        "permutation_importance": 0.0,
+        "native_importance": 0.0
+      }
+    ],
+    "all_grouped_original_features": [
+      {
+        "feature": "wall_motion_score",
+        "mean_abs_shap": 0.196129,
+        "permutation_importance_sum": 0.03125
+      },
+      {
+        "feature": "wall_motion_index",
+        "mean_abs_shap": 0.131989,
+        "permutation_importance_sum": 0.3125
+      },
+      {
+        "feature": "lvdd",
+        "mean_abs_shap": 0.046301,
+        "permutation_importance_sum": 0.036458
+      },
+      {
+        "feature": "epss",
+        "mean_abs_shap": 0.025994,
+        "permutation_importance_sum": 0.151042
+      },
+      {
+        "feature": "age_at_heart_attack",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "fractional_shortening",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "pericardial_effusion",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      }
+    ],
+    "pdp_ice": [
+      {
+        "feature_index": 4,
+        "transformed_feature": "num__wall_motion_score",
+        "original_feature": "wall_motion_score",
+        "grid_values": [
+          -1.3313,
+          -0.8068,
+          -0.6319,
+          -0.4571,
+          -0.312,
+          -0.2822,
+          -0.1074,
+          0.0674,
+          1.1165
+        ],
+        "average": [
+          0.18236,
+          0.18236,
+          0.18236,
+          0.18236,
+          0.18236,
+          0.18236,
+          0.18236,
+          0.18236,
+          0.81818
+        ],
+        "individual": [
+          [
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5
+          ],
+          [
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            1.0
+          ],
+          [
+            0.125,
+            0.125,
+            0.125,
+            0.125,
+            0.125,
+            0.125,
+            0.125,
+            0.125,
+            1.0
+          ],
+          [
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5
+          ],
+          [
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "feature_index": 5,
+        "transformed_feature": "num__wall_motion_index",
+        "original_feature": "wall_motion_index",
+        "grid_values": [
+          -0.9534,
+          -0.6582,
+          -0.3209,
+          -0.2513,
+          -0.1522,
+          -0.0046,
+          0.4592,
+          1.155
+        ],
+        "average": [
+          0.10227,
+          0.10227,
+          0.10227,
+          0.10227,
+          0.42641,
+          0.42641,
+          0.42641,
+          0.42641
+        ],
+        "individual": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          [
+            0.125,
+            0.125,
+            0.125,
+            0.125,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714,
+            0.5714285714285714
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666,
+            0.16666666666666666
+          ]
+        ]
+      }
+    ],
+    "limitations": [
+      "High importance scores reflect statistical model reliance, NOT clinical causation.",
+      "Correlated cardiovascular features share attribution weight across correlated predictors."
+    ]
+  },
+  "quality_and_faithfulness": {
+    "n_evaluated": 11,
+    "explainer_method": "shap_tree_explainer",
+    "output_scale": "probability",
+    "runtime_total_sec": 0.0004,
+    "runtime_ms_per_sample": 0.036,
+    "additivity_max_abs_error": 0.0,
+    "additivity_mean_abs_error": 0.0,
+    "grouped_conservation_max_diff": 6.67e-07,
+    "repeated_stability_max_diff": 0.0,
+    "background_sensitivity_mean_spearman": 1.0,
+    "perturbation_stability_mean_spearman": 1.0,
+    "faithfulness_top3_pos_mask_mean_prob_drop": 0.0503,
+    "faithfulness_bottom3_control_abs_prob_shift": 0.0,
+    "limitations": [
+      "Standardized zero masking approximates feature absence via training median; not a clinical counterfactual.",
+      "TreeExplainer on correlated clinical variables does not represent causal intervention."
+    ]
+  },
+  "local_examples": {
+    "accepted_example": {
+      "task_id": "echo_post_mi_survival_baseline",
+      "model_version": "phase4-quick-75aab7a1",
+      "explainer_version": "shiftguard-xai-v1.0",
+      "prediction_status": "ACCEPTED",
+      "predicted_class": 0,
+      "predicted_label": "did_not_survive_1_year_post_mi",
+      "raw_model_output": 0.0,
+      "calibrated_probability": 0.059351,
+      "baseline_output": 0.333333,
+      "explanation_method": "shap_tree_explainer",
+      "explained_output": "positive_class_1 (probability)",
+      "output_scale": "probability",
+      "feature_contributions": [
+        {
+          "feature": "wall_motion_score",
+          "contribution": -0.219168,
+          "abs_contribution": 0.219168,
+          "direction": "away_from_positive_class",
+          "raw_value": 13.0,
+          "unit": "unspecified",
+          "description": "",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__wall_motion_score",
+              "component_type": "scaled_numeric",
+              "contribution": -0.219168
+            }
+          ]
+        },
+        {
+          "feature": "wall_motion_index",
+          "contribution": -0.140422,
+          "abs_contribution": 0.140422,
+          "direction": "away_from_positive_class",
+          "raw_value": 1.08,
+          "unit": "index",
+          "description": "Wall motion score divided by evaluated segments",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__wall_motion_index",
+              "component_type": "scaled_numeric",
+              "contribution": -0.140422
+            }
+          ]
+        },
+        {
+          "feature": "lvdd",
+          "contribution": 0.056224,
+          "abs_contribution": 0.056224,
+          "direction": "toward_positive_class",
+          "raw_value": 4.57,
+          "unit": "cm per UCI donor spec",
+          "description": "Left ventricular end-diastolic dimension",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__lvdd",
+              "component_type": "scaled_numeric",
+              "contribution": 0.056224
+            },
+            {
+              "name": "num__missingindicator_lvdd",
+              "component_type": "missing_indicator",
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "feature": "epss",
+          "contribution": -0.029967,
+          "abs_contribution": 0.029967,
+          "direction": "away_from_positive_class",
+          "raw_value": 13.0,
+          "unit": "cm/mm per UCI donor spec",
+          "description": "E-point septal separation",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__epss",
+              "component_type": "scaled_numeric",
+              "contribution": -0.029967
+            },
+            {
+              "name": "num__missingindicator_epss",
+              "component_type": "missing_indicator",
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "feature": "age_at_heart_attack",
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "neutral",
+          "raw_value": 63.0,
+          "unit": "unspecified",
+          "description": "",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__age_at_heart_attack",
+              "component_type": "scaled_numeric",
+              "contribution": 0.0
+            },
+            {
+              "name": "num__missingindicator_age_at_heart_attack",
+              "component_type": "missing_indicator",
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "feature": "fractional_shortening",
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "neutral",
+          "raw_value": 0.15,
+          "unit": "ratio",
+          "description": "LV contractility fractional shortening",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__fractional_shortening",
+              "component_type": "scaled_numeric",
+              "contribution": 0.0
+            },
+            {
+              "name": "num__missingindicator_fractional_shortening",
+              "component_type": "missing_indicator",
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "feature": "pericardial_effusion",
+          "contribution": 0.0,
+          "abs_contribution": 0.0,
+          "direction": "neutral",
+          "raw_value": 0.0,
+          "unit": "unspecified",
+          "description": "",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "cat__pericardial_effusion_0",
+              "component_type": "one_hot_category",
+              "contribution": 0.0
+            },
+            {
+              "name": "cat__pericardial_effusion_1",
+              "component_type": "one_hot_category",
+              "contribution": 0.0
+            }
+          ]
+        }
+      ],
+      "grouped_conservation_diff": 3.33e-07,
+      "reliability_explanation": {
+        "prediction_status": "ACCEPTED",
+        "policy_version": "shiftguard-rel-v1.0",
+        "reason_codes": [],
+        "details": [
+          {
+            "reason_code": "UNCERTAINTY_WITHIN_THRESHOLD",
+            "measured_score": 0.324863,
+            "threshold": 0.993204,
+            "comparison": "PASS (score <= threshold)",
+            "explanation": "Normalized predictive entropy (0.3249) is within the validation research threshold (0.9932)."
+          },
+          {
+            "reason_code": "IN_DISTRIBUTION_WITHIN_THRESHOLD",
+            "measured_score": 1.349017,
+            "threshold": 3.730215,
+            "comparison": "PASS (distance <= threshold)",
+            "explanation": "Mahalanobis distance (1.349) is within the validation 95th-percentile threshold (3.730)."
+          }
+        ],
+        "next_steps": [
+          "Passed configured research checks only; interpret outputs alongside independent domain review."
+        ],
+        "uncertainty_and_calibration_glossary": {
+          "raw_score": {
+            "value": 0.0,
+            "available": true,
+            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
+            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
+            "direction": "Higher values shift the model toward positive class 1.",
+            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
+          },
+          "calibrated_probability": {
+            "value": 0.059351,
+            "available": true,
+            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
+            "range": "[0.0, 1.0]",
+            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
+            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
+          },
+          "predictive_entropy_norm": {
+            "value": 0.324863,
+            "available": true,
+            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
+            "range": "[0.0, 1.0]",
+            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
+            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
+          },
+          "probability_margin": {
+            "value": 0.881298,
+            "available": true,
+            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
+            "range": "[0.0, 1.0]",
+            "direction": "Lower margin corresponds to higher predictive uncertainty.",
+            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
+          },
+          "ensemble_disagreement": {
+            "value": null,
+            "available": false,
+            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
+            "range": "[0.0, 0.5] (binary)",
+            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
+            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
+          },
+          "ood_mahalanobis_distance": {
+            "value": 1.349017,
+            "available": true,
+            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
+            "range": "[0.0, +inf)",
+            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
+            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "input_quality_status": {
+            "value": "PASS",
+            "available": true,
+            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
+            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
+            "direction": "PASS indicates all schema and plausibility checks succeeded.",
+            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
+          },
+          "conformal_prediction_set": {
+            "value": null,
+            "available": false,
+            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
+            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
+            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
+            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
+          }
+        }
+      },
+      "counterfactual_exploration": null,
+      "modality_status": "Explains structured tabular ECHO baseline measurements only; image/video Grad-CAM (EchoNet-Dynamic) is deferred pending DUA.",
+      "limitations": [
+        "Attributions describe statistical model behavior on transformed features, not causal physiology.",
+        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
+      ],
+      "research_use_only": true,
+      "plain_language_summary": "For task 'echo_post_mi_survival_baseline', the input passed configured research reliability checks and the model assigned 'did_not_survive_1_year_post_mi' (explanation scale: probability). Positive contributions toward class 1 were observed for lvdd (+0.0562). Negative contributions toward class 0 were observed for wall_motion_score (-0.2192), wall_motion_index (-0.1404), epss (-0.0300). These values describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis.",
+      "deidentified_record_index": "echo_post_mi_survival_baseline_test_0000"
+    },
+    "abstained_example": {
+      "task_id": "echo_post_mi_survival_baseline",
+      "model_version": "phase4-quick-75aab7a1",
+      "explainer_version": "shiftguard-xai-v1.0",
+      "prediction_status": "ABSTAINED",
+      "predicted_class": null,
+      "predicted_label": null,
+      "raw_model_output": 0.5,
+      "calibrated_probability": 0.5,
+      "baseline_output": null,
+      "explanation_method": "none_withheld",
+      "explained_output": "none (prediction withheld or task unsupported)",
+      "output_scale": null,
+      "feature_contributions": [],
+      "reliability_explanation": {
+        "prediction_status": "ABSTAINED",
+        "policy_version": "shiftguard-rel-v1.0",
+        "reason_codes": [
+          "HIGH_UNCERTAINTY",
+          "OOD_DETECTED"
+        ],
+        "details": [
+          {
+            "reason_code": "HIGH_UNCERTAINTY",
+            "measured_score": 1.0,
+            "threshold": 0.993204,
+            "comparison": "ABSTAIN (score > threshold)",
+            "explanation": "Normalized predictive entropy (1.0000) exceeded the validation research threshold (0.9932)."
+          },
+          {
+            "reason_code": "OOD_DETECTED",
+            "measured_score": 3.893147,
+            "threshold": 3.730215,
+            "comparison": "ABSTAIN (distance > threshold)",
+            "explanation": "Mahalanobis distance (3.893) exceeded the validation OOD threshold (3.730)."
+          }
+        ],
+        "next_steps": [
+          "Prediction withheld; review input completeness, cohort similarity, and conduct standard domain evaluation."
+        ],
+        "uncertainty_and_calibration_glossary": {
+          "raw_score": {
+            "value": 0.5,
+            "available": true,
+            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
+            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
+            "direction": "Higher values shift the model toward positive class 1.",
+            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
+          },
+          "calibrated_probability": {
+            "value": 0.5,
+            "available": true,
+            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
+            "range": "[0.0, 1.0]",
+            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
+            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
+          },
+          "predictive_entropy_norm": {
+            "value": 1.0,
+            "available": true,
+            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
+            "range": "[0.0, 1.0]",
+            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
+            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
+          },
+          "probability_margin": {
+            "value": 0.0,
+            "available": true,
+            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
+            "range": "[0.0, 1.0]",
+            "direction": "Lower margin corresponds to higher predictive uncertainty.",
+            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
+          },
+          "ensemble_disagreement": {
+            "value": null,
+            "available": false,
+            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
+            "range": "[0.0, 0.5] (binary)",
+            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
+            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
+          },
+          "ood_mahalanobis_distance": {
+            "value": 3.893147,
+            "available": true,
+            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
+            "range": "[0.0, +inf)",
+            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
+            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "input_quality_status": {
+            "value": "PASS",
+            "available": true,
+            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
+            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
+            "direction": "PASS indicates all schema and plausibility checks succeeded.",
+            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
+          },
+          "conformal_prediction_set": {
+            "value": null,
+            "available": false,
+            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
+            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
+            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
+            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
+          }
+        }
+      },
+      "counterfactual_exploration": null,
+      "modality_status": "Explains structured tabular ECHO baseline measurements only; image/video Grad-CAM (EchoNet-Dynamic) is deferred pending DUA.",
+      "limitations": [
+        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
+      ],
+      "research_use_only": true,
+      "plain_language_summary": "The reliability layer withheld a class prediction for 'echo_post_mi_survival_baseline' because of HIGH_UNCERTAINTY, OOD_DETECTED. Normalized predictive entropy (1.0000) exceeded the validation research threshold (0.9932). Mahalanobis distance (3.893) exceeded the validation OOD threshold (3.730). Research summary only; abstention does not establish health status or urgency.",
+      "deidentified_record_index": "echo_post_mi_survival_baseline_test_0001"
+    },
+    "invalid_input_example": {
+      "task_id": "echo_post_mi_survival_baseline",
+      "model_version": "phase4-quick-75aab7a1",
+      "explainer_version": "shiftguard-xai-v1.0",
+      "prediction_status": "INVALID_INPUT",
+      "predicted_class": null,
+      "predicted_label": null,
+      "raw_model_output": null,
+      "calibrated_probability": null,
+      "baseline_output": null,
+      "explanation_method": "none_withheld",
+      "explained_output": "none (prediction withheld or task unsupported)",
+      "output_scale": null,
+      "feature_contributions": [],
+      "reliability_explanation": {
+        "prediction_status": "INVALID_INPUT",
+        "policy_version": "shiftguard-rel-v1.0",
+        "reason_codes": [
+          "MISSING_REQUIRED_FEATURES"
+        ],
+        "details": [
+          {
+            "reason_code": "MISSING_REQUIRED_FEATURES",
+            "measured_score": "INVALID_SCHEMA",
+            "threshold": "max_missing_fraction <= 0.35",
+            "comparison": "failed_input_validation",
+            "explanation": "Missing required columns: ['age_at_heart_attack', 'fractional_shortening', 'epss', 'lvdd', 'wall_motion_score', 'wall_motion_index', 'pericardial_effusion']"
+          }
+        ],
+        "next_steps": [
+          "Supply all required schema columns with valid numerical units and verify input encoding."
+        ],
+        "uncertainty_and_calibration_glossary": {
+          "raw_score": {
+            "value": null,
+            "available": false,
+            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
+            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
+            "direction": "Higher values shift the model toward positive class 1.",
+            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
+          },
+          "calibrated_probability": {
+            "value": null,
+            "available": false,
+            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
+            "range": "[0.0, 1.0]",
+            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
+            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
+          },
+          "predictive_entropy_norm": {
+            "value": null,
+            "available": false,
+            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
+            "range": "[0.0, 1.0]",
+            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
+            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
+          },
+          "probability_margin": {
+            "value": null,
+            "available": false,
+            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
+            "range": "[0.0, 1.0]",
+            "direction": "Lower margin corresponds to higher predictive uncertainty.",
+            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
+          },
+          "ensemble_disagreement": {
+            "value": null,
+            "available": false,
+            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
+            "range": "[0.0, 0.5] (binary)",
+            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
+            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
+          },
+          "ood_mahalanobis_distance": {
+            "value": null,
+            "available": false,
+            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
+            "range": "[0.0, +inf)",
+            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
+            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "input_quality_status": {
+            "value": "INVALID_SCHEMA",
+            "available": true,
+            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
+            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
+            "direction": "PASS indicates all schema and plausibility checks succeeded.",
+            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
+          },
+          "conformal_prediction_set": {
+            "value": null,
+            "available": false,
+            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
+            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
+            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
+            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
+          }
+        }
+      },
+      "counterfactual_exploration": null,
+      "modality_status": "Explains structured tabular ECHO baseline measurements only; image/video Grad-CAM (EchoNet-Dynamic) is deferred pending DUA.",
+      "limitations": [
+        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
+      ],
+      "research_use_only": true,
+      "plain_language_summary": "The input for 'echo_post_mi_survival_baseline' failed pre-prediction validation (MISSING_REQUIRED_FEATURES). No model attribution was emitted; inspect required columns and valid measurement units."
+    },
+    "sample_batch_count": 3
+  },
+  "saved_explainability_dir": "saved_models\\echo_post_mi_survival_baseline\\explainability",
+  "plots": {
+    "global_importance": "reports\\phase6\\plots\\echo_post_mi_survival_baseline_global_importance.png",
+    "shap_beeswarm": "reports\\phase6\\plots\\echo_post_mi_survival_baseline_shap_beeswarm.png",
+    "local_waterfall": "reports\\phase6\\plots\\echo_post_mi_survival_baseline_local_contributions.png",
+    "pdp_ice": "reports\\phase6\\plots\\echo_post_mi_survival_baseline_pdp_ice.png"
+  }
+}

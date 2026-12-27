@@ -1,0 +1,40 @@
+{
+  "source_id": "PMC13803085",
+  "title": "Imaging Chest Pain in Women Across the Lifespan: A Multimodality Framework for Sex-Specific Diagnosis.",
+  "authors": [
+    "Singulane CC",
+    "Stahl ME",
+    "Machado LO",
+    "Wang S",
+    "Rojas-Salvador C",
+    "Everingham MC",
+    "Afroze T",
+    "Telluri A",
+    "Pallinti P",
+    "Weber MP",
+    "Parsons B",
+    "Karra H"
+  ],
+  "publication_date": "2026-11-13",
+  "publisher_or_journal": "Journal of imaging",
+  "doi": "10.3390/jimaging12110574",
+  "pmid": "43082964",
+  "pmcid": "PMC13803085",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13803085/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2026-11-13",
+  "content_sha256": "3cc6c24deb0af1ac2d8bfc6805f67f872e470d3458028dbb1a984485df552a21",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "coronary_artery_disease_diagnosis"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Women with suspected ischemic heart disease remain underrecognized, underdiagnosed, and undertreated, in part because conventional diagnostic pathways emphasize obstructive epicardial coronary disease and insufficiently account for life-stage-dependent vascular and myocardial biology. Reproductive and hormonal transitions do not create a single \"female phenotype\"; rather, they may modify arterial-wall integrity, vascular tone, endothelial and microvascular function, inflammation and myocardial remodeling. Cardiovascular imaging does not measure hormonal exposure directly, but it can identify these downstream phenotypes through assessment of coronary anatomy and plaque, myocardial blood flow, vasomotor function, tissue injury, fibrosis, and hemodynamics. This review proposes a practical, question-driven multimodality framework for evaluating chest pain and related ischemic presentations across four life stages: young and premenopausal women, pregnancy and postpartum, midlife and the menopause transition, and older age. The dominant differential and imaging priority evolve from spontaneous coronary artery dissection, myocardial injury with non-obstructive coronary arteries, and congenital coronary anomalies; to pregnancy-associated vascular and myocardial emergencies; to non-obstructive plaque, coronary microvascular and vasomotor dysfunction; and finally to calcific coronary disease, heart failure phenotypes, and multimorbidity. Matching echocardiography, coronary computed tomography angiography, cardiac magnetic resonance, nuclear perfusion imaging, and invasive physiology to the unresolved clinical question may reduce premature diagnostic closure. Future priorities include integrating reproductive history into imaging algorithms, establishing life-stage-specific reference standards, and validating quantitative plaque, perfusion, and artificial intelligence biomarkers in women."
+    }
+  ]
+}

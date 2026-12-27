@@ -1,0 +1,1602 @@
+[
+  {
+    "index": 0,
+    "transformed_feature": "num__age",
+    "original_feature": "age",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "years",
+    "description": "Patient age at evaluation"
+  },
+  {
+    "index": 1,
+    "transformed_feature": "num__HR__Global",
+    "original_feature": "HR__Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 2,
+    "transformed_feature": "num__HR_Sinus_Global",
+    "original_feature": "HR_Sinus_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 3,
+    "transformed_feature": "num__HR_Ventr_Global",
+    "original_feature": "HR_Ventr_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 4,
+    "transformed_feature": "num__RR_Mean_Global",
+    "original_feature": "RR_Mean_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 5,
+    "transformed_feature": "num__RR_StdDev_Global",
+    "original_feature": "RR_StdDev_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 6,
+    "transformed_feature": "num__HR_Var_Global",
+    "original_feature": "HR_Var_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 7,
+    "transformed_feature": "num__P_Dur_Global",
+    "original_feature": "P_Dur_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 8,
+    "transformed_feature": "num__PR_Int_Global",
+    "original_feature": "PR_Int_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 9,
+    "transformed_feature": "num__QRS_Dur_Global",
+    "original_feature": "QRS_Dur_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 10,
+    "transformed_feature": "num__ST_Dur_Global",
+    "original_feature": "ST_Dur_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 11,
+    "transformed_feature": "num__QT_Int_Global",
+    "original_feature": "QT_Int_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 12,
+    "transformed_feature": "num__QT_Disp_Global",
+    "original_feature": "QT_Disp_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 13,
+    "transformed_feature": "num__QT_IntCorr_Global",
+    "original_feature": "QT_IntCorr_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 14,
+    "transformed_feature": "num__QT_IntBazett_Global",
+    "original_feature": "QT_IntBazett_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 15,
+    "transformed_feature": "num__QT_IntFridericia_Global",
+    "original_feature": "QT_IntFridericia_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 16,
+    "transformed_feature": "num__QT_IntFramingham_Global",
+    "original_feature": "QT_IntFramingham_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 17,
+    "transformed_feature": "num__T_Dur_Global",
+    "original_feature": "T_Dur_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 18,
+    "transformed_feature": "num__P_AxisFront_Global",
+    "original_feature": "P_AxisFront_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 19,
+    "transformed_feature": "num__QRS_AxisFront_Global",
+    "original_feature": "QRS_AxisFront_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 20,
+    "transformed_feature": "num__ST_AxisFront_Global",
+    "original_feature": "ST_AxisFront_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 21,
+    "transformed_feature": "num__T_AxisFront_Global",
+    "original_feature": "T_AxisFront_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 22,
+    "transformed_feature": "num__P_Term_V1",
+    "original_feature": "P_Term_V1",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 23,
+    "transformed_feature": "num__LVH_Strain_Global",
+    "original_feature": "LVH_Strain_Global",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 24,
+    "transformed_feature": "num__QRS_Dur_I",
+    "original_feature": "QRS_Dur_I",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 25,
+    "transformed_feature": "num__QRS_Dur_II",
+    "original_feature": "QRS_Dur_II",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 26,
+    "transformed_feature": "num__QRS_Dur_III",
+    "original_feature": "QRS_Dur_III",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 27,
+    "transformed_feature": "num__QRS_Dur_aVR",
+    "original_feature": "QRS_Dur_aVR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 28,
+    "transformed_feature": "num__QRS_Dur_aVL",
+    "original_feature": "QRS_Dur_aVL",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 29,
+    "transformed_feature": "num__QRS_Dur_aVF",
+    "original_feature": "QRS_Dur_aVF",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 30,
+    "transformed_feature": "num__QRS_Dur_V1",
+    "original_feature": "QRS_Dur_V1",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 31,
+    "transformed_feature": "num__QRS_Dur_V2",
+    "original_feature": "QRS_Dur_V2",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 32,
+    "transformed_feature": "num__QRS_Dur_V3",
+    "original_feature": "QRS_Dur_V3",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 33,
+    "transformed_feature": "num__QRS_Dur_V4",
+    "original_feature": "QRS_Dur_V4",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 34,
+    "transformed_feature": "num__QRS_Dur_V5",
+    "original_feature": "QRS_Dur_V5",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 35,
+    "transformed_feature": "num__QRS_Dur_V6",
+    "original_feature": "QRS_Dur_V6",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 36,
+    "transformed_feature": "num__QT_Int_I",
+    "original_feature": "QT_Int_I",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 37,
+    "transformed_feature": "num__QT_Int_II",
+    "original_feature": "QT_Int_II",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 38,
+    "transformed_feature": "num__QT_Int_III",
+    "original_feature": "QT_Int_III",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 39,
+    "transformed_feature": "num__QT_Int_aVR",
+    "original_feature": "QT_Int_aVR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 40,
+    "transformed_feature": "num__QT_Int_aVL",
+    "original_feature": "QT_Int_aVL",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 41,
+    "transformed_feature": "num__QT_Int_aVF",
+    "original_feature": "QT_Int_aVF",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 42,
+    "transformed_feature": "num__QT_Int_V1",
+    "original_feature": "QT_Int_V1",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 43,
+    "transformed_feature": "num__QT_Int_V2",
+    "original_feature": "QT_Int_V2",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 44,
+    "transformed_feature": "num__QT_Int_V3",
+    "original_feature": "QT_Int_V3",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 45,
+    "transformed_feature": "num__QT_Int_V4",
+    "original_feature": "QT_Int_V4",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 46,
+    "transformed_feature": "num__QT_Int_V5",
+    "original_feature": "QT_Int_V5",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 47,
+    "transformed_feature": "num__QT_Int_V6",
+    "original_feature": "QT_Int_V6",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 48,
+    "transformed_feature": "num__ST_Amp_I",
+    "original_feature": "ST_Amp_I",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 49,
+    "transformed_feature": "num__ST_Amp_II",
+    "original_feature": "ST_Amp_II",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 50,
+    "transformed_feature": "num__ST_Amp_III",
+    "original_feature": "ST_Amp_III",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 51,
+    "transformed_feature": "num__ST_Amp_aVR",
+    "original_feature": "ST_Amp_aVR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 52,
+    "transformed_feature": "num__ST_Amp_aVL",
+    "original_feature": "ST_Amp_aVL",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 53,
+    "transformed_feature": "num__ST_Amp_aVF",
+    "original_feature": "ST_Amp_aVF",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 54,
+    "transformed_feature": "num__ST_Amp_V1",
+    "original_feature": "ST_Amp_V1",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 55,
+    "transformed_feature": "num__ST_Amp_V2",
+    "original_feature": "ST_Amp_V2",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 56,
+    "transformed_feature": "num__ST_Amp_V3",
+    "original_feature": "ST_Amp_V3",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 57,
+    "transformed_feature": "num__ST_Amp_V4",
+    "original_feature": "ST_Amp_V4",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 58,
+    "transformed_feature": "num__ST_Amp_V5",
+    "original_feature": "ST_Amp_V5",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 59,
+    "transformed_feature": "num__ST_Amp_V6",
+    "original_feature": "ST_Amp_V6",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 60,
+    "transformed_feature": "num__ST_Amp80ms_I",
+    "original_feature": "ST_Amp80ms_I",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 61,
+    "transformed_feature": "num__ST_Amp80ms_II",
+    "original_feature": "ST_Amp80ms_II",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 62,
+    "transformed_feature": "num__ST_Amp80ms_III",
+    "original_feature": "ST_Amp80ms_III",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 63,
+    "transformed_feature": "num__ST_Amp80ms_aVR",
+    "original_feature": "ST_Amp80ms_aVR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 64,
+    "transformed_feature": "num__ST_Amp80ms_aVL",
+    "original_feature": "ST_Amp80ms_aVL",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 65,
+    "transformed_feature": "num__ST_Amp80ms_aVF",
+    "original_feature": "ST_Amp80ms_aVF",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 66,
+    "transformed_feature": "num__ST_Amp80ms_V1",
+    "original_feature": "ST_Amp80ms_V1",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 67,
+    "transformed_feature": "num__ST_Amp80ms_V2",
+    "original_feature": "ST_Amp80ms_V2",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 68,
+    "transformed_feature": "num__ST_Amp80ms_V3",
+    "original_feature": "ST_Amp80ms_V3",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 69,
+    "transformed_feature": "num__ST_Amp80ms_V4",
+    "original_feature": "ST_Amp80ms_V4",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 70,
+    "transformed_feature": "num__ST_Amp80ms_V5",
+    "original_feature": "ST_Amp80ms_V5",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 71,
+    "transformed_feature": "num__ST_Amp80ms_V6",
+    "original_feature": "ST_Amp80ms_V6",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 72,
+    "transformed_feature": "num__T_Amp_I",
+    "original_feature": "T_Amp_I",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 73,
+    "transformed_feature": "num__T_Amp_II",
+    "original_feature": "T_Amp_II",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 74,
+    "transformed_feature": "num__T_Amp_III",
+    "original_feature": "T_Amp_III",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 75,
+    "transformed_feature": "num__T_Amp_aVR",
+    "original_feature": "T_Amp_aVR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 76,
+    "transformed_feature": "num__T_Amp_aVL",
+    "original_feature": "T_Amp_aVL",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 77,
+    "transformed_feature": "num__T_Amp_aVF",
+    "original_feature": "T_Amp_aVF",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 78,
+    "transformed_feature": "num__T_Amp_V1",
+    "original_feature": "T_Amp_V1",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 79,
+    "transformed_feature": "num__T_Amp_V2",
+    "original_feature": "T_Amp_V2",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 80,
+    "transformed_feature": "num__T_Amp_V3",
+    "original_feature": "T_Amp_V3",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 81,
+    "transformed_feature": "num__T_Amp_V4",
+    "original_feature": "T_Amp_V4",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 82,
+    "transformed_feature": "num__T_Amp_V5",
+    "original_feature": "T_Amp_V5",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 83,
+    "transformed_feature": "num__T_Amp_V6",
+    "original_feature": "T_Amp_V6",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 84,
+    "transformed_feature": "num__frontal_qrs_t_angle_deg",
+    "original_feature": "frontal_qrs_t_angle_deg",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "degrees (0-180)",
+    "description": "Frontal QRS-T discordance is a well-established marker of ventricular repolarization heterogeneity and ischemia."
+  },
+  {
+    "index": 85,
+    "transformed_feature": "num__st80_max_abs_mv",
+    "original_feature": "st80_max_abs_mv",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "mV",
+    "description": "Summarizes peak J+80ms ST-segment shift magnitude across all standard 12 leads."
+  },
+  {
+    "index": 86,
+    "transformed_feature": "num__st80_max_elevation_mv",
+    "original_feature": "st80_max_elevation_mv",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "mV",
+    "description": "Captures peak positive ST shift across 12 leads."
+  },
+  {
+    "index": 87,
+    "transformed_feature": "num__st80_min_depression_mv",
+    "original_feature": "st80_min_depression_mv",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "mV",
+    "description": "Captures maximal J+80ms ST depression across 12 leads."
+  },
+  {
+    "index": 88,
+    "transformed_feature": "num__missingindicator_HR_Sinus_Global",
+    "original_feature": "HR_Sinus_Global",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 89,
+    "transformed_feature": "num__missingindicator_RR_Mean_Global",
+    "original_feature": "RR_Mean_Global",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 90,
+    "transformed_feature": "num__missingindicator_RR_StdDev_Global",
+    "original_feature": "RR_StdDev_Global",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 91,
+    "transformed_feature": "num__missingindicator_P_AxisFront_Global",
+    "original_feature": "P_AxisFront_Global",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 92,
+    "transformed_feature": "num__missingindicator_QRS_AxisFront_Global",
+    "original_feature": "QRS_AxisFront_Global",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 93,
+    "transformed_feature": "num__missingindicator_ST_AxisFront_Global",
+    "original_feature": "ST_AxisFront_Global",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 94,
+    "transformed_feature": "num__missingindicator_T_AxisFront_Global",
+    "original_feature": "T_AxisFront_Global",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 95,
+    "transformed_feature": "num__missingindicator_P_Term_V1",
+    "original_feature": "P_Term_V1",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 96,
+    "transformed_feature": "num__missingindicator_QRS_Dur_I",
+    "original_feature": "QRS_Dur_I",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 97,
+    "transformed_feature": "num__missingindicator_QRS_Dur_II",
+    "original_feature": "QRS_Dur_II",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 98,
+    "transformed_feature": "num__missingindicator_QRS_Dur_III",
+    "original_feature": "QRS_Dur_III",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 99,
+    "transformed_feature": "num__missingindicator_QRS_Dur_aVL",
+    "original_feature": "QRS_Dur_aVL",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 100,
+    "transformed_feature": "num__missingindicator_QRS_Dur_V1",
+    "original_feature": "QRS_Dur_V1",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 101,
+    "transformed_feature": "num__missingindicator_QRS_Dur_V2",
+    "original_feature": "QRS_Dur_V2",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 102,
+    "transformed_feature": "num__missingindicator_QRS_Dur_V3",
+    "original_feature": "QRS_Dur_V3",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 103,
+    "transformed_feature": "num__missingindicator_QRS_Dur_V4",
+    "original_feature": "QRS_Dur_V4",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 104,
+    "transformed_feature": "num__missingindicator_QRS_Dur_V5",
+    "original_feature": "QRS_Dur_V5",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 105,
+    "transformed_feature": "num__missingindicator_QRS_Dur_V6",
+    "original_feature": "QRS_Dur_V6",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 106,
+    "transformed_feature": "num__missingindicator_QT_Int_I",
+    "original_feature": "QT_Int_I",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 107,
+    "transformed_feature": "num__missingindicator_QT_Int_II",
+    "original_feature": "QT_Int_II",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 108,
+    "transformed_feature": "num__missingindicator_QT_Int_III",
+    "original_feature": "QT_Int_III",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 109,
+    "transformed_feature": "num__missingindicator_QT_Int_aVL",
+    "original_feature": "QT_Int_aVL",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 110,
+    "transformed_feature": "num__missingindicator_QT_Int_V1",
+    "original_feature": "QT_Int_V1",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 111,
+    "transformed_feature": "num__missingindicator_QT_Int_V2",
+    "original_feature": "QT_Int_V2",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 112,
+    "transformed_feature": "num__missingindicator_QT_Int_V3",
+    "original_feature": "QT_Int_V3",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 113,
+    "transformed_feature": "num__missingindicator_QT_Int_V4",
+    "original_feature": "QT_Int_V4",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 114,
+    "transformed_feature": "num__missingindicator_QT_Int_V5",
+    "original_feature": "QT_Int_V5",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 115,
+    "transformed_feature": "num__missingindicator_QT_Int_V6",
+    "original_feature": "QT_Int_V6",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 116,
+    "transformed_feature": "num__missingindicator_ST_Amp_I",
+    "original_feature": "ST_Amp_I",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 117,
+    "transformed_feature": "num__missingindicator_ST_Amp_II",
+    "original_feature": "ST_Amp_II",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 118,
+    "transformed_feature": "num__missingindicator_ST_Amp_III",
+    "original_feature": "ST_Amp_III",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 119,
+    "transformed_feature": "num__missingindicator_ST_Amp_aVL",
+    "original_feature": "ST_Amp_aVL",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 120,
+    "transformed_feature": "num__missingindicator_ST_Amp_V1",
+    "original_feature": "ST_Amp_V1",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 121,
+    "transformed_feature": "num__missingindicator_ST_Amp_V2",
+    "original_feature": "ST_Amp_V2",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 122,
+    "transformed_feature": "num__missingindicator_ST_Amp_V3",
+    "original_feature": "ST_Amp_V3",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 123,
+    "transformed_feature": "num__missingindicator_ST_Amp_V4",
+    "original_feature": "ST_Amp_V4",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 124,
+    "transformed_feature": "num__missingindicator_ST_Amp_V5",
+    "original_feature": "ST_Amp_V5",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 125,
+    "transformed_feature": "num__missingindicator_ST_Amp_V6",
+    "original_feature": "ST_Amp_V6",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 126,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_I",
+    "original_feature": "ST_Amp80ms_I",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 127,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_II",
+    "original_feature": "ST_Amp80ms_II",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 128,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_III",
+    "original_feature": "ST_Amp80ms_III",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 129,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_aVL",
+    "original_feature": "ST_Amp80ms_aVL",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 130,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_aVF",
+    "original_feature": "ST_Amp80ms_aVF",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 131,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_V1",
+    "original_feature": "ST_Amp80ms_V1",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 132,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_V2",
+    "original_feature": "ST_Amp80ms_V2",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 133,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_V3",
+    "original_feature": "ST_Amp80ms_V3",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 134,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_V4",
+    "original_feature": "ST_Amp80ms_V4",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 135,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_V5",
+    "original_feature": "ST_Amp80ms_V5",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 136,
+    "transformed_feature": "num__missingindicator_ST_Amp80ms_V6",
+    "original_feature": "ST_Amp80ms_V6",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 137,
+    "transformed_feature": "num__missingindicator_T_Amp_I",
+    "original_feature": "T_Amp_I",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 138,
+    "transformed_feature": "num__missingindicator_T_Amp_II",
+    "original_feature": "T_Amp_II",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 139,
+    "transformed_feature": "num__missingindicator_T_Amp_III",
+    "original_feature": "T_Amp_III",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 140,
+    "transformed_feature": "num__missingindicator_T_Amp_aVL",
+    "original_feature": "T_Amp_aVL",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 141,
+    "transformed_feature": "num__missingindicator_T_Amp_V1",
+    "original_feature": "T_Amp_V1",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 142,
+    "transformed_feature": "num__missingindicator_T_Amp_V2",
+    "original_feature": "T_Amp_V2",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 143,
+    "transformed_feature": "num__missingindicator_T_Amp_V3",
+    "original_feature": "T_Amp_V3",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 144,
+    "transformed_feature": "num__missingindicator_T_Amp_V4",
+    "original_feature": "T_Amp_V4",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 145,
+    "transformed_feature": "num__missingindicator_T_Amp_V5",
+    "original_feature": "T_Amp_V5",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 146,
+    "transformed_feature": "num__missingindicator_T_Amp_V6",
+    "original_feature": "T_Amp_V6",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 147,
+    "transformed_feature": "num__missingindicator_frontal_qrs_t_angle_deg",
+    "original_feature": "frontal_qrs_t_angle_deg",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "degrees (0-180)",
+    "description": "Frontal QRS-T discordance is a well-established marker of ventricular repolarization heterogeneity and ischemia."
+  },
+  {
+    "index": 148,
+    "transformed_feature": "cat__sex_0",
+    "original_feature": "sex",
+    "component_type": "one_hot_category",
+    "category_value": "0",
+    "is_engineered": false,
+    "unit": "1=male;0=female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 149,
+    "transformed_feature": "cat__sex_1",
+    "original_feature": "sex",
+    "component_type": "one_hot_category",
+    "category_value": "1",
+    "is_engineered": false,
+    "unit": "1=male;0=female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 150,
+    "transformed_feature": "cat__flag_baseline_drift_0",
+    "original_feature": "flag_baseline_drift",
+    "component_type": "one_hot_category",
+    "category_value": "0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 151,
+    "transformed_feature": "cat__flag_baseline_drift_1",
+    "original_feature": "flag_baseline_drift",
+    "component_type": "one_hot_category",
+    "category_value": "1",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 152,
+    "transformed_feature": "cat__flag_static_noise_0",
+    "original_feature": "flag_static_noise",
+    "component_type": "one_hot_category",
+    "category_value": "0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 153,
+    "transformed_feature": "cat__flag_static_noise_1",
+    "original_feature": "flag_static_noise",
+    "component_type": "one_hot_category",
+    "category_value": "1",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 154,
+    "transformed_feature": "cat__flag_burst_noise_0",
+    "original_feature": "flag_burst_noise",
+    "component_type": "one_hot_category",
+    "category_value": "0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 155,
+    "transformed_feature": "cat__flag_burst_noise_1",
+    "original_feature": "flag_burst_noise",
+    "component_type": "one_hot_category",
+    "category_value": "1",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 156,
+    "transformed_feature": "cat__flag_electrodes_problems_0",
+    "original_feature": "flag_electrodes_problems",
+    "component_type": "one_hot_category",
+    "category_value": "0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 157,
+    "transformed_feature": "cat__flag_electrodes_problems_1",
+    "original_feature": "flag_electrodes_problems",
+    "component_type": "one_hot_category",
+    "category_value": "1",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 158,
+    "transformed_feature": "cat__flag_pacemaker_0",
+    "original_feature": "flag_pacemaker",
+    "component_type": "one_hot_category",
+    "category_value": "0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 159,
+    "transformed_feature": "cat__flag_pacemaker_1",
+    "original_feature": "flag_pacemaker",
+    "component_type": "one_hot_category",
+    "category_value": "1",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  }
+]

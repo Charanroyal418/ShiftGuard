@@ -1,0 +1,452 @@
+{
+  "task_id": "echo_post_mi_survival_baseline",
+  "task_name": "Exploratory Post-MI 1-Year Survival (UCI Echocardiogram Baseline)",
+  "clinical_objective": "Exploratory tabular benchmark predicting 1-year survival post myocardial infarction from baseline M-mode/2D echo indices (fractional shortening, EPSS, LVDD, wall motion index) after excluding outcome leakage.",
+  "dataset_source": "UCI Echocardiogram ID 38 (n=74 labeled records after line-50 quarantine)",
+  "dataset_fingerprint": "75aab7a16144075c",
+  "split_counts": {
+    "train": 51,
+    "val": 11,
+    "test": 12,
+    "total_labeled": 74
+  },
+  "feature_count": 12,
+  "mode": "quick",
+  "selected_model": "decision_tree",
+  "selected_artifact_dir": "saved_models\\echo_post_mi_survival_baseline\\selected_model",
+  "selected_artifact_file": "saved_models\\echo_post_mi_survival_baseline\\selected_model\\model_bundle.joblib",
+  "threshold_selection": {
+    "selected_threshold": 0.125,
+    "default_threshold": 0.5,
+    "selection_rationale": "Validation balanced accuracy maximized (0.875) subject to sensitivity >= 0.75 (research threshold only).",
+    "validation_at_default": {
+      "n_samples": 11,
+      "positive_support": 3,
+      "negative_support": 8,
+      "accuracy": 0.818182,
+      "balanced_accuracy": 0.770833,
+      "precision": 0.666667,
+      "recall_sensitivity": 0.666667,
+      "specificity": 0.875,
+      "f1": 0.666667,
+      "roc_auc": 0.833333,
+      "pr_auc": 0.644444,
+      "mcc": 0.541667,
+      "confusion_matrix": {
+        "tn": 7,
+        "fp": 1,
+        "fn": 1,
+        "tp": 2
+      }
+    },
+    "validation_at_selected": {
+      "n_samples": 11,
+      "positive_support": 3,
+      "negative_support": 8,
+      "accuracy": 0.818182,
+      "balanced_accuracy": 0.875,
+      "precision": 0.6,
+      "recall_sensitivity": 1.0,
+      "specificity": 0.75,
+      "f1": 0.75,
+      "roc_auc": 0.833333,
+      "pr_auc": 0.644444,
+      "mcc": 0.67082,
+      "confusion_matrix": {
+        "tn": 6,
+        "fp": 2,
+        "fn": 0,
+        "tp": 3
+      }
+    }
+  },
+  "test_metrics_at_selected_threshold": {
+    "n_samples": 12,
+    "positive_support": 4,
+    "negative_support": 8,
+    "accuracy": 0.666667,
+    "balanced_accuracy": 0.75,
+    "precision": 0.5,
+    "recall_sensitivity": 1.0,
+    "specificity": 0.5,
+    "f1": 0.666667,
+    "roc_auc": 0.78125,
+    "pr_auc": 0.55,
+    "mcc": 0.5,
+    "confusion_matrix": {
+      "tn": 4,
+      "fp": 4,
+      "fn": 0,
+      "tp": 4
+    }
+  },
+  "test_metrics_at_default_threshold": {
+    "n_samples": 12,
+    "positive_support": 4,
+    "negative_support": 8,
+    "accuracy": 0.833333,
+    "balanced_accuracy": 0.875,
+    "precision": 0.666667,
+    "recall_sensitivity": 1.0,
+    "specificity": 0.75,
+    "f1": 0.8,
+    "roc_auc": 0.78125,
+    "pr_auc": 0.55,
+    "mcc": 0.707107,
+    "confusion_matrix": {
+      "tn": 6,
+      "fp": 2,
+      "fn": 0,
+      "tp": 4
+    }
+  },
+  "test_bootstrap_95ci": {
+    "accuracy": {
+      "lower": 0.4167,
+      "upper": 0.9167
+    },
+    "balanced_accuracy": {
+      "lower": 0.5625,
+      "upper": 0.917
+    },
+    "f1": {
+      "lower": 0.25,
+      "upper": 0.9091
+    },
+    "roc_auc": {
+      "lower": 0.4444,
+      "upper": 1.0
+    },
+    "pr_auc": {
+      "lower": 0.25,
+      "upper": 1.0
+    }
+  },
+  "external_validation": null,
+  "imbalance_cv_comparison": [
+    {
+      "model_name": "logistic_regression",
+      "strategy": "unweighted",
+      "cv_folds": 3,
+      "cv_roc_auc_mean": 0.7449,
+      "cv_pr_auc_mean": 0.6611,
+      "cv_sensitivity_mean": 0.5444,
+      "cv_precision_mean": 0.5683,
+      "cv_balanced_acc_mean": 0.6851
+    },
+    {
+      "model_name": "logistic_regression",
+      "strategy": "class_weight",
+      "cv_folds": 3,
+      "cv_roc_auc_mean": 0.7449,
+      "cv_pr_auc_mean": 0.6616,
+      "cv_sensitivity_mean": 0.6,
+      "cv_precision_mean": 0.537,
+      "cv_balanced_acc_mean": 0.6851
+    },
+    {
+      "model_name": "logistic_regression",
+      "strategy": "smote_train_only",
+      "cv_folds": 3,
+      "cv_roc_auc_mean": 0.7545,
+      "cv_pr_auc_mean": 0.6782,
+      "cv_sensitivity_mean": 0.6,
+      "cv_precision_mean": 0.5778,
+      "cv_balanced_acc_mean": 0.6864
+    }
+  ],
+  "candidates": [
+    {
+      "task_id": "echo_post_mi_survival_baseline",
+      "model_name": "dummy",
+      "model_family": "Baseline Reference",
+      "why_selected": "Majority/prior baseline floor verifying genuine predictive signal above class prevalence.",
+      "preprocessing_requirements": "Accepts numeric matrix; ignores feature scaling.",
+      "limitations": "Zero discriminative power (ROC-AUC ~ 0.50); predicts constant majority class.",
+      "mode": "quick",
+      "dataset_fingerprint": "75aab7a16144075c",
+      "cv_folds": 3,
+      "patient_aware_cv": false,
+      "cv_roc_auc_mean": 0.5,
+      "best_hyperparameters": {
+        "strategy": "prior"
+      },
+      "tuning_candidates": [],
+      "train_duration_sec": 0.003,
+      "validation_metrics": {
+        "n_samples": 11,
+        "positive_support": 3,
+        "negative_support": 8,
+        "accuracy": 0.727273,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall_sensitivity": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.272727,
+        "mcc": 0.0,
+        "confusion_matrix": {
+          "tn": 8,
+          "fp": 0,
+          "fn": 3,
+          "tp": 0
+        }
+      },
+      "score_kind": "probability",
+      "selection_status": "baseline_candidate",
+      "artifact_dir": "saved_models\\echo_post_mi_survival_baseline\\candidates\\dummy",
+      "artifact_file": "saved_models\\echo_post_mi_survival_baseline\\candidates\\dummy\\model_bundle.joblib"
+    },
+    {
+      "task_id": "echo_post_mi_survival_baseline",
+      "model_name": "logistic_regression",
+      "model_family": "Linear Model",
+      "why_selected": "Interpretable clinical log-odds baseline robust on small tabular medical cohorts.",
+      "preprocessing_requirements": "Requires median imputation, one-hot encoding, and standardized numerical features (supplied by Phase 3 pipeline).",
+      "limitations": "Linear decision boundary cannot directly capture nonlinear feature interactions without basis expansion.",
+      "mode": "quick",
+      "dataset_fingerprint": "75aab7a16144075c",
+      "cv_folds": 3,
+      "patient_aware_cv": false,
+      "cv_roc_auc_mean": 0.792424,
+      "best_hyperparameters": {
+        "C": 0.1
+      },
+      "tuning_candidates": [
+        {
+          "params": {
+            "C": 0.1
+          },
+          "cv_roc_auc_mean": 0.792424,
+          "cv_roc_auc_std": 0.035361
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "cv_roc_auc_mean": 0.744949,
+          "cv_roc_auc_std": 0.049613
+        },
+        {
+          "params": {
+            "C": 5.0
+          },
+          "cv_roc_auc_mean": 0.70404,
+          "cv_roc_auc_std": 0.095068
+        }
+      ],
+      "train_duration_sec": 0.162,
+      "validation_metrics": {
+        "n_samples": 11,
+        "positive_support": 3,
+        "negative_support": 8,
+        "accuracy": 0.636364,
+        "balanced_accuracy": 0.4375,
+        "precision": 0.0,
+        "recall_sensitivity": 0.0,
+        "specificity": 0.875,
+        "f1": 0.0,
+        "roc_auc": 0.625,
+        "pr_auc": 0.444444,
+        "mcc": -0.193649,
+        "confusion_matrix": {
+          "tn": 7,
+          "fp": 1,
+          "fn": 3,
+          "tp": 0
+        }
+      },
+      "score_kind": "probability",
+      "selection_status": "baseline_candidate",
+      "artifact_dir": "saved_models\\echo_post_mi_survival_baseline\\candidates\\logistic_regression",
+      "artifact_file": "saved_models\\echo_post_mi_survival_baseline\\candidates\\logistic_regression\\model_bundle.joblib"
+    },
+    {
+      "task_id": "echo_post_mi_survival_baseline",
+      "model_name": "decision_tree",
+      "model_family": "Tree Model",
+      "why_selected": "Simple nonlinear rule-based baseline highlighting interpretable clinical threshold splits.",
+      "preprocessing_requirements": "Requires imputed numeric/encoded matrix; invariant to monotonic scaling.",
+      "limitations": "High variance on small datasets unless strictly depth-regularized.",
+      "mode": "quick",
+      "dataset_fingerprint": "75aab7a16144075c",
+      "cv_folds": 3,
+      "patient_aware_cv": false,
+      "cv_roc_auc_mean": 0.727273,
+      "best_hyperparameters": {
+        "max_depth": 3,
+        "min_samples_leaf": 5
+      },
+      "tuning_candidates": [
+        {
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 5
+          },
+          "cv_roc_auc_mean": 0.727273,
+          "cv_roc_auc_std": 0.083677
+        },
+        {
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 10
+          },
+          "cv_roc_auc_mean": 0.704545,
+          "cv_roc_auc_std": 0.03444
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "min_samples_leaf": 5
+          },
+          "cv_roc_auc_mean": 0.727273,
+          "cv_roc_auc_std": 0.083677
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "min_samples_leaf": 10
+          },
+          "cv_roc_auc_mean": 0.704545,
+          "cv_roc_auc_std": 0.03444
+        }
+      ],
+      "train_duration_sec": 0.123,
+      "validation_metrics": {
+        "n_samples": 11,
+        "positive_support": 3,
+        "negative_support": 8,
+        "accuracy": 0.818182,
+        "balanced_accuracy": 0.770833,
+        "precision": 0.666667,
+        "recall_sensitivity": 0.666667,
+        "specificity": 0.875,
+        "f1": 0.666667,
+        "roc_auc": 0.833333,
+        "pr_auc": 0.644444,
+        "mcc": 0.541667,
+        "confusion_matrix": {
+          "tn": 7,
+          "fp": 1,
+          "fn": 1,
+          "tp": 2
+        }
+      },
+      "score_kind": "probability",
+      "selection_status": "selected",
+      "artifact_dir": "saved_models\\echo_post_mi_survival_baseline\\candidates\\decision_tree",
+      "artifact_file": "saved_models\\echo_post_mi_survival_baseline\\candidates\\decision_tree\\model_bundle.joblib"
+    },
+    {
+      "task_id": "echo_post_mi_survival_baseline",
+      "model_name": "random_forest",
+      "model_family": "Bagged Ensemble",
+      "why_selected": "Variance-reducing ensemble resilient to correlated features and nonlinear clinical patterns.",
+      "preprocessing_requirements": "Requires imputed numeric/encoded features; insensitive to feature scaling.",
+      "limitations": "Out-of-box probabilities can be under-confident; depth/leaf limits needed on tiny cohorts.",
+      "mode": "quick",
+      "dataset_fingerprint": "75aab7a16144075c",
+      "cv_folds": 3,
+      "patient_aware_cv": false,
+      "cv_roc_auc_mean": 0.814141,
+      "best_hyperparameters": {
+        "max_depth": 4,
+        "min_samples_leaf": 5,
+        "n_estimators": 150
+      },
+      "tuning_candidates": [
+        {
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 2,
+            "n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.808586,
+          "cv_roc_auc_std": 0.03179
+        },
+        {
+          "params": {
+            "max_depth": 4,
+            "min_samples_leaf": 5,
+            "n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.814141,
+          "cv_roc_auc_std": 0.039147
+        },
+        {
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 2,
+            "n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.793434,
+          "cv_roc_auc_std": 0.044093
+        },
+        {
+          "params": {
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.814141,
+          "cv_roc_auc_std": 0.039147
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.793434,
+          "cv_roc_auc_std": 0.044093
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 5,
+            "n_estimators": 150
+          },
+          "cv_roc_auc_mean": 0.814141,
+          "cv_roc_auc_std": 0.039147
+        }
+      ],
+      "train_duration_sec": 13.028,
+      "validation_metrics": {
+        "n_samples": 11,
+        "positive_support": 3,
+        "negative_support": 8,
+        "accuracy": 0.727273,
+        "balanced_accuracy": 0.604167,
+        "precision": 0.5,
+        "recall_sensitivity": 0.333333,
+        "specificity": 0.875,
+        "f1": 0.4,
+        "roc_auc": 0.666667,
+        "pr_auc": 0.5,
+        "mcc": 0.240563,
+        "confusion_matrix": {
+          "tn": 7,
+          "fp": 1,
+          "fn": 2,
+          "tp": 1
+        }
+      },
+      "score_kind": "probability",
+      "selection_status": "baseline_candidate",
+      "artifact_dir": "saved_models\\echo_post_mi_survival_baseline\\candidates\\random_forest",
+      "artifact_file": "saved_models\\echo_post_mi_survival_baseline\\candidates\\random_forest\\model_bundle.joblib"
+    }
+  ],
+  "plots": {
+    "validation_comparison": "reports\\phase4\\plots\\echo_post_mi_survival_baseline_val_comparison.png",
+    "roc_pr_curves": "reports\\phase4\\plots\\echo_post_mi_survival_baseline_roc_pr_curves.png",
+    "test_confusion_matrix": "reports\\phase4\\plots\\echo_post_mi_survival_baseline_test_confusion_matrix.png",
+    "training_times": "reports\\phase4\\plots\\echo_post_mi_survival_baseline_training_time.png",
+    "imbalance_comparison": "reports\\phase4\\plots\\echo_post_mi_survival_baseline_imbalance_cv.png"
+  },
+  "limitations": [
+    "Very small labeled sample (train=51, val=11, test=12) causes high evaluation variance.",
+    "Lacks modern echocardiographic LVEF%, chamber volumes, and Doppler valve measurements."
+  ]
+}

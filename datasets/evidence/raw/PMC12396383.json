@@ -1,0 +1,33 @@
+{
+  "source_id": "PMC12396383",
+  "title": "Ventricular fibrillation due to coronary vasospasm triggered by hyperventilation in a patient with panic disorder: case report.",
+  "authors": [
+    "Takimoto S",
+    "Masuda S",
+    "Tanimoto S",
+    "Ogata N",
+    "Isshiki T."
+  ],
+  "publication_date": "2025-08-18",
+  "publisher_or_journal": "European heart journal. Case reports",
+  "doi": "10.1093/ehjcr/ytaf383",
+  "pmid": "40893637",
+  "pmcid": "PMC12396383",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12396383/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by-nc)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2025-08-18",
+  "content_sha256": "1867a4f71230a95702c0a992f2505b94270b9527c844ea2e9dd1d30e039ce280",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "acute_chest_pain_panic_differential"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Background Panic attacks can trigger hyperventilation, which has been associated with the induction of coronary vasospasm. The resulting vasospasm may cause myocardial ischaemia and trigger life-threatening arrhythmias. Patients with panic disorders experiencing hyperventilation sometimes present with symptoms similar to those of acute coronary syndrome, making it difficult to determine their origin. Case summary A 37-year-old man with a history of panic disorder was transported to our institute after he experienced hyperventilation during a panic attack and developed chest pain and a subsequent loss of consciousness. During transportation, ventricular fibrillation was observed on electrocardiography, and sinus rhythm was successfully restored with defibrillation. Suspecting hyperventilation-induced coronary vasospasm, a hyperventilation test was performed, which induced 90% coronary spasm accompanied by chest pain. An acetylcholine (ACh) provocation test revealed total occlusion of the left main bifurcation, with significant ischaemic ST-T elevation. Medication with a calcium channel blocker (nifedipine 40 mg per day), nitrate (isosorbide dinitrate 40 mg per day), and statin (rosuvastatin 20 mg per day) was initiated. Three months later, a repeat ACh provocation test performed to assess response to the medications revealed 90% stenosis with ischaemic ST-T changes and chest discomfort. Subsequently, a subcutaneous cardioverter defibrillator was implanted to address refractory vasospastic angina. Discussion Herein, ventricular fibrillation was likely caused by coronary spasm induced by hyperventilation during the panic attack. Regarding the management of patients with panic disorder who present with chest pain, clinicians should carefully assess the symptoms and consider hyperventilation-induced coronary spasm as a differential diagnosis."
+    }
+  ]
+}

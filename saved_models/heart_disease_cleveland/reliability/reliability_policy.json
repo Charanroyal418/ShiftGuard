@@ -1,0 +1,14 @@
+{
+  "policy_version": "shiftguard-rel-v1.0",
+  "task_id": "heart_disease_cleveland",
+  "model_version": "phase4-quick-4fce4fa2",
+  "decision_threshold": 0.535993,
+  "calibration_method": "isotonic",
+  "entropy_threshold_norm": 0.721928,
+  "ood_mahalanobis_threshold": 7.365801,
+  "ood_isolation_forest_threshold": 0.582931,
+  "max_missing_fraction_allowed": 0.35,
+  "max_ecg_noise_flags_allowed": 2,
+  "selection_rationale": "Validation selective risk reduced from 0.0667 to 0.0278 at 80.0% coverage (min_target_coverage=0.60).",
+  "random_seed": 42
+}

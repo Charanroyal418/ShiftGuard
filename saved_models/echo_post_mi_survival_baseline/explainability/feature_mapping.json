@@ -1,0 +1,122 @@
+[
+  {
+    "index": 0,
+    "transformed_feature": "num__age_at_heart_attack",
+    "original_feature": "age_at_heart_attack",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 1,
+    "transformed_feature": "num__fractional_shortening",
+    "original_feature": "fractional_shortening",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "ratio",
+    "description": "LV contractility fractional shortening"
+  },
+  {
+    "index": 2,
+    "transformed_feature": "num__epss",
+    "original_feature": "epss",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "cm/mm per UCI donor spec",
+    "description": "E-point septal separation"
+  },
+  {
+    "index": 3,
+    "transformed_feature": "num__lvdd",
+    "original_feature": "lvdd",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "cm per UCI donor spec",
+    "description": "Left ventricular end-diastolic dimension"
+  },
+  {
+    "index": 4,
+    "transformed_feature": "num__wall_motion_score",
+    "original_feature": "wall_motion_score",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 5,
+    "transformed_feature": "num__wall_motion_index",
+    "original_feature": "wall_motion_index",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "index",
+    "description": "Wall motion score divided by evaluated segments"
+  },
+  {
+    "index": 6,
+    "transformed_feature": "num__missingindicator_age_at_heart_attack",
+    "original_feature": "age_at_heart_attack",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 7,
+    "transformed_feature": "num__missingindicator_fractional_shortening",
+    "original_feature": "fractional_shortening",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "ratio",
+    "description": "LV contractility fractional shortening"
+  },
+  {
+    "index": 8,
+    "transformed_feature": "num__missingindicator_epss",
+    "original_feature": "epss",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "cm/mm per UCI donor spec",
+    "description": "E-point septal separation"
+  },
+  {
+    "index": 9,
+    "transformed_feature": "num__missingindicator_lvdd",
+    "original_feature": "lvdd",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "cm per UCI donor spec",
+    "description": "Left ventricular end-diastolic dimension"
+  },
+  {
+    "index": 10,
+    "transformed_feature": "cat__pericardial_effusion_0",
+    "original_feature": "pericardial_effusion",
+    "component_type": "one_hot_category",
+    "category_value": "0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 11,
+    "transformed_feature": "cat__pericardial_effusion_1",
+    "original_feature": "pericardial_effusion",
+    "component_type": "one_hot_category",
+    "category_value": "1",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  }
+]

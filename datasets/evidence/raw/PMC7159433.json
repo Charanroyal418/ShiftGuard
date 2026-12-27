@@ -1,0 +1,40 @@
+{
+  "source_id": "PMC7159433",
+  "title": "Diagnosis and Detection of Sarcoidosis. An Official American Thoracic Society Clinical Practice Guideline.",
+  "authors": [
+    "Crouser ED",
+    "Maier LA",
+    "Wilson KC",
+    "Bonham CA",
+    "Morgenthau AS",
+    "Patterson KC",
+    "Abston E",
+    "Bernstein RC",
+    "Blankstein R",
+    "Chen ES",
+    "Culver DA",
+    "Drake W"
+  ],
+  "publication_date": "2020-04-01",
+  "publisher_or_journal": "American journal of respiratory and critical care medicine",
+  "doi": "10.1164/rccm.202002-0251st",
+  "pmid": "32293205",
+  "pmcid": "PMC7159433",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by-nc)",
+  "retrieval_date_utc": "2026-12-21T15:09:46Z",
+  "version_or_update_date": "2020-04-01",
+  "content_sha256": "4258481d06381f857c17dd2857907f6f58871651771c70ee4dc83568612473d1",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "coronary_artery_disease_diagnosis"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Background: The diagnosis of sarcoidosis is not standardized but is based on three major criteria: a compatible clinical presentation, finding nonnecrotizing granulomatous inflammation in one or more tissue samples, and the exclusion of alternative causes of granulomatous disease. There are no universally accepted measures to determine if each diagnostic criterion has been satisfied; therefore, the diagnosis of sarcoidosis is never fully secure. Methods: Systematic reviews and, when appropriate, meta-analyses were performed to summarize the best available evidence. The evidence was appraised using the Grading of Recommendations, Assessment, Development, and Evaluation approach and then discussed by a multidisciplinary panel. Recommendations for or against various diagnostic tests were formulated and graded after the expert panel weighed desirable and undesirable consequences, certainty of estimates, feasibility, and acceptability. Results: The clinical presentation, histopathology, and exclusion of alternative diagnoses were summarized. On the basis of the available evidence, the expert committee made 1 strong recommendation for baseline serum calcium testing, 13 conditional recommendations, and 1 best practice statement. All evidence was very low quality. Conclusions: The panel used systematic reviews of the evidence to inform clinical recommendations in favor of or against various diagnostic tests in patients with suspected or known sarcoidosis. The evidence and recommendations should be revisited as new evidence becomes available."
+    }
+  ]
+}

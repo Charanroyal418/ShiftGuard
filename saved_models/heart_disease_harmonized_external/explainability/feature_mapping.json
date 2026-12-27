@@ -1,0 +1,112 @@
+[
+  {
+    "index": 0,
+    "transformed_feature": "num__age",
+    "original_feature": "age",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "years",
+    "description": "Patient age at evaluation"
+  },
+  {
+    "index": 1,
+    "transformed_feature": "num__trestbps",
+    "original_feature": "trestbps",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mmHg",
+    "description": "Resting systolic blood pressure on hospital admission"
+  },
+  {
+    "index": 2,
+    "transformed_feature": "num__missingindicator_trestbps",
+    "original_feature": "trestbps",
+    "component_type": "missing_indicator",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mmHg",
+    "description": "Resting systolic blood pressure on hospital admission"
+  },
+  {
+    "index": 3,
+    "transformed_feature": "cat__sex_0.0",
+    "original_feature": "sex",
+    "component_type": "one_hot_category",
+    "category_value": "0.0",
+    "is_engineered": false,
+    "unit": "1=male;0=female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 4,
+    "transformed_feature": "cat__sex_1.0",
+    "original_feature": "sex",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "1=male;0=female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 5,
+    "transformed_feature": "cat__fbs_gt_120_0.0",
+    "original_feature": "fbs_gt_120",
+    "component_type": "one_hot_category",
+    "category_value": "0.0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 6,
+    "transformed_feature": "cat__fbs_gt_120_1.0",
+    "original_feature": "fbs_gt_120",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 7,
+    "transformed_feature": "cat__fbs_gt_120_MISSING",
+    "original_feature": "fbs_gt_120",
+    "component_type": "one_hot_category",
+    "category_value": "MISSING",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 8,
+    "transformed_feature": "cat__exertional_or_exercise_angina_0.0",
+    "original_feature": "exertional_or_exercise_angina",
+    "component_type": "one_hot_category",
+    "category_value": "0.0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 9,
+    "transformed_feature": "cat__exertional_or_exercise_angina_1.0",
+    "original_feature": "exertional_or_exercise_angina",
+    "component_type": "one_hot_category",
+    "category_value": "1.0",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 10,
+    "transformed_feature": "cat__exertional_or_exercise_angina_MISSING",
+    "original_feature": "exertional_or_exercise_angina",
+    "component_type": "one_hot_category",
+    "category_value": "MISSING",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  }
+]

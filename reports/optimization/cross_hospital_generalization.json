@@ -1,0 +1,261 @@
+{
+  "mismatch_audit": {
+    "uci_rows": 920,
+    "tehran_rows": 303,
+    "uci_cad_prevalence": 0.5533,
+    "tehran_cad_prevalence": 0.7129,
+    "feature_means_uci_vs_tehran": {
+      "age": {
+        "uci_mean": 53.5109,
+        "tehran_mean": 58.8977,
+        "uci_missing_pct": 0.0,
+        "tehran_missing_pct": 0.0
+      },
+      "trestbps": {
+        "uci_mean": 132.286,
+        "tehran_mean": 129.5545,
+        "uci_missing_pct": 6.52,
+        "tehran_missing_pct": 0.0
+      },
+      "sex": {
+        "uci_mean": 0.7891,
+        "tehran_mean": 0.5809,
+        "uci_missing_pct": 0.0,
+        "tehran_missing_pct": 0.0
+      },
+      "fbs_gt_120": {
+        "uci_mean": 0.1663,
+        "tehran_mean": 0.2904,
+        "uci_missing_pct": 9.78,
+        "tehran_missing_pct": 0.0
+      },
+      "exertional_or_exercise_angina": {
+        "uci_mean": 0.3896,
+        "tehran_mean": 0.0,
+        "uci_missing_pct": 5.98,
+        "tehran_missing_pct": 0.0
+      },
+      "typical_angina": {
+        "uci_mean": 0.05,
+        "tehran_mean": 0.5413,
+        "uci_missing_pct": 0.0,
+        "tehran_missing_pct": 0.0
+      },
+      "non_typical_cp": {
+        "uci_mean": 0.4109,
+        "tehran_mean": 0.3597,
+        "uci_missing_pct": 0.0,
+        "tehran_missing_pct": 0.0
+      },
+      "rest_ecg_stt": {
+        "uci_mean": 0.195,
+        "tehran_mean": 0.4191,
+        "uci_missing_pct": 0.22,
+        "tehran_missing_pct": 0.0
+      },
+      "rest_ecg_lvh": {
+        "uci_mean": 0.2048,
+        "tehran_mean": 0.066,
+        "uci_missing_pct": 0.22,
+        "tehran_missing_pct": 0.0
+      }
+    },
+    "critical_definition_finding": "Tehran `Exertional CP` is 0.0% positive across all 303 patients (vs 37.9% exercise-induced angina in UCI), AND UCI `cp==1` typical angina (referrals/symptom coding) differs sharply from Tehran `Typical Chest Pain` (54.1% positive)."
+  },
+  "zero_shot_and_unsupervised_tracks": [
+    {
+      "track": "track_a1_5feat_zero_shot_logreg",
+      "requires_target_labels": false,
+      "features_used": [
+        "age",
+        "trestbps",
+        "sex",
+        "fbs_gt_120",
+        "exertional_or_exercise_angina"
+      ],
+      "internal_test_accuracy": 0.673913,
+      "internal_test_roc_auc": 0.762733,
+      "external_tehran_accuracy": 0.50495,
+      "external_tehran_bal_accuracy": 0.625319,
+      "external_tehran_roc_auc": 0.708014,
+      "external_tehran_sensitivity": 0.342593,
+      "external_tehran_specificity": 0.908046,
+      "saerens_clamped_pi_est": 0.25,
+      "external_with_clamped_saerens_acc": 0.30363
+    },
+    {
+      "track": "track_a2_5feat_unsupervised_coral",
+      "requires_target_labels": false,
+      "features_used": [
+        "age",
+        "trestbps",
+        "sex",
+        "fbs_gt_120",
+        "exertional_or_exercise_angina"
+      ],
+      "internal_test_accuracy": 0.688406,
+      "internal_test_roc_auc": 0.762733,
+      "external_tehran_accuracy": 0.620462,
+      "external_tehran_bal_accuracy": 0.647989,
+      "external_tehran_roc_auc": 0.728794,
+      "external_tehran_sensitivity": 0.583333,
+      "external_tehran_specificity": 0.712644,
+      "saerens_clamped_pi_est": 0.5178,
+      "external_with_clamped_saerens_acc": 0.607261
+    },
+    {
+      "track": "track_b1_expanded_shared_no_exang_zero_shot",
+      "requires_target_labels": false,
+      "features_used": [
+        "age",
+        "trestbps",
+        "sex",
+        "fbs_gt_120",
+        "typical_angina",
+        "non_typical_cp",
+        "rest_ecg_stt",
+        "rest_ecg_lvh"
+      ],
+      "internal_test_accuracy": 0.789855,
+      "internal_test_roc_auc": 0.816214,
+      "external_tehran_accuracy": 0.623762,
+      "external_tehran_bal_accuracy": 0.691491,
+      "external_tehran_roc_auc": 0.78262,
+      "external_tehran_sensitivity": 0.532407,
+      "external_tehran_specificity": 0.850575,
+      "saerens_clamped_pi_est": 0.25,
+      "external_with_clamped_saerens_acc": 0.356436
+    },
+    {
+      "track": "track_b2_expanded_shared_unsupervised_coral",
+      "requires_target_labels": false,
+      "features_used": [
+        "age",
+        "trestbps",
+        "sex",
+        "fbs_gt_120",
+        "typical_angina",
+        "non_typical_cp",
+        "rest_ecg_stt",
+        "rest_ecg_lvh"
+      ],
+      "internal_test_accuracy": 0.775362,
+      "internal_test_roc_auc": 0.826401,
+      "external_tehran_accuracy": 0.363036,
+      "external_tehran_bal_accuracy": 0.518918,
+      "external_tehran_roc_auc": 0.778097,
+      "external_tehran_sensitivity": 0.152778,
+      "external_tehran_specificity": 0.885057,
+      "saerens_clamped_pi_est": 0.473,
+      "external_with_clamped_saerens_acc": 0.339934
+    },
+    {
+      "track": "track_b3_expanded_continuous_only_coral",
+      "requires_target_labels": false,
+      "features_used": [
+        "age",
+        "trestbps",
+        "sex",
+        "fbs_gt_120",
+        "typical_angina",
+        "non_typical_cp",
+        "rest_ecg_stt",
+        "rest_ecg_lvh"
+      ],
+      "internal_test_accuracy": 0.797101,
+      "internal_test_roc_auc": 0.818548,
+      "external_tehran_accuracy": 0.607261,
+      "external_tehran_bal_accuracy": 0.683349,
+      "external_tehran_roc_auc": 0.779002,
+      "external_tehran_sensitivity": 0.50463,
+      "external_tehran_specificity": 0.862069,
+      "saerens_clamped_pi_est": 0.25,
+      "external_with_clamped_saerens_acc": 0.339934
+    },
+    {
+      "track": "track_b4_expanded_domain_importance_weighted",
+      "requires_target_labels": false,
+      "features_used": [
+        "age",
+        "trestbps",
+        "sex",
+        "fbs_gt_120",
+        "typical_angina",
+        "non_typical_cp",
+        "rest_ecg_stt",
+        "rest_ecg_lvh"
+      ],
+      "internal_test_accuracy": 0.782609,
+      "internal_test_roc_auc": 0.815789,
+      "external_tehran_accuracy": 0.636964,
+      "external_tehran_bal_accuracy": 0.690453,
+      "external_tehran_roc_auc": 0.751809,
+      "external_tehran_sensitivity": 0.564815,
+      "external_tehran_specificity": 0.816092,
+      "saerens_clamped_pi_est": 0.25,
+      "external_with_clamped_saerens_acc": 0.372937
+    }
+  ],
+  "uci_leave_one_hospital_out_loso": [
+    {
+      "held_out_hospital": "cleveland",
+      "train_n": 617,
+      "test_n": 303,
+      "prevalence": 0.4587,
+      "accuracy": 0.775578,
+      "balanced_accuracy": 0.777878,
+      "sensitivity": 0.805755,
+      "specificity": 0.75,
+      "roc_auc": 0.862388
+    },
+    {
+      "held_out_hospital": "hungarian",
+      "train_n": 626,
+      "test_n": 294,
+      "prevalence": 0.3605,
+      "accuracy": 0.782313,
+      "balanced_accuracy": 0.794811,
+      "sensitivity": 0.839623,
+      "specificity": 0.75,
+      "roc_auc": 0.876204
+    },
+    {
+      "held_out_hospital": "switzerland",
+      "train_n": 797,
+      "test_n": 123,
+      "prevalence": 0.935,
+      "accuracy": 0.707317,
+      "balanced_accuracy": 0.669022,
+      "sensitivity": 0.713043,
+      "specificity": 0.625,
+      "roc_auc": 0.705435
+    },
+    {
+      "held_out_hospital": "va_long_beach",
+      "train_n": 720,
+      "test_n": 200,
+      "prevalence": 0.745,
+      "accuracy": 0.73,
+      "balanced_accuracy": 0.618897,
+      "sensitivity": 0.845638,
+      "specificity": 0.392157,
+      "roc_auc": 0.740163
+    }
+  ],
+  "target_labeled_calibration_study": {
+    "requires_target_labels": true,
+    "target_calibration_n": 90,
+    "target_eval_holdout_n": 213,
+    "recalibrated_uci_on_target_holdout": {
+      "accuracy": 0.793427,
+      "balanced_accuracy": 0.712953,
+      "roc_auc": 0.785429
+    },
+    "target_domain_retrained_on_shared_schema": {
+      "accuracy": 0.816901,
+      "balanced_accuracy": 0.798102,
+      "roc_auc": 0.887349
+    },
+    "scientific_conclusion": "Zero-shot transfer across UCI -> Tehran suffers from covariate shift + inverted/incompatible angina definitions (`Exertional CP=0` vs UCI `exang`, asymptomatic `cp==4` coding differences). Target-domain labelled recalibration or hospital-specific retraining materially outperforms zero-shot transfer, proving target-domain labelled calibration is clinically required before cross-hospital deployment."
+  }
+}

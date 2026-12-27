@@ -1,0 +1,32 @@
+{
+  "source_id": "PMC13810366",
+  "title": "Artificial Intelligence in Cardiovascular Disease: Current Applications, Methodological Challenges, and Clinical Translation.",
+  "authors": [
+    "Marzoog BA",
+    "Gognieva D",
+    "Chomakhidze P",
+    "Kopylov P."
+  ],
+  "publication_date": "2026-11-10",
+  "publisher_or_journal": "Reviews in cardiovascular medicine",
+  "doi": "10.31083/rcm54303",
+  "pmid": "43101211",
+  "pmcid": "PMC13810366",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810366/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by)",
+  "retrieval_date_utc": "2026-12-21T15:13:17Z",
+  "version_or_update_date": "2026-11-10",
+  "content_sha256": "47d20101d93dfb32a02df7fc3cc058701c8ffa6e86c156b3dd3c45ce29c3742e",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "distribution_shift_healthcare_ml"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Artificial intelligence (AI), including machine learning (ML) and deep learning (DL), is increasingly being investigated for cardiovascular diagnosis, risk stratification, and prognostic assessment, leveraging electrocardiography, cardiovascular imaging, electronic health records, wearable devices, and molecular data. This review summarizes current AI applications in ischemic heart disease, acute coronary syndromes, heart failure, arrhythmias, and structural cardiovascular disease, and critically examines the methodological requirements for clinical translation. Particular attention is given to model taxonomy, data leakage, overfitting, external validation, calibration, dataset shift, explainability, clinical utility, privacy, cybersecurity, and regulatory considerations. Current evidence shows that AI can identify clinically relevant patterns and may complement conventional cardiovascular assessment; however, high performance in retrospective or selected datasets does not necessarily translate into improved patient outcomes. Therefore, robust patient-level data separation, independent external and prospective validation, calibration assessment, workflow evaluation, and post-deployment monitoring are essential. Emerging multimodal, hybrid, and foundation-model approaches may further improve cardiovascular prediction, but their clinical value requires rigorous evaluation. Currently, AI should primarily be regarded as a complementary decision-support tool rather than a replacement for established diagnostic or prognostic standards."
+    }
+  ]
+}

@@ -1,0 +1,964 @@
+{
+  "datasets": {
+    "ptbxl_ecg_structured": {
+      "split_metadata": {
+        "variant": "ptbxl_ecg_structured",
+        "split_strategy": "physionet_official_strat_fold_patient_disjoint (1-8 train / 9 val / 10 test)",
+        "raw_metadata_records": 21799,
+        "unig_feature_records": 21795,
+        "excluded_missing_unig_features": 4,
+        "counts": {
+          "train": 17414,
+          "val": 2183,
+          "test": 2198,
+          "total_matched": 21795
+        },
+        "unique_patients": {
+          "train": 15022,
+          "val": 1942,
+          "test": 1904
+        },
+        "class_balance": {
+          "train": {
+            "1": 9818,
+            "0": 7596
+          },
+          "val": {
+            "1": 1228,
+            "0": 955
+          },
+          "test": {
+            "1": 1235,
+            "0": 963
+          }
+        },
+        "leakage_checks": {
+          "patient_id_overlap": 0,
+          "ecg_id_overlap": 0,
+          "missingness_threshold_fitted_on": "train_only",
+          "dropped_high_missing_cols_in_train": [
+            "height",
+            "weight"
+          ],
+          "preprocessor_fitted_on": "train_only"
+        },
+        "signal_quality_and_interval_flags": {
+          "hr_out_of_bounds_20_250_bpm": 0,
+          "pr_out_of_bounds_50_500_ms": 23,
+          "qrs_out_of_bounds_30_300_ms": 5,
+          "qtc_bazett_gt_700_ms": 0
+        },
+        "wfdb_waveforms_present": false,
+        "wfdb_note": "Structured cardiologist-validated PTB-XL + Uni-G intervals/amplitudes used; 1.7 GB raw WFDB signals intentionally deferred."
+      },
+      "feature_count": 160,
+      "schema": {
+        "raw_input_columns": [
+          "age",
+          "HR__Global",
+          "HR_Sinus_Global",
+          "HR_Ventr_Global",
+          "RR_Mean_Global",
+          "RR_StdDev_Global",
+          "HR_Var_Global",
+          "P_Dur_Global",
+          "PR_Int_Global",
+          "QRS_Dur_Global",
+          "ST_Dur_Global",
+          "QT_Int_Global",
+          "QT_Disp_Global",
+          "QT_IntCorr_Global",
+          "QT_IntBazett_Global",
+          "QT_IntFridericia_Global",
+          "QT_IntFramingham_Global",
+          "T_Dur_Global",
+          "P_AxisFront_Global",
+          "QRS_AxisFront_Global",
+          "ST_AxisFront_Global",
+          "T_AxisFront_Global",
+          "P_Term_V1",
+          "LVH_Strain_Global",
+          "QRS_Dur_I",
+          "QRS_Dur_II",
+          "QRS_Dur_III",
+          "QRS_Dur_aVR",
+          "QRS_Dur_aVL",
+          "QRS_Dur_aVF",
+          "QRS_Dur_V1",
+          "QRS_Dur_V2",
+          "QRS_Dur_V3",
+          "QRS_Dur_V4",
+          "QRS_Dur_V5",
+          "QRS_Dur_V6",
+          "QT_Int_I",
+          "QT_Int_II",
+          "QT_Int_III",
+          "QT_Int_aVR",
+          "QT_Int_aVL",
+          "QT_Int_aVF",
+          "QT_Int_V1",
+          "QT_Int_V2",
+          "QT_Int_V3",
+          "QT_Int_V4",
+          "QT_Int_V5",
+          "QT_Int_V6",
+          "ST_Amp_I",
+          "ST_Amp_II",
+          "ST_Amp_III",
+          "ST_Amp_aVR",
+          "ST_Amp_aVL",
+          "ST_Amp_aVF",
+          "ST_Amp_V1",
+          "ST_Amp_V2",
+          "ST_Amp_V3",
+          "ST_Amp_V4",
+          "ST_Amp_V5",
+          "ST_Amp_V6",
+          "ST_Amp80ms_I",
+          "ST_Amp80ms_II",
+          "ST_Amp80ms_III",
+          "ST_Amp80ms_aVR",
+          "ST_Amp80ms_aVL",
+          "ST_Amp80ms_aVF",
+          "ST_Amp80ms_V1",
+          "ST_Amp80ms_V2",
+          "ST_Amp80ms_V3",
+          "ST_Amp80ms_V4",
+          "ST_Amp80ms_V5",
+          "ST_Amp80ms_V6",
+          "T_Amp_I",
+          "T_Amp_II",
+          "T_Amp_III",
+          "T_Amp_aVR",
+          "T_Amp_aVL",
+          "T_Amp_aVF",
+          "T_Amp_V1",
+          "T_Amp_V2",
+          "T_Amp_V3",
+          "T_Amp_V4",
+          "T_Amp_V5",
+          "T_Amp_V6",
+          "sex",
+          "flag_baseline_drift",
+          "flag_static_noise",
+          "flag_burst_noise",
+          "flag_electrodes_problems",
+          "flag_pacemaker"
+        ],
+        "numeric_columns": [
+          "age",
+          "HR__Global",
+          "HR_Sinus_Global",
+          "HR_Ventr_Global",
+          "RR_Mean_Global",
+          "RR_StdDev_Global",
+          "HR_Var_Global",
+          "P_Dur_Global",
+          "PR_Int_Global",
+          "QRS_Dur_Global",
+          "ST_Dur_Global",
+          "QT_Int_Global",
+          "QT_Disp_Global",
+          "QT_IntCorr_Global",
+          "QT_IntBazett_Global",
+          "QT_IntFridericia_Global",
+          "QT_IntFramingham_Global",
+          "T_Dur_Global",
+          "P_AxisFront_Global",
+          "QRS_AxisFront_Global",
+          "ST_AxisFront_Global",
+          "T_AxisFront_Global",
+          "P_Term_V1",
+          "LVH_Strain_Global",
+          "QRS_Dur_I",
+          "QRS_Dur_II",
+          "QRS_Dur_III",
+          "QRS_Dur_aVR",
+          "QRS_Dur_aVL",
+          "QRS_Dur_aVF",
+          "QRS_Dur_V1",
+          "QRS_Dur_V2",
+          "QRS_Dur_V3",
+          "QRS_Dur_V4",
+          "QRS_Dur_V5",
+          "QRS_Dur_V6",
+          "QT_Int_I",
+          "QT_Int_II",
+          "QT_Int_III",
+          "QT_Int_aVR",
+          "QT_Int_aVL",
+          "QT_Int_aVF",
+          "QT_Int_V1",
+          "QT_Int_V2",
+          "QT_Int_V3",
+          "QT_Int_V4",
+          "QT_Int_V5",
+          "QT_Int_V6",
+          "ST_Amp_I",
+          "ST_Amp_II",
+          "ST_Amp_III",
+          "ST_Amp_aVR",
+          "ST_Amp_aVL",
+          "ST_Amp_aVF",
+          "ST_Amp_V1",
+          "ST_Amp_V2",
+          "ST_Amp_V3",
+          "ST_Amp_V4",
+          "ST_Amp_V5",
+          "ST_Amp_V6",
+          "ST_Amp80ms_I",
+          "ST_Amp80ms_II",
+          "ST_Amp80ms_III",
+          "ST_Amp80ms_aVR",
+          "ST_Amp80ms_aVL",
+          "ST_Amp80ms_aVF",
+          "ST_Amp80ms_V1",
+          "ST_Amp80ms_V2",
+          "ST_Amp80ms_V3",
+          "ST_Amp80ms_V4",
+          "ST_Amp80ms_V5",
+          "ST_Amp80ms_V6",
+          "T_Amp_I",
+          "T_Amp_II",
+          "T_Amp_III",
+          "T_Amp_aVR",
+          "T_Amp_aVL",
+          "T_Amp_aVF",
+          "T_Amp_V1",
+          "T_Amp_V2",
+          "T_Amp_V3",
+          "T_Amp_V4",
+          "T_Amp_V5",
+          "T_Amp_V6",
+          "frontal_qrs_t_angle_deg",
+          "st80_max_abs_mv",
+          "st80_max_elevation_mv",
+          "st80_min_depression_mv"
+        ],
+        "categorical_columns": [
+          "sex",
+          "flag_baseline_drift",
+          "flag_static_noise",
+          "flag_burst_noise",
+          "flag_electrodes_problems",
+          "flag_pacemaker"
+        ],
+        "dropped_gt_50pct_missing_train": [
+          "height",
+          "weight"
+        ],
+        "excluded_pii_or_identifiers": [
+          "ecg_id",
+          "patient_id",
+          "recording_date",
+          "report",
+          "nurse",
+          "site",
+          "device",
+          "filename_lr",
+          "filename_hr"
+        ],
+        "pii_or_ids_removed": true
+      },
+      "source_audit_stats": {
+        "rows": 21799,
+        "cols": 33,
+        "missing_pct_nonzero": {
+          "height": 68.01,
+          "weight": 56.78,
+          "nurse": 6.76,
+          "site": 0.08,
+          "heart_axis": 38.85,
+          "infarction_stadium1": 74.26,
+          "infarction_stadium2": 99.53,
+          "validated_by": 43.02,
+          "baseline_drift": 92.67,
+          "static_noise": 85.05,
+          "burst_noise": 97.19,
+          "electrodes_problems": 99.86,
+          "extra_beats": 91.06,
+          "pacemaker": 98.67
+        }
+      }
+    },
+    "uci_echocardiogram_baseline": {
+      "split_metadata": {
+        "variant": "uci_echocardiogram_baseline",
+        "random_seed": 42,
+        "split_strategy": "stratified_70_15_15",
+        "raw_valid_rows_after_line50_quarantine": 131,
+        "excluded_missing_target_alive_at_1": 57,
+        "counts": {
+          "train": 51,
+          "val": 11,
+          "test": 12,
+          "total_labeled": 74
+        },
+        "class_balance": {
+          "train": {
+            "0": 34,
+            "1": 17
+          },
+          "val": {
+            "0": 8,
+            "1": 3
+          },
+          "test": {
+            "0": 8,
+            "1": 4
+          }
+        },
+        "leakage_checks": {
+          "echo_record_id_overlap": 0,
+          "excluded_leaky_or_admin_columns": [
+            "echo_record_id",
+            "survival_months",
+            "still_alive",
+            "mult",
+            "group",
+            "alive_at_1"
+          ],
+          "preprocessor_fitted_on": "train_only"
+        },
+        "limitations": [
+          "Very small labeled sample size (n=74); exploratory baseline only.",
+          "Lacks modern echocardiographic LVEF%, chamber volumes, and valve Doppler metrics (EchoNet-Dynamic deferred pending Stanford DUA)."
+        ]
+      },
+      "feature_count": 12,
+      "schema": {
+        "raw_input_columns": [
+          "age_at_heart_attack",
+          "fractional_shortening",
+          "epss",
+          "lvdd",
+          "wall_motion_score",
+          "wall_motion_index",
+          "pericardial_effusion"
+        ],
+        "numeric_columns": [
+          "age_at_heart_attack",
+          "fractional_shortening",
+          "epss",
+          "lvdd",
+          "wall_motion_score",
+          "wall_motion_index"
+        ],
+        "categorical_columns": [
+          "pericardial_effusion"
+        ],
+        "excluded_leaky_or_admin_columns": [
+          "echo_record_id",
+          "survival_months",
+          "still_alive",
+          "mult",
+          "group",
+          "alive_at_1"
+        ],
+        "pii_or_ids_removed": true
+      },
+      "source_audit_stats": {
+        "rows": 131,
+        "cols": 13,
+        "missing_pct_nonzero": {
+          "survival_months": 0.76,
+          "age_at_heart_attack": 3.82,
+          "fractional_shortening": 5.34,
+          "epss": 10.69,
+          "lvdd": 7.63,
+          "wall_motion_score": 2.29,
+          "wall_motion_index": 0.76,
+          "mult": 2.29,
+          "group": 16.79,
+          "alive_at_1": 43.51
+        }
+      }
+    },
+    "uci_harmonized_cross_cohort": {
+      "split_metadata": {
+        "counts": {
+          "train": 612,
+          "val": 156,
+          "test": 152
+        },
+        "external_test_count": 303
+      },
+      "feature_count": 11,
+      "schema": {
+        "harmonized_columns": [
+          "age",
+          "trestbps",
+          "sex",
+          "fbs_gt_120",
+          "exertional_or_exercise_angina"
+        ],
+        "note": "Fitted on UCI train split only; external Z-Alizadeh transformed out-of-sample without refitting."
+      },
+      "source_audit_stats": {}
+    },
+    "uci_heart_cleveland": {
+      "split_metadata": {
+        "variant": "uci_heart_cleveland",
+        "random_seed": 42,
+        "split_strategy": "duplicate_signature_grouped_stratified_70_15_15",
+        "counts": {
+          "train": 212,
+          "val": 45,
+          "test": 46,
+          "total": 303
+        },
+        "class_balance": {
+          "train": {
+            "0": 115,
+            "1": 97
+          },
+          "val": {
+            "0": 24,
+            "1": 21
+          },
+          "test": {
+            "0": 25,
+            "1": 21
+          }
+        },
+        "leakage_checks": {
+          "patient_uid_overlap": 0,
+          "train_val_exact_overlap": 0,
+          "train_test_exact_overlap": 0,
+          "val_test_exact_overlap": 0,
+          "preprocessor_fitted_on": "train_only"
+        },
+        "site_counts": {
+          "train": {
+            "cleveland": 212
+          },
+          "val": {
+            "cleveland": 45
+          },
+          "test": {
+            "cleveland": 46
+          }
+        }
+      },
+      "feature_count": 29,
+      "schema": {
+        "raw_input_columns": [
+          "age",
+          "trestbps",
+          "chol",
+          "thalach",
+          "oldpeak",
+          "ca",
+          "sex",
+          "cp",
+          "fbs",
+          "restecg",
+          "exang",
+          "slope",
+          "thal"
+        ],
+        "numeric_columns": [
+          "age",
+          "trestbps",
+          "chol",
+          "thalach",
+          "oldpeak",
+          "ca",
+          "pct_predicted_max_hr",
+          "st_depression_hr_ratio",
+          "rate_pressure_proxy"
+        ],
+        "categorical_columns": [
+          "sex",
+          "cp",
+          "fbs",
+          "restecg",
+          "exang",
+          "slope",
+          "thal"
+        ],
+        "excluded_from_features": [
+          "site",
+          "site_record_index",
+          "patient_uid",
+          "num",
+          "target_cad",
+          "chol_was_zero_flag",
+          "trestbps_was_zero_flag",
+          "is_exact_feature_duplicate"
+        ],
+        "pii_or_ids_removed": true
+      },
+      "source_audit_stats": {}
+    },
+    "uci_heart_multisite": {
+      "split_metadata": {
+        "variant": "uci_heart_multisite",
+        "random_seed": 42,
+        "split_strategy": "duplicate_signature_grouped_stratified_70_15_15",
+        "counts": {
+          "train": 613,
+          "val": 153,
+          "test": 154,
+          "total": 920
+        },
+        "class_balance": {
+          "train": {
+            "1": 339,
+            "0": 274
+          },
+          "val": {
+            "1": 84,
+            "0": 69
+          },
+          "test": {
+            "1": 86,
+            "0": 68
+          }
+        },
+        "leakage_checks": {
+          "patient_uid_overlap": 0,
+          "train_val_exact_overlap": 0,
+          "train_test_exact_overlap": 0,
+          "val_test_exact_overlap": 0,
+          "preprocessor_fitted_on": "train_only"
+        },
+        "site_counts": {
+          "train": {
+            "cleveland": 193,
+            "hungarian": 193,
+            "va_long_beach": 134,
+            "switzerland": 93
+          },
+          "val": {
+            "cleveland": 61,
+            "hungarian": 48,
+            "va_long_beach": 30,
+            "switzerland": 14
+          },
+          "test": {
+            "hungarian": 53,
+            "cleveland": 49,
+            "va_long_beach": 36,
+            "switzerland": 16
+          }
+        }
+      },
+      "feature_count": 41,
+      "schema": {
+        "raw_input_columns": [
+          "age",
+          "trestbps",
+          "chol",
+          "thalach",
+          "oldpeak",
+          "ca",
+          "sex",
+          "cp",
+          "fbs",
+          "restecg",
+          "exang",
+          "slope",
+          "thal"
+        ],
+        "numeric_columns": [
+          "age",
+          "trestbps",
+          "chol",
+          "thalach",
+          "oldpeak",
+          "ca",
+          "pct_predicted_max_hr",
+          "st_depression_hr_ratio",
+          "rate_pressure_proxy"
+        ],
+        "categorical_columns": [
+          "sex",
+          "cp",
+          "fbs",
+          "restecg",
+          "exang",
+          "slope",
+          "thal"
+        ],
+        "excluded_from_features": [
+          "site",
+          "site_record_index",
+          "patient_uid",
+          "num",
+          "target_cad",
+          "chol_was_zero_flag",
+          "trestbps_was_zero_flag",
+          "is_exact_feature_duplicate"
+        ],
+        "pii_or_ids_removed": true
+      },
+      "source_audit_stats": {
+        "rows": 920,
+        "cols": 21,
+        "missing_pct_nonzero": {
+          "trestbps": 6.52,
+          "chol": 21.96,
+          "fbs": 9.78,
+          "restecg": 0.22,
+          "thalach": 5.98,
+          "exang": 5.98,
+          "oldpeak": 6.74,
+          "slope": 33.59,
+          "ca": 66.41,
+          "thal": 52.83
+        }
+      }
+    },
+    "z_alizadeh_sani_standalone": {
+      "split_metadata": {
+        "variant": "z_alizadeh_sani_standalone",
+        "random_seed": 42,
+        "split_strategy": "stratified_70_15_15",
+        "counts": {
+          "train": 212,
+          "val": 45,
+          "test": 46,
+          "total": 303
+        },
+        "class_balance": {
+          "train": {
+            "1": 151,
+            "0": 61
+          },
+          "val": {
+            "1": 32,
+            "0": 13
+          },
+          "test": {
+            "1": 33,
+            "0": 13
+          }
+        },
+        "leakage_checks": {
+          "patient_uid_overlap": 0,
+          "train_val_exact_overlap": 0,
+          "train_test_exact_overlap": 0,
+          "val_test_exact_overlap": 0,
+          "preprocessor_fitted_on": "train_only"
+        }
+      },
+      "feature_count": 82,
+      "schema": {
+        "raw_input_columns": [
+          "Age",
+          "Weight",
+          "Length",
+          "Sex",
+          "BMI",
+          "DM",
+          "HTN",
+          "Current Smoker",
+          "EX-Smoker",
+          "FH",
+          "Obesity",
+          "CRF",
+          "CVA",
+          "Airway disease",
+          "Thyroid Disease",
+          "CHF",
+          "DLP",
+          "BP",
+          "PR",
+          "Edema",
+          "Weak Peripheral Pulse",
+          "Lung rales",
+          "Systolic Murmur",
+          "Diastolic Murmur",
+          "Typical Chest Pain",
+          "Dyspnea",
+          "Function Class",
+          "Atypical",
+          "Nonanginal",
+          "Exertional CP",
+          "LowTH Ang",
+          "Q Wave",
+          "St Elevation",
+          "St Depression",
+          "Tinversion",
+          "LVH",
+          "Poor R Progression",
+          "BBB",
+          "FBS",
+          "CR",
+          "TG",
+          "LDL",
+          "HDL",
+          "BUN",
+          "ESR",
+          "HB",
+          "K",
+          "Na",
+          "WBC",
+          "Lymph",
+          "Neut",
+          "PLT",
+          "EF-TTE",
+          "Region RWMA",
+          "VHD"
+        ],
+        "numeric_columns": [
+          "Age",
+          "Weight",
+          "Length",
+          "BMI",
+          "DM",
+          "HTN",
+          "Current Smoker",
+          "EX-Smoker",
+          "FH",
+          "BP",
+          "PR",
+          "Edema",
+          "Typical Chest Pain",
+          "Function Class",
+          "Q Wave",
+          "St Elevation",
+          "St Depression",
+          "Tinversion",
+          "FBS",
+          "CR",
+          "TG",
+          "LDL",
+          "HDL",
+          "BUN",
+          "ESR",
+          "HB",
+          "K",
+          "Na",
+          "WBC",
+          "Lymph",
+          "Neut",
+          "PLT",
+          "EF-TTE",
+          "Region RWMA",
+          "atherogenic_ldl_hdl_ratio",
+          "tg_hdl_ratio",
+          "friedewald_non_hdl_chol",
+          "neutrophil_lymphocyte_ratio",
+          "resting_shock_index"
+        ],
+        "categorical_columns": [
+          "Sex",
+          "Obesity",
+          "CRF",
+          "CVA",
+          "Airway disease",
+          "Thyroid Disease",
+          "CHF",
+          "DLP",
+          "Weak Peripheral Pulse",
+          "Lung rales",
+          "Systolic Murmur",
+          "Diastolic Murmur",
+          "Dyspnea",
+          "Atypical",
+          "Nonanginal",
+          "Exertional CP",
+          "LowTH Ang",
+          "LVH",
+          "Poor R Progression",
+          "BBB",
+          "VHD"
+        ],
+        "excluded_from_features": [
+          "cohort",
+          "patient_uid",
+          "Cath",
+          "target_cad"
+        ],
+        "pii_or_ids_removed": true
+      },
+      "source_audit_stats": {
+        "rows": 303,
+        "cols": 59,
+        "missing_pct_nonzero": {}
+      }
+    }
+  },
+  "engineered_features": [
+    {
+      "dataset_group": "uci_heart_disease",
+      "feature_name": "pct_predicted_max_hr",
+      "source_variables": [
+        "thalach",
+        "age"
+      ],
+      "calculation": "thalach / (220.0 - age)",
+      "unit": "ratio (fraction of predicted max HR)",
+      "missing_handling": "Returns NaN when thalach or age is missing or (220 - age) <= 0.",
+      "clinical_rationale": "Measures chronotropic reserve during stress testing; chronotropic incompetence is associated with myocardial ischemia.",
+      "limitations": "Fox 220 - age formula is a population heuristic and beta-blocker use is unrecorded in UCI."
+    },
+    {
+      "dataset_group": "uci_heart_disease",
+      "feature_name": "st_depression_hr_ratio",
+      "source_variables": [
+        "oldpeak",
+        "thalach"
+      ],
+      "calculation": "oldpeak / thalach",
+      "unit": "mm / bpm",
+      "missing_handling": "Returns NaN when oldpeak or thalach is missing or thalach <= 0.",
+      "clinical_rationale": "Rate-adjusted ST-segment depression proxy normalized by achieved peak heart rate.",
+      "limitations": "True ST/HR index uses exercise-induced change in heart rate rather than peak heart rate alone."
+    },
+    {
+      "dataset_group": "uci_heart_disease",
+      "feature_name": "rate_pressure_proxy",
+      "source_variables": [
+        "thalach",
+        "trestbps"
+      ],
+      "calculation": "thalach * trestbps",
+      "unit": "bpm * mmHg",
+      "missing_handling": "Returns NaN when thalach or resting trestbps is missing.",
+      "clinical_rationale": "Proxy myocardial oxygen demand product combining peak achieved heart rate and baseline systolic BP.",
+      "limitations": "Uses resting systolic BP instead of peak exercise systolic BP, which is unavailable in UCI."
+    },
+    {
+      "dataset_group": "z_alizadeh_sani",
+      "feature_name": "atherogenic_ldl_hdl_ratio",
+      "source_variables": [
+        "LDL",
+        "HDL"
+      ],
+      "calculation": "LDL / HDL",
+      "unit": "ratio (mg/dL / mg/dL)",
+      "missing_handling": "Returns NaN when LDL or HDL is missing or HDL <= 0.",
+      "clinical_rationale": "Established atherogenic lipid balance index complementary to total cholesterol.",
+      "limitations": "Sensitive to very low HDL denominators and fasting state."
+    },
+    {
+      "dataset_group": "z_alizadeh_sani",
+      "feature_name": "tg_hdl_ratio",
+      "source_variables": [
+        "TG",
+        "HDL"
+      ],
+      "calculation": "TG / HDL",
+      "unit": "ratio (mg/dL / mg/dL)",
+      "missing_handling": "Returns NaN when TG or HDL is missing or HDL <= 0.",
+      "clinical_rationale": "Proxy marker for insulin resistance and small dense LDL particle phenotype.",
+      "limitations": "Non-fasting triglyceride elevation inflates the ratio."
+    },
+    {
+      "dataset_group": "z_alizadeh_sani",
+      "feature_name": "friedewald_non_hdl_chol",
+      "source_variables": [
+        "LDL",
+        "TG"
+      ],
+      "calculation": "LDL + (TG / 5.0)",
+      "unit": "mg/dL (approx)",
+      "missing_handling": "Returns NaN when LDL or TG is missing.",
+      "clinical_rationale": "Approximates non-HDL atherogenic lipoprotein cholesterol when total cholesterol is unrecorded.",
+      "limitations": "Friedewald VLDL approximation (TG/5) is inaccurate when TG > 400 mg/dL."
+    },
+    {
+      "dataset_group": "z_alizadeh_sani",
+      "feature_name": "neutrophil_lymphocyte_ratio",
+      "source_variables": [
+        "Neut",
+        "Lymph"
+      ],
+      "calculation": "Neut / Lymph",
+      "unit": "ratio (% / %)",
+      "missing_handling": "Returns NaN when Neut or Lymph is missing or Lymph <= 0.",
+      "clinical_rationale": "Systemic inflammatory hematologic ratio studied in coronary atherosclerosis severity.",
+      "limitations": "Non-specific; elevated by infection, stress, or corticosteroid therapy."
+    },
+    {
+      "dataset_group": "z_alizadeh_sani",
+      "feature_name": "resting_shock_index",
+      "source_variables": [
+        "PR",
+        "BP"
+      ],
+      "calculation": "PR / BP",
+      "unit": "bpm / mmHg",
+      "missing_handling": "Returns NaN when resting PR or BP is missing or BP <= 0.",
+      "clinical_rationale": "Simple hemodynamic ratio screening tachycardia relative to systolic blood pressure.",
+      "limitations": "Reflects resting snapshot only; influenced by white-coat stress or rate-control drugs."
+    },
+    {
+      "dataset_group": "ptbxl_unig_ecg",
+      "feature_name": "frontal_qrs_t_angle_deg",
+      "source_variables": [
+        "QRS_AxisFront_Global",
+        "T_AxisFront_Global"
+      ],
+      "calculation": "min(|QRS_axis - T_axis| mod 360, 360 - (|QRS_axis - T_axis| mod 360))",
+      "unit": "degrees (0-180)",
+      "missing_handling": "Returns NaN when either axis measurement is missing.",
+      "clinical_rationale": "Frontal QRS-T discordance is a well-established marker of ventricular repolarization heterogeneity and ischemia.",
+      "limitations": "Depends on automated Uni-G axis estimation; planar projection omits sagittal/transverse spatial component."
+    },
+    {
+      "dataset_group": "ptbxl_unig_ecg",
+      "feature_name": "st80_max_abs_mv",
+      "source_variables": [
+        "ST_Amp80ms_I..ST_Amp80ms_V6 (12 leads)"
+      ],
+      "calculation": "max(|ST_Amp80ms_lead| across 12 leads)",
+      "unit": "mV",
+      "missing_handling": "Computed across available leads per ECG; NaN only if all 12 leads are missing.",
+      "clinical_rationale": "Summarizes peak J+80ms ST-segment shift magnitude across all standard 12 leads.",
+      "limitations": "Automated Uni-G fiducial amplitude without raw waveform visual over-read cannot distinguish early repolarization from injury."
+    },
+    {
+      "dataset_group": "ptbxl_unig_ecg",
+      "feature_name": "st80_max_elevation_mv",
+      "source_variables": [
+        "ST_Amp80ms_I..ST_Amp80ms_V6 (12 leads)"
+      ],
+      "calculation": "max(ST_Amp80ms_lead across 12 leads)",
+      "unit": "mV",
+      "missing_handling": "Computed across available leads per ECG; NaN if all 12 leads are missing.",
+      "clinical_rationale": "Captures peak positive ST shift across 12 leads.",
+      "limitations": "Not adjusted for lead-specific benign ST thresholds or QRS morphology (e.g., LBBB/pacing)."
+    },
+    {
+      "dataset_group": "ptbxl_unig_ecg",
+      "feature_name": "st80_min_depression_mv",
+      "source_variables": [
+        "ST_Amp80ms_I..ST_Amp80ms_V6 (12 leads)"
+      ],
+      "calculation": "min(ST_Amp80ms_lead across 12 leads)",
+      "unit": "mV",
+      "missing_handling": "Computed across available leads per ECG; NaN if all 12 leads are missing.",
+      "clinical_rationale": "Captures maximal J+80ms ST depression across 12 leads.",
+      "limitations": "Reciprocal depression and strain patterns cannot be distinguished without clinical context."
+    }
+  ],
+  "plots_generated": [
+    "reports\\phase3\\plots\\uci_heart_multisite_missingness.png",
+    "reports\\phase3\\plots\\uci_heart_multisite_distributions.png",
+    "reports\\phase3\\plots\\z_alizadeh_sani_standalone_missingness.png",
+    "reports\\phase3\\plots\\z_alizadeh_sani_standalone_distributions.png",
+    "reports\\phase3\\plots\\ptbxl_ecg_structured_missingness.png",
+    "reports\\phase3\\plots\\ptbxl_ecg_structured_distributions.png",
+    "reports\\phase3\\plots\\uci_echocardiogram_baseline_missingness.png",
+    "reports\\phase3\\plots\\uci_echocardiogram_baseline_distributions.png",
+    "reports\\phase3\\plots\\ptbxl_ecg_structured_class_balance.png",
+    "reports\\phase3\\plots\\uci_echocardiogram_baseline_class_balance.png",
+    "reports\\phase3\\plots\\uci_heart_cleveland_class_balance.png",
+    "reports\\phase3\\plots\\uci_heart_multisite_class_balance.png",
+    "reports\\phase3\\plots\\z_alizadeh_sani_standalone_class_balance.png"
+  ],
+  "unsupported_or_deferred": {
+    "heart_attack_vs_panic_attack": {
+      "enabled": false,
+      "reason": "No accessible dataset contains paired clinically adjudicated acute MI and clinically established panic attack diagnoses with serial troponin."
+    },
+    "echonet_dynamic": {
+      "enabled": false,
+      "reason": "Stanford AIMI Non-Commercial DUA required; imaging clips/CSVs not downloaded."
+    }
+  }
+}

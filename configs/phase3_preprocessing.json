@@ -1,0 +1,48 @@
+{
+  "phase": 3,
+  "random_seed": 42,
+  "splits": {
+    "train_ratio": 0.70,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "ptbxl_train_folds": [1, 2, 3, 4, 5, 6, 7, 8],
+    "ptbxl_val_folds": [9],
+    "ptbxl_test_folds": [10]
+  },
+  "paths": {
+    "raw_dir": "datasets/raw",
+    "interim_dir": "datasets/interim",
+    "processed_dir": "datasets/processed",
+    "model_ready_dir": "datasets/processed/model_ready",
+    "metadata_dir": "datasets/metadata",
+    "reports_dir": "reports/phase3",
+    "plots_dir": "reports/phase3/plots"
+  },
+  "tabular": {
+    "uci_cleveland_enabled": true,
+    "uci_multisite_enabled": true,
+    "z_alizadeh_sani_enabled": true,
+    "uci_z_alizadeh_harmonized_external_enabled": true,
+    "uci_cleveland_csv": "datasets/processed/uci_heart_disease_cleaned.csv",
+    "z_alizadeh_csv": "datasets/processed/external_z_alizadeh_sani_cleaned.csv",
+    "outlier_handling": "flag_only_preserve_clinical_extremes"
+  },
+  "ecg": {
+    "ptbxl_enabled": true,
+    "ptbxl_metadata_csv": "datasets/processed/ptbxl_structured_metadata.csv",
+    "ptbxl_unig_features_csv": "datasets/raw/ecg/unig_features.csv",
+    "ptbxl_feature_desc_csv": "datasets/raw/ecg/feature_description.csv",
+    "missing_column_drop_threshold": 0.50,
+    "wfdb_waveforms_present": false
+  },
+  "echo": {
+    "uci_echo_baseline_enabled": true,
+    "uci_echo_csv": "datasets/processed/uci_echocardiogram_cleaned.csv",
+    "echonet_dynamic_enabled": false,
+    "echonet_blocked_reason": "Stanford AIMI Non-Commercial DUA required; imaging clips/CSVs not downloaded."
+  },
+  "acute_panic_differentiation": {
+    "enabled": false,
+    "reason": "No accessible dataset contains paired clinically adjudicated acute MI and clinically established panic attack diagnoses with serial troponin."
+  }
+}

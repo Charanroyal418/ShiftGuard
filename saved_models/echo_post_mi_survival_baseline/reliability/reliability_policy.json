@@ -1,0 +1,14 @@
+{
+  "policy_version": "shiftguard-rel-v1.0",
+  "task_id": "echo_post_mi_survival_baseline",
+  "model_version": "phase4-quick-75aab7a1",
+  "decision_threshold": 0.125,
+  "calibration_method": "temperature_scaling",
+  "entropy_threshold_norm": 0.993204,
+  "ood_mahalanobis_threshold": 3.730215,
+  "ood_isolation_forest_threshold": 0.539254,
+  "max_missing_fraction_allowed": 0.35,
+  "max_ecg_noise_flags_allowed": 2,
+  "selection_rationale": "Validation selective risk reduced from 0.1818 to 0.1250 at 72.7% coverage (min_target_coverage=0.60).",
+  "random_seed": 42
+}

@@ -1,0 +1,1393 @@
+{
+  "experiment_id": "XAI-AC5BD12F",
+  "timestamp_utc": "2026-12-21T14:42:59Z",
+  "task_id": "heart_disease_harmonized_external",
+  "mode": "quick",
+  "model_name": "gradient_boosting",
+  "model_version": "phase4-quick-161f995e",
+  "dataset_fingerprint": "161f995e0115586b",
+  "explainer_method": "shap_tree_explainer",
+  "output_scale": "log_odds",
+  "global_explanation": {
+    "n_eval_samples": 100,
+    "permutation_scoring": "roc_auc",
+    "explainer_method": "shap_tree_explainer",
+    "output_scale": "log_odds",
+    "native_importance_kind": "tree_gini_or_gain_importance",
+    "agreement_metrics": {
+      "shap_vs_permutation_spearman": 0.79,
+      "shap_vs_permutation_top5_jaccard": 0.4286,
+      "shap_vs_native_spearman": 0.9452
+    },
+    "top_grouped_original_features": [
+      {
+        "feature": "exertional_or_exercise_angina",
+        "mean_abs_shap": 0.780029,
+        "permutation_importance_sum": 0.052173
+      },
+      {
+        "feature": "sex",
+        "mean_abs_shap": 0.382765,
+        "permutation_importance_sum": 0.018972
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.331328,
+        "permutation_importance_sum": 0.030141
+      },
+      {
+        "feature": "fbs_gt_120",
+        "mean_abs_shap": 0.229684,
+        "permutation_importance_sum": 0.040749
+      },
+      {
+        "feature": "trestbps",
+        "mean_abs_shap": 0.079985,
+        "permutation_importance_sum": 0.008925
+      }
+    ],
+    "top_transformed_features": [
+      {
+        "transformed_feature": "cat__exertional_or_exercise_angina_1.0",
+        "original_feature": "exertional_or_exercise_angina",
+        "mean_abs_shap": 0.482751,
+        "permutation_importance": 0.040035,
+        "native_importance": 0.216475
+      },
+      {
+        "transformed_feature": "cat__exertional_or_exercise_angina_0.0",
+        "original_feature": "exertional_or_exercise_angina",
+        "mean_abs_shap": 0.347826,
+        "permutation_importance": 0.011526,
+        "native_importance": 0.319819
+      },
+      {
+        "transformed_feature": "num__age",
+        "original_feature": "age",
+        "mean_abs_shap": 0.331328,
+        "permutation_importance": 0.030141,
+        "native_importance": 0.148505
+      },
+      {
+        "transformed_feature": "cat__sex_0.0",
+        "original_feature": "sex",
+        "mean_abs_shap": 0.254641,
+        "permutation_importance": 0.01785,
+        "native_importance": 0.106406
+      },
+      {
+        "transformed_feature": "cat__sex_1.0",
+        "original_feature": "sex",
+        "mean_abs_shap": 0.128125,
+        "permutation_importance": 0.001122,
+        "native_importance": 0.047137
+      },
+      {
+        "transformed_feature": "cat__fbs_gt_120_MISSING",
+        "original_feature": "fbs_gt_120",
+        "mean_abs_shap": 0.128089,
+        "permutation_importance": 0.022491,
+        "native_importance": 0.041062
+      },
+      {
+        "transformed_feature": "cat__fbs_gt_120_0.0",
+        "original_feature": "fbs_gt_120",
+        "mean_abs_shap": 0.11973,
+        "permutation_importance": 0.018258,
+        "native_importance": 0.072306
+      },
+      {
+        "transformed_feature": "num__trestbps",
+        "original_feature": "trestbps",
+        "mean_abs_shap": 0.079985,
+        "permutation_importance": 0.008925,
+        "native_importance": 0.045924
+      }
+    ],
+    "all_grouped_original_features": [
+      {
+        "feature": "exertional_or_exercise_angina",
+        "mean_abs_shap": 0.780029,
+        "permutation_importance_sum": 0.052173
+      },
+      {
+        "feature": "sex",
+        "mean_abs_shap": 0.382765,
+        "permutation_importance_sum": 0.018972
+      },
+      {
+        "feature": "age",
+        "mean_abs_shap": 0.331328,
+        "permutation_importance_sum": 0.030141
+      },
+      {
+        "feature": "fbs_gt_120",
+        "mean_abs_shap": 0.229684,
+        "permutation_importance_sum": 0.040749
+      },
+      {
+        "feature": "trestbps",
+        "mean_abs_shap": 0.079985,
+        "permutation_importance_sum": 0.008925
+      }
+    ],
+    "pdp_ice": [
+      {
+        "feature_index": 0,
+        "transformed_feature": "num__age",
+        "original_feature": "age",
+        "grid_values": [
+          -2.0892,
+          -1.8183,
+          -1.5473,
+          -1.2764,
+          -1.0055,
+          -0.7346,
+          -0.4636,
+          -0.1927,
+          0.0782,
+          0.3492,
+          0.6201,
+          0.891,
+          1.1619,
+          1.4329,
+          1.7038
+        ],
+        "average": [
+          0.44516,
+          0.44516,
+          0.41086,
+          0.41086,
+          0.42608,
+          0.49524,
+          0.49937,
+          0.49937,
+          0.56384,
+          0.57533,
+          0.61478,
+          0.61927,
+          0.61258,
+          0.61258,
+          0.61258
+        ],
+        "individual": [
+          [
+            0.8106766584204272,
+            0.8106766584204272,
+            0.6978352716427809,
+            0.6978352716427809,
+            0.7185300652144739,
+            0.7890416748586039,
+            0.7890416748586039,
+            0.7890416748586039,
+            0.8065624080173232,
+            0.8065624080173232,
+            0.8377688948327852,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916
+          ],
+          [
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.28892394343336003,
+            0.3856534812404619,
+            0.39304242735149386,
+            0.39304242735149386,
+            0.4807257972971185,
+            0.5018884892500866,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397
+          ],
+          [
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.1281952315596509,
+            0.146903373292209,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.22293086128236592,
+            0.2379451014001452,
+            0.27329908049520046,
+            0.27329908049520046,
+            0.24344184635585178,
+            0.24344184635585178,
+            0.24344184635585178
+          ],
+          [
+            0.23891170478296922,
+            0.23891170478296922,
+            0.23891170478296922,
+            0.23891170478296922,
+            0.2575992391763188,
+            0.34898854592699585,
+            0.3560821758768985,
+            0.3560821758768985,
+            0.44151807750161304,
+            0.46249203103310443,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021
+          ],
+          [
+            0.829407473952378,
+            0.829407473952378,
+            0.723928263670252,
+            0.723928263670252,
+            0.7434928712546673,
+            0.7988657104439841,
+            0.7988657104439841,
+            0.7988657104439841,
+            0.8157610415180103,
+            0.8157610415180103,
+            0.8377688948327852,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916
+          ],
+          [
+            0.8361630644538617,
+            0.8361630644538617,
+            0.7335188590220375,
+            0.7335188590220375,
+            0.752636041098661,
+            0.8065486786594711,
+            0.8065486786594711,
+            0.8065486786594711,
+            0.8157610415180103,
+            0.8157610415180103,
+            0.8377688948327852,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916
+          ],
+          [
+            0.829407473952378,
+            0.829407473952378,
+            0.723928263670252,
+            0.723928263670252,
+            0.7434928712546673,
+            0.7988657104439841,
+            0.7988657104439841,
+            0.7988657104439841,
+            0.8157610415180103,
+            0.8157610415180103,
+            0.8377688948327852,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916,
+            0.8515236795941916
+          ],
+          [
+            0.09959191461479817,
+            0.09959191461479817,
+            0.09959191461479817,
+            0.09959191461479817,
+            0.10192213209225438,
+            0.12442529297094126,
+            0.12785081182169944,
+            0.12785081182169944,
+            0.19905253157397934,
+            0.2128991896788645,
+            0.24120695547714666,
+            0.24120695547714666,
+            0.21382410611136987,
+            0.21382410611136987,
+            0.21382410611136987
+          ],
+          [
+            0.23891170478296922,
+            0.23891170478296922,
+            0.23891170478296922,
+            0.23891170478296922,
+            0.2575992391763188,
+            0.34898854592699585,
+            0.3560821758768985,
+            0.3560821758768985,
+            0.44151807750161304,
+            0.46249203103310443,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021
+          ],
+          [
+            0.2185505915981551,
+            0.2185505915981551,
+            0.2185505915981551,
+            0.2185505915981551,
+            0.2361396314900751,
+            0.33804771784726445,
+            0.34503682660985474,
+            0.34503682660985474,
+            0.44151807750161304,
+            0.46249203103310443,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021
+          ],
+          [
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.1281952315596509,
+            0.146903373292209,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.22293086128236592,
+            0.2379451014001452,
+            0.27329908049520046,
+            0.27329908049520046,
+            0.24344184635585178,
+            0.24344184635585178,
+            0.24344184635585178
+          ],
+          [
+            0.2263391093879464,
+            0.2263391093879464,
+            0.2263391093879464,
+            0.2263391093879464,
+            0.24435896498005952,
+            0.3481972582736135,
+            0.3552835819592955,
+            0.3552835819592955,
+            0.46175720532903647,
+            0.48286134192548724,
+            0.5136613514200415,
+            0.5136613514200415,
+            0.5136613514200415,
+            0.5136613514200415,
+            0.5136613514200415
+          ],
+          [
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.1281952315596509,
+            0.146903373292209,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.22293086128236592,
+            0.2379451014001452,
+            0.27329908049520046,
+            0.27329908049520046,
+            0.24344184635585178,
+            0.24344184635585178,
+            0.24344184635585178
+          ],
+          [
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.28892394343336003,
+            0.3856534812404619,
+            0.39304242735149386,
+            0.39304242735149386,
+            0.4807257972971185,
+            0.5018884892500866,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397
+          ],
+          [
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.1281952315596509,
+            0.09889411657984491,
+            0.101698384764381,
+            0.101698384764381,
+            0.1545772417085382,
+            0.1659711710059858,
+            0.19334443678545607,
+            0.19334443678545607,
+            0.17017654732675205,
+            0.17017654732675205,
+            0.17017654732675205
+          ],
+          [
+            0.09959191461479817,
+            0.09959191461479817,
+            0.09959191461479817,
+            0.09959191461479817,
+            0.10192213209225438,
+            0.12442529297094126,
+            0.12785081182169944,
+            0.12785081182169944,
+            0.19905253157397934,
+            0.2128991896788645,
+            0.24120695547714666,
+            0.24120695547714666,
+            0.21382410611136987,
+            0.21382410611136987,
+            0.21382410611136987
+          ],
+          [
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.28892394343336003,
+            0.3856534812404619,
+            0.39304242735149386,
+            0.39304242735149386,
+            0.4807257972971185,
+            0.5018884892500866,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397
+          ],
+          [
+            0.10264213342442766,
+            0.10264213342442766,
+            0.10264213342442766,
+            0.10264213342442766,
+            0.10503539358060889,
+            0.1281278581477817,
+            0.13163998579893033,
+            0.13163998579893033,
+            0.20445724250280078,
+            0.21857726682690715,
+            0.24740270311667484,
+            0.24740270311667484,
+            0.2195199712602868,
+            0.2195199712602868,
+            0.2195199712602868
+          ],
+          [
+            0.12770635564652827,
+            0.12770635564652827,
+            0.12770635564652827,
+            0.12770635564652827,
+            0.1305989733522589,
+            0.15831748368582693,
+            0.16250290418613372,
+            0.16250290418613372,
+            0.24752576632041082,
+            0.2636344763751951,
+            0.2961499864496326,
+            0.2961499864496326,
+            0.26470568035748604,
+            0.26470568035748604,
+            0.26470568035748604
+          ],
+          [
+            0.20846640633669977,
+            0.20846640633669977,
+            0.20846640633669977,
+            0.20846640633669977,
+            0.22547803859089674,
+            0.3247410962971418,
+            0.3315929047391928,
+            0.3315929047391928,
+            0.4267643708673205,
+            0.4475991729213968,
+            0.5044898395380564,
+            0.5044898395380564,
+            0.5044898395380564,
+            0.5044898395380564,
+            0.5044898395380564
+          ]
+        ]
+      },
+      {
+        "feature_index": 1,
+        "transformed_feature": "num__trestbps",
+        "original_feature": "trestbps",
+        "grid_values": [
+          -1.8919,
+          -1.6223,
+          -1.3527,
+          -1.0831,
+          -0.8135,
+          -0.5439,
+          -0.2743,
+          -0.0046,
+          0.265,
+          0.5346,
+          0.8042,
+          1.0738,
+          1.3434,
+          1.613,
+          1.8827
+        ],
+        "average": [
+          0.54242,
+          0.54242,
+          0.54497,
+          0.54497,
+          0.53947,
+          0.51617,
+          0.51572,
+          0.50921,
+          0.51025,
+          0.51025,
+          0.5185,
+          0.51596,
+          0.535,
+          0.55101,
+          0.5547
+        ],
+        "individual": [
+          [
+            0.8419082344970521,
+            0.8419082344970521,
+            0.8489447524032402,
+            0.8489447524032402,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8325930757335488,
+            0.8493297204431256,
+            0.8493297204431256,
+            0.853966107744292
+          ],
+          [
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5531561145641856,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5044898395380564,
+            0.5044898395380564,
+            0.5044898395380564,
+            0.5136613514200415
+          ],
+          [
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.104413753022918,
+            0.10510885336330834,
+            0.09959191461479817,
+            0.10264213342442766,
+            0.10264213342442766,
+            0.12770635564652827,
+            0.12770635564652827,
+            0.1398787414789235,
+            0.19613283169685253,
+            0.19613283169685253
+          ],
+          [
+            0.41639415056103085,
+            0.41639415056103085,
+            0.41639415056103085,
+            0.41639415056103085,
+            0.41639415056103085,
+            0.3786077531769718,
+            0.3786077531769718,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.38925895942531125,
+            0.38925895942531125,
+            0.3980183043590053
+          ],
+          [
+            0.8419082344970521,
+            0.8419082344970521,
+            0.8489447524032402,
+            0.8489447524032402,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8325930757335488,
+            0.8493297204431256,
+            0.8493297204431256,
+            0.853966107744292
+          ],
+          [
+            0.8419082344970521,
+            0.8419082344970521,
+            0.8489447524032402,
+            0.8489447524032402,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8377688948327852,
+            0.8325930757335488,
+            0.8493297204431256,
+            0.8493297204431256,
+            0.853966107744292
+          ],
+          [
+            0.8075292013647766,
+            0.8075292013647766,
+            0.8157610415180103,
+            0.8157610415180103,
+            0.8157610415180103,
+            0.8157610415180103,
+            0.8157610415180103,
+            0.8065624080173232,
+            0.8065624080173232,
+            0.8065624080173232,
+            0.8065624080173232,
+            0.8065624080173232,
+            0.8399905229841854,
+            0.8399905229841854,
+            0.8448618003538327
+          ],
+          [
+            0.1281952315596509,
+            0.1281952315596509,
+            0.1281952315596509,
+            0.1281952315596509,
+            0.1281952315596509,
+            0.10684340291153618,
+            0.10755273541011433,
+            0.10192213209225438,
+            0.10503539358060889,
+            0.10503539358060889,
+            0.1305989733522589,
+            0.1305989733522589,
+            0.14300187081639906,
+            0.20021959455945687,
+            0.20021959455945687
+          ],
+          [
+            0.41639415056103085,
+            0.41639415056103085,
+            0.41639415056103085,
+            0.41639415056103085,
+            0.41639415056103085,
+            0.3786077531769718,
+            0.3786077531769718,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.36458390530399803,
+            0.38925895942531125,
+            0.38925895942531125,
+            0.3980183043590053
+          ],
+          [
+            0.28892394343336003,
+            0.28892394343336003,
+            0.28892394343336003,
+            0.28892394343336003,
+            0.28892394343336003,
+            0.24843014859683438,
+            0.2361396314900751,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.24435896498005952,
+            0.24435896498005952,
+            0.24435896498005952
+          ],
+          [
+            0.27329908049520046,
+            0.27329908049520046,
+            0.27329908049520046,
+            0.27329908049520046,
+            0.2568174187806872,
+            0.22785821830556965,
+            0.24120695547714666,
+            0.24120695547714666,
+            0.24740270311667484,
+            0.24740270311667484,
+            0.2961499864496326,
+            0.28837238019950506,
+            0.28837238019950506,
+            0.37809389184754516,
+            0.38676109716622753
+          ],
+          [
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5739679689983397,
+            0.5531561145641856,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5138871100435021,
+            0.5044898395380564,
+            0.5044898395380564,
+            0.5044898395380564,
+            0.5136613514200415
+          ],
+          [
+            0.15084111869916186,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.12626373204823133,
+            0.13469898246498654,
+            0.12785081182169944,
+            0.13163998579893033,
+            0.13163998579893033,
+            0.16250290418613372,
+            0.16250290418613372,
+            0.17731773776099563,
+            0.24435100513601637,
+            0.24435100513601637
+          ],
+          [
+            0.39304242735149386,
+            0.39304242735149386,
+            0.39304242735149386,
+            0.39304242735149386,
+            0.39304242735149386,
+            0.34503682660985474,
+            0.34503682660985474,
+            0.3315929047391928,
+            0.3315929047391928,
+            0.3315929047391928,
+            0.3315929047391928,
+            0.3315929047391928,
+            0.3552835819592955,
+            0.3552835819592955,
+            0.3552835819592955
+          ],
+          [
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.12534817794661646,
+            0.104413753022918,
+            0.10510885336330834,
+            0.09959191461479817,
+            0.10264213342442766,
+            0.10264213342442766,
+            0.12770635564652827,
+            0.12770635564652827,
+            0.1398787414789235,
+            0.19613283169685253,
+            0.19613283169685253
+          ],
+          [
+            0.15084111869916186,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.15084111869916186,
+            0.12626373204823133,
+            0.13469898246498654,
+            0.12785081182169944,
+            0.13163998579893033,
+            0.13163998579893033,
+            0.16250290418613372,
+            0.16250290418613372,
+            0.17731773776099563,
+            0.24435100513601637,
+            0.24435100513601637
+          ],
+          [
+            0.28892394343336003,
+            0.28892394343336003,
+            0.28892394343336003,
+            0.28892394343336003,
+            0.28892394343336003,
+            0.24843014859683438,
+            0.2361396314900751,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.22547803859089674,
+            0.24435896498005952,
+            0.24435896498005952,
+            0.24435896498005952
+          ],
+          [
+            0.23690723118901202,
+            0.23690723118901202,
+            0.23690723118901202,
+            0.23690723118901202,
+            0.22194993254194828,
+            0.19588614047093758,
+            0.20786607559537698,
+            0.20786607559537698,
+            0.21344632003137298,
+            0.21344632003137298,
+            0.25779477872719786,
+            0.2506657371433836,
+            0.2506657371433836,
+            0.33416449635627943,
+            0.3423790817872257
+          ],
+          [
+            0.27329908049520046,
+            0.27329908049520046,
+            0.27329908049520046,
+            0.27329908049520046,
+            0.2568174187806872,
+            0.22785821830556965,
+            0.24120695547714666,
+            0.24120695547714666,
+            0.24740270311667484,
+            0.24740270311667484,
+            0.2961499864496326,
+            0.28837238019950506,
+            0.28837238019950506,
+            0.37809389184754516,
+            0.38676109716622753
+          ],
+          [
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.2687867008690861,
+            0.23020153126554666,
+            0.2185505915981551,
+            0.20846640633669977,
+            0.20846640633669977,
+            0.20846640633669977,
+            0.20846640633669977,
+            0.20846640633669977,
+            0.2263391093879464,
+            0.2263391093879464,
+            0.2263391093879464
+          ]
+        ]
+      }
+    ],
+    "limitations": [
+      "High importance scores reflect statistical model reliance, NOT clinical causation.",
+      "Correlated cardiovascular features share attribution weight across correlated predictors."
+    ]
+  },
+  "quality_and_faithfulness": {
+    "n_evaluated": 15,
+    "explainer_method": "shap_tree_explainer",
+    "output_scale": "log_odds",
+    "runtime_total_sec": 0.0017,
+    "runtime_ms_per_sample": 0.113,
+    "additivity_max_abs_error": 0.0,
+    "additivity_mean_abs_error": 0.0,
+    "grouped_conservation_max_diff": 9.97e-07,
+    "repeated_stability_max_diff": 0.0,
+    "background_sensitivity_mean_spearman": 1.0,
+    "perturbation_stability_mean_spearman": 1.0,
+    "faithfulness_top3_pos_mask_mean_prob_drop": 0.1825,
+    "faithfulness_bottom3_control_abs_prob_shift": 0.0,
+    "limitations": [
+      "Standardized zero masking approximates feature absence via training median; not a clinical counterfactual.",
+      "TreeExplainer on correlated clinical variables does not represent causal intervention."
+    ]
+  },
+  "local_examples": {
+    "accepted_example": {
+      "task_id": "heart_disease_harmonized_external",
+      "model_version": "phase4-quick-161f995e",
+      "explainer_version": "shiftguard-xai-v1.0",
+      "prediction_status": "ACCEPTED",
+      "predicted_class": 0,
+      "predicted_label": "no_cad",
+      "raw_model_output": 0.208466,
+      "calibrated_probability": 0.1897,
+      "baseline_output": 0.256297,
+      "explanation_method": "shap_tree_explainer",
+      "explained_output": "positive_class_1 (log_odds)",
+      "output_scale": "log_odds",
+      "feature_contributions": [
+        {
+          "feature": "exertional_or_exercise_angina",
+          "contribution": -0.917018,
+          "abs_contribution": 0.917018,
+          "direction": "away_from_positive_class",
+          "raw_value": 0.0,
+          "unit": "unspecified",
+          "description": "",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "cat__exertional_or_exercise_angina_0.0",
+              "component_type": "one_hot_category",
+              "contribution": -0.333681
+            },
+            {
+              "name": "cat__exertional_or_exercise_angina_1.0",
+              "component_type": "one_hot_category",
+              "contribution": -0.584749
+            },
+            {
+              "name": "cat__exertional_or_exercise_angina_MISSING",
+              "component_type": "one_hot_category",
+              "contribution": 0.001412
+            }
+          ]
+        },
+        {
+          "feature": "age",
+          "contribution": -0.618744,
+          "abs_contribution": 0.618744,
+          "direction": "away_from_positive_class",
+          "raw_value": 37.0,
+          "unit": "years",
+          "description": "Patient age at evaluation",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__age",
+              "component_type": "scaled_numeric",
+              "contribution": -0.618744
+            }
+          ]
+        },
+        {
+          "feature": "sex",
+          "contribution": 0.221371,
+          "abs_contribution": 0.221371,
+          "direction": "toward_positive_class",
+          "raw_value": 1.0,
+          "unit": "1=male;0=female",
+          "description": "Biological sex",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "cat__sex_0.0",
+              "component_type": "one_hot_category",
+              "contribution": 0.160289
+            },
+            {
+              "name": "cat__sex_1.0",
+              "component_type": "one_hot_category",
+              "contribution": 0.061082
+            }
+          ]
+        },
+        {
+          "feature": "fbs_gt_120",
+          "contribution": -0.174259,
+          "abs_contribution": 0.174259,
+          "direction": "away_from_positive_class",
+          "raw_value": 0.0,
+          "unit": "unspecified",
+          "description": "",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "cat__fbs_gt_120_0.0",
+              "component_type": "one_hot_category",
+              "contribution": -0.108149
+            },
+            {
+              "name": "cat__fbs_gt_120_1.0",
+              "component_type": "one_hot_category",
+              "contribution": 0.0
+            },
+            {
+              "name": "cat__fbs_gt_120_MISSING",
+              "component_type": "one_hot_category",
+              "contribution": -0.066109
+            }
+          ]
+        },
+        {
+          "feature": "trestbps",
+          "contribution": -0.101841,
+          "abs_contribution": 0.101841,
+          "direction": "away_from_positive_class",
+          "raw_value": 130.0,
+          "unit": "mmHg",
+          "description": "Resting systolic blood pressure on hospital admission",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__trestbps",
+              "component_type": "scaled_numeric",
+              "contribution": -0.101841
+            },
+            {
+              "name": "num__missingindicator_trestbps",
+              "component_type": "missing_indicator",
+              "contribution": 0.0
+            }
+          ]
+        }
+      ],
+      "grouped_conservation_diff": 1.42e-07,
+      "reliability_explanation": {
+        "prediction_status": "ACCEPTED",
+        "policy_version": "shiftguard-rel-v1.0",
+        "reason_codes": [],
+        "details": [
+          {
+            "reason_code": "UNCERTAINTY_WITHIN_THRESHOLD",
+            "measured_score": 0.700844,
+            "threshold": 0.881316,
+            "comparison": "PASS (score <= threshold)",
+            "explanation": "Normalized predictive entropy (0.7008) is within the validation research threshold (0.8813)."
+          },
+          {
+            "reason_code": "IN_DISTRIBUTION_WITHIN_THRESHOLD",
+            "measured_score": 2.179891,
+            "threshold": 4.042389,
+            "comparison": "PASS (distance <= threshold)",
+            "explanation": "Mahalanobis distance (2.180) is within the validation 95th-percentile threshold (4.042)."
+          }
+        ],
+        "next_steps": [
+          "Passed configured research checks only; interpret outputs alongside independent domain review."
+        ],
+        "uncertainty_and_calibration_glossary": {
+          "raw_score": {
+            "value": 0.208466,
+            "available": true,
+            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
+            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
+            "direction": "Higher values shift the model toward positive class 1.",
+            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
+          },
+          "calibrated_probability": {
+            "value": 0.1897,
+            "available": true,
+            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
+            "range": "[0.0, 1.0]",
+            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
+            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
+          },
+          "predictive_entropy_norm": {
+            "value": 0.700844,
+            "available": true,
+            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
+            "range": "[0.0, 1.0]",
+            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
+            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
+          },
+          "probability_margin": {
+            "value": 0.6206,
+            "available": true,
+            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
+            "range": "[0.0, 1.0]",
+            "direction": "Lower margin corresponds to higher predictive uncertainty.",
+            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
+          },
+          "ensemble_disagreement": {
+            "value": null,
+            "available": false,
+            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
+            "range": "[0.0, 0.5] (binary)",
+            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
+            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
+          },
+          "ood_mahalanobis_distance": {
+            "value": 2.179891,
+            "available": true,
+            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
+            "range": "[0.0, +inf)",
+            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
+            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "input_quality_status": {
+            "value": "PASS",
+            "available": true,
+            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
+            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
+            "direction": "PASS indicates all schema and plausibility checks succeeded.",
+            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
+          },
+          "conformal_prediction_set": {
+            "value": [
+              0
+            ],
+            "available": true,
+            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
+            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
+            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
+            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
+          }
+        }
+      },
+      "counterfactual_exploration": null,
+      "modality_status": "Tabular clinical feature attribution mapped to original variables.",
+      "limitations": [
+        "Attributions describe statistical model behavior on transformed features, not causal physiology.",
+        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
+      ],
+      "research_use_only": true,
+      "plain_language_summary": "For task 'heart_disease_harmonized_external', the input passed configured research reliability checks and the model assigned 'no_cad' (explanation scale: log_odds). Positive contributions toward class 1 were observed for sex (+0.2214). Negative contributions toward class 0 were observed for exertional_or_exercise_angina (-0.9170), age (-0.6187), fbs_gt_120 (-0.1743). These values describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis.",
+      "deidentified_record_index": "heart_disease_harmonized_external_test_0000"
+    },
+    "abstained_example": {
+      "task_id": "heart_disease_harmonized_external",
+      "model_version": "phase4-quick-161f995e",
+      "explainer_version": "shiftguard-xai-v1.0",
+      "prediction_status": "ABSTAINED",
+      "predicted_class": null,
+      "predicted_label": null,
+      "raw_model_output": 0.513887,
+      "calibrated_probability": 0.515112,
+      "baseline_output": null,
+      "explanation_method": "none_withheld",
+      "explained_output": "none (prediction withheld or task unsupported)",
+      "output_scale": null,
+      "feature_contributions": [],
+      "reliability_explanation": {
+        "prediction_status": "ABSTAINED",
+        "policy_version": "shiftguard-rel-v1.0",
+        "reason_codes": [
+          "HIGH_UNCERTAINTY"
+        ],
+        "details": [
+          {
+            "reason_code": "HIGH_UNCERTAINTY",
+            "measured_score": 0.999341,
+            "threshold": 0.881316,
+            "comparison": "ABSTAIN (score > threshold)",
+            "explanation": "Normalized predictive entropy (0.9993) exceeded the validation research threshold (0.8813)."
+          },
+          {
+            "reason_code": "IN_DISTRIBUTION_WITHIN_THRESHOLD",
+            "measured_score": 1.90945,
+            "threshold": 4.042389,
+            "comparison": "PASS (distance <= threshold)",
+            "explanation": "Mahalanobis distance (1.909) is within the validation 95th-percentile threshold (4.042)."
+          }
+        ],
+        "next_steps": [
+          "Prediction withheld; review input completeness, cohort similarity, and conduct standard domain evaluation."
+        ],
+        "uncertainty_and_calibration_glossary": {
+          "raw_score": {
+            "value": 0.513887,
+            "available": true,
+            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
+            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
+            "direction": "Higher values shift the model toward positive class 1.",
+            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
+          },
+          "calibrated_probability": {
+            "value": 0.515112,
+            "available": true,
+            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
+            "range": "[0.0, 1.0]",
+            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
+            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
+          },
+          "predictive_entropy_norm": {
+            "value": 0.999341,
+            "available": true,
+            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
+            "range": "[0.0, 1.0]",
+            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
+            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
+          },
+          "probability_margin": {
+            "value": 0.030224,
+            "available": true,
+            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
+            "range": "[0.0, 1.0]",
+            "direction": "Lower margin corresponds to higher predictive uncertainty.",
+            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
+          },
+          "ensemble_disagreement": {
+            "value": null,
+            "available": false,
+            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
+            "range": "[0.0, 0.5] (binary)",
+            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
+            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
+          },
+          "ood_mahalanobis_distance": {
+            "value": 1.90945,
+            "available": true,
+            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
+            "range": "[0.0, +inf)",
+            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
+            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "input_quality_status": {
+            "value": "PASS",
+            "available": true,
+            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
+            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
+            "direction": "PASS indicates all schema and plausibility checks succeeded.",
+            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
+          },
+          "conformal_prediction_set": {
+            "value": [
+              0,
+              1
+            ],
+            "available": true,
+            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
+            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
+            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
+            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
+          }
+        }
+      },
+      "counterfactual_exploration": null,
+      "modality_status": "Tabular clinical feature attribution mapped to original variables.",
+      "limitations": [
+        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
+      ],
+      "research_use_only": true,
+      "plain_language_summary": "The reliability layer withheld a class prediction for 'heart_disease_harmonized_external' because of HIGH_UNCERTAINTY. Normalized predictive entropy (0.9993) exceeded the validation research threshold (0.8813). Research summary only; abstention does not establish health status or urgency.",
+      "deidentified_record_index": "heart_disease_harmonized_external_test_0002"
+    },
+    "invalid_input_example": {
+      "task_id": "heart_disease_harmonized_external",
+      "model_version": "phase4-quick-161f995e",
+      "explainer_version": "shiftguard-xai-v1.0",
+      "prediction_status": "INVALID_INPUT",
+      "predicted_class": null,
+      "predicted_label": null,
+      "raw_model_output": null,
+      "calibrated_probability": null,
+      "baseline_output": null,
+      "explanation_method": "none_withheld",
+      "explained_output": "none (prediction withheld or task unsupported)",
+      "output_scale": null,
+      "feature_contributions": [],
+      "reliability_explanation": {
+        "prediction_status": "INVALID_INPUT",
+        "policy_version": "shiftguard-rel-v1.0",
+        "reason_codes": [
+          "MISSING_REQUIRED_FEATURES"
+        ],
+        "details": [
+          {
+            "reason_code": "MISSING_REQUIRED_FEATURES",
+            "measured_score": "INVALID_SCHEMA",
+            "threshold": "max_missing_fraction <= 0.35",
+            "comparison": "failed_input_validation",
+            "explanation": "Missing required columns: ['age', 'trestbps', 'sex', 'fbs_gt_120', 'exertional_or_exercise_angina']"
+          }
+        ],
+        "next_steps": [
+          "Supply all required schema columns with valid numerical units and verify input encoding."
+        ],
+        "uncertainty_and_calibration_glossary": {
+          "raw_score": {
+            "value": null,
+            "available": false,
+            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
+            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
+            "direction": "Higher values shift the model toward positive class 1.",
+            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
+          },
+          "calibrated_probability": {
+            "value": null,
+            "available": false,
+            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
+            "range": "[0.0, 1.0]",
+            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
+            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
+          },
+          "predictive_entropy_norm": {
+            "value": null,
+            "available": false,
+            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
+            "range": "[0.0, 1.0]",
+            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
+            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
+          },
+          "probability_margin": {
+            "value": null,
+            "available": false,
+            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
+            "range": "[0.0, 1.0]",
+            "direction": "Lower margin corresponds to higher predictive uncertainty.",
+            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
+          },
+          "ensemble_disagreement": {
+            "value": null,
+            "available": false,
+            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
+            "range": "[0.0, 0.5] (binary)",
+            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
+            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
+          },
+          "ood_mahalanobis_distance": {
+            "value": null,
+            "available": false,
+            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
+            "range": "[0.0, +inf)",
+            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
+            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "input_quality_status": {
+            "value": "INVALID_SCHEMA",
+            "available": true,
+            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
+            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
+            "direction": "PASS indicates all schema and plausibility checks succeeded.",
+            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
+          },
+          "conformal_prediction_set": {
+            "value": null,
+            "available": false,
+            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
+            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
+            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
+            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
+          }
+        }
+      },
+      "counterfactual_exploration": null,
+      "modality_status": "Tabular clinical feature attribution mapped to original variables.",
+      "limitations": [
+        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
+      ],
+      "research_use_only": true,
+      "plain_language_summary": "The input for 'heart_disease_harmonized_external' failed pre-prediction validation (MISSING_REQUIRED_FEATURES). No model attribution was emitted; inspect required columns and valid measurement units."
+    },
+    "sample_batch_count": 3
+  },
+  "saved_explainability_dir": "saved_models\\heart_disease_harmonized_external\\explainability",
+  "plots": {
+    "global_importance": "reports\\phase6\\plots\\heart_disease_harmonized_external_global_importance.png",
+    "shap_beeswarm": "reports\\phase6\\plots\\heart_disease_harmonized_external_shap_beeswarm.png",
+    "local_waterfall": "reports\\phase6\\plots\\heart_disease_harmonized_external_local_contributions.png",
+    "pdp_ice": "reports\\phase6\\plots\\heart_disease_harmonized_external_pdp_ice.png"
+  }
+}

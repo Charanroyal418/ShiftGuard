@@ -1,0 +1,91 @@
+{
+  "phase": 7,
+  "config_version": "shiftguard-p7-v1.0",
+  "api": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "max_request_bytes": 262144,
+    "max_batch_size": 32,
+    "request_timeout_sec": 30,
+    "rate_limit_per_minute": 120,
+    "persist_predictions_by_default": false,
+    "cors_origins": [
+      "http://127.0.0.1:5173",
+      "http://localhost:5173"
+    ]
+  },
+  "paths": {
+    "saved_models_dir": "saved_models",
+    "evidence_raw_dir": "datasets/evidence/raw",
+    "evidence_manifest": "datasets/evidence/evidence_manifest.json",
+    "evidence_index_dir": "datasets/evidence/index",
+    "eval_questions": "configs/phase7_eval_questions.json",
+    "reports_dir": "reports/phase7"
+  },
+  "evidence_acquisition": {
+    "request_timeout_sec": 8,
+    "rate_limit_delay_sec": 0.25,
+    "max_retries": 1,
+    "fetch_open_access_fulltext_sections_in_full_mode": true,
+    "queries": [
+      {
+        "topic_tag": "coronary_artery_disease_diagnosis",
+        "query": "(coronary artery disease chest pain exercise electrocardiography diagnosis) AND (OPEN_ACCESS:Y)"
+      },
+      {
+        "topic_tag": "ecg_st_t_ischemia",
+        "query": "(electrocardiogram ST segment T wave QRS-T angle myocardial ischemia) AND (OPEN_ACCESS:Y)"
+      },
+      {
+        "topic_tag": "acute_chest_pain_panic_differential",
+        "query": "(acute chest pain panic attack myocardial infarction emergency troponin differential) AND (OPEN_ACCESS:Y)"
+      },
+      {
+        "topic_tag": "clinical_ml_calibration_uncertainty",
+        "query": "(clinical prediction model probability calibration uncertainty abstention out-of-distribution) AND (OPEN_ACCESS:Y)"
+      },
+      {
+        "topic_tag": "explainable_ai_shap_limitations",
+        "query": "(SHAP explainable machine learning healthcare feature attribution limitation causality) AND (OPEN_ACCESS:Y)"
+      },
+      {
+        "topic_tag": "distribution_shift_healthcare_ml",
+        "query": "(dataset shift clinical machine learning external validation cross-hospital) AND (OPEN_ACCESS:Y)"
+      }
+    ]
+  },
+  "ingestion": {
+    "chunk_size_chars": 900,
+    "chunk_overlap_chars": 150,
+    "min_chunk_chars": 100
+  },
+  "retrieval": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "allow_embedding_download": false,
+    "top_k_default": 5,
+    "method_default": "hybrid",
+    "hybrid_rrf_k": 60,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "rerank_budget": 15,
+    "min_relevance_threshold": 0.08
+  },
+  "generation": {
+    "provider": "none",
+    "model": "gpt-4o-mini",
+    "allow_external_llm": false,
+    "timeout_sec": 15,
+    "max_context_chunks": 6,
+    "never_send_patient_data": true
+  },
+  "modes": {
+    "quick": {
+      "articles_per_query": 2,
+      "max_eval_questions": 8
+    },
+    "full": {
+      "articles_per_query": 4,
+      "max_eval_questions": 14
+    }
+  }
+}

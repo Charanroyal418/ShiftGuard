@@ -1,0 +1,822 @@
+[
+  {
+    "index": 0,
+    "transformed_feature": "num__Age",
+    "original_feature": "Age",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "years",
+    "description": "Patient age"
+  },
+  {
+    "index": 1,
+    "transformed_feature": "num__Weight",
+    "original_feature": "Weight",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 2,
+    "transformed_feature": "num__Length",
+    "original_feature": "Length",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 3,
+    "transformed_feature": "num__BMI",
+    "original_feature": "BMI",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 4,
+    "transformed_feature": "num__DM",
+    "original_feature": "DM",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 5,
+    "transformed_feature": "num__HTN",
+    "original_feature": "HTN",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 6,
+    "transformed_feature": "num__Current Smoker",
+    "original_feature": "Current Smoker",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 7,
+    "transformed_feature": "num__EX-Smoker",
+    "original_feature": "EX-Smoker",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 8,
+    "transformed_feature": "num__FH",
+    "original_feature": "FH",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 9,
+    "transformed_feature": "num__BP",
+    "original_feature": "BP",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mmHg",
+    "description": "Resting systolic blood pressure"
+  },
+  {
+    "index": 10,
+    "transformed_feature": "num__PR",
+    "original_feature": "PR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 11,
+    "transformed_feature": "num__Edema",
+    "original_feature": "Edema",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 12,
+    "transformed_feature": "num__Typical Chest Pain",
+    "original_feature": "Typical Chest Pain",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 13,
+    "transformed_feature": "num__Function Class",
+    "original_feature": "Function Class",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 14,
+    "transformed_feature": "num__Q Wave",
+    "original_feature": "Q Wave",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 15,
+    "transformed_feature": "num__St Elevation",
+    "original_feature": "St Elevation",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 16,
+    "transformed_feature": "num__St Depression",
+    "original_feature": "St Depression",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 17,
+    "transformed_feature": "num__Tinversion",
+    "original_feature": "Tinversion",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 18,
+    "transformed_feature": "num__FBS",
+    "original_feature": "FBS",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "mg/dL",
+    "description": "Fasting blood sugar"
+  },
+  {
+    "index": 19,
+    "transformed_feature": "num__CR",
+    "original_feature": "CR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 20,
+    "transformed_feature": "num__TG",
+    "original_feature": "TG",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 21,
+    "transformed_feature": "num__LDL",
+    "original_feature": "LDL",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 22,
+    "transformed_feature": "num__HDL",
+    "original_feature": "HDL",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 23,
+    "transformed_feature": "num__BUN",
+    "original_feature": "BUN",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 24,
+    "transformed_feature": "num__ESR",
+    "original_feature": "ESR",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 25,
+    "transformed_feature": "num__HB",
+    "original_feature": "HB",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 26,
+    "transformed_feature": "num__K",
+    "original_feature": "K",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 27,
+    "transformed_feature": "num__Na",
+    "original_feature": "Na",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 28,
+    "transformed_feature": "num__WBC",
+    "original_feature": "WBC",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 29,
+    "transformed_feature": "num__Lymph",
+    "original_feature": "Lymph",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 30,
+    "transformed_feature": "num__Neut",
+    "original_feature": "Neut",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 31,
+    "transformed_feature": "num__PLT",
+    "original_feature": "PLT",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 32,
+    "transformed_feature": "num__EF-TTE",
+    "original_feature": "EF-TTE",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "percent (%)",
+    "description": "Left ventricular ejection fraction by transthoracic echo"
+  },
+  {
+    "index": 33,
+    "transformed_feature": "num__Region RWMA",
+    "original_feature": "Region RWMA",
+    "component_type": "scaled_numeric",
+    "category_value": null,
+    "is_engineered": false,
+    "unit": "ordinal count/score",
+    "description": "Regional wall motion abnormality segments on TTE"
+  },
+  {
+    "index": 34,
+    "transformed_feature": "num__atherogenic_ldl_hdl_ratio",
+    "original_feature": "atherogenic_ldl_hdl_ratio",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "ratio (mg/dL / mg/dL)",
+    "description": "Established atherogenic lipid balance index complementary to total cholesterol."
+  },
+  {
+    "index": 35,
+    "transformed_feature": "num__tg_hdl_ratio",
+    "original_feature": "tg_hdl_ratio",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "ratio (mg/dL / mg/dL)",
+    "description": "Proxy marker for insulin resistance and small dense LDL particle phenotype."
+  },
+  {
+    "index": 36,
+    "transformed_feature": "num__friedewald_non_hdl_chol",
+    "original_feature": "friedewald_non_hdl_chol",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "mg/dL (approx)",
+    "description": "Approximates non-HDL atherogenic lipoprotein cholesterol when total cholesterol is unrecorded."
+  },
+  {
+    "index": 37,
+    "transformed_feature": "num__neutrophil_lymphocyte_ratio",
+    "original_feature": "neutrophil_lymphocyte_ratio",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "ratio (% / %)",
+    "description": "Systemic inflammatory hematologic ratio studied in coronary atherosclerosis severity."
+  },
+  {
+    "index": 38,
+    "transformed_feature": "num__resting_shock_index",
+    "original_feature": "resting_shock_index",
+    "component_type": "engineered_numeric",
+    "category_value": null,
+    "is_engineered": true,
+    "unit": "bpm / mmHg",
+    "description": "Simple hemodynamic ratio screening tachycardia relative to systolic blood pressure."
+  },
+  {
+    "index": 39,
+    "transformed_feature": "cat__Sex_female",
+    "original_feature": "Sex",
+    "component_type": "one_hot_category",
+    "category_value": "female",
+    "is_engineered": false,
+    "unit": "Male/Female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 40,
+    "transformed_feature": "cat__Sex_male",
+    "original_feature": "Sex",
+    "component_type": "one_hot_category",
+    "category_value": "male",
+    "is_engineered": false,
+    "unit": "Male/Female",
+    "description": "Biological sex"
+  },
+  {
+    "index": 41,
+    "transformed_feature": "cat__Obesity_n",
+    "original_feature": "Obesity",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 42,
+    "transformed_feature": "cat__Obesity_y",
+    "original_feature": "Obesity",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 43,
+    "transformed_feature": "cat__CRF_n",
+    "original_feature": "CRF",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 44,
+    "transformed_feature": "cat__CRF_y",
+    "original_feature": "CRF",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 45,
+    "transformed_feature": "cat__CVA_n",
+    "original_feature": "CVA",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 46,
+    "transformed_feature": "cat__CVA_y",
+    "original_feature": "CVA",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 47,
+    "transformed_feature": "cat__Airway disease_n",
+    "original_feature": "Airway disease",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 48,
+    "transformed_feature": "cat__Airway disease_y",
+    "original_feature": "Airway disease",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 49,
+    "transformed_feature": "cat__Thyroid Disease_n",
+    "original_feature": "Thyroid Disease",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 50,
+    "transformed_feature": "cat__Thyroid Disease_y",
+    "original_feature": "Thyroid Disease",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 51,
+    "transformed_feature": "cat__CHF_n",
+    "original_feature": "CHF",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 52,
+    "transformed_feature": "cat__DLP_n",
+    "original_feature": "DLP",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 53,
+    "transformed_feature": "cat__DLP_y",
+    "original_feature": "DLP",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 54,
+    "transformed_feature": "cat__Weak Peripheral Pulse_n",
+    "original_feature": "Weak Peripheral Pulse",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 55,
+    "transformed_feature": "cat__Weak Peripheral Pulse_y",
+    "original_feature": "Weak Peripheral Pulse",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 56,
+    "transformed_feature": "cat__Lung rales_n",
+    "original_feature": "Lung rales",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 57,
+    "transformed_feature": "cat__Lung rales_y",
+    "original_feature": "Lung rales",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 58,
+    "transformed_feature": "cat__Systolic Murmur_n",
+    "original_feature": "Systolic Murmur",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 59,
+    "transformed_feature": "cat__Systolic Murmur_y",
+    "original_feature": "Systolic Murmur",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 60,
+    "transformed_feature": "cat__Diastolic Murmur_n",
+    "original_feature": "Diastolic Murmur",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 61,
+    "transformed_feature": "cat__Diastolic Murmur_y",
+    "original_feature": "Diastolic Murmur",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 62,
+    "transformed_feature": "cat__Dyspnea_n",
+    "original_feature": "Dyspnea",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 63,
+    "transformed_feature": "cat__Dyspnea_y",
+    "original_feature": "Dyspnea",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 64,
+    "transformed_feature": "cat__Atypical_n",
+    "original_feature": "Atypical",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 65,
+    "transformed_feature": "cat__Atypical_y",
+    "original_feature": "Atypical",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 66,
+    "transformed_feature": "cat__Nonanginal_n",
+    "original_feature": "Nonanginal",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 67,
+    "transformed_feature": "cat__Nonanginal_y",
+    "original_feature": "Nonanginal",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 68,
+    "transformed_feature": "cat__Exertional CP_n",
+    "original_feature": "Exertional CP",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 69,
+    "transformed_feature": "cat__LowTH Ang_n",
+    "original_feature": "LowTH Ang",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 70,
+    "transformed_feature": "cat__LowTH Ang_y",
+    "original_feature": "LowTH Ang",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 71,
+    "transformed_feature": "cat__LVH_n",
+    "original_feature": "LVH",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 72,
+    "transformed_feature": "cat__LVH_y",
+    "original_feature": "LVH",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 73,
+    "transformed_feature": "cat__Poor R Progression_n",
+    "original_feature": "Poor R Progression",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 74,
+    "transformed_feature": "cat__Poor R Progression_y",
+    "original_feature": "Poor R Progression",
+    "component_type": "one_hot_category",
+    "category_value": "y",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 75,
+    "transformed_feature": "cat__BBB_lbbb",
+    "original_feature": "BBB",
+    "component_type": "one_hot_category",
+    "category_value": "lbbb",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 76,
+    "transformed_feature": "cat__BBB_n",
+    "original_feature": "BBB",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 77,
+    "transformed_feature": "cat__BBB_rbbb",
+    "original_feature": "BBB",
+    "component_type": "one_hot_category",
+    "category_value": "rbbb",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 78,
+    "transformed_feature": "cat__VHD_mild",
+    "original_feature": "VHD",
+    "component_type": "one_hot_category",
+    "category_value": "mild",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 79,
+    "transformed_feature": "cat__VHD_moderate",
+    "original_feature": "VHD",
+    "component_type": "one_hot_category",
+    "category_value": "moderate",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 80,
+    "transformed_feature": "cat__VHD_n",
+    "original_feature": "VHD",
+    "component_type": "one_hot_category",
+    "category_value": "n",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  },
+  {
+    "index": 81,
+    "transformed_feature": "cat__VHD_severe",
+    "original_feature": "VHD",
+    "component_type": "one_hot_category",
+    "category_value": "severe",
+    "is_engineered": false,
+    "unit": "unspecified",
+    "description": ""
+  }
+]

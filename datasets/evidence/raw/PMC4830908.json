@@ -1,0 +1,33 @@
+{
+  "source_id": "PMC4830908",
+  "title": "Myocardial strain imaging: how useful is it in clinical decision making?",
+  "authors": [
+    "Smiseth OA",
+    "Torp H",
+    "Opdahl A",
+    "Haugaa KH",
+    "Urheim S."
+  ],
+  "publication_date": "2015-10-27",
+  "publisher_or_journal": "European heart journal",
+  "doi": "10.1093/eurheartj/ehv529",
+  "pmid": "26508168",
+  "pmcid": "PMC4830908",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4830908/",
+  "document_type": "peer_reviewed_open_access_literature",
+  "license_or_reuse_conditions": "Open Access (cc by-nc)",
+  "retrieval_date_utc": "2026-12-21T15:09:46Z",
+  "version_or_update_date": "2015-10-27",
+  "content_sha256": "99562908d589c52398c2adf3d0819a56fa9d7e253b9e4289798d6694b0ba4316",
+  "text_coverage": "abstract_and_metadata",
+  "topic_tags": [
+    "ecg_st_t_ischemia"
+  ],
+  "source_limitations": "Published biomedical research literature; population-level evidence cannot be used as individual clinical diagnosis or replace guidelines.",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "text": "Myocardial strain is a principle for quantification of left ventricular (LV) function which is now feasible with speckle-tracking echocardiography. The best evaluated strain parameter is global longitudinal strain (GLS) which is more sensitive than left ventricular ejection fraction (LVEF) as a measure of systolic function, and may be used to identify sub-clinical LV dysfunction in cardiomyopathies. Furthermore, GLS is recommended as routine measurement in patients undergoing chemotherapy to detect reduction in LV function prior to fall in LVEF. Intersegmental variability in timing of peak myocardial strain has been proposed as predictor of risk of ventricular arrhythmias. Strain imaging may be applied to guide placement of the LV pacing lead in patients receiving cardiac resynchronization therapy. Strain may also be used to diagnose myocardial ischaemia, but the technology is not sufficiently standardized to be recommended as a general tool for this purpose. Peak systolic left atrial strain is a promising supplementary index of LV filling pressure. The strain imaging methodology is still undergoing development, and further clinical trials are needed to determine if clinical decisions based on strain imaging result in better outcome. With this important limitation in mind, strain may be applied clinically as a supplementary diagnostic method."
+    }
+  ]
+}
