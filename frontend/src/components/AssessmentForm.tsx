@@ -2,43 +2,73 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { ModelSchemaResponse, SchemaFieldDef } from "../types/api";
 import { ClinicalInput } from "./ClinicalInput";
+import { MissingDataAnalysis } from "./MissingDataAnalysis";
 
-const GROUP_TITLES: Record<string, string> = {
-  demographics: "Demographic Features",
-  symptoms: "Symptoms & Exertional History",
-  clinical_measurements: "Clinical & Hemodynamic Measurements",
-  medical_history: "Medical History",
-  laboratory_measurements: "Laboratory Measurements",
-  ecg_echo_features: "Cardiac Investigation Features (ECG / ECHO)",
-};
+const FRIENDLY_GROUPS = [
+  "Basic Information",
+  "Symptoms and Exercise History",
+  "Heart Measurements",
+  "Blood Test Information",
+] as const;
 
-const GROUP_ORDER = [
-  "demographics",
-  "symptoms",
-  "clinical_measurements",
-  "medical_history",
-  "laboratory_measurements",
-  "ecg_echo_features",
-];
+const EXERCISE_HISTORY_KEYS = new Set(["thalach", "oldpeak", "slope", "exang", "cp"]);
+
+function resolveFriendlyGroup(field: SchemaFieldDef): (typeof FRIENDLY_GROUPS)[number] {
+  if (field.group === "demographics" || field.group === "medical_history") {
+    return "Basic Information";
+  }
+  if (field.group === "symptoms" || EXERCISE_HISTORY_KEYS.has(field.name)) {
+    return "Symptoms and Exercise History";
+  }
+  if (field.group === "laboratory_measurements") {
+    return "Blood Test Information";
+  }
+  return "Heart Measurements";
+}
 
 interface AssessmentFormProps {
   schema: ModelSchemaResponse;
+  assessmentTitle: string;
+  initialValues?: Record<string, unknown> | null;
   isSubmitting: boolean;
+  onStepChange?: (step: 2 | 3) => void;
+  onBackToChoose?: () => void;
   onSubmitFeatures: (
     features: Record<string, unknown>,
     options: { includeExplanation: boolean; includeEvidence: boolean },
   ) => void;
 }
 
-function buildEmptyValues(fields: SchemaFieldDef[]): Record<string, string> {
+function buildValuesFromInitial(
+  fields: SchemaFieldDef[],
+  initial?: Record<string, unknown> | null,
+): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const f of fields) out[f.name] = "";
+  for (const f of fields) {
+    const val = initial?.[f.name];
+    if (val === null || val === undefined) {
+      out[f.name] = "";
+    } else if (typeof val === "number" && Number.isFinite(val)) {
+      out[f.name] = String(Number(val.toFixed(4)));
+    } else {
+      out[f.name] = String(val);
+    }
+  }
   return out;
 }
 
-export function AssessmentForm({ schema, isSubmitting, onSubmitFeatures }: AssessmentFormProps) {
+export function AssessmentForm({
+  schema,
+  assessmentTitle,
+  initialValues,
+  isSubmitting,
+  onStepChange,
+  onBackToChoose,
+  onSubmitFeatures,
+}: AssessmentFormProps) {
   const [includeExplanation, setIncludeExplanation] = useState(true);
   const [includeEvidence, setIncludeEvidence] = useState(true);
+  const [reviewPayload, setReviewPayload] = useState<Record<string, unknown> | null>(null);
 
   const {
     register,
@@ -47,44 +77,42 @@ export function AssessmentForm({ schema, isSubmitting, onSubmitFeatures }: Asses
     watch,
     formState: { errors },
   } = useForm<Record<string, string>>({
-    defaultValues: buildEmptyValues(schema.fields),
+    defaultValues: buildValuesFromInitial(schema.fields, initialValues),
     mode: "onBlur",
   });
 
   useEffect(() => {
-    reset(buildEmptyValues(schema.fields));
-  }, [schema.task_id, schema.fields, reset]);
+    reset(buildValuesFromInitial(schema.fields, initialValues));
+    setReviewPayload(null);
+    onStepChange?.(2);
+  }, [schema.task_id, schema.fields, initialValues, reset, onStepChange]);
 
   const currentValues = watch();
-  const missingCount = schema.fields.filter((f) => !(currentValues[f.name] ?? "").trim()).length;
-  const missingFraction = schema.field_count > 0 ? missingCount / schema.field_count : 0;
+  const missingFeatures = schema.fields
+    .filter((f) => !(currentValues[f.name] ?? "").trim())
+    .map((f) => f.name);
 
-  const grouped = GROUP_ORDER.map((g) => ({
-    key: g,
-    title: GROUP_TITLES[g] ?? g,
-    fields: schema.fields.filter((f) => f.group === g),
+  const featureLabels: Record<string, string> = {};
+  for (const f of schema.fields) featureLabels[f.name] = f.label;
+
+  const grouped = FRIENDLY_GROUPS.map((title) => ({
+    title,
+    fields: schema.fields.filter((f) => resolveFriendlyGroup(f) === title),
   })).filter((g) => g.fields.length > 0);
 
-  const otherFields = schema.fields.filter((f) => !GROUP_ORDER.includes(f.group));
-  if (otherFields.length > 0) {
-    grouped.push({ key: "other", title: "Other Supported Features", fields: otherFields });
-  }
-
   const handleLoadExample = () => {
-    const filled: Record<string, string> = {};
-    for (const f of schema.fields) {
-      const exVal = schema.synthetic_example_case.features[f.name];
-      filled[f.name] = exVal === null || exVal === undefined ? "" : String(exVal);
-    }
-    reset(filled);
+    reset(buildValuesFromInitial(schema.fields, schema.synthetic_example_case.features));
+    setReviewPayload(null);
+    onStepChange?.(2);
   };
 
   const handleReset = () => {
-    reset(buildEmptyValues(schema.fields));
+    reset(buildValuesFromInitial(schema.fields, null));
+    setReviewPayload(null);
+    onStepChange?.(2);
   };
 
-  const onValidSubmit = (formValues: Record<string, string>) => {
-    // Convert blank fields explicitly to null — never silently substitute arbitrary 0 values
+  const onEnterReview = (formValues: Record<string, string>) => {
     const parsed: Record<string, unknown> = {};
     for (const f of schema.fields) {
       const raw = (formValues[f.name] ?? "").trim();
@@ -97,47 +125,189 @@ export function AssessmentForm({ schema, isSubmitting, onSubmitFeatures }: Asses
         parsed[f.name] = Number(raw);
       }
     }
-    onSubmitFeatures(parsed, { includeExplanation, includeEvidence });
+    setReviewPayload(parsed);
+    onStepChange?.(3);
   };
 
-  return (
-    <form onSubmit={handleSubmit(onValidSubmit)} noValidate className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-borderSubtle bg-surface px-4 py-3">
-        <div className="text-xs text-slateMuted">
-          Schema: <span className="font-mono font-medium text-navy">{schema.field_count} features</span> · Missing now:{" "}
-          <span
-            className={`font-mono font-medium ${
-              missingFraction > schema.max_missing_fraction_allowed ? "text-warnAmber" : "text-navy"
-            }`}
+  if (reviewPayload) {
+    const reviewMissing = schema.fields
+      .filter(
+        (f) =>
+          reviewPayload[f.name] === null ||
+          reviewPayload[f.name] === undefined ||
+          reviewPayload[f.name] === "",
+      )
+      .map((f) => f.name);
+    const completedCount = schema.field_count - reviewMissing.length;
+
+    return (
+      <div className="space-y-5 rounded-xl border border-borderSubtle bg-surface p-6 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
+          <div>
+            <h3 className="text-base font-semibold text-navy">Step 3 — Review Information</h3>
+            <p className="mt-0.5 text-xs text-slateMuted">
+              {assessmentTitle} · {completedCount} of {schema.field_count} fields completed
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setReviewPayload(null);
+              onStepChange?.(2);
+            }}
+            className="rounded-lg border border-borderSubtle bg-surface px-3.5 py-1.5 text-xs font-medium text-navy transition-colors hover:bg-zinc-50"
           >
-            {Math.round(missingFraction * 100)}%
-          </span>{" "}
-          (backend abstains above {Math.round(schema.max_missing_fraction_allowed * 100)}%)
+            Edit Information
+          </button>
+        </div>
+
+        <MissingDataAnalysis
+          totalExpected={schema.field_count}
+          missingFeatures={reviewMissing}
+          featureLabels={featureLabels}
+          maxMissingFraction={schema.max_missing_fraction_allowed}
+          showThresholdNotice
+        />
+
+        <div className="overflow-x-auto rounded-lg border border-borderSubtle">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-borderSubtle bg-canvas text-[11px] font-medium text-slateMuted">
+              <tr>
+                <th className="px-4 py-2.5">Measurement</th>
+                <th className="px-4 py-2.5">Entered Value</th>
+                <th className="px-4 py-2.5 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-borderSubtle">
+              {schema.fields.map((f) => {
+                const v = reviewPayload[f.name];
+                const isMiss = v === null || v === undefined || v === "";
+                const unitLabel =
+                  f.unit && f.unit !== "numeric" && f.unit !== "category" ? ` ${f.unit}` : "";
+                return (
+                  <tr key={f.name} className={isMiss ? "bg-warmSand/40" : ""}>
+                    <td className="px-4 py-2.5 font-medium text-navy">{f.label}</td>
+                    <td className="px-4 py-2.5 tabular-nums text-navy">
+                      {isMiss ? "Not provided" : `${v}${unitLabel}`}
+                    </td>
+                    <td className="px-4 py-2.5 text-right">
+                      <span
+                        className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                          isMiss
+                            ? "bg-warmSand text-warnAmber"
+                            : "bg-softTeal text-tealAccent"
+                        }`}
+                      >
+                        {isMiss ? "Missing" : "Entered"}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-borderSubtle pt-4">
+          <div className="flex flex-wrap gap-5 text-xs text-navy">
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={includeExplanation}
+                onChange={(e) => setIncludeExplanation(e.target.checked)}
+                className="rounded border-borderSubtle text-tealAccent"
+              />
+              Show what influenced the result
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={includeEvidence}
+                onChange={(e) => setIncludeEvidence(e.target.checked)}
+                className="rounded border-borderSubtle text-tealAccent"
+              />
+              Include medical research articles
+            </label>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setReviewPayload(null);
+                onStepChange?.(2);
+              }}
+              className="rounded-lg border border-borderSubtle bg-surface px-4 py-2 text-xs font-medium text-navy transition-colors hover:bg-zinc-50"
+            >
+              Back to Edit
+            </button>
+            <button
+              type="button"
+              disabled={isSubmitting}
+              onClick={() =>
+                onSubmitFeatures({ ...reviewPayload }, { includeExplanation, includeEvidence })
+              }
+              className="rounded-lg bg-tealAccent px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-tealAccent/90 disabled:opacity-60"
+            >
+              {isSubmitting ? "Checking Result..." : "Get Assessment Result"}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit(onEnterReview)} noValidate className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-borderSubtle bg-surface px-5 py-4 shadow-card">
+        <div>
+          <h3 className="text-sm font-semibold text-navy">Step 2 — Enter Information</h3>
+          <p className="mt-0.5 text-xs text-slateMuted">
+            Enter standard measurements from the patient record (not live monitor readings).
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {onBackToChoose && (
+            <button
+              type="button"
+              onClick={onBackToChoose}
+              className="rounded-lg border border-borderSubtle bg-surface px-3 py-1.5 text-xs font-medium text-slateMuted transition-colors hover:bg-zinc-50 hover:text-navy"
+            >
+              Change Assessment
+            </button>
+          )}
           <button
             type="button"
             onClick={handleLoadExample}
-            className="rounded border border-tealAccent/40 bg-softTeal px-3 py-1.5 text-xs font-medium text-tealAccent hover:bg-softTeal/80"
+            className="rounded-lg border border-tealAccent/30 bg-softTeal px-3 py-1.5 text-xs font-medium text-tealAccent transition-colors hover:bg-softTeal/80"
           >
-            Load Synthetic Example
+            Load Sample Patient
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="rounded border border-borderSubtle bg-surface px-3 py-1.5 text-xs font-medium text-navy hover:bg-slate-50"
+            className="rounded-lg border border-borderSubtle bg-surface px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:bg-zinc-50"
           >
-            Reset Form
+            Clear Fields
           </button>
         </div>
       </div>
 
+      <MissingDataAnalysis
+        totalExpected={schema.field_count}
+        missingFeatures={missingFeatures}
+        featureLabels={featureLabels}
+        maxMissingFraction={schema.max_missing_fraction_allowed}
+        compact
+        showThresholdNotice={false}
+      />
+
       {grouped.map((grp) => (
-        <section key={grp.key} className="rounded-md border border-borderSubtle bg-surface p-4 shadow-sm">
-          <h3 className="border-b border-borderSubtle pb-2 text-xs font-semibold uppercase tracking-wide text-navy">
+        <section key={grp.title} className="rounded-xl border border-borderSubtle bg-surface p-5 shadow-card">
+          <h4 className="border-b border-borderSubtle pb-2.5 text-xs font-semibold text-navy">
             {grp.title}
-          </h3>
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          </h4>
+          <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
             {grp.fields.map((field) => (
               <ClinicalInput
                 key={field.name}
@@ -150,34 +320,13 @@ export function AssessmentForm({ schema, isSubmitting, onSubmitFeatures }: Asses
         </section>
       ))}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-borderSubtle bg-surface p-4 shadow-sm">
-        <div className="flex flex-wrap gap-4 text-xs text-navy">
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={includeExplanation}
-              onChange={(e) => setIncludeExplanation(e.target.checked)}
-              className="rounded border-borderSubtle text-tealAccent"
-            />
-            Include SHAP explanation (when accepted)
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={includeEvidence}
-              onChange={(e) => setIncludeEvidence(e.target.checked)}
-              className="rounded border-borderSubtle text-tealAccent"
-            />
-            Retrieve related literature (does not alter prediction)
-          </label>
-        </div>
-
+      <div className="flex flex-wrap items-center justify-end gap-3 rounded-xl border border-borderSubtle bg-surface px-5 py-4 shadow-card">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-md bg-tealAccent px-5 py-2 text-xs font-semibold text-white hover:bg-tealAccent/90 disabled:opacity-60"
+          className="rounded-lg bg-tealAccent px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-tealAccent/90 disabled:opacity-60"
         >
-          {isSubmitting ? "Evaluating Reliability..." : "Submit Assessment"}
+          Review Information →
         </button>
       </div>
     </form>

@@ -1,413 +1,403 @@
 {
-  "experiment_id": "XAI-EA090F6B",
-  "timestamp_utc": "2026-12-21T14:43:00Z",
+  "experiment_id": "XAI-CBB9CA56",
+  "timestamp_utc": "2026-12-27T05:18:33Z",
   "task_id": "z_alizadeh_sani_cad",
   "mode": "quick",
-  "model_name": "logistic_regression",
-  "model_version": "phase4-quick-b552a4bf",
+  "model_name": "soft_voting_ensemble",
+  "model_version": "opt-v3-b552a4bf",
   "dataset_fingerprint": "b552a4bfc8f947e9",
-  "explainer_method": "shap_linear_explainer",
-  "output_scale": "log_odds",
+  "explainer_method": "shap_permutation",
+  "output_scale": "probability",
   "global_explanation": {
     "n_eval_samples": 45,
     "permutation_scoring": "roc_auc",
-    "explainer_method": "shap_linear_explainer",
-    "output_scale": "log_odds",
-    "native_importance_kind": "abs_linear_log_odds_coefficient",
+    "explainer_method": "shap_permutation",
+    "output_scale": "probability",
+    "native_importance_kind": "unavailable",
     "agreement_metrics": {
-      "shap_vs_permutation_spearman": 0.2929,
-      "shap_vs_permutation_top5_jaccard": 0.6667,
-      "shap_vs_native_spearman": 0.788
+      "shap_vs_permutation_spearman": 0.8626,
+      "shap_vs_permutation_top5_jaccard": 0.4286,
+      "shap_vs_native_spearman": null
     },
     "top_grouped_original_features": [
       {
         "feature": "Typical Chest Pain",
-        "mean_abs_shap": 0.96855,
-        "permutation_importance_sum": 0.087139
-      },
-      {
-        "feature": "Region RWMA",
-        "mean_abs_shap": 0.523738,
-        "permutation_importance_sum": 0.028245
+        "mean_abs_shap": 0.158954,
+        "permutation_importance_sum": 0.141226
       },
       {
         "feature": "Age",
-        "mean_abs_shap": 0.42798,
-        "permutation_importance_sum": 0.022837
+        "mean_abs_shap": 0.096501,
+        "permutation_importance_sum": 0.036058
       },
       {
-        "feature": "ESR",
-        "mean_abs_shap": 0.342146,
-        "permutation_importance_sum": 0.024639
+        "feature": "Region RWMA",
+        "mean_abs_shap": 0.066445,
+        "permutation_importance_sum": 0.019832
       },
       {
         "feature": "HTN",
-        "mean_abs_shap": 0.312638,
-        "permutation_importance_sum": 0.010216
-      },
-      {
-        "feature": "DM",
-        "mean_abs_shap": 0.294633,
-        "permutation_importance_sum": 0.006611
+        "mean_abs_shap": 0.047965,
+        "permutation_importance_sum": 0.01262
       },
       {
         "feature": "FH",
-        "mean_abs_shap": 0.24816,
-        "permutation_importance_sum": -0.0
+        "mean_abs_shap": 0.032018,
+        "permutation_importance_sum": 0.000601
       },
       {
-        "feature": "BP",
-        "mean_abs_shap": 0.223643,
-        "permutation_importance_sum": -0.00601
+        "feature": "DM",
+        "mean_abs_shap": 0.031208,
+        "permutation_importance_sum": 0.009014
+      },
+      {
+        "feature": "ESR",
+        "mean_abs_shap": 0.029084,
+        "permutation_importance_sum": 0.010216
+      },
+      {
+        "feature": "EF-TTE",
+        "mean_abs_shap": 0.023574,
+        "permutation_importance_sum": 0.024038
       }
     ],
     "top_transformed_features": [
       {
         "transformed_feature": "num__Typical Chest Pain",
         "original_feature": "Typical Chest Pain",
-        "mean_abs_shap": 0.96855,
-        "permutation_importance": 0.087139,
-        "native_importance": 0.963321
-      },
-      {
-        "transformed_feature": "num__Region RWMA",
-        "original_feature": "Region RWMA",
-        "mean_abs_shap": 0.523738,
-        "permutation_importance": 0.028245,
-        "native_importance": 0.491909
+        "mean_abs_shap": 0.158954,
+        "permutation_importance": 0.141226,
+        "native_importance": null
       },
       {
         "transformed_feature": "num__Age",
         "original_feature": "Age",
-        "mean_abs_shap": 0.42798,
-        "permutation_importance": 0.022837,
-        "native_importance": 0.501848
+        "mean_abs_shap": 0.096501,
+        "permutation_importance": 0.036058,
+        "native_importance": null
       },
       {
-        "transformed_feature": "num__ESR",
-        "original_feature": "ESR",
-        "mean_abs_shap": 0.342146,
-        "permutation_importance": 0.024639,
-        "native_importance": 0.39535
+        "transformed_feature": "num__Region RWMA",
+        "original_feature": "Region RWMA",
+        "mean_abs_shap": 0.066445,
+        "permutation_importance": 0.019832,
+        "native_importance": null
       },
       {
         "transformed_feature": "num__HTN",
         "original_feature": "HTN",
-        "mean_abs_shap": 0.312638,
-        "permutation_importance": 0.010216,
-        "native_importance": 0.312787
-      },
-      {
-        "transformed_feature": "num__DM",
-        "original_feature": "DM",
-        "mean_abs_shap": 0.294632,
-        "permutation_importance": 0.006611,
-        "native_importance": 0.326103
+        "mean_abs_shap": 0.047965,
+        "permutation_importance": 0.01262,
+        "native_importance": null
       },
       {
         "transformed_feature": "num__FH",
         "original_feature": "FH",
-        "mean_abs_shap": 0.248161,
-        "permutation_importance": -0.0,
-        "native_importance": 0.376892
+        "mean_abs_shap": 0.032018,
+        "permutation_importance": 0.000601,
+        "native_importance": null
       },
       {
-        "transformed_feature": "num__BP",
-        "original_feature": "BP",
-        "mean_abs_shap": 0.223643,
-        "permutation_importance": -0.00601,
-        "native_importance": 0.227205
+        "transformed_feature": "num__DM",
+        "original_feature": "DM",
+        "mean_abs_shap": 0.031208,
+        "permutation_importance": 0.009014,
+        "native_importance": null
+      },
+      {
+        "transformed_feature": "num__ESR",
+        "original_feature": "ESR",
+        "mean_abs_shap": 0.029084,
+        "permutation_importance": 0.010216,
+        "native_importance": null
+      },
+      {
+        "transformed_feature": "num__EF-TTE",
+        "original_feature": "EF-TTE",
+        "mean_abs_shap": 0.023573,
+        "permutation_importance": 0.024038,
+        "native_importance": null
       }
     ],
     "all_grouped_original_features": [
       {
         "feature": "Typical Chest Pain",
-        "mean_abs_shap": 0.96855,
-        "permutation_importance_sum": 0.087139
-      },
-      {
-        "feature": "Region RWMA",
-        "mean_abs_shap": 0.523738,
-        "permutation_importance_sum": 0.028245
+        "mean_abs_shap": 0.158954,
+        "permutation_importance_sum": 0.141226
       },
       {
         "feature": "Age",
-        "mean_abs_shap": 0.42798,
-        "permutation_importance_sum": 0.022837
+        "mean_abs_shap": 0.096501,
+        "permutation_importance_sum": 0.036058
       },
       {
-        "feature": "ESR",
-        "mean_abs_shap": 0.342146,
-        "permutation_importance_sum": 0.024639
+        "feature": "Region RWMA",
+        "mean_abs_shap": 0.066445,
+        "permutation_importance_sum": 0.019832
       },
       {
         "feature": "HTN",
-        "mean_abs_shap": 0.312638,
-        "permutation_importance_sum": 0.010216
-      },
-      {
-        "feature": "DM",
-        "mean_abs_shap": 0.294633,
-        "permutation_importance_sum": 0.006611
+        "mean_abs_shap": 0.047965,
+        "permutation_importance_sum": 0.01262
       },
       {
         "feature": "FH",
-        "mean_abs_shap": 0.24816,
-        "permutation_importance_sum": -0.0
+        "mean_abs_shap": 0.032018,
+        "permutation_importance_sum": 0.000601
       },
       {
-        "feature": "BP",
-        "mean_abs_shap": 0.223643,
-        "permutation_importance_sum": -0.00601
+        "feature": "DM",
+        "mean_abs_shap": 0.031208,
+        "permutation_importance_sum": 0.009014
       },
       {
-        "feature": "Tinversion",
-        "mean_abs_shap": 0.194394,
-        "permutation_importance_sum": 0.014423
-      },
-      {
-        "feature": "Atypical",
-        "mean_abs_shap": 0.188286,
-        "permutation_importance_sum": -0.010817
-      },
-      {
-        "feature": "Dyspnea",
-        "mean_abs_shap": 0.163929,
-        "permutation_importance_sum": 0.010817
-      },
-      {
-        "feature": "PR",
-        "mean_abs_shap": 0.158741,
-        "permutation_importance_sum": -0.0
-      },
-      {
-        "feature": "TG",
-        "mean_abs_shap": 0.134544,
-        "permutation_importance_sum": 0.005409
+        "feature": "ESR",
+        "mean_abs_shap": 0.029084,
+        "permutation_importance_sum": 0.010216
       },
       {
         "feature": "EF-TTE",
-        "mean_abs_shap": 0.130545,
-        "permutation_importance_sum": 0.012019
+        "mean_abs_shap": 0.023574,
+        "permutation_importance_sum": 0.024038
       },
       {
-        "feature": "Sex",
-        "mean_abs_shap": 0.125536,
-        "permutation_importance_sum": 0.008413
-      },
-      {
-        "feature": "Neut",
-        "mean_abs_shap": 0.125324,
-        "permutation_importance_sum": -0.0
-      },
-      {
-        "feature": "VHD",
-        "mean_abs_shap": 0.106035,
-        "permutation_importance_sum": -0.006611
-      },
-      {
-        "feature": "CR",
-        "mean_abs_shap": 0.100925,
+        "feature": "BP",
+        "mean_abs_shap": 0.016745,
         "permutation_importance_sum": 0.003606
       },
       {
-        "feature": "HDL",
-        "mean_abs_shap": 0.099278,
-        "permutation_importance_sum": 0.004207
-      },
-      {
-        "feature": "atherogenic_ldl_hdl_ratio",
-        "mean_abs_shap": 0.095257,
-        "permutation_importance_sum": 0.001202
-      },
-      {
-        "feature": "LDL",
-        "mean_abs_shap": 0.094404,
-        "permutation_importance_sum": -0.003005
-      },
-      {
-        "feature": "PLT",
-        "mean_abs_shap": 0.094223,
-        "permutation_importance_sum": 0.005409
-      },
-      {
-        "feature": "tg_hdl_ratio",
-        "mean_abs_shap": 0.092703,
-        "permutation_importance_sum": 0.001202
+        "feature": "Tinversion",
+        "mean_abs_shap": 0.016248,
+        "permutation_importance_sum": 0.017428
       },
       {
         "feature": "St Depression",
-        "mean_abs_shap": 0.091412,
-        "permutation_importance_sum": 0.001803
+        "mean_abs_shap": 0.014509,
+        "permutation_importance_sum": 0.003606
       },
       {
-        "feature": "St Elevation",
-        "mean_abs_shap": 0.0842,
-        "permutation_importance_sum": -0.001803
-      },
-      {
-        "feature": "neutrophil_lymphocyte_ratio",
-        "mean_abs_shap": 0.080369,
-        "permutation_importance_sum": 0.000601
-      },
-      {
-        "feature": "BUN",
-        "mean_abs_shap": 0.059658,
-        "permutation_importance_sum": -0.002404
-      },
-      {
-        "feature": "K",
-        "mean_abs_shap": 0.058135,
+        "feature": "PR",
+        "mean_abs_shap": 0.013109,
         "permutation_importance_sum": 0.003005
       },
       {
-        "feature": "FBS",
-        "mean_abs_shap": 0.054389,
-        "permutation_importance_sum": -0.003005
+        "feature": "VHD",
+        "mean_abs_shap": 0.012856,
+        "permutation_importance_sum": 0.008413
       },
       {
-        "feature": "Q Wave",
-        "mean_abs_shap": 0.051817,
-        "permutation_importance_sum": -0.001202
+        "feature": "TG",
+        "mean_abs_shap": 0.012321,
+        "permutation_importance_sum": 0.007212
       },
       {
-        "feature": "DLP",
-        "mean_abs_shap": 0.046076,
-        "permutation_importance_sum": 0.001202
-      },
-      {
-        "feature": "BMI",
-        "mean_abs_shap": 0.043317,
-        "permutation_importance_sum": 0.0
-      },
-      {
-        "feature": "Systolic Murmur",
-        "mean_abs_shap": 0.04077,
-        "permutation_importance_sum": -0.001202
-      },
-      {
-        "feature": "Function Class",
-        "mean_abs_shap": 0.029493,
+        "feature": "Neut",
+        "mean_abs_shap": 0.011891,
         "permutation_importance_sum": 0.001803
       },
       {
-        "feature": "Length",
-        "mean_abs_shap": 0.026211,
-        "permutation_importance_sum": 0.000601
+        "feature": "Dyspnea",
+        "mean_abs_shap": 0.01071,
+        "permutation_importance_sum": 0.004808
       },
       {
-        "feature": "WBC",
-        "mean_abs_shap": 0.025507,
-        "permutation_importance_sum": -0.002404
-      },
-      {
-        "feature": "BBB",
-        "mean_abs_shap": 0.020232,
-        "permutation_importance_sum": -0.000601
-      },
-      {
-        "feature": "Obesity",
-        "mean_abs_shap": 0.0201,
-        "permutation_importance_sum": 0.0
-      },
-      {
-        "feature": "friedewald_non_hdl_chol",
-        "mean_abs_shap": 0.01984,
-        "permutation_importance_sum": -0.001803
-      },
-      {
-        "feature": "Diastolic Murmur",
-        "mean_abs_shap": 0.017667,
-        "permutation_importance_sum": 0.0
-      },
-      {
-        "feature": "HB",
-        "mean_abs_shap": 0.016764,
-        "permutation_importance_sum": -0.001202
-      },
-      {
-        "feature": "LVH",
-        "mean_abs_shap": 0.014955,
+        "feature": "HDL",
+        "mean_abs_shap": 0.008997,
         "permutation_importance_sum": 0.002404
       },
       {
-        "feature": "Nonanginal",
-        "mean_abs_shap": 0.014371,
-        "permutation_importance_sum": 0.0
+        "feature": "atherogenic_ldl_hdl_ratio",
+        "mean_abs_shap": 0.008855,
+        "permutation_importance_sum": 0.002404
       },
       {
-        "feature": "Edema",
-        "mean_abs_shap": 0.014135,
-        "permutation_importance_sum": 0.0
+        "feature": "Atypical",
+        "mean_abs_shap": 0.008736,
+        "permutation_importance_sum": 0.003005
       },
       {
-        "feature": "resting_shock_index",
-        "mean_abs_shap": 0.014112,
-        "permutation_importance_sum": -0.001803
+        "feature": "tg_hdl_ratio",
+        "mean_abs_shap": 0.008728,
+        "permutation_importance_sum": 0.008413
       },
       {
-        "feature": "Airway disease",
-        "mean_abs_shap": 0.013957,
-        "permutation_importance_sum": -0.001202
+        "feature": "CR",
+        "mean_abs_shap": 0.008209,
+        "permutation_importance_sum": 0.007812
       },
       {
-        "feature": "Current Smoker",
-        "mean_abs_shap": 0.012902,
-        "permutation_importance_sum": 0.000601
+        "feature": "PLT",
+        "mean_abs_shap": 0.008138,
+        "permutation_importance_sum": 0.005409
       },
       {
-        "feature": "Weight",
-        "mean_abs_shap": 0.009866,
+        "feature": "neutrophil_lymphocyte_ratio",
+        "mean_abs_shap": 0.007775,
         "permutation_importance_sum": 0.001803
       },
       {
+        "feature": "Sex",
+        "mean_abs_shap": 0.006837,
+        "permutation_importance_sum": 0.006611
+      },
+      {
+        "feature": "LDL",
+        "mean_abs_shap": 0.006745,
+        "permutation_importance_sum": 0.004207
+      },
+      {
+        "feature": "WBC",
+        "mean_abs_shap": 0.006356,
+        "permutation_importance_sum": 0.004808
+      },
+      {
+        "feature": "BMI",
+        "mean_abs_shap": 0.005108,
+        "permutation_importance_sum": 0.003005
+      },
+      {
+        "feature": "K",
+        "mean_abs_shap": 0.00496,
+        "permutation_importance_sum": 0.008413
+      },
+      {
+        "feature": "FBS",
+        "mean_abs_shap": 0.004861,
+        "permutation_importance_sum": 0.002404
+      },
+      {
+        "feature": "Current Smoker",
+        "mean_abs_shap": 0.003519,
+        "permutation_importance_sum": 0.002404
+      },
+      {
+        "feature": "BUN",
+        "mean_abs_shap": 0.003492,
+        "permutation_importance_sum": 0.007212
+      },
+      {
+        "feature": "Length",
+        "mean_abs_shap": 0.00283,
+        "permutation_importance_sum": 0.004207
+      },
+      {
         "feature": "Lymph",
-        "mean_abs_shap": 0.008345,
+        "mean_abs_shap": 0.002502,
+        "permutation_importance_sum": 0.004808
+      },
+      {
+        "feature": "Edema",
+        "mean_abs_shap": 0.002462,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "DLP",
+        "mean_abs_shap": 0.002453,
+        "permutation_importance_sum": 0.004808
+      },
+      {
+        "feature": "friedewald_non_hdl_chol",
+        "mean_abs_shap": 0.00244,
+        "permutation_importance_sum": 0.003005
+      },
+      {
+        "feature": "Diastolic Murmur",
+        "mean_abs_shap": 0.002426,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "Function Class",
+        "mean_abs_shap": 0.002335,
+        "permutation_importance_sum": 0.001803
+      },
+      {
+        "feature": "resting_shock_index",
+        "mean_abs_shap": 0.002123,
+        "permutation_importance_sum": 0.002404
+      },
+      {
+        "feature": "Systolic Murmur",
+        "mean_abs_shap": 0.001729,
         "permutation_importance_sum": 0.000601
       },
       {
+        "feature": "BBB",
+        "mean_abs_shap": 0.001506,
+        "permutation_importance_sum": 0.001803
+      },
+      {
+        "feature": "HB",
+        "mean_abs_shap": 0.001315,
+        "permutation_importance_sum": 0.002404
+      },
+      {
+        "feature": "Weight",
+        "mean_abs_shap": 0.000849,
+        "permutation_importance_sum": 0.0
+      },
+      {
         "feature": "EX-Smoker",
-        "mean_abs_shap": 0.006051,
-        "permutation_importance_sum": -0.000601
+        "mean_abs_shap": 0.000533,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "Nonanginal",
+        "mean_abs_shap": 0.000462,
+        "permutation_importance_sum": 0.000601
       },
       {
         "feature": "Na",
-        "mean_abs_shap": 0.005316,
-        "permutation_importance_sum": 0.001202
+        "mean_abs_shap": 0.000407,
+        "permutation_importance_sum": 0.000601
       },
       {
-        "feature": "Poor R Progression",
-        "mean_abs_shap": 0.00522,
-        "permutation_importance_sum": -0.001202
+        "feature": "Airway disease",
+        "mean_abs_shap": 0.000368,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "Obesity",
+        "mean_abs_shap": 0.000253,
+        "permutation_importance_sum": 0.0
       },
       {
         "feature": "Lung rales",
-        "mean_abs_shap": 0.002743,
+        "mean_abs_shap": 0.000211,
         "permutation_importance_sum": 0.0
       },
       {
-        "feature": "Weak Peripheral Pulse",
-        "mean_abs_shap": 0.001925,
-        "permutation_importance_sum": 0.0
-      },
-      {
-        "feature": "CVA",
-        "mean_abs_shap": 0.001665,
-        "permutation_importance_sum": 0.0
-      },
-      {
-        "feature": "CRF",
-        "mean_abs_shap": 0.001528,
+        "feature": "Poor R Progression",
+        "mean_abs_shap": 0.000203,
         "permutation_importance_sum": 0.0
       },
       {
         "feature": "Thyroid Disease",
-        "mean_abs_shap": 0.00152,
+        "mean_abs_shap": 0.000107,
         "permutation_importance_sum": 0.0
       },
       {
         "feature": "LowTH Ang",
-        "mean_abs_shap": 3.2e-05,
+        "mean_abs_shap": 3e-06,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "Q Wave",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.000601
+      },
+      {
+        "feature": "St Elevation",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": -0.000601
+      },
+      {
+        "feature": "CRF",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "CVA",
+        "mean_abs_shap": 0.0,
         "permutation_importance_sum": 0.0
       },
       {
@@ -416,173 +406,22 @@
         "permutation_importance_sum": 0.0
       },
       {
+        "feature": "Weak Peripheral Pulse",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.0
+      },
+      {
         "feature": "Exertional CP",
         "mean_abs_shap": 0.0,
         "permutation_importance_sum": 0.0
+      },
+      {
+        "feature": "LVH",
+        "mean_abs_shap": 0.0,
+        "permutation_importance_sum": 0.001803
       }
     ],
     "pdp_ice": [
-      {
-        "feature_index": 33,
-        "transformed_feature": "num__Region RWMA",
-        "original_feature": "Region RWMA",
-        "grid_values": [
-          -0.5608,
-          0.3264,
-          1.2137,
-          2.101,
-          2.9882
-        ],
-        "average": [
-          0.65444,
-          0.71447,
-          0.76971,
-          0.81868,
-          0.86044
-        ],
-        "individual": [
-          [
-            0.4257078937494308,
-            0.5342123457299605,
-            0.6395731171106014,
-            0.7330123657179841,
-            0.809445083803973
-          ],
-          [
-            0.8774515004689962,
-            0.9172049843384477,
-            0.9448730253430472,
-            0.9636614119664537,
-            0.9762075768210954
-          ],
-          [
-            0.894663416538799,
-            0.9292835111117382,
-            0.9531215061982314,
-            0.9691903109434329,
-            0.9798674627960207
-          ],
-          [
-            0.3851608970067857,
-            0.49218784937856414,
-            0.5999356836561712,
-            0.6988116691476426,
-            0.7821251243388968
-          ],
-          [
-            0.39180150402588376,
-            0.49917558760361536,
-            0.6066257567600528,
-            0.7046622549369373,
-            0.7868509733247165
-          ],
-          [
-            0.1665110554235312,
-            0.23611280915320831,
-            0.32351557848763296,
-            0.4252607970499649,
-            0.5337571984465693
-          ],
-          [
-            0.944013284881042,
-            0.9630832369468233,
-            0.9758240130071587,
-            0.984239629209461,
-            0.9897565351050528
-          ],
-          [
-            0.5121668189821658,
-            0.6189573813241224,
-            0.715362601881588,
-            0.7954380100647017,
-            0.8574744543444722
-          ],
-          [
-            0.6259836161670557,
-            0.7214112937181116,
-            0.8002601634587296,
-            0.8610896151947218,
-            0.9055795843606247
-          ],
-          [
-            0.990943000798664,
-            0.9941273974812835,
-            0.9961964731525054,
-            0.9975383632660337,
-            0.9984075890589506
-          ],
-          [
-            0.5836080747601072,
-            0.6843965570898993,
-            0.7703872806687752,
-            0.8384780942303425,
-            0.8892788484484732
-          ],
-          [
-            0.5823034418309876,
-            0.6832363130328378,
-            0.7694366638394584,
-            0.8377500084472796,
-            0.8887493720808696
-          ],
-          [
-            0.6804640607271549,
-            0.7671617322179135,
-            0.836005436180745,
-            0.8874795233738082,
-            0.9242608057774
-          ],
-          [
-            0.4525399743924585,
-            0.5612003298983897,
-            0.664292704330354,
-            0.7537904908490087,
-            0.8256893995536709
-          ],
-          [
-            0.7840137701678168,
-            0.848856474573305,
-            0.8967948626589628,
-            0.9307686467125463,
-            0.9541307247014063
-          ],
-          [
-            0.7957025728411151,
-            0.8576731440575828,
-            0.9031342432597633,
-            0.9351720406086256,
-            0.9571166569838307
-          ],
-          [
-            0.026973587912019144,
-            0.04112656766199919,
-            0.06223064394164635,
-            0.0931126585561213,
-            0.13707970145127232
-          ],
-          [
-            0.9188502864444025,
-            0.9460008795956806,
-            0.9644193416879973,
-            0.9767101527220062,
-            0.9848221014017688
-          ],
-          [
-            0.5506662640432718,
-            0.6547108127132958,
-            0.7457854982083015,
-            0.8194621871607272,
-            0.8753546143197065
-          ],
-          [
-            0.8413742064429298,
-            0.891382093351654,
-            0.9269926264725683,
-            0.9515626151500114,
-            0.9681479088426364
-          ]
-        ]
-      },
       {
         "feature_index": 0,
         "transformed_feature": "num__Age",
@@ -605,362 +444,523 @@
           2.1786
         ],
         "average": [
-          0.56859,
-          0.58616,
-          0.6037,
-          0.62118,
-          0.63855,
-          0.6558,
-          0.67286,
-          0.6897,
-          0.70628,
-          0.72254,
-          0.73845,
-          0.75395,
-          0.76901,
-          0.78359,
-          0.79764
+          0.54787,
+          0.56057,
+          0.57009,
+          0.58779,
+          0.6017,
+          0.62785,
+          0.64601,
+          0.65583,
+          0.66631,
+          0.68187,
+          0.69553,
+          0.70509,
+          0.71439,
+          0.72357,
+          0.73252
         ],
         "individual": [
           [
-            0.4811613059336,
-            0.5109794121440802,
-            0.5407195962383242,
-            0.5701725258742689,
-            0.5991369326250049,
-            0.627424929151172,
-            0.6548666284488401,
-            0.6813137561162514,
-            0.706642119905433,
-            0.7307529829076067,
-            0.7535732527669321,
-            0.7750547540118372,
-            0.7951726447600962,
-            0.8139232730312276,
-            0.8313215195893855
+            0.5189360493559771,
+            0.5406270565664619,
+            0.5552838474142011,
+            0.5857788100064968,
+            0.6098473389882422,
+            0.6581975388369011,
+            0.6882377453250877,
+            0.7000085427744634,
+            0.7166763603275804,
+            0.7291217541865348,
+            0.7438627016150628,
+            0.7553875525527279,
+            0.7657322152903164,
+            0.7760301599498086,
+            0.7857521775532187
           ],
           [
-            0.7071997092481684,
-            0.7312821656766963,
-            0.7540726784382784,
-            0.7755236071560899,
-            0.7956106325091358,
-            0.814330526691135,
-            0.8316985665503827,
-            0.8477457130410566,
-            0.8625157250665831,
-            0.8760623923688672,
-            0.888446906939052,
-            0.8997355277802697,
-            0.9099975150944978,
-            0.919303401939229,
-            0.9277235202485793
+            0.5427622354631152,
+            0.5659452840836979,
+            0.5788716726759159,
+            0.6089225401297452,
+            0.6261004929774433,
+            0.6607876482113784,
+            0.6872171557002265,
+            0.6989944947333736,
+            0.7159028811409707,
+            0.73950029792795,
+            0.7558586002995029,
+            0.7653150896550168,
+            0.773608376625488,
+            0.7818833206856284,
+            0.7896188357040729
           ],
           [
-            0.9544186739857886,
-            0.9593368307867821,
-            0.963744485136604,
-            0.9676904647400592,
-            0.9712197975385785,
-            0.9743738130336479,
-            0.9771902983131066,
-            0.9797036817315424,
-            0.9819452337844639,
-            0.9839432837058173,
-            0.9857234321309153,
-            0.9873087677156589,
-            0.9887200742091539,
-            0.9899760328060935,
-            0.9910934069659066
+            0.9076200512303849,
+            0.9126093734989652,
+            0.9183135717391013,
+            0.9256055216291244,
+            0.9297279320656461,
+            0.9363260595453115,
+            0.9393161353866032,
+            0.9398028863683846,
+            0.9418077770685834,
+            0.9441660295898924,
+            0.946405612715976,
+            0.9485307616166908,
+            0.9505457558112442,
+            0.9524548959239194,
+            0.9542624731039572
           ],
           [
-            0.22901375666738016,
-            0.2507580780864449,
-            0.2738336970529551,
-            0.29818768537114715,
-            0.3237420106421165,
-            0.3503929248719282,
-            0.3780114202968595,
-            0.4064447927920636,
-            0.435519332987528,
-            0.46504418217258053,
-            0.49481605078696156,
-            0.5246247277391136,
-            0.5542589473312963,
-            0.5835123994587441,
-            0.6121893000593654
+            0.21560365439431242,
+            0.2252389818508661,
+            0.23510945367670888,
+            0.26250121484099165,
+            0.28292629271570413,
+            0.3260388345236434,
+            0.36088105444380597,
+            0.37842434074432396,
+            0.4014289396239686,
+            0.43315233112029655,
+            0.46309734958502974,
+            0.48028060488754165,
+            0.49730707683576636,
+            0.5140568701762445,
+            0.5304212825015451
           ],
           [
-            0.27064323022376785,
-            0.2948286724475492,
-            0.32022648374047935,
-            0.3467363747529803,
-            0.3742326950557921,
-            0.4025657964315088,
-            0.43156461179580463,
-            0.46104033208922807,
-            0.4907910316607517,
-            0.5206071113231346,
-            0.5502771033703737,
-            0.5795936647253214,
-            0.6083592741926186,
-            0.6363914347888993,
-            0.6635268848653069
+            0.2521918431367859,
+            0.268569664049044,
+            0.27760929089074443,
+            0.2947789193210792,
+            0.30798731694267617,
+            0.32666676113986165,
+            0.3575960196776035,
+            0.3727613003919948,
+            0.3883267780185009,
+            0.40898757679645,
+            0.4330690158684403,
+            0.4494285577512027,
+            0.46559358995668426,
+            0.4814603634804449,
+            0.4969388113097395
           ],
           [
-            0.14516623564591577,
-            0.16060785124073118,
-            0.17735124727673254,
-            0.1954337393215988,
-            0.2148783302758513,
-            0.2356908184000704,
-            0.25785708175954175,
-            0.28134067047847827,
-            0.3060808919850321,
-            0.33199166869852537,
-            0.35896122607364944,
-            0.38685289837830916,
-            0.4155070299438508,
-            0.4447441028186416,
-            0.4743687837762019
+            0.20866571121925367,
+            0.2176248691800481,
+            0.22663011735384572,
+            0.25056609376949684,
+            0.2654430787376784,
+            0.3028003312073786,
+            0.33186757931770106,
+            0.3436167945018611,
+            0.363865512785755,
+            0.3954896839625908,
+            0.4194399390659796,
+            0.4353287394349666,
+            0.4516757579506658,
+            0.46837039171984945,
+            0.4852917826324106
           ],
           [
-            0.8240106396315107,
-            0.8406503635160035,
-            0.855991766011079,
-            0.8700844274257162,
-            0.8829865051038658,
-            0.8947622387169275,
-            0.9054797685402243,
-            0.9152092473391804,
-            0.9240212526052469,
-            0.9319855174387929,
-            0.9391699085605909,
-            0.9456396742732988,
-            0.9514568925766106,
-            0.9566801174269444,
-            0.9613641466087568
+            0.7891073245372725,
+            0.8017397465279784,
+            0.8123993616000146,
+            0.8246194171262053,
+            0.8338957450454108,
+            0.847553602381156,
+            0.8550434186443238,
+            0.8626775799793984,
+            0.8693751203421484,
+            0.8765345619348173,
+            0.8828539258261335,
+            0.8888950367685254,
+            0.8946645780790122,
+            0.9001695952262798,
+            0.9054174201556826
           ],
           [
-            0.20917992224558207,
-            0.2296018826153896,
-            0.25138384355729854,
-            0.2744959444980561,
-            0.29888459377876275,
-            0.3244710307836686,
-            0.3511507947001175,
-            0.37879419700039557,
-            0.407247890209839,
-            0.43633765442627814,
-            0.46587219462792545,
-            0.4956479582671189,
-            0.5254546093918643,
-            0.5550809839192862,
-            0.584320947251837
+            0.25274274716840067,
+            0.26636691514829053,
+            0.2792793263957612,
+            0.30666306242097324,
+            0.32788145663191237,
+            0.3767779790818289,
+            0.4166942694771516,
+            0.4347995243974287,
+            0.45581929599563437,
+            0.48585981665647476,
+            0.5122660535692082,
+            0.5292996578082972,
+            0.5461924431178932,
+            0.5628263912407162,
+            0.5790947800085526
           ],
           [
-            0.3951445544711329,
-            0.42398816527104993,
-            0.4533591271784154,
-            0.4830584161253442,
-            0.5128778786305698,
-            0.5426059531521086,
-            0.5720336614348347,
-            0.600960427706935,
-            0.6291993779626966,
-            0.6565819206929547,
-            0.6829612417090224,
-            0.708214750351981,
-            0.7322453238503466,
-            0.754981518824065,
-            0.7763766882544221
+            0.5279910113553408,
+            0.5450519272031408,
+            0.5553237847809727,
+            0.5813027496008368,
+            0.600112016340202,
+            0.6217360237966195,
+            0.6347954836416673,
+            0.6470519248329397,
+            0.6558163517383901,
+            0.6685696379164937,
+            0.6811436870282294,
+            0.6935038019896775,
+            0.7056183297484454,
+            0.7174589240408523,
+            0.7290006608662379
           ],
           [
-            0.9536778858323781,
-            0.9586725115023025,
-            0.9631494082252312,
-            0.9671579477391984,
-            0.9707436913980148,
-            0.9739484836983566,
-            0.9768106029165978,
-            0.9793649411888521,
-            0.9816432032199381,
-            0.9836741219569795,
-            0.9854836710940399,
-            0.987095282290649,
-            0.9885300532609314,
-            0.9898069515375792,
-            0.990943000798664
+            0.8590068785798368,
+            0.8717859493495519,
+            0.8802490662853154,
+            0.8940482720528182,
+            0.9042697619201819,
+            0.9150502310555049,
+            0.9190963398208059,
+            0.9235647694967056,
+            0.9270570722698835,
+            0.9310311486831476,
+            0.9343356039446,
+            0.937470746247525,
+            0.940443054600992,
+            0.9432589862054696,
+            0.9459249435414522
           ],
           [
-            0.2086949442439111,
-            0.22908327246113475,
-            0.2508320525069188,
-            0.2739119842248591,
-            0.2982700799992508,
-            0.323828208268831,
-            0.35048253912878136,
-            0.37810399027086117,
-            0.40653976742688713,
-            0.4356161227642287,
-            0.46514212667393784,
-            0.49491446462313143,
-            0.5247228973540348,
-            0.5543562104121706,
-            0.5836080747601072
+            0.1818873749014633,
+            0.1940293308813759,
+            0.2022202922461662,
+            0.21883198459081524,
+            0.23857825167564137,
+            0.27247066357885313,
+            0.3053004457957138,
+            0.31902880982746945,
+            0.3339907872822144,
+            0.3593964998395765,
+            0.3843856807129411,
+            0.4011195854558525,
+            0.41808880616543326,
+            0.435166496466647,
+            0.452223996358784
           ],
           [
-            0.409350485382259,
-            0.43847933111080356,
-            0.46803846415755807,
-            0.49782363097475424,
-            0.5276242579243043,
-            0.5572293160636287,
-            0.5864332808529535,
-            0.6150417472953676,
-            0.6428763737431447,
-            0.6697789891081297,
-            0.6956145416870647,
-            0.7202729715177089,
-            0.743669899059554,
-            0.7657463336374289,
-            0.7864673716045825
+            0.4291912968415128,
+            0.4521805860698736,
+            0.46683734621786027,
+            0.5010845095911461,
+            0.5238377462811888,
+            0.5755451696666286,
+            0.6030491516729121,
+            0.6174364382084271,
+            0.6375108642925652,
+            0.6567060900974772,
+            0.6753240392144052,
+            0.6898203409503484,
+            0.7031213421757929,
+            0.716316053190372,
+            0.728840425010956
           ],
           [
-            0.6655306403624637,
-            0.6915454943233231,
-            0.7163991679658672,
-            0.7400031551162601,
-            0.7622944453948891,
-            0.7832343862467159,
-            0.8028068643434408,
-            0.8210159349236378,
-            0.8378831000206758,
-            0.8534444747727243,
-            0.8677479039364239,
-            0.8808502493824827,
-            0.8928148648428214,
-            0.9037093760009969,
-            0.9136037028374907
+            0.7404081737647469,
+            0.7504677322927046,
+            0.7616741638838848,
+            0.7790682397610075,
+            0.7913970812929373,
+            0.8017236911485507,
+            0.8100742441149699,
+            0.8153944604912361,
+            0.8208943078873446,
+            0.8278029608906271,
+            0.8344496361633936,
+            0.8408378785972158,
+            0.8469716431297517,
+            0.8528552778275755,
+            0.8584934777447354
           ],
           [
-            0.4245216152477729,
-            0.4539004037307919,
-            0.48360378914643093,
-            0.5134234751660045,
-            0.543147912425737,
-            0.5725682213216855,
-            0.6014840240527509,
-            0.6297087588835065,
-            0.6570741801868631,
-            0.683433919755593,
-            0.7086658384575021,
-            0.7326732963420198,
-            0.7553852793939626,
-            0.7767556174096212,
-            0.7967612904183686
+            0.2950027995119919,
+            0.3128967962938649,
+            0.32657945514923314,
+            0.34795178174351954,
+            0.3723159699203383,
+            0.41021567527101865,
+            0.4467088009282627,
+            0.46292904727962725,
+            0.4795174793352257,
+            0.5056465179477344,
+            0.5304472436901908,
+            0.5461016633040748,
+            0.5611487823788198,
+            0.5755342003611119,
+            0.5892206554697784
           ],
           [
-            0.6096250010557015,
-            0.6376205238021208,
-            0.6647125750032926,
-            0.6907614926183139,
-            0.7156523611646503,
-            0.7392958897903045,
-            0.761628284281217,
-            0.7826101745861775,
-            0.8022247803788216,
-            0.8204755816369598,
-            0.8373835868305947,
-            0.8529844962441129,
-            0.8673258323095385,
-            0.8804642326157323,
-            0.8924628840627609
+            0.5102826098169305,
+            0.5284250452771103,
+            0.5418896047981374,
+            0.5710048324292701,
+            0.5858398927411452,
+            0.6266471356704416,
+            0.6524519625849342,
+            0.6676728694353345,
+            0.6840444573707473,
+            0.7153152008740199,
+            0.7331843579564881,
+            0.7428651832053926,
+            0.7519360601429336,
+            0.7604298078864105,
+            0.7683802042087479
           ],
           [
-            0.36494129434866507,
-            0.393012741477718,
-            0.4218092670649906,
-            0.4511475019385186,
-            0.48082935373093766,
-            0.5106471407601024,
-            0.5403893525853053,
-            0.5698466200268197,
-            0.5988175304363722,
-            0.6271140402561028,
-            0.6545660343681039,
-            0.6810249766150951,
-            0.7063663940020817,
-            0.7304912756813133,
-            0.7533262392496547
+            0.37941446991944794,
+            0.3981654968549179,
+            0.4143409549181256,
+            0.44432797668572005,
+            0.4645101514917575,
+            0.5119812378103149,
+            0.5523723201450025,
+            0.5723929984638357,
+            0.5923898621607839,
+            0.6208092777550428,
+            0.6454851235860877,
+            0.6608048951492461,
+            0.6754661841253666,
+            0.6894197374689615,
+            0.7026335537202485
           ],
           [
-            0.0157170289707855,
-            0.017673567941743826,
-            0.01986875131165036,
-            0.02233039339116542,
-            0.025089214591439618,
-            0.02817905200782623,
-            0.03163706652956901,
-            0.03550393147410483,
-            0.03982398887251424,
-            0.04464537266816754,
-            0.05002006021107735,
-            0.05600385601655871,
-            0.06265626459753161,
-            0.07004025264745413,
-            0.07822181910379339
+            0.10729977481147775,
+            0.10876408339214959,
+            0.1088094946159565,
+            0.11544716478574656,
+            0.12261124280920181,
+            0.1452182811128324,
+            0.15909491439249832,
+            0.16020664333744705,
+            0.1634165145739291,
+            0.17211997042365734,
+            0.18282274502823923,
+            0.18755033986265102,
+            0.19273789210804612,
+            0.19842674212857644,
+            0.2046595814271981
           ],
           [
-            0.8613524286800098,
-            0.8749971031587958,
-            0.8874743943041399,
-            0.8988502215070361,
-            0.9091936786166782,
-            0.9185752414688617,
-            0.9270653092630671,
-            0.9347330272914236,
-            0.9416453680764159,
-            0.9478664639164479,
-            0.953457119641472,
-            0.9584745138700309,
-            0.9629720285822299,
-            0.9669992029678278,
-            0.9706017519957321
+            0.8439902279401238,
+            0.855390907560464,
+            0.8603601516076239,
+            0.8697454985805516,
+            0.8764527124931778,
+            0.887141216596477,
+            0.8916041193274982,
+            0.8968650750491866,
+            0.9016469571569861,
+            0.9066491015831172,
+            0.9121610195609783,
+            0.9167078709337871,
+            0.921037199075471,
+            0.9251559430068687,
+            0.9290711323731261
           ],
           [
-            0.3789087462661575,
-            0.40736540145405076,
-            0.43645737892832964,
-            0.4659933158845407,
-            0.4957696335959448,
-            0.52557598985555,
-            0.5552011975012666,
-            0.5844391750589655,
-            0.6130945678166757,
-            0.6409878100040488,
-            0.6679592130764647,
-            0.6938720665154354,
-            0.7186145424450963,
-            0.742100527988497,
-            0.7642692805858435
+            0.5706062835516791,
+            0.5865976499806722,
+            0.5982154924932429,
+            0.6164032924574824,
+            0.6337711065474662,
+            0.6513246740646292,
+            0.6637307065944915,
+            0.6730971122758486,
+            0.6812275560821485,
+            0.6933123897900574,
+            0.7058801074244018,
+            0.7174247172051027,
+            0.7286657712247715,
+            0.7395854123760565,
+            0.7501690076617499
           ],
           [
-            0.8635603548188382,
-            0.8770187651299061,
-            0.8893197874073696,
-            0.9005299638977007,
-            0.9107187140055178,
-            0.919956590389454,
-            0.9283138668039176,
-            0.9358594039865851,
-            0.9426597695824009,
-            0.9487786042159005,
-            0.9542761630331742,
-            0.9592090405363296,
-            0.9636300193787273,
-            0.9675880391641218,
-            0.9711282268162391
+            0.8020268702628731,
+            0.8135865539980368,
+            0.8236888278115355,
+            0.8381760171430042,
+            0.8488674524947788,
+            0.8597497118850376,
+            0.8650770073343197,
+            0.871413475362585,
+            0.8754477069446623,
+            0.8814308427924499,
+            0.8866323782870956,
+            0.8916123989805412,
+            0.8963757182527762,
+            0.9009274204754942,
+            0.905272822474768
+          ]
+        ]
+      },
+      {
+        "feature_index": 33,
+        "transformed_feature": "num__Region RWMA",
+        "original_feature": "Region RWMA",
+        "grid_values": [
+          -0.5608,
+          0.3264,
+          1.2137,
+          2.101,
+          2.9882
+        ],
+        "average": [
+          0.61739,
+          0.70074,
+          0.74226,
+          0.76613,
+          0.78727
+        ],
+        "individual": [
+          [
+            0.4952580764902505,
+            0.6235516540513245,
+            0.6769755880477303,
+            0.7098359304014127,
+            0.7395949052439513
+          ],
+          [
+            0.7406197377344518,
+            0.8177398474017932,
+            0.8538681790578936,
+            0.8715759098468098,
+            0.8891822465334486
+          ],
+          [
+            0.8441854181009631,
+            0.8885041277655689,
+            0.9146158334992626,
+            0.92884529281451,
+            0.9392381484976285
+          ],
+          [
+            0.36504069868031747,
+            0.5502470550541837,
+            0.6199686043245395,
+            0.6590517154149581,
+            0.6973045358367477
+          ],
+          [
+            0.320934692287335,
+            0.4619192855775828,
+            0.520929707659361,
+            0.556532020759175,
+            0.5963251300860856
+          ],
+          [
+            0.22015041397613855,
+            0.3338048135567295,
+            0.3900209356353441,
+            0.4247105778569808,
+            0.4576365693355895
+          ],
+          [
+            0.8873417721710405,
+            0.914393104366671,
+            0.933836907203783,
+            0.9463987080533144,
+            0.956111256231797
+          ],
+          [
+            0.5386812956387084,
+            0.6703315021857899,
+            0.7222788057319955,
+            0.7547374851409151,
+            0.7855237178503232
+          ],
+          [
+            0.6543358261089917,
+            0.7572589192051868,
+            0.8268444915688035,
+            0.8651138265760516,
+            0.8884526280432191
+          ],
+          [
+            0.9459249435414522,
+            0.9592722513234225,
+            0.9685219136127744,
+            0.9769275643624694,
+            0.9815777751886824
+          ],
+          [
+            0.452223996358784,
+            0.5870150466543002,
+            0.647292941051983,
+            0.6805398675881955,
+            0.7166654558909009
+          ],
+          [
+            0.5366917130530608,
+            0.6653939965573491,
+            0.7146580701015263,
+            0.7461064780243922,
+            0.7761455252029954
+          ],
+          [
+            0.6657638153111578,
+            0.7584390922024373,
+            0.8200806300734022,
+            0.8520444400809333,
+            0.8726768368446459
+          ],
+          [
+            0.31122650091467174,
+            0.44618071113332114,
+            0.5157771612899408,
+            0.5576354147327932,
+            0.5974524282871037
+          ],
+          [
+            0.6685047597745797,
+            0.7920119686165504,
+            0.8351481584447754,
+            0.8568309160804596,
+            0.8761667958233251
+          ],
+          [
+            0.7272265648137209,
+            0.833072525497709,
+            0.8690360840802502,
+            0.8871547492204975,
+            0.9032993265185945
+          ],
+          [
+            0.14416754236077933,
+            0.23690836639591425,
+            0.27419322542519636,
+            0.2895394408794907,
+            0.30723945040401246
+          ],
+          [
+            0.8873219631271775,
+            0.9140424623507545,
+            0.9328140190846198,
+            0.9454281331465174,
+            0.9553598307505341
+          ],
+          [
+            0.6624259600258097,
+            0.7618653475231735,
+            0.8247520488809412,
+            0.8593448554056717,
+            0.882249259705274
+          ],
+          [
+            0.7457269171226987,
+            0.8249216098138131,
+            0.8683559650971482,
+            0.8907511414283178,
+            0.9061995114710579
           ]
         ]
       }
@@ -972,18 +972,18 @@
   },
   "quality_and_faithfulness": {
     "n_evaluated": 15,
-    "explainer_method": "shap_linear_explainer",
-    "output_scale": "log_odds",
-    "runtime_total_sec": 0.0002,
-    "runtime_ms_per_sample": 0.013,
+    "explainer_method": "shap_permutation",
+    "output_scale": "probability",
+    "runtime_total_sec": 1.2914,
+    "runtime_ms_per_sample": 86.093,
     "additivity_max_abs_error": 0.0,
     "additivity_mean_abs_error": 0.0,
-    "grouped_conservation_max_diff": 2.078e-06,
+    "grouped_conservation_max_diff": 3.578e-06,
     "repeated_stability_max_diff": 0.0,
-    "background_sensitivity_mean_spearman": 0.9668,
-    "perturbation_stability_mean_spearman": 0.9921,
-    "faithfulness_top3_pos_mask_mean_prob_drop": 0.2752,
-    "faithfulness_bottom3_control_abs_prob_shift": 0.0063,
+    "background_sensitivity_mean_spearman": 0.8845,
+    "perturbation_stability_mean_spearman": 0.9699,
+    "faithfulness_top3_pos_mask_mean_prob_drop": 0.1884,
+    "faithfulness_bottom3_control_abs_prob_shift": 0.0097,
     "limitations": [
       "Standardized zero masking approximates feature absence via training median; not a clinical counterfactual.",
       "TreeExplainer on correlated clinical variables does not represent causal intervention."
@@ -992,22 +992,22 @@
   "local_examples": {
     "accepted_example": {
       "task_id": "z_alizadeh_sani_cad",
-      "model_version": "phase4-quick-b552a4bf",
+      "model_version": "opt-v3-b552a4bf",
       "explainer_version": "shiftguard-xai-v1.0",
       "prediction_status": "ACCEPTED",
       "predicted_class": 1,
       "predicted_label": "Cad (>=50% stenosis)",
-      "raw_model_output": 0.854502,
-      "calibrated_probability": 0.90993,
-      "baseline_output": 1.880812,
-      "explanation_method": "shap_linear_explainer",
-      "explained_output": "positive_class_1 (log_odds)",
-      "output_scale": "log_odds",
+      "raw_model_output": 0.821761,
+      "calibrated_probability": 0.949384,
+      "baseline_output": 0.543493,
+      "explanation_method": "shap_permutation",
+      "explained_output": "positive_class_1 (probability)",
+      "output_scale": "probability",
       "feature_contributions": [
         {
           "feature": "Typical Chest Pain",
-          "contribution": 0.96855,
-          "abs_contribution": 0.96855,
+          "contribution": 0.246668,
+          "abs_contribution": 0.246668,
           "direction": "toward_positive_class",
           "raw_value": 1,
           "unit": "unspecified",
@@ -1017,14 +1017,14 @@
             {
               "name": "num__Typical Chest Pain",
               "component_type": "scaled_numeric",
-              "contribution": 0.96855
+              "contribution": 0.246668
             }
           ]
         },
         {
           "feature": "Age",
-          "contribution": 0.648173,
-          "abs_contribution": 0.648173,
+          "contribution": 0.118198,
+          "abs_contribution": 0.118198,
           "direction": "toward_positive_class",
           "raw_value": 72,
           "unit": "years",
@@ -1034,48 +1034,14 @@
             {
               "name": "num__Age",
               "component_type": "scaled_numeric",
-              "contribution": 0.648173
-            }
-          ]
-        },
-        {
-          "feature": "Region RWMA",
-          "contribution": -0.523738,
-          "abs_contribution": 0.523738,
-          "direction": "away_from_positive_class",
-          "raw_value": 0,
-          "unit": "ordinal count/score",
-          "description": "Regional wall motion abnormality segments on TTE",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__Region RWMA",
-              "component_type": "scaled_numeric",
-              "contribution": -0.523738
-            }
-          ]
-        },
-        {
-          "feature": "BP",
-          "contribution": -0.299695,
-          "abs_contribution": 0.299695,
-          "direction": "away_from_positive_class",
-          "raw_value": 110,
-          "unit": "mmHg",
-          "description": "Resting systolic blood pressure",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__BP",
-              "component_type": "scaled_numeric",
-              "contribution": -0.299695
+              "contribution": 0.118198
             }
           ]
         },
         {
           "feature": "HTN",
-          "contribution": 0.270246,
-          "abs_contribution": 0.270246,
+          "contribution": 0.051103,
+          "abs_contribution": 0.051103,
           "direction": "toward_positive_class",
           "raw_value": 1,
           "unit": "unspecified",
@@ -1085,31 +1051,48 @@
             {
               "name": "num__HTN",
               "component_type": "scaled_numeric",
-              "contribution": 0.270246
+              "contribution": 0.051103
             }
           ]
         },
         {
-          "feature": "DM",
-          "contribution": -0.243594,
-          "abs_contribution": 0.243594,
+          "feature": "Region RWMA",
+          "contribution": -0.045367,
+          "abs_contribution": 0.045367,
           "direction": "away_from_positive_class",
           "raw_value": 0,
+          "unit": "ordinal count/score",
+          "description": "Regional wall motion abnormality segments on TTE",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__Region RWMA",
+              "component_type": "scaled_numeric",
+              "contribution": -0.045367
+            }
+          ]
+        },
+        {
+          "feature": "ESR",
+          "contribution": 0.025371,
+          "abs_contribution": 0.025371,
+          "direction": "toward_positive_class",
+          "raw_value": 20,
           "unit": "unspecified",
           "description": "",
           "is_engineered": false,
           "transformed_components": [
             {
-              "name": "num__DM",
+              "name": "num__ESR",
               "component_type": "scaled_numeric",
-              "contribution": -0.243594
+              "contribution": 0.025371
             }
           ]
         },
         {
           "feature": "FH",
-          "contribution": -0.175664,
-          "abs_contribution": 0.175664,
+          "contribution": -0.020474,
+          "abs_contribution": 0.020474,
           "direction": "away_from_positive_class",
           "raw_value": 0,
           "unit": "unspecified",
@@ -1119,34 +1102,46 @@
             {
               "name": "num__FH",
               "component_type": "scaled_numeric",
-              "contribution": -0.175664
+              "contribution": -0.020474
             }
           ]
         },
         {
-          "feature": "Atypical",
-          "contribution": 0.166135,
-          "abs_contribution": 0.166135,
-          "direction": "toward_positive_class",
-          "raw_value": "n",
+          "feature": "BP",
+          "contribution": -0.018721,
+          "abs_contribution": 0.018721,
+          "direction": "away_from_positive_class",
+          "raw_value": 110,
+          "unit": "mmHg",
+          "description": "Resting systolic blood pressure",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__BP",
+              "component_type": "scaled_numeric",
+              "contribution": -0.018721
+            }
+          ]
+        },
+        {
+          "feature": "TG",
+          "contribution": -0.013896,
+          "abs_contribution": 0.013896,
+          "direction": "away_from_positive_class",
+          "raw_value": 90,
           "unit": "unspecified",
           "description": "",
           "is_engineered": false,
           "transformed_components": [
             {
-              "name": "cat__Atypical_n",
-              "component_type": "one_hot_category",
-              "contribution": 0.083118
-            },
-            {
-              "name": "cat__Atypical_y",
-              "component_type": "one_hot_category",
-              "contribution": 0.083017
+              "name": "num__TG",
+              "component_type": "scaled_numeric",
+              "contribution": -0.013896
             }
           ]
         }
       ],
-      "grouped_conservation_diff": 2.28e-07,
+      "grouped_conservation_diff": 6.4e-07,
       "reliability_explanation": {
         "prediction_status": "ACCEPTED",
         "policy_version": "shiftguard-rel-v1.0",
@@ -1154,10 +1149,10 @@
         "details": [
           {
             "reason_code": "UNCERTAINTY_WITHIN_THRESHOLD",
-            "measured_score": 0.436703,
-            "threshold": 0.646535,
+            "measured_score": 0.289006,
+            "threshold": 0.8593,
             "comparison": "PASS (score <= threshold)",
-            "explanation": "Normalized predictive entropy (0.4367) is within the validation research threshold (0.6465)."
+            "explanation": "Normalized predictive entropy (0.2890) is within the validation research threshold (0.8593)."
           },
           {
             "reason_code": "IN_DISTRIBUTION_WITHIN_THRESHOLD",
@@ -1172,7 +1167,7 @@
         ],
         "uncertainty_and_calibration_glossary": {
           "raw_score": {
-            "value": 0.854502,
+            "value": 0.821761,
             "available": true,
             "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
             "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
@@ -1180,7 +1175,7 @@
             "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
           },
           "calibrated_probability": {
-            "value": 0.90993,
+            "value": 0.949384,
             "available": true,
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
@@ -1188,7 +1183,7 @@
             "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
           },
           "predictive_entropy_norm": {
-            "value": 0.436703,
+            "value": 0.289006,
             "available": true,
             "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
             "range": "[0.0, 1.0]",
@@ -1196,7 +1191,7 @@
             "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
           },
           "probability_margin": {
-            "value": 0.81986,
+            "value": 0.898768,
             "available": true,
             "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
             "range": "[0.0, 1.0]",
@@ -1247,18 +1242,18 @@
         "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
       ],
       "research_use_only": true,
-      "plain_language_summary": "For task 'z_alizadeh_sani_cad', the input passed configured research reliability checks and the model assigned 'Cad (>=50% stenosis)' (explanation scale: log_odds). Positive contributions toward class 1 were observed for Typical Chest Pain (+0.9686), Age (+0.6482), HTN (+0.2702). Negative contributions toward class 0 were observed for Region RWMA (-0.5237), BP (-0.2997), DM (-0.2436). These values describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis.",
+      "plain_language_summary": "For task 'z_alizadeh_sani_cad', the input passed configured research reliability checks and the model assigned 'Cad (>=50% stenosis)' (explanation scale: probability). Positive contributions toward class 1 were observed for Typical Chest Pain (+0.2467), Age (+0.1182), HTN (+0.0511). Negative contributions toward class 0 were observed for Region RWMA (-0.0454), FH (-0.0205), BP (-0.0187). These values describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis.",
       "deidentified_record_index": "z_alizadeh_sani_cad_test_0000"
     },
     "abstained_example": {
       "task_id": "z_alizadeh_sani_cad",
-      "model_version": "phase4-quick-b552a4bf",
+      "model_version": "opt-v3-b552a4bf",
       "explainer_version": "shiftguard-xai-v1.0",
       "prediction_status": "ABSTAINED",
       "predicted_class": null,
       "predicted_label": null,
-      "raw_model_output": 0.645604,
-      "calibrated_probability": 0.686442,
+      "raw_model_output": 0.4343,
+      "calibrated_probability": 0.389783,
       "baseline_output": null,
       "explanation_method": "none_withheld",
       "explained_output": "none (prediction withheld or task unsupported)",
@@ -1273,10 +1268,10 @@
         "details": [
           {
             "reason_code": "HIGH_UNCERTAINTY",
-            "measured_score": 0.897238,
-            "threshold": 0.646535,
+            "measured_score": 0.964659,
+            "threshold": 0.8593,
             "comparison": "ABSTAIN (score > threshold)",
-            "explanation": "Normalized predictive entropy (0.8972) exceeded the validation research threshold (0.6465)."
+            "explanation": "Normalized predictive entropy (0.9647) exceeded the validation research threshold (0.8593)."
           },
           {
             "reason_code": "IN_DISTRIBUTION_WITHIN_THRESHOLD",
@@ -1291,7 +1286,7 @@
         ],
         "uncertainty_and_calibration_glossary": {
           "raw_score": {
-            "value": 0.645604,
+            "value": 0.4343,
             "available": true,
             "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
             "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
@@ -1299,7 +1294,7 @@
             "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
           },
           "calibrated_probability": {
-            "value": 0.686442,
+            "value": 0.389783,
             "available": true,
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
@@ -1307,7 +1302,7 @@
             "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
           },
           "predictive_entropy_norm": {
-            "value": 0.897238,
+            "value": 0.964659,
             "available": true,
             "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
             "range": "[0.0, 1.0]",
@@ -1315,7 +1310,7 @@
             "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
           },
           "probability_margin": {
-            "value": 0.372884,
+            "value": 0.220434,
             "available": true,
             "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
             "range": "[0.0, 1.0]",
@@ -1349,6 +1344,7 @@
           },
           "conformal_prediction_set": {
             "value": [
+              0,
               1
             ],
             "available": true,
@@ -1365,12 +1361,12 @@
         "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
       ],
       "research_use_only": true,
-      "plain_language_summary": "The reliability layer withheld a class prediction for 'z_alizadeh_sani_cad' because of HIGH_UNCERTAINTY. Normalized predictive entropy (0.8972) exceeded the validation research threshold (0.6465). Research summary only; abstention does not establish health status or urgency.",
+      "plain_language_summary": "The reliability layer withheld a class prediction for 'z_alizadeh_sani_cad' because of HIGH_UNCERTAINTY. Normalized predictive entropy (0.9647) exceeded the validation research threshold (0.8593). Research summary only; abstention does not establish health status or urgency.",
       "deidentified_record_index": "z_alizadeh_sani_cad_test_0005"
     },
     "invalid_input_example": {
       "task_id": "z_alizadeh_sani_cad",
-      "model_version": "phase4-quick-b552a4bf",
+      "model_version": "opt-v3-b552a4bf",
       "explainer_version": "shiftguard-xai-v1.0",
       "prediction_status": "INVALID_INPUT",
       "predicted_class": null,

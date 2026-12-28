@@ -74,6 +74,12 @@ def explain_reliability_decision(
     ent_thr = pol.get("entropy_threshold_norm")
     ood_val = reliability_result.get("ood_score")
     ood_thr = pol.get("ood_mahalanobis_threshold")
+    iso_val = reliability_result.get("isolation_forest_score")
+    iso_thr = pol.get("ood_isolation_forest_threshold")
+    ood_det = reliability_result.get("ood_details") or {}
+    miss_frac = reliability_result.get("missing_fraction")
+    max_miss = pol.get("max_missing_fraction_allowed", 0.35)
+    cal_method = reliability_result.get("calibration_method") or pol.get("calibration_method") or "uncalibrated"
 
     if status == "UNSUPPORTED_TASK":
         for code in reasons or ["TASK_NOT_SUPPORTED"]:
@@ -106,7 +112,7 @@ def explain_reliability_decision(
     else:
         # Compare uncertainty and OOD gates explicitly using real policy thresholds
         if ent_val is not None and ent_thr is not None:
-            passed_ent = float(ent_val) <= float(ent_thr)
+            passed_ent = round(float(ent_val), 6) <= round(float(ent_thr), 6)
             details.append(
                 {
                     "reason_code": "HIGH_UNCERTAINTY" if not passed_ent else "UNCERTAINTY_WITHIN_THRESHOLD",
@@ -123,34 +129,87 @@ def explain_reliability_decision(
 
         if ood_val is not None and ood_thr is not None:
             passed_ood = float(ood_val) <= float(ood_thr)
+            combined_flagged = bool(ood_det.get("is_ood_combined", False))
             details.append(
                 {
-                    "reason_code": "OOD_DETECTED" if not passed_ood else "IN_DISTRIBUTION_WITHIN_THRESHOLD",
+                    "reason_code": "OOD_DETECTED" if combined_flagged else "IN_DISTRIBUTION_WITHIN_THRESHOLD",
                     "measured_score": round(float(ood_val), 6),
                     "threshold": round(float(ood_thr), 6),
-                    "comparison": "PASS (distance <= threshold)" if passed_ood else "ABSTAIN (distance > threshold)",
-                    "explanation": (
-                        f"Mahalanobis distance ({ood_val:.3f}) is within the validation 95th-percentile threshold ({ood_thr:.3f})."
+                    "comparison": (
+                        "PASS (distance <= threshold)"
                         if passed_ood
-                        else f"Mahalanobis distance ({ood_val:.3f}) exceeded the validation OOD threshold ({ood_thr:.3f})."
+                        else ("ABSTAIN (combined AND OOD triggered)" if combined_flagged else "CAUTION (Mahalanobis > cutoff; IF within cutoff)")
+                    ),
+                    "explanation": (
+                        f"Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) is within the validation 95th-percentile threshold ({ood_thr:.3f})."
+                        if passed_ood
+                        else (
+                            f"Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) exceeded validation threshold ({ood_thr:.3f}) alongside Isolation Forest anomaly check."
+                            if combined_flagged
+                            else f"Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) exceeded {ood_thr:.3f}, but Isolation Forest remained within distribution (Logical-AND OOD=False)."
+                        )
+                    ),
+                }
+            )
+
+        if iso_val is not None and iso_thr is not None:
+            passed_iso = float(iso_val) <= float(iso_thr)
+            combined_flagged = bool(ood_det.get("is_ood_combined", False))
+            details.append(
+                {
+                    "reason_code": "ISOLATION_FOREST_OOD" if not passed_iso else "ISOLATION_FOREST_WITHIN_THRESHOLD",
+                    "measured_score": round(float(iso_val), 6),
+                    "threshold": round(float(iso_thr), 6),
+                    "comparison": (
+                        "PASS (score <= threshold)"
+                        if passed_iso
+                        else ("ABSTAIN (combined AND OOD triggered)" if combined_flagged else "CAUTION (IF flagged; Mahalanobis below cutoff)")
+                    ),
+                    "explanation": (
+                        f"Isolation Forest anomaly score ({iso_val:.4f}) is within the validation 95th-percentile cutoff ({iso_thr:.4f})."
+                        if passed_iso
+                        else f"Isolation Forest anomaly score ({iso_val:.4f}) exceeded validation cutoff ({iso_thr:.4f}); combined Logical-AND OOD={combined_flagged}."
+                    ),
+                }
+            )
+
+        if miss_frac is not None:
+            passed_miss = float(miss_frac) <= float(max_miss)
+            details.append(
+                {
+                    "reason_code": "MISSING_REQUIRED_FEATURES" if not passed_miss else "MISSINGNESS_WITHIN_LIMIT",
+                    "measured_score": f"{round(float(miss_frac) * 100.0, 1)}%",
+                    "threshold": f"<= {round(float(max_miss) * 100.0, 0):.0f}%",
+                    "comparison": "PASS (missing <= limit)" if passed_miss else "ABSTAIN (missing > limit)",
+                    "explanation": (
+                        f"Missing feature fraction ({miss_frac * 100:.1f}%) is within the {float(max_miss) * 100:.0f}% policy limit."
+                        if passed_miss
+                        else f"Missing feature fraction ({miss_frac * 100:.1f}%) exceeded the {float(max_miss) * 100:.0f}% policy threshold."
                     ),
                 }
             )
 
         for code in reasons:
-            if code in {"MISSING_REQUIRED_FEATURES", "LOW_SIGNAL_QUALITY"}:
+            if code == "LOW_SIGNAL_QUALITY":
                 details.append(
                     {
                         "reason_code": code,
                         "measured_score": reliability_result.get("input_quality_status"),
-                        "threshold": pol.get("max_ecg_noise_flags_allowed") if code == "LOW_SIGNAL_QUALITY" else pol.get("max_missing_fraction_allowed"),
+                        "threshold": pol.get("max_ecg_noise_flags_allowed"),
                         "comparison": "ABSTAIN",
-                        "explanation": f"Input quality gate raised '{code}' based on missingness or ECG noise flags.",
+                        "explanation": "ECG signal quality check exceeded maximum allowed acquisition noise flags.",
                     }
                 )
 
         if status == "ABSTAINED":
-            next_steps.append("Prediction withheld; review input completeness, cohort similarity, and conduct standard domain evaluation.")
+            if "MISSING_REQUIRED_FEATURES" in reasons and miss_frac is not None:
+                next_steps.append(
+                    f"Prediction withheld because {round(float(miss_frac) * 100)}% of required features are missing (above {round(float(max_miss) * 100)}% limit). Complete highlighted missing fields and re-run."
+                )
+            if "OOD_DETECTED" in reasons:
+                next_steps.append("Input lies outside the training cohort distribution (OOD). Verify units and clinical plausibility; do not force a prediction.")
+            if "HIGH_UNCERTAINTY" in reasons:
+                next_steps.append("Model uncertainty exceeded the validation entropy threshold. Seek independent domain review rather than relying on an automated score.")
         elif status == "ACCEPTED":
             next_steps.append("Passed configured research checks only; interpret outputs alongside independent domain review.")
 
@@ -159,11 +218,19 @@ def explain_reliability_decision(
 
     score_glossary = {
         "raw_score": {"value": reliability_result.get("raw_score"), "available": reliability_result.get("raw_score") is not None, **RELIABILITY_SCORE_DEFINITIONS["raw_score"]},
-        "calibrated_probability": {"value": cal_p, "available": cal_p is not None, **RELIABILITY_SCORE_DEFINITIONS["calibrated_probability"]},
+        "calibrated_probability": {"value": cal_p, "available": cal_p is not None, "note": f"Calibration method: {cal_method}.", **RELIABILITY_SCORE_DEFINITIONS["calibrated_probability"]},
         "predictive_entropy_norm": {"value": ent_val, "available": ent_val is not None, **RELIABILITY_SCORE_DEFINITIONS["predictive_entropy_norm"]},
         "probability_margin": {"value": margin, "available": margin is not None, **RELIABILITY_SCORE_DEFINITIONS["probability_margin"]},
         "ensemble_disagreement": {"value": None, "available": False, "note": "Computed in Phase 5 full-mode evaluations only.", **RELIABILITY_SCORE_DEFINITIONS["ensemble_disagreement"]},
         "ood_mahalanobis_distance": {"value": ood_val, "available": ood_val is not None, **RELIABILITY_SCORE_DEFINITIONS["ood_mahalanobis_distance"]},
+        "ood_isolation_forest_score": {
+            "value": iso_val,
+            "available": iso_val is not None,
+            "definition": "Negated Isolation Forest sample score (-score_samples) trained on in-distribution covariates.",
+            "range": "Real-valued (higher = more isolated / anomalous)",
+            "direction": "Scores above the 95th validation percentile flag anomaly alongside Mahalanobis.",
+            "limitations": "Non-parametric density isolation; paired via logical AND with Mahalanobis OOD detection.",
+        },
         "input_quality_status": {"value": reliability_result.get("input_quality_status"), "available": True, **RELIABILITY_SCORE_DEFINITIONS["input_quality_status"]},
         "conformal_prediction_set": {"value": reliability_result.get("conformal_prediction_set"), "available": reliability_result.get("conformal_prediction_set") is not None, **RELIABILITY_SCORE_DEFINITIONS["conformal_prediction_set"]},
     }

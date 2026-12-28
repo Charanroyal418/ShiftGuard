@@ -15,6 +15,7 @@ import pandas as pd
 import shap
 import sklearn
 
+from data_processing.pipeline_utils import coerce_raw_df_to_fitted_schema
 from explainability.counterfactuals import generate_bounded_counterfactual
 from explainability.feature_mapping import build_feature_mapping_table, group_attributions_to_original
 from explainability.reliability_explainer import explain_reliability_decision
@@ -180,7 +181,7 @@ class ExplanationEngine:
         shap_by_idx: dict[int, tuple[np.ndarray, float]] = {}
         if accepted_idx:
             raw_cols = rel_arts.model_bundle.raw_input_columns
-            df_acc = df.iloc[accepted_idx][raw_cols]
+            df_acc = coerce_raw_df_to_fitted_schema(df.iloc[accepted_idx][raw_cols], rel_arts.model_bundle.preprocessor)
             X_t = np.asarray(rel_arts.model_bundle.preprocessor.transform(df_acc), dtype=np.float32)
             shap_out = xai_arts.adapter.explain_matrix(rel_arts.model_bundle.estimator, X_t)
             for pos, orig_i in enumerate(accepted_idx):

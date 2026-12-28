@@ -141,4 +141,38 @@ export const shiftGuardApi = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+
+  downloadAssessmentReportPdf: async (payload: {
+    assessment_id: string;
+    timestamp_iso: string;
+    task_id: string;
+    task_name?: string | null;
+    model_name?: string | null;
+    model_version?: string | null;
+    submitted_features: Record<string, unknown>;
+    feature_labels?: Record<string, string>;
+    feature_units?: Record<string, string>;
+    prediction: PredictionResponse;
+    reliability: ReliabilityEvaluateResponse | null;
+  }): Promise<Blob> => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/v1/reports/assessment/pdf`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        throw new ApiClientError(`PDF report export failed with HTTP ${res.status}`, {
+          status: res.status,
+          code: `http_${res.status}`,
+        });
+      }
+      return await res.blob();
+    } finally {
+      window.clearTimeout(timer);
+    }
+  },
 };

@@ -23,34 +23,35 @@ export function ClinicalInput({ field, register, errorMessage }: ClinicalInputPr
       return `${field.label} must be a valid number`;
     }
     if (field.data_type === "integer" && !Number.isInteger(num)) {
-      return `${field.label} must be a whole integer`;
+      return `${field.label} must be a whole number`;
     }
     if (field.min_value !== null && num < field.min_value) {
-      return `Must be >= ${field.min_value} ${field.unit}`;
+      return `Please enter ${field.min_value} or higher`;
     }
     if (field.max_value !== null && num > field.max_value) {
-      return `Must be <= ${field.max_value} ${field.unit}`;
+      return `Please enter ${field.max_value} or lower`;
     }
     return true;
   };
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2">
         <label htmlFor={inputId} className="text-xs font-medium text-navy">
           {field.label}
-          {!field.allow_null && <span className="ml-0.5 text-criticalRed">*</span>}
         </label>
-        <span className="font-mono text-[11px] text-slateMuted">{field.unit}</span>
+        {field.unit && field.unit !== "numeric" && field.unit !== "category" && (
+          <span className="text-[11px] text-slateMuted">{field.unit}</span>
+        )}
       </div>
 
       {field.options && field.options.length > 0 ? (
         <select
           id={inputId}
           {...register(field.name, { validate: validateValue })}
-          className="w-full rounded border border-borderSubtle bg-surface px-2.5 py-1.5 text-xs text-navy"
+          className="w-full rounded-lg border border-borderSubtle bg-surface px-3 py-2 text-xs text-navy transition-colors focus:border-tealAccent"
         >
-          <option value="">-- Missing / Unknown --</option>
+          <option value="">Not provided</option>
           {field.options.map((opt) => (
             <option key={String(opt.value)} value={String(opt.value)}>
               {opt.label}
@@ -64,11 +65,11 @@ export function ClinicalInput({ field, register, errorMessage }: ClinicalInputPr
           step={field.data_type === "integer" ? "1" : "any"}
           placeholder={
             field.min_value !== null && field.max_value !== null
-              ? `${field.min_value}–${field.max_value} (optional)`
-              : "Leave blank if missing"
+              ? `${field.min_value} to ${field.max_value}`
+              : "Enter value"
           }
           {...register(field.name, { validate: validateValue })}
-          className="w-full rounded border border-borderSubtle bg-surface px-2.5 py-1.5 font-mono text-xs text-navy placeholder:font-sans placeholder:text-slateMuted/70"
+          className="w-full rounded-lg border border-borderSubtle bg-surface px-3 py-2 text-xs tabular-nums text-navy transition-colors placeholder:text-zinc-400 focus:border-tealAccent"
         />
       )}
 

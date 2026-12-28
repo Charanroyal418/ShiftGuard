@@ -58,38 +58,65 @@ class PredictionService:
         explanation_obj: dict[str, Any] | None,
         evidence_list: list[dict[str, Any]],
     ) -> dict[str, Any]:
+        from datetime import datetime, timezone
+
         status = rel_out["prediction_status"]
         # Ensure abstained/invalid/unsupported predictions NEVER leak a class label
         pred_cls = rel_out.get("predicted_class") if status == "ACCEPTED" else None
         pred_lbl = rel_out.get("predicted_label") if status == "ACCEPTED" else None
+        reasons = list(rel_out.get("abstention_reasons") or [])
+        thresholds = dict(rel_out.get("thresholds") or {})
+        ood_det = dict(rel_out.get("ood_details") or {})
+        cal_method = rel_out.get("calibration_method")
+        exp_count = rel_out.get("expected_feature_count")
+        miss_count = rel_out.get("missing_count")
 
         return {
             "request_id": request_id,
             "task_id": rel_out["task_id"],
+            "prediction_timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+            "model_name": rel_out.get("model_name"),
             "model_version": rel_out.get("model_version"),
             "prediction_status": status,
             "predicted_class": pred_cls,
             "predicted_label": pred_lbl,
             "model_score": rel_out.get("raw_score"),
             "calibrated_probability": rel_out.get("calibrated_probability"),
+            "calibration": {
+                "method": cal_method,
+                "status": "calibrated" if cal_method and cal_method != "uncalibrated" else "uncalibrated",
+            },
             "uncertainty": {
                 "entropy_norm": rel_out.get("uncertainty_score"),
+                "entropy_threshold_norm": thresholds.get("entropy_threshold_norm"),
                 "conformal_set": rel_out.get("conformal_prediction_set"),
             },
             "ood_assessment": {
                 "mahalanobis_distance": rel_out.get("ood_score"),
-                "is_ood_flagged": "OUT_OF_DISTRIBUTION" in (rel_out.get("abstention_reasons") or []),
+                "mahalanobis_threshold": ood_det.get("mahalanobis_threshold", thresholds.get("ood_mahalanobis_threshold")),
+                "isolation_forest_score": rel_out.get("isolation_forest_score"),
+                "isolation_forest_threshold": ood_det.get("isolation_forest_threshold", thresholds.get("ood_isolation_forest_threshold")),
+                "is_ood_mahalanobis": ood_det.get("is_ood_mahalanobis", False),
+                "is_ood_isolation_forest": ood_det.get("is_ood_isolation_forest", False),
+                "is_ood_combined": ood_det.get("is_ood_combined", False),
+                "is_ood_flagged": any(r in {"OOD_DETECTED", "OUT_OF_DISTRIBUTION"} for r in reasons),
             },
             "input_quality": {
                 "status": rel_out.get("input_quality_status"),
                 "missing_fraction": rel_out.get("missing_fraction"),
+                "missing_count": miss_count,
+                "expected_feature_count": exp_count,
+                "missing_features": rel_out.get("missing_features") or [],
+                "max_missing_fraction_allowed": thresholds.get("max_missing_fraction_allowed", 0.35),
                 "warnings": rel_out.get("warnings") or [],
             },
-            "abstention_reasons": rel_out.get("abstention_reasons") or [],
+            "thresholds": thresholds,
+            "abstention_reasons": reasons,
             "explanation": explanation_obj,
             "evidence": evidence_list,
             "limitations": [
-                rel_out.get("disclaimer")
+                rel_out.get("research_disclaimer")
+                or rel_out.get("disclaimer")
                 or "Academic research prototype only — NOT clinically validated."
             ],
             "research_use_only": True,

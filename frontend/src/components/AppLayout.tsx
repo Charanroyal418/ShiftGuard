@@ -30,7 +30,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
           backendChecking={healthQuery.isLoading}
           onOpenMobileNav={() => setMobileOpen(true)}
         />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">{children}</main>
+        <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:px-8">{children}</main>
+        <footer className="border-t border-borderSubtle bg-surface/60 px-5 py-3.5 text-center text-xs text-slateMuted sm:px-8">
+          Academic research prototype. Not intended for medical diagnosis.
+        </footer>
       </div>
     </div>
   );

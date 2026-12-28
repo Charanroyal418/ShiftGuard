@@ -181,7 +181,7 @@ def compute_global_explanations(
         "top_transformed_features": transformed_table[:top_k],
         "all_grouped_original_features": grouped_combined,
         "shap_matrix_sample": shap_mat,
-        "X_sample": X_sub,
+        "X_sample": X_shap,
         "pdp_ice": pdp_data,
         "limitations": [
             "High importance scores reflect statistical model reliance, NOT clinical causation.",

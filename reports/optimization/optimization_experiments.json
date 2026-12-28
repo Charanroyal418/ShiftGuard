@@ -2986,5 +2986,2933 @@
       ]
     },
     "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-FD089988",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_logreg_raw_pruned (logistic_regression_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.462,
+    "cv_roc_auc_mean": 0.906979,
+    "cv_roc_auc_std": 0.035209,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.863095,
+      "precision": 0.894737,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.916667,
+      "f1": 0.85,
+      "roc_auc": 0.948413,
+      "pr_auc": 0.949156,
+      "mcc": 0.733504,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 4,
+        "tp": 17
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 0.5
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-DE98A5DF",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_rf_raw_pruned (random_forest_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 13.225,
+    "cv_roc_auc_mean": 0.9,
+    "cv_roc_auc_std": 0.031792,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.844444,
+      "balanced_accuracy": 0.842262,
+      "precision": 0.85,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.875,
+      "f1": 0.829268,
+      "roc_auc": 0.910714,
+      "pr_auc": 0.910729,
+      "mcc": 0.687256,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 3,
+        "fn": 4,
+        "tp": 17
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 350,
+      "clf__min_samples_leaf": 4,
+      "clf__max_features": 0.75,
+      "clf__max_depth": 8
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-E95F1500",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_rf_rfe_selected (random_forest_rfe)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 9.164,
+    "cv_roc_auc_mean": 0.908478,
+    "cv_roc_auc_std": 0.025386,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.886905,
+      "precision": 0.9,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.916667,
+      "f1": 0.878049,
+      "roc_auc": 0.944444,
+      "pr_auc": 0.946644,
+      "mcc": 0.776899,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 250,
+      "clf__min_samples_leaf": 2,
+      "clf__max_depth": 8
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-F5143A66",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_logreg_l2_domain (logistic_regression_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.691,
+    "cv_roc_auc_mean": 0.907895,
+    "cv_roc_auc_std": 0.033216,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.863095,
+      "precision": 0.894737,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.916667,
+      "f1": 0.85,
+      "roc_auc": 0.948413,
+      "pr_auc": 0.947511,
+      "mcc": 0.733504,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 4,
+        "tp": 17
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 0.5
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-3C9DDD27",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_logreg_elasticnet_mi (logistic_regression_mi)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 4.324,
+    "cv_roc_auc_mean": 0.90857,
+    "cv_roc_auc_std": 0.039189,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.818452,
+      "precision": 0.842105,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.875,
+      "f1": 0.8,
+      "roc_auc": 0.94246,
+      "pr_auc": 0.942982,
+      "mcc": 0.643319,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 3,
+        "fn": 5,
+        "tp": 16
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 0.35
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-252B33CE",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_extratrees_domain (extra_trees_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 9.08,
+    "cv_roc_auc_mean": 0.897071,
+    "cv_roc_auc_std": 0.030133,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.863095,
+      "precision": 0.894737,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.916667,
+      "f1": 0.85,
+      "roc_auc": 0.928571,
+      "pr_auc": 0.929071,
+      "mcc": 0.733504,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 4,
+        "tp": 17
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 350,
+      "clf__min_samples_leaf": 2,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 6,
+      "clf__class_weight": null
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-2DF1A24A",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_random_forest_domain (random_forest_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 3.944,
+    "cv_roc_auc_mean": 0.903478,
+    "cv_roc_auc_std": 0.015336,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.886905,
+      "precision": 0.9,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.916667,
+      "f1": 0.878049,
+      "roc_auc": 0.952381,
+      "pr_auc": 0.959853,
+      "mcc": 0.776899,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 200,
+      "clf__min_samples_leaf": 6,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 4
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-CBB1C28F",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_svm_rbf_robust (svm_rbf_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.224,
+    "cv_roc_auc_mean": 0.883799,
+    "cv_roc_auc_std": 0.026142,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.886905,
+      "precision": 0.9,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.916667,
+      "f1": 0.878049,
+      "roc_auc": 0.948413,
+      "pr_auc": 0.951725,
+      "mcc": 0.776899,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__gamma": "auto",
+      "clf__class_weight": "balanced",
+      "clf__C": 1.5
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-E7403133",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_gradient_boosting_domain (gradient_boosting_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.551,
+    "cv_roc_auc_mean": 0.894851,
+    "cv_roc_auc_std": 0.028106,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.886905,
+      "precision": 0.9,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.916667,
+      "f1": 0.878049,
+      "roc_auc": 0.948413,
+      "pr_auc": 0.945216,
+      "mcc": 0.776899,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.85,
+      "clf__n_estimators": 80,
+      "clf__min_samples_leaf": 3,
+      "clf__max_depth": 2,
+      "clf__learning_rate": 0.04
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-2008EF0F",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_xgboost_regularized (xgboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.733,
+    "cv_roc_auc_mean": 0.906087,
+    "cv_roc_auc_std": 0.033617,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.821429,
+      "precision": 0.809524,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.833333,
+      "f1": 0.809524,
+      "roc_auc": 0.94246,
+      "pr_auc": 0.94089,
+      "mcc": 0.642857,
+      "confusion_matrix": {
+        "tn": 20,
+        "fp": 4,
+        "fn": 4,
+        "tp": 17
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.9,
+      "clf__scale_pos_weight": 1.186,
+      "clf__reg_lambda": 5.0,
+      "clf__n_estimators": 140,
+      "clf__min_child_weight": 5,
+      "clf__max_depth": 3,
+      "clf__learning_rate": 0.04,
+      "clf__colsample_bytree": 0.85
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-EFE62F56",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_lightgbm_regularized (lightgbm_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.827,
+    "cv_roc_auc_mean": 0.88889,
+    "cv_roc_auc_std": 0.038338,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.844444,
+      "balanced_accuracy": 0.842262,
+      "precision": 0.85,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.875,
+      "f1": 0.829268,
+      "roc_auc": 0.930556,
+      "pr_auc": 0.925911,
+      "mcc": 0.687256,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 3,
+        "fn": 4,
+        "tp": 17
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 100,
+      "clf__num_leaves": 15,
+      "clf__max_depth": 5,
+      "clf__learning_rate": 0.03,
+      "clf__min_child_samples": 8,
+      "clf__reg_lambda": 5.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-EFADB5A1",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_catboost_regularized (catboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 5.054,
+    "cv_roc_auc_mean": 0.906407,
+    "cv_roc_auc_std": 0.027641,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.860119,
+      "precision": 0.941176,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.958333,
+      "f1": 0.842105,
+      "roc_auc": 0.952381,
+      "pr_auc": 0.955528,
+      "mcc": 0.741119,
+      "confusion_matrix": {
+        "tn": 23,
+        "fp": 1,
+        "fn": 5,
+        "tp": 16
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__iterations": 150,
+      "clf__depth": 3,
+      "clf__learning_rate": 0.02,
+      "clf__l2_leaf_reg": 15.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-A0BEBFB2",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_mlp_robust (mlp_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.618,
+    "cv_roc_auc_mean": 0.809725,
+    "cv_roc_auc_std": 0.072459,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.818452,
+      "precision": 0.842105,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.875,
+      "f1": 0.8,
+      "roc_auc": 0.934524,
+      "pr_auc": 0.941806,
+      "mcc": 0.643319,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 3,
+        "fn": 5,
+        "tp": 16
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__learning_rate_init": 0.003,
+      "clf__alpha": 0.25
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-EA066922",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "baseline_random_forest (random_forest)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.0,
+    "cv_roc_auc_mean": 0.897391,
+    "cv_roc_auc_std": 0.021665,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.911111,
+      "balanced_accuracy": 0.907738,
+      "precision": 0.947368,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.958333,
+      "f1": 0.9,
+      "roc_auc": 0.962302,
+      "pr_auc": 0.967614,
+      "mcc": 0.823689,
+      "confusion_matrix": {
+        "tn": 23,
+        "fp": 1,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "max_depth": 8,
+      "min_samples_leaf": 5,
+      "n_estimators": 150
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-F6C42B3F",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_soft_voting_top3 (soft_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 3.415,
+    "cv_roc_auc_mean": 0.909291,
+    "cv_roc_auc_std": 0.019956,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.911111,
+      "balanced_accuracy": 0.907738,
+      "precision": 0.947368,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.958333,
+      "f1": 0.9,
+      "roc_auc": 0.952381,
+      "pr_auc": 0.95838,
+      "mcc": 0.823689,
+      "confusion_matrix": {
+        "tn": 23,
+        "fp": 1,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_random_forest_domain",
+        "opt_rf_rfe_selected",
+        "opt_catboost_regularized"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-35E2B825",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_stacking_top3 (stacking_ensemble)",
+    "status": "completed",
+    "selection_status": "selected",
+    "train_duration_sec": 33.712,
+    "cv_roc_auc_mean": 0.909748,
+    "cv_roc_auc_std": 0.020219,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.911111,
+      "balanced_accuracy": 0.907738,
+      "precision": 0.947368,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.958333,
+      "f1": 0.9,
+      "roc_auc": 0.954365,
+      "pr_auc": 0.959388,
+      "mcc": 0.823689,
+      "confusion_matrix": {
+        "tn": 23,
+        "fp": 1,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": {
+      "n_samples": 46,
+      "positive_support": 21,
+      "negative_support": 25,
+      "accuracy": 0.76087,
+      "balanced_accuracy": 0.760952,
+      "precision": 0.727273,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.76,
+      "f1": 0.744186,
+      "roc_auc": 0.887619,
+      "pr_auc": 0.890441,
+      "mcc": 0.52042,
+      "confusion_matrix": {
+        "tn": 19,
+        "fp": 6,
+        "fn": 5,
+        "tp": 16
+      }
+    },
+    "selected_threshold": 0.5,
+    "hyperparameters": {
+      "members": [
+        "opt_random_forest_domain",
+        "opt_rf_rfe_selected",
+        "opt_catboost_regularized"
+      ]
+    },
+    "artifact_dir": "saved_models/heart_disease_cleveland/selected_model"
+  },
+  {
+    "experiment_id": "OPT-8E3C6E5F",
+    "timestamp_utc": "2026-12-27T04:37:53Z",
+    "task_id": "heart_disease_cleveland",
+    "dataset_fingerprint": "4fce4fa2dfc1a67c",
+    "mode": "quick",
+    "model_name": "opt_calibrated_voting_top3 (calibrated_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 11.631,
+    "cv_roc_auc_mean": 0.908421,
+    "cv_roc_auc_std": 0.023954,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.886905,
+      "precision": 0.9,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.916667,
+      "f1": 0.878049,
+      "roc_auc": 0.954365,
+      "pr_auc": 0.959343,
+      "mcc": 0.776899,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_random_forest_domain",
+        "opt_rf_rfe_selected",
+        "opt_catboost_regularized"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-B3BAC475",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_logreg_raw_pruned (logistic_regression_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.528,
+    "cv_roc_auc_mean": 0.899741,
+    "cv_roc_auc_std": 0.011203,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.803922,
+      "balanced_accuracy": 0.808489,
+      "precision": 0.864865,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.855072,
+      "f1": 0.810127,
+      "roc_auc": 0.888371,
+      "pr_auc": 0.922845,
+      "mcc": 0.614333,
+      "confusion_matrix": {
+        "tn": 59,
+        "fp": 10,
+        "fn": 20,
+        "tp": 64
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": "balanced",
+      "clf__C": 0.25
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-B63A6ACC",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_rf_raw_pruned (random_forest_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 6.266,
+    "cv_roc_auc_mean": 0.894626,
+    "cv_roc_auc_std": 0.006094,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.777778,
+      "balanced_accuracy": 0.775621,
+      "precision": 0.797619,
+      "recall_sensitivity": 0.797619,
+      "specificity": 0.753623,
+      "f1": 0.797619,
+      "roc_auc": 0.86784,
+      "pr_auc": 0.89443,
+      "mcc": 0.551242,
+      "confusion_matrix": {
+        "tn": 52,
+        "fp": 17,
+        "fn": 17,
+        "tp": 67
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 250,
+      "clf__min_samples_leaf": 4,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 4
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-A74BF057",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_rf_rfe_selected (random_forest_rfe)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 13.137,
+    "cv_roc_auc_mean": 0.903216,
+    "cv_roc_auc_std": 0.017111,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.75817,
+      "balanced_accuracy": 0.755176,
+      "precision": 0.776471,
+      "recall_sensitivity": 0.785714,
+      "specificity": 0.724638,
+      "f1": 0.781065,
+      "roc_auc": 0.865079,
+      "pr_auc": 0.893184,
+      "mcc": 0.511058,
+      "confusion_matrix": {
+        "tn": 50,
+        "fp": 19,
+        "fn": 18,
+        "tp": 66
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 250,
+      "clf__min_samples_leaf": 2,
+      "clf__max_depth": 8
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-A7AB4AC4",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_logreg_l2_domain (logistic_regression_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 2.12,
+    "cv_roc_auc_mean": 0.899848,
+    "cv_roc_auc_std": 0.008612,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.797386,
+      "balanced_accuracy": 0.798654,
+      "precision": 0.835443,
+      "recall_sensitivity": 0.785714,
+      "specificity": 0.811594,
+      "f1": 0.809816,
+      "roc_auc": 0.888716,
+      "pr_auc": 0.92218,
+      "mcc": 0.594749,
+      "confusion_matrix": {
+        "tn": 56,
+        "fp": 13,
+        "fn": 18,
+        "tp": 66
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 0.1
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-C0FC79A8",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_logreg_elasticnet_mi (logistic_regression_mi)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 8.959,
+    "cv_roc_auc_mean": 0.897178,
+    "cv_roc_auc_std": 0.004435,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.75817,
+      "balanced_accuracy": 0.759058,
+      "precision": 0.797468,
+      "recall_sensitivity": 0.75,
+      "specificity": 0.768116,
+      "f1": 0.773006,
+      "roc_auc": 0.868875,
+      "pr_auc": 0.906675,
+      "mcc": 0.515895,
+      "confusion_matrix": {
+        "tn": 53,
+        "fp": 16,
+        "fn": 21,
+        "tp": 63
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 0.35
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-6923B8CA",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_extratrees_domain (extra_trees_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 12.624,
+    "cv_roc_auc_mean": 0.89744,
+    "cv_roc_auc_std": 0.015754,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.75817,
+      "balanced_accuracy": 0.757764,
+      "precision": 0.790123,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.753623,
+      "f1": 0.775758,
+      "roc_auc": 0.863182,
+      "pr_auc": 0.888542,
+      "mcc": 0.513934,
+      "confusion_matrix": {
+        "tn": 52,
+        "fp": 17,
+        "fn": 20,
+        "tp": 64
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 350,
+      "clf__min_samples_leaf": 2,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 6,
+      "clf__class_weight": null
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-D99E4C67",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_random_forest_domain (random_forest_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 9.604,
+    "cv_roc_auc_mean": 0.893088,
+    "cv_roc_auc_std": 0.013823,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.79085,
+      "balanced_accuracy": 0.790114,
+      "precision": 0.817073,
+      "recall_sensitivity": 0.797619,
+      "specificity": 0.782609,
+      "f1": 0.807229,
+      "roc_auc": 0.857833,
+      "pr_auc": 0.876315,
+      "mcc": 0.578931,
+      "confusion_matrix": {
+        "tn": 54,
+        "fp": 15,
+        "fn": 17,
+        "tp": 67
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 200,
+      "clf__min_samples_leaf": 2,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 4
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-89E9ADEA",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_svm_rbf_robust (svm_rbf_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.155,
+    "cv_roc_auc_mean": 0.898458,
+    "cv_roc_auc_std": 0.010496,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.75817,
+      "balanced_accuracy": 0.759058,
+      "precision": 0.797468,
+      "recall_sensitivity": 0.75,
+      "specificity": 0.768116,
+      "f1": 0.773006,
+      "roc_auc": 0.86784,
+      "pr_auc": 0.904566,
+      "mcc": 0.515895,
+      "confusion_matrix": {
+        "tn": 53,
+        "fp": 16,
+        "fn": 21,
+        "tp": 63
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__gamma": "auto",
+      "clf__class_weight": "balanced",
+      "clf__C": 1.5
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-35D0E371",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_gradient_boosting_domain (gradient_boosting_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 3.83,
+    "cv_roc_auc_mean": 0.896862,
+    "cv_roc_auc_std": 0.011995,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.771242,
+      "balanced_accuracy": 0.769669,
+      "precision": 0.795181,
+      "recall_sensitivity": 0.785714,
+      "specificity": 0.753623,
+      "f1": 0.790419,
+      "roc_auc": 0.863699,
+      "pr_auc": 0.895955,
+      "mcc": 0.538687,
+      "confusion_matrix": {
+        "tn": 52,
+        "fp": 17,
+        "fn": 18,
+        "tp": 66
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.85,
+      "clf__n_estimators": 80,
+      "clf__min_samples_leaf": 3,
+      "clf__max_depth": 2,
+      "clf__learning_rate": 0.08
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-60D78CF4",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_xgboost_regularized (xgboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.556,
+    "cv_roc_auc_mean": 0.892343,
+    "cv_roc_auc_std": 0.014058,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.79085,
+      "balanced_accuracy": 0.792702,
+      "precision": 0.833333,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.811594,
+      "f1": 0.802469,
+      "roc_auc": 0.869048,
+      "pr_auc": 0.898899,
+      "mcc": 0.582696,
+      "confusion_matrix": {
+        "tn": 56,
+        "fp": 13,
+        "fn": 19,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.9,
+      "clf__scale_pos_weight": 0.808,
+      "clf__reg_lambda": 5.0,
+      "clf__n_estimators": 140,
+      "clf__min_child_weight": 5,
+      "clf__max_depth": 3,
+      "clf__learning_rate": 0.04,
+      "clf__colsample_bytree": 0.85
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-D7B86335",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_lightgbm_regularized (lightgbm_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.193,
+    "cv_roc_auc_mean": 0.893353,
+    "cv_roc_auc_std": 0.010477,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.784314,
+      "balanced_accuracy": 0.782867,
+      "precision": 0.807229,
+      "recall_sensitivity": 0.797619,
+      "specificity": 0.768116,
+      "f1": 0.802395,
+      "roc_auc": 0.86715,
+      "pr_auc": 0.899941,
+      "mcc": 0.565053,
+      "confusion_matrix": {
+        "tn": 53,
+        "fp": 16,
+        "fn": 17,
+        "tp": 67
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 100,
+      "clf__num_leaves": 7,
+      "clf__max_depth": 3,
+      "clf__learning_rate": 0.06,
+      "clf__min_child_samples": 15,
+      "clf__reg_lambda": 5.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-EFBF6349",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_catboost_regularized (catboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 7.825,
+    "cv_roc_auc_mean": 0.898797,
+    "cv_roc_auc_std": 0.013894,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.777778,
+      "balanced_accuracy": 0.776915,
+      "precision": 0.804878,
+      "recall_sensitivity": 0.785714,
+      "specificity": 0.768116,
+      "f1": 0.795181,
+      "roc_auc": 0.875949,
+      "pr_auc": 0.909688,
+      "mcc": 0.552592,
+      "confusion_matrix": {
+        "tn": 53,
+        "fp": 16,
+        "fn": 18,
+        "tp": 66
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__iterations": 260,
+      "clf__depth": 4,
+      "clf__learning_rate": 0.02,
+      "clf__l2_leaf_reg": 8.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-5B3760D0",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_mlp_robust (mlp_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.343,
+    "cv_roc_auc_mean": 0.88139,
+    "cv_roc_auc_std": 0.011883,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.784314,
+      "balanced_accuracy": 0.76734,
+      "precision": 0.738318,
+      "recall_sensitivity": 0.940476,
+      "specificity": 0.594203,
+      "f1": 0.827225,
+      "roc_auc": 0.878192,
+      "pr_auc": 0.895187,
+      "mcc": 0.580212,
+      "confusion_matrix": {
+        "tn": 41,
+        "fp": 28,
+        "fn": 5,
+        "tp": 79
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__learning_rate_init": 0.003,
+      "clf__alpha": 1.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-5121635B",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "baseline_logistic_regression (logistic_regression)",
+    "status": "completed",
+    "selection_status": "selected",
+    "train_duration_sec": 0.0,
+    "cv_roc_auc_mean": 0.90011,
+    "cv_roc_auc_std": 0.00904,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.797386,
+      "balanced_accuracy": 0.798654,
+      "precision": 0.835443,
+      "recall_sensitivity": 0.785714,
+      "specificity": 0.811594,
+      "f1": 0.809816,
+      "roc_auc": 0.889406,
+      "pr_auc": 0.92337,
+      "mcc": 0.594749,
+      "confusion_matrix": {
+        "tn": 56,
+        "fp": 13,
+        "fn": 18,
+        "tp": 66
+      }
+    },
+    "test_metrics": {
+      "n_samples": 154,
+      "positive_support": 86,
+      "negative_support": 68,
+      "accuracy": 0.792208,
+      "balanced_accuracy": 0.792408,
+      "precision": 0.829268,
+      "recall_sensitivity": 0.790698,
+      "specificity": 0.794118,
+      "f1": 0.809524,
+      "roc_auc": 0.909542,
+      "pr_auc": 0.928187,
+      "mcc": 0.582035,
+      "confusion_matrix": {
+        "tn": 54,
+        "fp": 14,
+        "fn": 18,
+        "tp": 68
+      }
+    },
+    "selected_threshold": 0.5,
+    "hyperparameters": {
+      "C": 0.1
+    },
+    "artifact_dir": "saved_models/heart_disease_multisite/selected_model"
+  },
+  {
+    "experiment_id": "OPT-F075D83E",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_soft_voting_top3 (soft_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 2.224,
+    "cv_roc_auc_mean": 0.901241,
+    "cv_roc_auc_std": 0.011057,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.79085,
+      "balanced_accuracy": 0.792702,
+      "precision": 0.833333,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.811594,
+      "f1": 0.802469,
+      "roc_auc": 0.886301,
+      "pr_auc": 0.92115,
+      "mcc": 0.582696,
+      "confusion_matrix": {
+        "tn": 56,
+        "fp": 13,
+        "fn": 19,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_l2_domain",
+        "opt_logreg_raw_pruned",
+        "opt_catboost_regularized"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-5F7E05A4",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_stacking_top3 (stacking_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 12.327,
+    "cv_roc_auc_mean": 0.901299,
+    "cv_roc_auc_std": 0.011839,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.784314,
+      "balanced_accuracy": 0.785455,
+      "precision": 0.822785,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.797101,
+      "f1": 0.797546,
+      "roc_auc": 0.886473,
+      "pr_auc": 0.921203,
+      "mcc": 0.568464,
+      "confusion_matrix": {
+        "tn": 55,
+        "fp": 14,
+        "fn": 19,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_l2_domain",
+        "opt_logreg_raw_pruned",
+        "opt_catboost_regularized"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-B5410304",
+    "timestamp_utc": "2026-12-27T04:39:28Z",
+    "task_id": "heart_disease_multisite",
+    "dataset_fingerprint": "a34112b17febd94d",
+    "mode": "quick",
+    "model_name": "opt_calibrated_voting_top3 (calibrated_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 6.189,
+    "cv_roc_auc_mean": 0.894578,
+    "cv_roc_auc_std": 0.013382,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.777778,
+      "balanced_accuracy": 0.778209,
+      "precision": 0.8125,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.782609,
+      "f1": 0.792683,
+      "roc_auc": 0.877157,
+      "pr_auc": 0.910433,
+      "mcc": 0.554318,
+      "confusion_matrix": {
+        "tn": 54,
+        "fp": 15,
+        "fn": 19,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_l2_domain",
+        "opt_logreg_raw_pruned",
+        "opt_catboost_regularized"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-FE792072",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_logreg_raw_pruned (logistic_regression_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.259,
+    "cv_roc_auc_mean": 0.823821,
+    "cv_roc_auc_std": 0.028196,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.762821,
+      "balanced_accuracy": 0.772992,
+      "precision": 0.860759,
+      "recall_sensitivity": 0.723404,
+      "specificity": 0.822581,
+      "f1": 0.786127,
+      "roc_auc": 0.827042,
+      "pr_auc": 0.864408,
+      "mcc": 0.534419,
+      "confusion_matrix": {
+        "tn": 51,
+        "fp": 11,
+        "fn": 26,
+        "tp": 68
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 5.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-C270253B",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_rf_raw_pruned (random_forest_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 6.554,
+    "cv_roc_auc_mean": 0.821204,
+    "cv_roc_auc_std": 0.028024,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.74359,
+      "balanced_accuracy": 0.751544,
+      "precision": 0.8375,
+      "recall_sensitivity": 0.712766,
+      "specificity": 0.790323,
+      "f1": 0.770115,
+      "roc_auc": 0.821036,
+      "pr_auc": 0.862304,
+      "mcc": 0.492552,
+      "confusion_matrix": {
+        "tn": 49,
+        "fp": 13,
+        "fn": 27,
+        "tp": 67
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 250,
+      "clf__min_samples_leaf": 4,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 4
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-C3974239",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_rf_rfe_selected (random_forest_rfe)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 6.23,
+    "cv_roc_auc_mean": 0.80429,
+    "cv_roc_auc_std": 0.039968,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.75,
+      "balanced_accuracy": 0.759609,
+      "precision": 0.848101,
+      "recall_sensitivity": 0.712766,
+      "specificity": 0.806452,
+      "f1": 0.774566,
+      "roc_auc": 0.808511,
+      "pr_auc": 0.827225,
+      "mcc": 0.508218,
+      "confusion_matrix": {
+        "tn": 50,
+        "fp": 12,
+        "fn": 27,
+        "tp": 67
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 250,
+      "clf__min_samples_leaf": 2,
+      "clf__max_depth": 8
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-E57640AC",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_logreg_l2_domain (logistic_regression_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.298,
+    "cv_roc_auc_mean": 0.819107,
+    "cv_roc_auc_std": 0.025228,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.75,
+      "balanced_accuracy": 0.767845,
+      "precision": 0.876712,
+      "recall_sensitivity": 0.680851,
+      "specificity": 0.854839,
+      "f1": 0.766467,
+      "roc_auc": 0.824296,
+      "pr_auc": 0.860519,
+      "mcc": 0.525379,
+      "confusion_matrix": {
+        "tn": 53,
+        "fp": 9,
+        "fn": 30,
+        "tp": 64
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": "balanced",
+      "clf__C": 5.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-706947FD",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_logreg_elasticnet_mi (logistic_regression_mi)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.025,
+    "cv_roc_auc_mean": 0.817118,
+    "cv_roc_auc_std": 0.025527,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.75641,
+      "balanced_accuracy": 0.773164,
+      "precision": 0.878378,
+      "recall_sensitivity": 0.691489,
+      "specificity": 0.854839,
+      "f1": 0.77381,
+      "roc_auc": 0.825326,
+      "pr_auc": 0.862053,
+      "mcc": 0.535415,
+      "confusion_matrix": {
+        "tn": 53,
+        "fp": 9,
+        "fn": 29,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": "balanced",
+      "clf__C": 1.5
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-06590417",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_extratrees_domain (extra_trees_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 6.217,
+    "cv_roc_auc_mean": 0.816441,
+    "cv_roc_auc_std": 0.0294,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.74359,
+      "balanced_accuracy": 0.748799,
+      "precision": 0.829268,
+      "recall_sensitivity": 0.723404,
+      "specificity": 0.774194,
+      "f1": 0.772727,
+      "roc_auc": 0.808854,
+      "pr_auc": 0.84654,
+      "mcc": 0.487658,
+      "confusion_matrix": {
+        "tn": 48,
+        "fp": 14,
+        "fn": 26,
+        "tp": 68
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 350,
+      "clf__min_samples_leaf": 4,
+      "clf__max_features": 0.5,
+      "clf__max_depth": 12,
+      "clf__class_weight": "balanced"
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-1863616D",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_random_forest_domain (random_forest_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 4.311,
+    "cv_roc_auc_mean": 0.813977,
+    "cv_roc_auc_std": 0.025763,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.75641,
+      "balanced_accuracy": 0.753946,
+      "precision": 0.818182,
+      "recall_sensitivity": 0.765957,
+      "specificity": 0.741935,
+      "f1": 0.791209,
+      "roc_auc": 0.823095,
+      "pr_auc": 0.859609,
+      "mcc": 0.501229,
+      "confusion_matrix": {
+        "tn": 46,
+        "fp": 16,
+        "fn": 22,
+        "tp": 72
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 200,
+      "clf__min_samples_leaf": 6,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 4
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-FE9CBDE0",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_svm_rbf_robust (svm_rbf_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.604,
+    "cv_roc_auc_mean": 0.811943,
+    "cv_roc_auc_std": 0.029037,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.730769,
+      "balanced_accuracy": 0.740906,
+      "precision": 0.833333,
+      "recall_sensitivity": 0.691489,
+      "specificity": 0.790323,
+      "f1": 0.755814,
+      "roc_auc": 0.800446,
+      "pr_auc": 0.829586,
+      "mcc": 0.471566,
+      "confusion_matrix": {
+        "tn": 49,
+        "fp": 13,
+        "fn": 29,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__gamma": "auto",
+      "clf__class_weight": "balanced",
+      "clf__C": 1.5
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-7F30E6AC",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_gradient_boosting_domain (gradient_boosting_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 2.094,
+    "cv_roc_auc_mean": 0.810818,
+    "cv_roc_auc_std": 0.020626,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.775641,
+      "balanced_accuracy": 0.775395,
+      "precision": 0.83908,
+      "recall_sensitivity": 0.776596,
+      "specificity": 0.774194,
+      "f1": 0.80663,
+      "roc_auc": 0.830817,
+      "pr_auc": 0.869988,
+      "mcc": 0.542702,
+      "confusion_matrix": {
+        "tn": 48,
+        "fp": 14,
+        "fn": 21,
+        "tp": 73
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.85,
+      "clf__n_estimators": 80,
+      "clf__min_samples_leaf": 3,
+      "clf__max_depth": 2,
+      "clf__learning_rate": 0.04
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-EC8D793B",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_xgboost_regularized (xgboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.098,
+    "cv_roc_auc_mean": 0.816173,
+    "cv_roc_auc_std": 0.026537,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.75641,
+      "balanced_accuracy": 0.764928,
+      "precision": 0.85,
+      "recall_sensitivity": 0.723404,
+      "specificity": 0.806452,
+      "f1": 0.781609,
+      "roc_auc": 0.826613,
+      "pr_auc": 0.861188,
+      "mcc": 0.518759,
+      "confusion_matrix": {
+        "tn": 50,
+        "fp": 12,
+        "fn": 26,
+        "tp": 68
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.75,
+      "clf__scale_pos_weight": 0.811,
+      "clf__reg_lambda": 15.0,
+      "clf__n_estimators": 220,
+      "clf__min_child_weight": 10,
+      "clf__max_depth": 4,
+      "clf__learning_rate": 0.02,
+      "clf__colsample_bytree": 0.85
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-875216A7",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_lightgbm_regularized (lightgbm_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.675,
+    "cv_roc_auc_mean": 0.797776,
+    "cv_roc_auc_std": 0.020527,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.762821,
+      "balanced_accuracy": 0.762011,
+      "precision": 0.827586,
+      "recall_sensitivity": 0.765957,
+      "specificity": 0.758065,
+      "f1": 0.79558,
+      "roc_auc": 0.820951,
+      "pr_auc": 0.85908,
+      "mcc": 0.516327,
+      "confusion_matrix": {
+        "tn": 47,
+        "fp": 15,
+        "fn": 22,
+        "tp": 72
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 100,
+      "clf__num_leaves": 7,
+      "clf__max_depth": 5,
+      "clf__learning_rate": 0.06,
+      "clf__min_child_samples": 15,
+      "clf__reg_lambda": 5.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-F0388260",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_catboost_regularized (catboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 4.226,
+    "cv_roc_auc_mean": 0.817921,
+    "cv_roc_auc_std": 0.019213,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.769231,
+      "balanced_accuracy": 0.772821,
+      "precision": 0.845238,
+      "recall_sensitivity": 0.755319,
+      "specificity": 0.790323,
+      "f1": 0.797753,
+      "roc_auc": 0.816918,
+      "pr_auc": 0.85799,
+      "mcc": 0.535626,
+      "confusion_matrix": {
+        "tn": 49,
+        "fp": 13,
+        "fn": 23,
+        "tp": 71
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__iterations": 260,
+      "clf__depth": 3,
+      "clf__learning_rate": 0.02,
+      "clf__l2_leaf_reg": 3.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-27F25D4B",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_mlp_robust (mlp_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.899,
+    "cv_roc_auc_mean": 0.807657,
+    "cv_roc_auc_std": 0.042301,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.711538,
+      "balanced_accuracy": 0.656314,
+      "precision": 0.696,
+      "recall_sensitivity": 0.925532,
+      "specificity": 0.387097,
+      "f1": 0.794521,
+      "roc_auc": 0.805079,
+      "pr_auc": 0.851812,
+      "mcc": 0.383401,
+      "confusion_matrix": {
+        "tn": 24,
+        "fp": 38,
+        "fn": 7,
+        "tp": 87
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__learning_rate_init": 0.003,
+      "clf__alpha": 1.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-6E6D3A20",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "baseline_gradient_boosting (gradient_boosting)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.0,
+    "cv_roc_auc_mean": 0.814853,
+    "cv_roc_auc_std": 0.026901,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.762821,
+      "balanced_accuracy": 0.75652,
+      "precision": 0.813187,
+      "recall_sensitivity": 0.787234,
+      "specificity": 0.725806,
+      "f1": 0.8,
+      "roc_auc": 0.833905,
+      "pr_auc": 0.882739,
+      "mcc": 0.509254,
+      "confusion_matrix": {
+        "tn": 45,
+        "fp": 17,
+        "fn": 20,
+        "tp": 74
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "n_estimators": 80
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-016BF2F3",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_soft_voting_top3 (soft_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.465,
+    "cv_roc_auc_mean": 0.822269,
+    "cv_roc_auc_std": 0.025243,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.762821,
+      "balanced_accuracy": 0.772992,
+      "precision": 0.860759,
+      "recall_sensitivity": 0.723404,
+      "specificity": 0.822581,
+      "f1": 0.786127,
+      "roc_auc": 0.827213,
+      "pr_auc": 0.859489,
+      "mcc": 0.534419,
+      "confusion_matrix": {
+        "tn": 51,
+        "fp": 11,
+        "fn": 26,
+        "tp": 68
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_raw_pruned",
+        "opt_gradient_boosting_domain",
+        "opt_logreg_l2_domain"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-50DD9213",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_stacking_top3 (stacking_ensemble)",
+    "status": "completed",
+    "selection_status": "selected",
+    "train_duration_sec": 2.926,
+    "cv_roc_auc_mean": 0.822234,
+    "cv_roc_auc_std": 0.024993,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.775641,
+      "balanced_accuracy": 0.783631,
+      "precision": 0.864198,
+      "recall_sensitivity": 0.744681,
+      "specificity": 0.822581,
+      "f1": 0.8,
+      "roc_auc": 0.8279,
+      "pr_auc": 0.861493,
+      "mcc": 0.55561,
+      "confusion_matrix": {
+        "tn": 51,
+        "fp": 11,
+        "fn": 24,
+        "tp": 70
+      }
+    },
+    "test_metrics": {
+      "n_samples": 152,
+      "positive_support": 77,
+      "negative_support": 75,
+      "accuracy": 0.809211,
+      "balanced_accuracy": 0.809091,
+      "precision": 0.807692,
+      "recall_sensitivity": 0.818182,
+      "specificity": 0.8,
+      "f1": 0.812903,
+      "roc_auc": 0.871688,
+      "pr_auc": 0.852811,
+      "mcc": 0.618342,
+      "confusion_matrix": {
+        "tn": 60,
+        "fp": 15,
+        "fn": 14,
+        "tp": 63
+      }
+    },
+    "selected_threshold": 0.443998,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_raw_pruned",
+        "opt_gradient_boosting_domain",
+        "opt_logreg_l2_domain"
+      ]
+    },
+    "artifact_dir": "saved_models/heart_disease_harmonized_external/selected_model"
+  },
+  {
+    "experiment_id": "OPT-6A25ED29",
+    "timestamp_utc": "2026-12-27T04:40:12Z",
+    "task_id": "heart_disease_harmonized_external",
+    "dataset_fingerprint": "161f995e0115586b",
+    "mode": "quick",
+    "model_name": "opt_calibrated_voting_top3 (calibrated_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.398,
+    "cv_roc_auc_mean": 0.818432,
+    "cv_roc_auc_std": 0.0299,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.775641,
+      "balanced_accuracy": 0.775395,
+      "precision": 0.83908,
+      "recall_sensitivity": 0.776596,
+      "specificity": 0.774194,
+      "f1": 0.80663,
+      "roc_auc": 0.818463,
+      "pr_auc": 0.847222,
+      "mcc": 0.542702,
+      "confusion_matrix": {
+        "tn": 48,
+        "fp": 14,
+        "fn": 21,
+        "tp": 73
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_raw_pruned",
+        "opt_gradient_boosting_domain",
+        "opt_logreg_l2_domain"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-45FB6987",
+    "timestamp_utc": "2026-12-27T04:41:34Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_logreg_raw_pruned (logistic_regression_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.55,
+    "cv_roc_auc_mean": 0.924537,
+    "cv_roc_auc_std": 0.025504,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.777778,
+      "balanced_accuracy": 0.820913,
+      "precision": 0.958333,
+      "recall_sensitivity": 0.71875,
+      "specificity": 0.923077,
+      "f1": 0.821429,
+      "roc_auc": 0.920673,
+      "pr_auc": 0.956344,
+      "mcc": 0.583108,
+      "confusion_matrix": {
+        "tn": 12,
+        "fp": 1,
+        "fn": 9,
+        "tp": 23
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": "balanced",
+      "clf__C": 0.02
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-EF54B3CB",
+    "timestamp_utc": "2026-12-27T04:41:34Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_rf_raw_pruned (random_forest_raw)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 6.89,
+    "cv_roc_auc_mean": 0.921911,
+    "cv_roc_auc_std": 0.033299,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.814904,
+      "precision": 0.882353,
+      "recall_sensitivity": 0.9375,
+      "specificity": 0.692308,
+      "f1": 0.909091,
+      "roc_auc": 0.882212,
+      "pr_auc": 0.942051,
+      "mcc": 0.664231,
+      "confusion_matrix": {
+        "tn": 9,
+        "fp": 4,
+        "fn": 2,
+        "tp": 30
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 350,
+      "clf__min_samples_leaf": 2,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 12
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-C0A7DB6B",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_rf_rfe_selected (random_forest_rfe)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 7.991,
+    "cv_roc_auc_mean": 0.926179,
+    "cv_roc_auc_std": 0.0235,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.844444,
+      "balanced_accuracy": 0.844952,
+      "precision": 0.931034,
+      "recall_sensitivity": 0.84375,
+      "specificity": 0.846154,
+      "f1": 0.885246,
+      "roc_auc": 0.896635,
+      "pr_auc": 0.938152,
+      "mcc": 0.653245,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 5,
+        "tp": 27
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 150,
+      "clf__min_samples_leaf": 4,
+      "clf__max_depth": 8
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-289FB376",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_logreg_l2_domain (logistic_regression_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.667,
+    "cv_roc_auc_mean": 0.918515,
+    "cv_roc_auc_std": 0.026992,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.911111,
+      "balanced_accuracy": 0.891827,
+      "precision": 0.9375,
+      "recall_sensitivity": 0.9375,
+      "specificity": 0.846154,
+      "f1": 0.9375,
+      "roc_auc": 0.927885,
+      "pr_auc": 0.967078,
+      "mcc": 0.783654,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 2,
+        "tp": 30
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 0.1
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-831B051E",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_logreg_elasticnet_mi (logistic_regression_mi)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 4.047,
+    "cv_roc_auc_mean": 0.914817,
+    "cv_roc_auc_std": 0.031257,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.860577,
+      "precision": 0.933333,
+      "recall_sensitivity": 0.875,
+      "specificity": 0.846154,
+      "f1": 0.903226,
+      "roc_auc": 0.899038,
+      "pr_auc": 0.948598,
+      "mcc": 0.693375,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 4,
+        "tp": 28
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__class_weight": null,
+      "clf__C": 0.15
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-A8BB3BED",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_extratrees_domain (extra_trees_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 3.953,
+    "cv_roc_auc_mean": 0.935815,
+    "cv_roc_auc_std": 0.019069,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.80649,
+      "precision": 0.9,
+      "recall_sensitivity": 0.84375,
+      "specificity": 0.769231,
+      "f1": 0.870968,
+      "roc_auc": 0.879808,
+      "pr_auc": 0.951512,
+      "mcc": 0.589369,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 5,
+        "tp": 27
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 200,
+      "clf__min_samples_leaf": 2,
+      "clf__max_features": 0.5,
+      "clf__max_depth": 8,
+      "clf__class_weight": null
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-9CE19AC4",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_random_forest_domain (random_forest_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 3.698,
+    "cv_roc_auc_mean": 0.927381,
+    "cv_roc_auc_std": 0.030182,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.83774,
+      "precision": 0.90625,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.769231,
+      "f1": 0.90625,
+      "roc_auc": 0.887019,
+      "pr_auc": 0.943306,
+      "mcc": 0.675481,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 200,
+      "clf__min_samples_leaf": 2,
+      "clf__max_features": "sqrt",
+      "clf__max_depth": 6
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-85C77077",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_svm_rbf_robust (svm_rbf_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.328,
+    "cv_roc_auc_mean": 0.903547,
+    "cv_roc_auc_std": 0.044758,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.853365,
+      "precision": 0.909091,
+      "recall_sensitivity": 0.9375,
+      "specificity": 0.769231,
+      "f1": 0.923077,
+      "roc_auc": 0.903846,
+      "pr_auc": 0.956312,
+      "mcc": 0.724358,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 2,
+        "tp": 30
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__gamma": "auto",
+      "clf__class_weight": "balanced",
+      "clf__C": 1.5
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-F2E6DA73",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_gradient_boosting_domain (gradient_boosting_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.974,
+    "cv_roc_auc_mean": 0.900703,
+    "cv_roc_auc_std": 0.02079,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.83774,
+      "precision": 0.90625,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.769231,
+      "f1": 0.90625,
+      "roc_auc": 0.884615,
+      "pr_auc": 0.946533,
+      "mcc": 0.675481,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.85,
+      "clf__n_estimators": 80,
+      "clf__min_samples_leaf": 3,
+      "clf__max_depth": 2,
+      "clf__learning_rate": 0.08
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-C5F173D6",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_xgboost_regularized (xgboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.849,
+    "cv_roc_auc_mean": 0.92566,
+    "cv_roc_auc_std": 0.040004,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.760817,
+      "precision": 0.852941,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.615385,
+      "f1": 0.878788,
+      "roc_auc": 0.894231,
+      "pr_auc": 0.950833,
+      "mcc": 0.550145,
+      "confusion_matrix": {
+        "tn": 8,
+        "fp": 5,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__subsample": 0.75,
+      "clf__scale_pos_weight": 1.0,
+      "clf__reg_lambda": 15.0,
+      "clf__n_estimators": 220,
+      "clf__min_child_weight": 10,
+      "clf__max_depth": 3,
+      "clf__learning_rate": 0.08,
+      "clf__colsample_bytree": 0.65
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-DA8C8A01",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_lightgbm_regularized (lightgbm_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.865,
+    "cv_roc_auc_mean": 0.886459,
+    "cv_roc_auc_std": 0.037814,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.790865,
+      "precision": 0.896552,
+      "recall_sensitivity": 0.8125,
+      "specificity": 0.769231,
+      "f1": 0.852459,
+      "roc_auc": 0.862981,
+      "pr_auc": 0.938816,
+      "mcc": 0.55082,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 6,
+        "tp": 26
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__n_estimators": 180,
+      "clf__num_leaves": 15,
+      "clf__max_depth": 3,
+      "clf__learning_rate": 0.03,
+      "clf__min_child_samples": 15,
+      "clf__reg_lambda": 1.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-A74ECA6B",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_catboost_regularized (catboost_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 15.965,
+    "cv_roc_auc_mean": 0.924038,
+    "cv_roc_auc_std": 0.022245,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.83774,
+      "precision": 0.90625,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.769231,
+      "f1": 0.90625,
+      "roc_auc": 0.894231,
+      "pr_auc": 0.947625,
+      "mcc": 0.675481,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__iterations": 260,
+      "clf__depth": 4,
+      "clf__learning_rate": 0.02,
+      "clf__l2_leaf_reg": 8.0
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-76A5DAA7",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_mlp_robust (mlp_opt)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 1.216,
+    "cv_roc_auc_mean": 0.838715,
+    "cv_roc_auc_std": 0.04169,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.814904,
+      "precision": 0.882353,
+      "recall_sensitivity": 0.9375,
+      "specificity": 0.692308,
+      "f1": 0.909091,
+      "roc_auc": 0.838942,
+      "pr_auc": 0.916336,
+      "mcc": 0.664231,
+      "confusion_matrix": {
+        "tn": 9,
+        "fp": 4,
+        "fn": 2,
+        "tp": 30
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "clf__learning_rate_init": 0.003,
+      "clf__alpha": 0.25
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-A5847C9C",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "baseline_logistic_regression (logistic_regression)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 0.0,
+    "cv_roc_auc_mean": 0.925936,
+    "cv_roc_auc_std": 0.025123,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.911111,
+      "balanced_accuracy": 0.891827,
+      "precision": 0.9375,
+      "recall_sensitivity": 0.9375,
+      "specificity": 0.846154,
+      "f1": 0.9375,
+      "roc_auc": 0.915865,
+      "pr_auc": 0.955977,
+      "mcc": 0.783654,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 2,
+        "tp": 30
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "C": 0.1
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-6850640D",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_soft_voting_top3 (soft_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "selected",
+    "train_duration_sec": 3.513,
+    "cv_roc_auc_mean": 0.93375,
+    "cv_roc_auc_std": 0.020053,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.876202,
+      "precision": 0.935484,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.846154,
+      "f1": 0.920635,
+      "roc_auc": 0.925481,
+      "pr_auc": 0.960696,
+      "mcc": 0.736636,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": {
+      "n_samples": 46,
+      "positive_support": 33,
+      "negative_support": 13,
+      "accuracy": 0.891304,
+      "balanced_accuracy": 0.831002,
+      "precision": 0.888889,
+      "recall_sensitivity": 0.969697,
+      "specificity": 0.692308,
+      "f1": 0.927536,
+      "roc_auc": 0.90676,
+      "pr_auc": 0.961271,
+      "mcc": 0.722667,
+      "confusion_matrix": {
+        "tn": 9,
+        "fp": 4,
+        "fn": 1,
+        "tp": 32
+      }
+    },
+    "selected_threshold": 0.413154,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_l2_domain",
+        "opt_logreg_raw_pruned",
+        "opt_rf_rfe_selected"
+      ]
+    },
+    "artifact_dir": "saved_models/z_alizadeh_sani_cad/selected_model"
+  },
+  {
+    "experiment_id": "OPT-94B933B6",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_stacking_top3 (stacking_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 16.943,
+    "cv_roc_auc_mean": 0.932681,
+    "cv_roc_auc_std": 0.020676,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.876202,
+      "precision": 0.935484,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.846154,
+      "f1": 0.920635,
+      "roc_auc": 0.923077,
+      "pr_auc": 0.959657,
+      "mcc": 0.736636,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_l2_domain",
+        "opt_logreg_raw_pruned",
+        "opt_rf_rfe_selected"
+      ]
+    },
+    "artifact_dir": null
+  },
+  {
+    "experiment_id": "OPT-09486A95",
+    "timestamp_utc": "2026-12-27T04:41:35Z",
+    "task_id": "z_alizadeh_sani_cad",
+    "dataset_fingerprint": "b552a4bfc8f947e9",
+    "mode": "quick",
+    "model_name": "opt_calibrated_voting_top3 (calibrated_voting_ensemble)",
+    "status": "completed",
+    "selection_status": "candidate",
+    "train_duration_sec": 8.45,
+    "cv_roc_auc_mean": 0.931082,
+    "cv_roc_auc_std": 0.019135,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.888889,
+      "balanced_accuracy": 0.876202,
+      "precision": 0.935484,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.846154,
+      "f1": 0.920635,
+      "roc_auc": 0.918269,
+      "pr_auc": 0.958864,
+      "mcc": 0.736636,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "selected_threshold": null,
+    "hyperparameters": {
+      "members": [
+        "opt_logreg_l2_domain",
+        "opt_logreg_raw_pruned",
+        "opt_rf_rfe_selected"
+      ]
+    },
+    "artifact_dir": null
   }
 ]

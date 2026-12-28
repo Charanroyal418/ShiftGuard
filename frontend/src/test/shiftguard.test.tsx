@@ -47,11 +47,11 @@ const FIXTURE_SCHEMA = {
   model_name: "random_forest",
   model_version: "p8-test-v1",
   max_missing_fraction_allowed: 0.35,
-  field_count: 2,
+  field_count: 3,
   fields: [
     {
       name: "age",
-      label: "Age",
+      label: "Patient Age",
       group: "demographics",
       data_type: "float",
       unit: "years",
@@ -63,8 +63,21 @@ const FIXTURE_SCHEMA = {
       options: null,
     },
     {
+      name: "trestbps",
+      label: "Resting Blood Pressure",
+      group: "clinical_measurements",
+      data_type: "float",
+      unit: "mmHg",
+      description: "Manually entered resting systolic blood pressure (not a live sensor reading)",
+      required_for_low_missingness: true,
+      allow_null: true,
+      min_value: 50,
+      max_value: 260,
+      options: null,
+    },
+    {
       name: "sex",
-      label: "Sex",
+      label: "Biological Sex",
       group: "demographics",
       data_type: "categorical",
       unit: "1=male;0=female",
@@ -81,7 +94,7 @@ const FIXTURE_SCHEMA = {
   ],
   synthetic_example_case: {
     label: "Synthetic Fixture",
-    features: { age: 58, sex: 1 },
+    features: { age: 58, trestbps: 140, sex: 1 },
   },
 };
 
@@ -234,16 +247,20 @@ describe("ShiftGuard Phase 8 Frontend", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders Overview with Research Prototype badge, task table, and backend status", async () => {
+  it("renders Overview with single footer disclaimer, friendly assessment list, and backend status", async () => {
     installStandardMockFetch();
     renderAt("/");
-    expect(screen.getByText("Research Prototype")).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByText("heart_disease_cleveland")).toBeInTheDocument());
-    expect(screen.getByText("API: Connected")).toBeInTheDocument();
-    expect(screen.getByText("0.907")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Academic research prototype\. Not intended for medical diagnosis\./i),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByText("Heart Disease Risk (Cleveland)")).toBeInTheDocument(),
+    );
+    expect(screen.getByText("Service Ready")).toBeInTheDocument();
+    expect(screen.getByText("87%")).toBeInTheDocument();
   });
 
-  it("validates bounds, submits synthetic assessment, renders ABSTAINED/OOD safely, and exports report", async () => {
+  it("validates bounds, enforces review step, submits synthetic assessment, renders ABSTAINED/OOD safely, and supports PDF export", async () => {
     const fetchSpy = installStandardMockFetch({
       "/api/v1/predict": async (init) => {
         const body = JSON.parse(String(init?.body ?? "{}"));
@@ -251,15 +268,18 @@ describe("ShiftGuard Phase 8 Frontend", () => {
           return jsonResponse({
             request_id: "pred-abs-1",
             task_id: "heart_disease_cleveland",
+            prediction_timestamp_utc: "2026-12-28 00:00:00 UTC",
+            model_name: "random_forest",
             model_version: "p8-test-v1",
             prediction_status: "ABSTAINED",
             predicted_class: null,
             predicted_label: null,
             model_score: null,
             calibrated_probability: null,
-            uncertainty: { entropy_norm: 0.99 },
-            ood_assessment: { mahalanobis_distance: 42.0, is_ood_flagged: true },
-            input_quality: { status: "INVALID", missing_fraction: 0.5 },
+            calibration: { method: "isotonic", status: "calibrated" },
+            uncertainty: { entropy_norm: 0.99, entropy_threshold_norm: 0.72 },
+            ood_assessment: { mahalanobis_distance: 42.0, mahalanobis_threshold: 7.36, isolation_forest_score: 0.65, isolation_forest_threshold: 0.58, is_ood_combined: true, is_ood_flagged: true },
+            input_quality: { status: "INVALID", missing_fraction: 1.0, missing_count: 3, expected_feature_count: 3, missing_features: ["age", "trestbps", "sex"], max_missing_fraction_allowed: 0.35 },
             abstention_reasons: ["OUT_OF_DISTRIBUTION", "MISSING_REQUIRED_FEATURES"],
             explanation: { status: "unavailable", reason: "Withheld", prediction_status: "ABSTAINED", feature_contributions: [], limitations: [], explanation_method: "none_withheld", explained_output: "none", output_scale: null, research_use_only: true },
             evidence: [],
@@ -270,15 +290,18 @@ describe("ShiftGuard Phase 8 Frontend", () => {
         return jsonResponse({
           request_id: "pred-acc-1",
           task_id: "heart_disease_cleveland",
+          prediction_timestamp_utc: "2026-12-28 00:00:00 UTC",
+          model_name: "random_forest",
           model_version: "p8-test-v1",
           prediction_status: "ACCEPTED",
           predicted_class: 1,
           predicted_label: "CAD Present",
           model_score: 0.81,
           calibrated_probability: 0.79,
-          uncertainty: { entropy_norm: 0.41, conformal_set: [1] },
-          ood_assessment: { mahalanobis_distance: 2.1, is_ood_flagged: false },
-          input_quality: { status: "PASS", missing_fraction: 0.0 },
+          calibration: { method: "isotonic", status: "calibrated" },
+          uncertainty: { entropy_norm: 0.41, entropy_threshold_norm: 0.72, conformal_set: [1] },
+          ood_assessment: { mahalanobis_distance: 2.1, mahalanobis_threshold: 7.36, isolation_forest_score: 0.42, isolation_forest_threshold: 0.58, is_ood_combined: false, is_ood_flagged: false },
+          input_quality: { status: "PASS", missing_fraction: 0.0, missing_count: 0, expected_feature_count: 3, missing_features: [], max_missing_fraction_allowed: 0.35 },
           abstention_reasons: [],
           explanation: {
             task_id: "heart_disease_cleveland",
@@ -311,51 +334,98 @@ describe("ShiftGuard Phase 8 Frontend", () => {
           calibrated_probability: null,
           uncertainty_score: 0.99,
           ood_score: 42.0,
-          missing_fraction: 0.5,
+          missing_fraction: 1.0,
           input_quality_status: "INVALID",
           conformal_prediction_set: null,
           abstention_reasons: ["OUT_OF_DISTRIBUTION"],
           warnings: [],
           reliability_explanation: { prediction_status: "ABSTAINED", reason_codes: ["OUT_OF_DISTRIBUTION"], details: [], next_steps: [] },
         }),
+      "/api/v1/reports/assessment/pdf": async () =>
+        new Response(new Uint8Array([37, 80, 68, 70]), {
+          status: 200,
+          headers: { "Content-Type": "application/pdf" },
+        }),
     });
 
     renderAt("/assess");
-    await waitFor(() => expect(screen.getByLabelText(/Age/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText(/Patient Age/i)).toBeInTheDocument());
+    expect(screen.getByLabelText(/Resting Blood Pressure/i)).toBeInTheDocument();
+    // Unsupported blocked task must NOT be exposed in the Clinical Assessment task selector
+    const taskSelect = screen.getByLabelText(/Assessment:/i) as HTMLSelectElement;
+    expect(Array.from(taskSelect.options).some((o) => o.value === "acute_mi_vs_panic_attack")).toBe(false);
 
-    // Client-side validation catches out-of-range age before API call
-    const ageInput = screen.getByLabelText(/Age/i);
+    // Client-side validation catches out-of-range age before review/API call
+    const ageInput = screen.getByLabelText(/Patient Age/i);
     fireEvent.change(ageInput, { target: { value: "5" } });
     fireEvent.blur(ageInput);
-    fireEvent.click(screen.getByRole("button", { name: /Submit Assessment/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Review Information/i }));
     await waitFor(() => expect(screen.getByText(/Must be >= 18/i)).toBeInTheDocument());
 
-    // Blank submission converts to null and triggers ABSTAINED primary warning + OOD badge
+    // Blank submission converts to null, shows Step 3 Review, and triggers ABSTAINED with "Not issued"
     fireEvent.change(ageInput, { target: { value: "" } });
-    fireEvent.click(screen.getByRole("button", { name: /Submit Assessment/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Review Information/i }));
+    await waitFor(() => expect(screen.getByText(/Step 3 — Review Information/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Get Assessment Result/i }));
     await waitFor(() =>
-      expect(screen.getByText(/Primary Result: ABSTAINED — Prediction Withheld/i)).toBeInTheDocument(),
+      expect(screen.getByText(/No result could be provided/i)).toBeInTheDocument(),
     );
-    expect(screen.getByText("OUT_OF_DISTRIBUTION")).toBeInTheDocument();
+    expect(screen.getByText("Not issued")).toBeInTheDocument();
 
     // Verify submitted payload converted blank fields to null (no arbitrary 0 substitution)
     const predictCall = fetchSpy.mock.calls.find((c) => String(c[0]).includes("/api/v1/predict"));
-    expect(JSON.parse(String(predictCall?.[1]?.body)).features).toEqual({ age: null, sex: null });
+    expect(JSON.parse(String(predictCall?.[1]?.body)).features).toEqual({ age: null, trestbps: null, sex: null });
 
-    // Load Synthetic Example -> submit ACCEPTED prediction
-    fireEvent.click(screen.getByRole("button", { name: /Load Synthetic Example/i }));
-    fireEvent.click(screen.getByRole("button", { name: /Submit Assessment/i }));
+    // Edit Information -> Load Sample Patient -> Review Information -> Get Assessment Result (ACCEPTED + PDF)
+    fireEvent.click(screen.getByRole("button", { name: /Edit Information/i }));
+    await waitFor(() => expect(screen.getByRole("button", { name: /Load Sample Patient/i })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Load Sample Patient/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Review Information/i }));
+    await waitFor(() => expect(screen.getByText(/Step 3 — Review Information/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Get Assessment Result/i }));
     await waitFor(() => expect(screen.getByText("CAD Present")).toBeInTheDocument());
+    expect(screen.getByRole("button", { name: /Download Report \(PDF\)/i })).toBeInTheDocument();
   });
 
-  it("displays Differential Research blocked state and mandatory chest-pain emergency warning", async () => {
-    installStandardMockFetch();
+  it("renders Differential Research as an active literature research module with mandatory chest-pain warning", async () => {
+    installStandardMockFetch({
+      "/api/v1/rag/query": async () =>
+        jsonResponse({
+          request_id: "rag-diff-1",
+          status: "ok",
+          answer: "Troponin testing and 12-lead ECG evaluate acute myocardial infarction [C1].",
+          citations: [
+            {
+              citation_id: "C1",
+              document_id: "PMC123",
+              chunk_id: "PMC123__c001",
+              source_title: "Acute Differential Study",
+              source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC123/",
+              publication_date: "2025-01-01",
+              relevant_section: "Abstract",
+              supporting_excerpt: "Serial troponins differentiate acute MI from panic episodes.",
+            },
+          ],
+          evidence_sufficiency: "sufficient_with_caution",
+          retrieval_method: "hybrid (retrieval_only_extractive)",
+          index_version: "shiftguard-index-v1.0",
+          generation_model: null,
+          emergency_safety_notice: null,
+          claim_verification_summary: {},
+          limitations: [],
+          research_use_only: true,
+        }),
+    });
     renderAt("/differential");
     expect(
-      screen.getByText(/Heart attack and panic attack symptoms can overlap/i),
+      screen.getByText(/Heart attack and panic attack symptoms often overlap/i),
     ).toBeInTheDocument();
     await waitFor(() =>
-      expect(screen.getByText(/Not available – insufficient validated training data/i)).toBeInTheDocument(),
+      expect(screen.getByText("Literature Guide")).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Search Studies/i }));
+    await waitFor(() =>
+      expect(screen.getByText(/Key Excerpts from Matched Studies/i)).toBeInTheDocument(),
     );
   });
 
@@ -390,7 +460,7 @@ describe("ShiftGuard Phase 8 Frontend", () => {
     });
 
     const { container } = renderAt("/evidence");
-    fireEvent.click(screen.getByRole("button", { name: /Query Evidence/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Search Research/i }));
     await waitFor(() => expect(screen.getByText(/Calibration improves reliability/i)).toBeInTheDocument());
     expect(screen.getByText("Calibration in Clinical AI")).toBeInTheDocument();
     // Script/img HTML tags must render harmlessly as literal text, never as <img> elements
@@ -421,8 +491,10 @@ describe("ShiftGuard Phase 8 Frontend", () => {
     });
 
     renderAt("/assess");
-    await waitFor(() => expect(screen.getByLabelText(/Age/i)).toBeInTheDocument());
-    fireEvent.click(screen.getByRole("button", { name: /Submit Assessment/i }));
+    await waitFor(() => expect(screen.getByLabelText(/Patient Age/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Review Information/i }));
+    await waitFor(() => expect(screen.getByText(/Step 3 — Review Information/i)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Get Assessment Result/i }));
     await waitFor(() =>
       expect(screen.getByText(/Request payload failed schema validation/i)).toBeInTheDocument(),
     );
@@ -432,6 +504,17 @@ describe("ShiftGuard Phase 8 Frontend", () => {
     expect(
       screen.getAllByRole("button", { name: /Close navigation menu/i }).length,
     ).toBeGreaterThanOrEqual(2);
+  });
+
+  it("displays explicit direct-quote notice in Medical Research and non-causal notice in Explainability", async () => {
+    installStandardMockFetch();
+    renderAt("/evidence");
+    expect(screen.getByText(/ShiftGuard does not generate new AI medical advice/i)).toBeInTheDocument();
+
+    renderAt("/explainability");
+    expect(
+      screen.getByText(/they do not prove medical cause and effect/i),
+    ).toBeInTheDocument();
   });
 
   it("displays explicit error message when API requests time out with AbortError", async () => {

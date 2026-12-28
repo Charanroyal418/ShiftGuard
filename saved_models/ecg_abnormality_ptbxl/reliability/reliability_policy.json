@@ -1,14 +1,14 @@
 {
   "policy_version": "shiftguard-rel-v1.0",
   "task_id": "ecg_abnormality_ptbxl",
-  "model_version": "phase4-quick-cdca3fe0",
-  "decision_threshold": 0.66621,
-  "calibration_method": "platt_sigmoid",
-  "entropy_threshold_norm": 0.516888,
-  "ood_mahalanobis_threshold": 10.329922,
-  "ood_isolation_forest_threshold": 0.512245,
+  "model_version": "opt-v2-4b8ca42c",
+  "decision_threshold": 0.508806,
+  "calibration_method": "isotonic",
+  "entropy_threshold_norm": 0.35952,
+  "ood_mahalanobis_threshold": 13.523898,
+  "ood_isolation_forest_threshold": 0.501782,
   "max_missing_fraction_allowed": 0.35,
   "max_ecg_noise_flags_allowed": 2,
-  "selection_rationale": "Validation selective risk reduced from 0.1498 to 0.0458 at 60.0% coverage (min_target_coverage=0.60).",
+  "selection_rationale": "Validation selective risk reduced from 0.1292 to 0.0256 at 62.6% coverage (min_target_coverage=0.60).",
   "random_seed": 42
 }

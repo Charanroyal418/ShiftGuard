@@ -1,7 +1,7 @@
 {
   "task_id": "heart_disease_cleveland",
   "model_name": "random_forest",
-  "model_version": "opt-v2-4fce4fa2",
+  "model_version": "phase4-quick-4fce4fa2",
   "raw_input_columns": [
     "age",
     "trestbps",
@@ -34,18 +34,16 @@
   "selection_status": "selected",
   "probability_calibration_status": "uncalibrated_raw_scores_phase5_pending",
   "research_notice": "Academic research prototype only; uncalibrated and not clinically validated.",
-  "saved_at_utc": "2026-12-26T13:59:12Z",
+  "saved_at_utc": "2026-12-21T14:03:44Z",
   "dependency_versions": {
     "python": "3.13.7",
     "scikit_learn": "1.8.0",
-    "numpy": "2.5.5",
+    "numpy": "2.4.2",
     "pandas": "2.3.3",
     "joblib": "1.5.3"
   },
-  "mode": "optimized_full",
-  "candidate_label": "baseline_random_forest",
-  "cv_roc_auc_mean": 0.896186,
-  "cv_roc_auc_std": 0.030892,
+  "mode": "quick",
+  "cv_roc_auc_mean": 0.898948,
   "validation_metrics": {
     "n_samples": 45,
     "positive_support": 21,
@@ -69,7 +67,7 @@
   "threshold_selection": {
     "selected_threshold": 0.535993,
     "default_threshold": 0.5,
-    "selection_rationale": "Validation balanced accuracy maximized (0.928571) subject to sensitivity >= 0.80 (research threshold only).",
+    "selection_rationale": "Validation balanced accuracy maximized (0.928571) subject to sensitivity >= 0.75 (research threshold only).",
     "validation_at_default": {
       "n_samples": 45,
       "positive_support": 21,
@@ -174,7 +172,7 @@
     }
   },
   "external_validation": null,
-  "train_duration_sec": 0.0,
+  "train_duration_sec": 11.272,
   "split_counts": {
     "train": 212,
     "val": 45,

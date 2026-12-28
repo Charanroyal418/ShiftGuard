@@ -73,20 +73,38 @@ class ExplainRequest(BaseModel):
 class PredictionResponse(BaseModel):
     request_id: str
     task_id: str
+    prediction_timestamp_utc: str | None = None
+    model_name: str | None = None
     model_version: str | None = None
     prediction_status: str
     predicted_class: int | None = None
     predicted_label: str | None = None
     model_score: float | None = None
     calibrated_probability: float | None = None
+    calibration: dict[str, Any] = {}
     uncertainty: dict[str, Any] = {}
     ood_assessment: dict[str, Any] = {}
     input_quality: dict[str, Any] = {}
+    thresholds: dict[str, Any] = {}
     abstention_reasons: list[str] = []
     explanation: dict[str, Any] | None = None
     evidence: list[dict[str, Any]] = []
     limitations: list[str] = []
     research_use_only: bool = True
+
+
+class AssessmentReportPdfRequest(BaseModel):
+    assessment_id: str = Field(..., min_length=1)
+    timestamp_iso: str
+    task_id: str
+    task_name: str | None = None
+    model_name: str | None = None
+    model_version: str | None = None
+    submitted_features: dict[str, Any] = Field(default_factory=dict)
+    feature_labels: dict[str, str] = Field(default_factory=dict)
+    feature_units: dict[str, str] = Field(default_factory=dict)
+    prediction: dict[str, Any]
+    reliability: dict[str, Any] | None = None
 
 
 class BatchPredictionResponse(BaseModel):

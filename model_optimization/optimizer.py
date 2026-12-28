@@ -652,32 +652,33 @@ def _optimize_single_task(
             )
         )
     else:
-        ens_blueprints.extend(
-            [
-                ("opt_soft_voting_top3", "soft_voting_ensemble", VotingClassifier(estimators=top3_ests, voting="soft")),
-                (
-                    "opt_stacking_top3",
-                    "stacking_ensemble",
-                    StackingClassifier(
-                        estimators=top3_ests,
-                        final_estimator=LogisticRegression(C=0.5, random_state=seed),
-                        cv=ens_cv_param,
-                        n_jobs=1,
-                    ),
-                ),
-            ]
+        ens_blueprints.append(
+            ("opt_soft_voting_top3", "soft_voting_ensemble", VotingClassifier(estimators=top3_ests, voting="soft"))
         )
-        if len(y_tr) >= 120:
-            ens_blueprints.append(
-                (
-                    "opt_calibrated_voting_top3",
-                    "calibrated_voting_ensemble",
-                    CalibratedClassifierCV(
-                        estimator=VotingClassifier(estimators=top3_ests, voting="soft"),
-                        method="sigmoid",
-                        cv=3,
+        # Complex stacking / calibrated ensembles reserved for >=300 training samples to prevent small-cohort overfitting
+        if len(y_tr) >= 300:
+            ens_blueprints.extend(
+                [
+                    (
+                        "opt_stacking_top3",
+                        "stacking_ensemble",
+                        StackingClassifier(
+                            estimators=top3_ests,
+                            final_estimator=LogisticRegression(C=0.5, random_state=seed),
+                            cv=ens_cv_param,
+                            n_jobs=1,
+                        ),
                     ),
-                )
+                    (
+                        "opt_calibrated_voting_top3",
+                        "calibrated_voting_ensemble",
+                        CalibratedClassifierCV(
+                            estimator=VotingClassifier(estimators=top3_ests, voting="soft"),
+                            method="sigmoid",
+                            cv=3,
+                        ),
+                    ),
+                ]
             )
 
     for e_label, e_mname, e_est in ens_blueprints:

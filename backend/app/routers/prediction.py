@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 
 from backend.app.dependencies import get_prediction_service, get_request_id
 from backend.app.schemas.prediction import (
+    AssessmentReportPdfRequest,
     BatchPredictionRequest,
     BatchPredictionResponse,
     ExplainRequest,
@@ -14,6 +15,7 @@ from backend.app.schemas.prediction import (
     ReliabilityEvaluateRequest,
 )
 from backend.app.services.prediction_service import PredictionService
+from backend.app.services.report_pdf import build_assessment_report_pdf
 
 
 router = APIRouter(prefix="/api/v1", tags=["Prediction & Reliability"])
@@ -82,4 +84,18 @@ def explain_prediction(
         model_version=payload.model_version,
         top_k_features=payload.top_k_features,
         include_counterfactual=payload.include_counterfactual,
+    )
+
+
+@router.post("/reports/assessment/pdf")
+def generate_assessment_report_pdf(payload: AssessmentReportPdfRequest) -> Response:
+    pdf_bytes = build_assessment_report_pdf(payload)
+    safe_id = "".join(ch for ch in payload.assessment_id if ch.isalnum() or ch in {"-", "_"}) or "assessment"
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="shiftguard-report-{safe_id}.pdf"',
+            "Cache-Control": "no-store",
+        },
     )

@@ -25,25 +25,23 @@ export function MetricCard({
       : "text-navy";
 
   return (
-    <div className="rounded-md border border-borderSubtle bg-surface p-4 shadow-sm">
+    <div className="rounded-lg border border-borderSubtle bg-surface px-4 py-3.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-slateMuted">
-          {label}
-        </span>
+        <span className="text-[11px] font-medium text-slateMuted">{label}</span>
         {tooltip && (
           <span
             title={tooltip}
             aria-label={tooltip}
-            className="cursor-help text-slateMuted hover:text-navy"
+            className="cursor-help text-zinc-400 transition-colors hover:text-navy"
           >
             <Info className="h-3.5 w-3.5" />
           </span>
         )}
       </div>
-      <div className={`mt-1.5 font-mono text-xl font-semibold ${valueColor}`}>
+      <div className={`mt-1 text-lg font-semibold tracking-tight tabular-nums ${valueColor}`}>
         {value}
       </div>
-      {subtitle && <p className="mt-1 text-xs text-slateMuted">{subtitle}</p>}
+      {subtitle && <p className="mt-1 text-[11px] leading-snug text-slateMuted">{subtitle}</p>}
     </div>
   );
 }

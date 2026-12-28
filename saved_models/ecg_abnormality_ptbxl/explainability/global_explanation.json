@@ -5,568 +5,893 @@
   "output_scale": "log_odds",
   "native_importance_kind": "tree_gini_or_gain_importance",
   "agreement_metrics": {
-    "shap_vs_permutation_spearman": 0.5029,
-    "shap_vs_permutation_top5_jaccard": 0.4286,
-    "shap_vs_native_spearman": 0.9658
+    "shap_vs_permutation_spearman": -0.2111,
+    "shap_vs_permutation_top5_jaccard": 0.25,
+    "shap_vs_native_spearman": 0.9737
   },
   "top_grouped_original_features": [
     {
-      "feature": "T_Amp_V6",
-      "mean_abs_shap": 0.454897,
-      "permutation_importance_sum": 0.003513
-    },
-    {
       "feature": "T_Amp_aVR",
-      "mean_abs_shap": 0.421255,
-      "permutation_importance_sum": 0.008531
+      "mean_abs_shap": 0.46934,
+      "permutation_importance_sum": 0.005219
     },
     {
-      "feature": "frontal_qrs_t_angle_deg",
-      "mean_abs_shap": 0.399666,
-      "permutation_importance_sum": 0.019069
+      "feature": "T_Amp_V6",
+      "mean_abs_shap": 0.444524,
+      "permutation_importance_sum": 0.000703
     },
     {
       "feature": "T_Amp_V5",
-      "mean_abs_shap": 0.330012,
-      "permutation_importance_sum": 0.004316
+      "mean_abs_shap": 0.307839,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "frontal_qrs_t_angle_deg",
+      "mean_abs_shap": 0.291067,
+      "permutation_importance_sum": 0.004215
+    },
+    {
+      "feature": "pathological_q_min_mv",
+      "mean_abs_shap": 0.241625,
+      "permutation_importance_sum": -0.001305
     },
     {
       "feature": "QRS_AxisFront_Global",
-      "mean_abs_shap": 0.306354,
-      "permutation_importance_sum": 0.01676
-    },
-    {
-      "feature": "T_Amp_V4",
-      "mean_abs_shap": 0.251991,
-      "permutation_importance_sum": 0.010136
+      "mean_abs_shap": 0.223554,
+      "permutation_importance_sum": 0.012947
     },
     {
       "feature": "age",
-      "mean_abs_shap": 0.244569,
-      "permutation_importance_sum": -0.004316
+      "mean_abs_shap": 0.21169,
+      "permutation_importance_sum": -0.001004
     },
     {
-      "feature": "T_Amp_I",
-      "mean_abs_shap": 0.160538,
-      "permutation_importance_sum": 0.003513
+      "feature": "T_Amp_V4",
+      "mean_abs_shap": 0.20205,
+      "permutation_importance_sum": -0.000602
     }
   ],
   "top_transformed_features": [
     {
-      "transformed_feature": "num__T_Amp_V6",
-      "original_feature": "T_Amp_V6",
-      "mean_abs_shap": 0.454897,
-      "permutation_importance": 0.003513,
-      "native_importance": 0.120075
-    },
-    {
       "transformed_feature": "num__T_Amp_aVR",
       "original_feature": "T_Amp_aVR",
-      "mean_abs_shap": 0.421255,
-      "permutation_importance": 0.008531,
-      "native_importance": 0.139932
+      "mean_abs_shap": 0.46934,
+      "permutation_importance": 0.005219,
+      "native_importance": 0.122562
     },
     {
-      "transformed_feature": "num__frontal_qrs_t_angle_deg",
-      "original_feature": "frontal_qrs_t_angle_deg",
-      "mean_abs_shap": 0.399666,
-      "permutation_importance": 0.019069,
-      "native_importance": 0.03559
+      "transformed_feature": "num__T_Amp_V6",
+      "original_feature": "T_Amp_V6",
+      "mean_abs_shap": 0.444524,
+      "permutation_importance": 0.000703,
+      "native_importance": 0.112321
     },
     {
       "transformed_feature": "num__T_Amp_V5",
       "original_feature": "T_Amp_V5",
-      "mean_abs_shap": 0.330012,
-      "permutation_importance": 0.004316,
-      "native_importance": 0.057401
+      "mean_abs_shap": 0.307839,
+      "permutation_importance": 0.0001,
+      "native_importance": 0.041929
+    },
+    {
+      "transformed_feature": "num__frontal_qrs_t_angle_deg",
+      "original_feature": "frontal_qrs_t_angle_deg",
+      "mean_abs_shap": 0.291067,
+      "permutation_importance": 0.004215,
+      "native_importance": 0.031101
+    },
+    {
+      "transformed_feature": "num__pathological_q_min_mv",
+      "original_feature": "pathological_q_min_mv",
+      "mean_abs_shap": 0.241625,
+      "permutation_importance": -0.001305,
+      "native_importance": 0.01808
     },
     {
       "transformed_feature": "num__QRS_AxisFront_Global",
       "original_feature": "QRS_AxisFront_Global",
-      "mean_abs_shap": 0.306354,
-      "permutation_importance": 0.01676,
-      "native_importance": 0.037205
-    },
-    {
-      "transformed_feature": "num__T_Amp_V4",
-      "original_feature": "T_Amp_V4",
-      "mean_abs_shap": 0.251991,
-      "permutation_importance": 0.010136,
-      "native_importance": 0.019506
+      "mean_abs_shap": 0.223554,
+      "permutation_importance": 0.012947,
+      "native_importance": 0.033499
     },
     {
       "transformed_feature": "num__age",
       "original_feature": "age",
-      "mean_abs_shap": 0.244569,
-      "permutation_importance": -0.004316,
-      "native_importance": 0.012147
+      "mean_abs_shap": 0.21169,
+      "permutation_importance": -0.001004,
+      "native_importance": 0.010325
     },
     {
-      "transformed_feature": "num__T_Amp_I",
-      "original_feature": "T_Amp_I",
-      "mean_abs_shap": 0.160538,
-      "permutation_importance": 0.003513,
-      "native_importance": 0.021352
+      "transformed_feature": "num__T_Amp_V4",
+      "original_feature": "T_Amp_V4",
+      "mean_abs_shap": 0.20205,
+      "permutation_importance": -0.000602,
+      "native_importance": 0.013478
     }
   ],
   "all_grouped_original_features": [
     {
-      "feature": "T_Amp_V6",
-      "mean_abs_shap": 0.454897,
-      "permutation_importance_sum": 0.003513
-    },
-    {
       "feature": "T_Amp_aVR",
-      "mean_abs_shap": 0.421255,
-      "permutation_importance_sum": 0.008531
-    },
-    {
-      "feature": "frontal_qrs_t_angle_deg",
-      "mean_abs_shap": 0.399666,
-      "permutation_importance_sum": 0.019069
-    },
-    {
-      "feature": "T_Amp_V5",
-      "mean_abs_shap": 0.330012,
-      "permutation_importance_sum": 0.004316
-    },
-    {
-      "feature": "QRS_AxisFront_Global",
-      "mean_abs_shap": 0.306354,
-      "permutation_importance_sum": 0.01676
-    },
-    {
-      "feature": "T_Amp_V4",
-      "mean_abs_shap": 0.251991,
-      "permutation_importance_sum": 0.010136
-    },
-    {
-      "feature": "age",
-      "mean_abs_shap": 0.244569,
-      "permutation_importance_sum": -0.004316
-    },
-    {
-      "feature": "T_Amp_I",
-      "mean_abs_shap": 0.160538,
-      "permutation_importance_sum": 0.003513
-    },
-    {
-      "feature": "PR_Int_Global",
-      "mean_abs_shap": 0.152128,
-      "permutation_importance_sum": 0.005118
-    },
-    {
-      "feature": "QRS_Dur_Global",
-      "mean_abs_shap": 0.129303,
-      "permutation_importance_sum": 0.000803
-    },
-    {
-      "feature": "st80_min_depression_mv",
-      "mean_abs_shap": 0.12217,
-      "permutation_importance_sum": -0.001004
-    },
-    {
-      "feature": "T_Amp_V3",
-      "mean_abs_shap": 0.120295,
-      "permutation_importance_sum": 0.003011
-    },
-    {
-      "feature": "QT_IntBazett_Global",
-      "mean_abs_shap": 0.1173,
-      "permutation_importance_sum": 0.006523
-    },
-    {
-      "feature": "T_Amp_II",
-      "mean_abs_shap": 0.113951,
-      "permutation_importance_sum": 0.006925
-    },
-    {
-      "feature": "ST_Amp_V3",
-      "mean_abs_shap": 0.106758,
-      "permutation_importance_sum": 0.005018
-    },
-    {
-      "feature": "ST_Amp80ms_V6",
-      "mean_abs_shap": 0.101821,
-      "permutation_importance_sum": 0.004717
-    },
-    {
-      "feature": "T_Amp_aVF",
-      "mean_abs_shap": 0.095009,
-      "permutation_importance_sum": 0.006523
-    },
-    {
-      "feature": "sex",
-      "mean_abs_shap": 0.089108,
-      "permutation_importance_sum": 0.00271
-    },
-    {
-      "feature": "QRS_Dur_V5",
-      "mean_abs_shap": 0.079315,
-      "permutation_importance_sum": 0.001004
-    },
-    {
-      "feature": "T_Amp_V2",
-      "mean_abs_shap": 0.078228,
-      "permutation_importance_sum": -0.000201
-    },
-    {
-      "feature": "ST_Amp80ms_V1",
-      "mean_abs_shap": 0.072188,
-      "permutation_importance_sum": -0.004817
-    },
-    {
-      "feature": "QRS_Dur_V6",
-      "mean_abs_shap": 0.070004,
-      "permutation_importance_sum": -0.0
-    },
-    {
-      "feature": "HR_Ventr_Global",
-      "mean_abs_shap": 0.067675,
-      "permutation_importance_sum": -0.000502
-    },
-    {
-      "feature": "ST_Amp80ms_V5",
-      "mean_abs_shap": 0.064795,
-      "permutation_importance_sum": 0.001807
-    },
-    {
-      "feature": "QRS_Dur_II",
-      "mean_abs_shap": 0.0604,
-      "permutation_importance_sum": 0.002208
-    },
-    {
-      "feature": "T_Dur_Global",
-      "mean_abs_shap": 0.060128,
-      "permutation_importance_sum": -0.000903
-    },
-    {
-      "feature": "T_AxisFront_Global",
-      "mean_abs_shap": 0.059683,
-      "permutation_importance_sum": 0.004014
-    },
-    {
-      "feature": "QRS_Dur_aVR",
-      "mean_abs_shap": 0.05919,
-      "permutation_importance_sum": 0.000703
-    },
-    {
-      "feature": "RR_Mean_Global",
-      "mean_abs_shap": 0.057635,
-      "permutation_importance_sum": 0.000703
-    },
-    {
-      "feature": "ST_Amp80ms_V4",
-      "mean_abs_shap": 0.054113,
-      "permutation_importance_sum": 0.000703
-    },
-    {
-      "feature": "QRS_Dur_aVF",
-      "mean_abs_shap": 0.052263,
-      "permutation_importance_sum": 0.001004
-    },
-    {
-      "feature": "QRS_Dur_V3",
-      "mean_abs_shap": 0.052045,
+      "mean_abs_shap": 0.46934,
       "permutation_importance_sum": 0.005219
     },
     {
-      "feature": "ST_Amp80ms_V2",
-      "mean_abs_shap": 0.050007,
-      "permutation_importance_sum": 0.001907
+      "feature": "T_Amp_V6",
+      "mean_abs_shap": 0.444524,
+      "permutation_importance_sum": 0.000703
     },
     {
-      "feature": "QRS_Dur_V1",
-      "mean_abs_shap": 0.049504,
-      "permutation_importance_sum": -0.0001
+      "feature": "T_Amp_V5",
+      "mean_abs_shap": 0.307839,
+      "permutation_importance_sum": 0.0001
     },
     {
-      "feature": "P_Term_V1",
-      "mean_abs_shap": 0.049475,
-      "permutation_importance_sum": 0.001606
+      "feature": "frontal_qrs_t_angle_deg",
+      "mean_abs_shap": 0.291067,
+      "permutation_importance_sum": 0.004215
     },
     {
-      "feature": "QRS_Dur_aVL",
-      "mean_abs_shap": 0.047938,
-      "permutation_importance_sum": 0.001104
+      "feature": "pathological_q_min_mv",
+      "mean_abs_shap": 0.241625,
+      "permutation_importance_sum": -0.001305
     },
     {
-      "feature": "QT_Int_V2",
-      "mean_abs_shap": 0.04501,
-      "permutation_importance_sum": -0.0
+      "feature": "QRS_AxisFront_Global",
+      "mean_abs_shap": 0.223554,
+      "permutation_importance_sum": 0.012947
     },
     {
-      "feature": "ST_Amp_III",
-      "mean_abs_shap": 0.044738,
-      "permutation_importance_sum": 0.000301
+      "feature": "age",
+      "mean_abs_shap": 0.21169,
+      "permutation_importance_sum": -0.001004
     },
     {
-      "feature": "ST_Amp_V1",
-      "mean_abs_shap": 0.043624,
-      "permutation_importance_sum": 0.003412
+      "feature": "T_Amp_V4",
+      "mean_abs_shap": 0.20205,
+      "permutation_importance_sum": -0.000602
     },
     {
-      "feature": "QRS_Dur_III",
-      "mean_abs_shap": 0.043048,
-      "permutation_importance_sum": 0.000602
+      "feature": "Q_Amp_aVF",
+      "mean_abs_shap": 0.154512,
+      "permutation_importance_sum": 0.000502
     },
     {
-      "feature": "T_Amp_aVL",
-      "mean_abs_shap": 0.042917,
-      "permutation_importance_sum": 0.001807
+      "feature": "st80_min_depression_mv",
+      "mean_abs_shap": 0.139624,
+      "permutation_importance_sum": -0.005219
     },
     {
-      "feature": "HR_Var_Global",
-      "mean_abs_shap": 0.042869,
-      "permutation_importance_sum": 0.001204
-    },
-    {
-      "feature": "ST_Amp_V4",
-      "mean_abs_shap": 0.042651,
-      "permutation_importance_sum": 0.002007
-    },
-    {
-      "feature": "ST_Amp80ms_aVR",
-      "mean_abs_shap": 0.040785,
-      "permutation_importance_sum": -0.000903
-    },
-    {
-      "feature": "ST_Amp80ms_V3",
-      "mean_abs_shap": 0.040735,
+      "feature": "R_Amp_V2",
+      "mean_abs_shap": 0.13421,
       "permutation_importance_sum": 0.004014
     },
     {
-      "feature": "QRS_Dur_V2",
-      "mean_abs_shap": 0.040464,
-      "permutation_importance_sum": 0.002108
-    },
-    {
-      "feature": "RR_StdDev_Global",
-      "mean_abs_shap": 0.036811,
-      "permutation_importance_sum": -0.000401
-    },
-    {
-      "feature": "ST_Amp80ms_I",
-      "mean_abs_shap": 0.035697,
-      "permutation_importance_sum": 0.001305
-    },
-    {
-      "feature": "QT_IntCorr_Global",
-      "mean_abs_shap": 0.031658,
-      "permutation_importance_sum": 0.003713
-    },
-    {
-      "feature": "QT_Disp_Global",
-      "mean_abs_shap": 0.031247,
-      "permutation_importance_sum": 0.001807
-    },
-    {
-      "feature": "st80_max_abs_mv",
-      "mean_abs_shap": 0.024527,
-      "permutation_importance_sum": 0.000201
-    },
-    {
-      "feature": "ST_AxisFront_Global",
-      "mean_abs_shap": 0.022731,
-      "permutation_importance_sum": -0.000201
-    },
-    {
-      "feature": "ST_Amp_II",
-      "mean_abs_shap": 0.022506,
-      "permutation_importance_sum": 0.00291
-    },
-    {
-      "feature": "QRS_Dur_I",
-      "mean_abs_shap": 0.020706,
-      "permutation_importance_sum": 0.000502
-    },
-    {
-      "feature": "ST_Amp_V5",
-      "mean_abs_shap": 0.01973,
-      "permutation_importance_sum": 0.001505
-    },
-    {
-      "feature": "T_Amp_III",
-      "mean_abs_shap": 0.019089,
-      "permutation_importance_sum": 0.001706
-    },
-    {
-      "feature": "P_Dur_Global",
-      "mean_abs_shap": 0.018991,
-      "permutation_importance_sum": 0.001204
-    },
-    {
-      "feature": "P_AxisFront_Global",
-      "mean_abs_shap": 0.018831,
-      "permutation_importance_sum": 0.001606
-    },
-    {
-      "feature": "QT_Int_aVF",
-      "mean_abs_shap": 0.018426,
-      "permutation_importance_sum": 0.000602
-    },
-    {
-      "feature": "ST_Amp_V2",
-      "mean_abs_shap": 0.018194,
-      "permutation_importance_sum": -0.0001
-    },
-    {
-      "feature": "ST_Amp80ms_III",
-      "mean_abs_shap": 0.017675,
-      "permutation_importance_sum": 0.002509
-    },
-    {
-      "feature": "ST_Amp_aVR",
-      "mean_abs_shap": 0.016822,
-      "permutation_importance_sum": 0.001807
-    },
-    {
-      "feature": "ST_Amp80ms_aVF",
-      "mean_abs_shap": 0.016625,
-      "permutation_importance_sum": 0.000602
-    },
-    {
-      "feature": "ST_Amp_V6",
-      "mean_abs_shap": 0.015613,
-      "permutation_importance_sum": 0.0
-    },
-    {
-      "feature": "QT_Int_V4",
-      "mean_abs_shap": 0.015509,
-      "permutation_importance_sum": 0.000803
-    },
-    {
-      "feature": "T_Amp_V1",
-      "mean_abs_shap": 0.014985,
-      "permutation_importance_sum": -0.0
-    },
-    {
-      "feature": "ST_Amp_I",
-      "mean_abs_shap": 0.013334,
-      "permutation_importance_sum": -0.000401
-    },
-    {
-      "feature": "ST_Amp80ms_aVL",
-      "mean_abs_shap": 0.012926,
-      "permutation_importance_sum": 0.000803
-    },
-    {
-      "feature": "QRS_Dur_V4",
-      "mean_abs_shap": 0.012573,
-      "permutation_importance_sum": 0.001305
-    },
-    {
-      "feature": "QT_Int_V1",
-      "mean_abs_shap": 0.012442,
+      "feature": "T_Amp_I",
+      "mean_abs_shap": 0.13006,
       "permutation_importance_sum": 0.001104
     },
     {
-      "feature": "QT_Int_III",
-      "mean_abs_shap": 0.012366,
+      "feature": "QT_IntBazett_Global",
+      "mean_abs_shap": 0.111016,
+      "permutation_importance_sum": 0.001907
+    },
+    {
+      "feature": "sokolow_lyon_lvh_mv",
+      "mean_abs_shap": 0.110955,
+      "permutation_importance_sum": 0.006323
+    },
+    {
+      "feature": "PR_Int_Global",
+      "mean_abs_shap": 0.108964,
+      "permutation_importance_sum": 0.001305
+    },
+    {
+      "feature": "T_Amp_V3",
+      "mean_abs_shap": 0.107705,
+      "permutation_importance_sum": -0.001807
+    },
+    {
+      "feature": "QRS_Dur_Global",
+      "mean_abs_shap": 0.104277,
+      "permutation_importance_sum": -0.001606
+    },
+    {
+      "feature": "R_Amp_V3",
+      "mean_abs_shap": 0.102934,
+      "permutation_importance_sum": 0.000903
+    },
+    {
+      "feature": "T_Amp_II",
+      "mean_abs_shap": 0.097667,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "S_Amp_V2",
+      "mean_abs_shap": 0.095419,
+      "permutation_importance_sum": -0.000903
+    },
+    {
+      "feature": "R_Amp_II",
+      "mean_abs_shap": 0.085108,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "ST_Slope_I",
+      "mean_abs_shap": 0.083825,
+      "permutation_importance_sum": 0.000602
+    },
+    {
+      "feature": "sex",
+      "mean_abs_shap": 0.071856,
+      "permutation_importance_sum": 0.001104
+    },
+    {
+      "feature": "P_Amp_aVR",
+      "mean_abs_shap": 0.064157,
+      "permutation_importance_sum": -0.001204
+    },
+    {
+      "feature": "T_Amp_aVF",
+      "mean_abs_shap": 0.061558,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "P_Amp_V3",
+      "mean_abs_shap": 0.060793,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "QRS_Dur_aVF",
+      "mean_abs_shap": 0.060277,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "QRS_Dur_III",
+      "mean_abs_shap": 0.059345,
+      "permutation_importance_sum": -0.001606
+    },
+    {
+      "feature": "R_Amp_aVF",
+      "mean_abs_shap": 0.057979,
+      "permutation_importance_sum": 0.000401
+    },
+    {
+      "feature": "ST_Slope_V1",
+      "mean_abs_shap": 0.054835,
+      "permutation_importance_sum": -0.001004
+    },
+    {
+      "feature": "QRS_Dur_V5",
+      "mean_abs_shap": 0.054043,
+      "permutation_importance_sum": -0.001204
+    },
+    {
+      "feature": "QRS_Dur_V1",
+      "mean_abs_shap": 0.052412,
+      "permutation_importance_sum": -0.001606
+    },
+    {
+      "feature": "ST_Amp80ms_V6",
+      "mean_abs_shap": 0.051737,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "ST_Slope_V2",
+      "mean_abs_shap": 0.049783,
+      "permutation_importance_sum": -0.001204
+    },
+    {
+      "feature": "ST_Amp80ms_V2",
+      "mean_abs_shap": 0.048738,
+      "permutation_importance_sum": -0.001706
+    },
+    {
+      "feature": "qtc_method_spread_ms",
+      "mean_abs_shap": 0.047995,
+      "permutation_importance_sum": -0.000602
+    },
+    {
+      "feature": "HR_Var_Global",
+      "mean_abs_shap": 0.04656,
+      "permutation_importance_sum": -0.001004
+    },
+    {
+      "feature": "P_Term_V1",
+      "mean_abs_shap": 0.046095,
+      "permutation_importance_sum": 0.001004
+    },
+    {
+      "feature": "R_Amp_V6",
+      "mean_abs_shap": 0.045381,
+      "permutation_importance_sum": 0.001305
+    },
+    {
+      "feature": "R_Amp_I",
+      "mean_abs_shap": 0.044509,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "R_Amp_aVL",
+      "mean_abs_shap": 0.041282,
+      "permutation_importance_sum": 0.000903
+    },
+    {
+      "feature": "t_inversion_lead_count",
+      "mean_abs_shap": 0.039924,
+      "permutation_importance_sum": -0.001505
+    },
+    {
+      "feature": "QRS_Dur_V2",
+      "mean_abs_shap": 0.038747,
+      "permutation_importance_sum": -0.001204
+    },
+    {
+      "feature": "QRS_Dur_II",
+      "mean_abs_shap": 0.038373,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "cornell_lvh_mv",
+      "mean_abs_shap": 0.037859,
       "permutation_importance_sum": 0.000502
     },
     {
-      "feature": "ST_Amp_aVF",
-      "mean_abs_shap": 0.011607,
-      "permutation_importance_sum": 0.000803
+      "feature": "T_Dur_Global",
+      "mean_abs_shap": 0.036978,
+      "permutation_importance_sum": -0.001004
     },
     {
-      "feature": "flag_static_noise",
-      "mean_abs_shap": 0.011473,
+      "feature": "S_Amp_II",
+      "mean_abs_shap": 0.036949,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "RR_StdDev_Global",
+      "mean_abs_shap": 0.036903,
+      "permutation_importance_sum": -0.001204
+    },
+    {
+      "feature": "S_Amp_V4",
+      "mean_abs_shap": 0.034971,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "Q_Amp_III",
+      "mean_abs_shap": 0.034597,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "ST_Amp80ms_V5",
+      "mean_abs_shap": 0.034173,
+      "permutation_importance_sum": -0.001505
+    },
+    {
+      "feature": "QRS_Dur_aVL",
+      "mean_abs_shap": 0.033546,
+      "permutation_importance_sum": -0.001606
+    },
+    {
+      "feature": "P_Amp_V1",
+      "mean_abs_shap": 0.032367,
+      "permutation_importance_sum": 0.000401
+    },
+    {
+      "feature": "ST_Amp_V3",
+      "mean_abs_shap": 0.031991,
+      "permutation_importance_sum": 0.000401
+    },
+    {
+      "feature": "ST_Amp80ms_V4",
+      "mean_abs_shap": 0.031883,
+      "permutation_importance_sum": -0.000502
+    },
+    {
+      "feature": "R_Amp_III",
+      "mean_abs_shap": 0.031375,
+      "permutation_importance_sum": 0.000301
+    },
+    {
+      "feature": "Q_Amp_V2",
+      "mean_abs_shap": 0.031123,
+      "permutation_importance_sum": 0.000301
+    },
+    {
+      "feature": "R_Amp_aVR",
+      "mean_abs_shap": 0.030684,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "Q_Amp_II",
+      "mean_abs_shap": 0.03041,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "S_Amp_V1",
+      "mean_abs_shap": 0.030079,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "R_Amp_V5",
+      "mean_abs_shap": 0.029867,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "ST_Amp_III",
+      "mean_abs_shap": 0.029184,
+      "permutation_importance_sum": -0.000602
+    },
+    {
+      "feature": "P_Amp_V4",
+      "mean_abs_shap": 0.028327,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "QRS_Dur_V6",
+      "mean_abs_shap": 0.02816,
+      "permutation_importance_sum": -0.000903
+    },
+    {
+      "feature": "ST_Slope_V6",
+      "mean_abs_shap": 0.027709,
       "permutation_importance_sum": -0.000703
     },
     {
-      "feature": "QT_Int_aVL",
-      "mean_abs_shap": 0.01009,
-      "permutation_importance_sum": 0.000502
+      "feature": "precordial_r_progression_diff",
+      "mean_abs_shap": 0.026041,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "HR_Ventr_Global",
+      "mean_abs_shap": 0.025456,
+      "permutation_importance_sum": -0.000703
+    },
+    {
+      "feature": "ST_Amp_V4",
+      "mean_abs_shap": 0.022518,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "ST_Amp80ms_V1",
+      "mean_abs_shap": 0.02213,
+      "permutation_importance_sum": -0.000703
+    },
+    {
+      "feature": "Q_Amp_V3",
+      "mean_abs_shap": 0.020973,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "QRS_Dur_aVR",
+      "mean_abs_shap": 0.020673,
+      "permutation_importance_sum": -0.000903
+    },
+    {
+      "feature": "ST_Amp80ms_II",
+      "mean_abs_shap": 0.018883,
+      "permutation_importance_sum": -0.000703
+    },
+    {
+      "feature": "ST_Amp80ms_V3",
+      "mean_abs_shap": 0.018157,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "P_Amp_V2",
+      "mean_abs_shap": 0.017753,
+      "permutation_importance_sum": -0.000502
+    },
+    {
+      "feature": "ST_Slope_V4",
+      "mean_abs_shap": 0.017323,
+      "permutation_importance_sum": -0.000803
+    },
+    {
+      "feature": "ST_Amp_V6",
+      "mean_abs_shap": 0.017295,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "ST_Amp80ms_aVF",
+      "mean_abs_shap": 0.017122,
+      "permutation_importance_sum": -0.000803
+    },
+    {
+      "feature": "ST_Slope_aVL",
+      "mean_abs_shap": 0.015629,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "T_Amp_V2",
+      "mean_abs_shap": 0.015373,
+      "permutation_importance_sum": -0.000803
+    },
+    {
+      "feature": "ST_Amp80ms_aVR",
+      "mean_abs_shap": 0.015043,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "S_Amp_V6",
+      "mean_abs_shap": 0.014941,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "ST_Amp_aVR",
+      "mean_abs_shap": 0.014894,
+      "permutation_importance_sum": -0.000502
+    },
+    {
+      "feature": "QT_Int_V2",
+      "mean_abs_shap": 0.013786,
+      "permutation_importance_sum": -0.001305
+    },
+    {
+      "feature": "ST_AxisFront_Global",
+      "mean_abs_shap": 0.013093,
+      "permutation_importance_sum": -0.000803
+    },
+    {
+      "feature": "P_Dur_Global",
+      "mean_abs_shap": 0.012873,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "S_Amp_V3",
+      "mean_abs_shap": 0.012833,
+      "permutation_importance_sum": -0.000602
+    },
+    {
+      "feature": "T_AxisFront_Global",
+      "mean_abs_shap": 0.012499,
+      "permutation_importance_sum": 0.000703
+    },
+    {
+      "feature": "ST_Slope_aVR",
+      "mean_abs_shap": 0.01248,
+      "permutation_importance_sum": -0.000602
+    },
+    {
+      "feature": "S_Amp_aVL",
+      "mean_abs_shap": 0.012147,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "P_Amp_II",
+      "mean_abs_shap": 0.012138,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "Q_Amp_V6",
+      "mean_abs_shap": 0.011313,
+      "permutation_importance_sum": 0.000401
+    },
+    {
+      "feature": "ST_Amp80ms_I",
+      "mean_abs_shap": 0.010398,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "QT_Int_aVF",
+      "mean_abs_shap": 0.010079,
+      "permutation_importance_sum": -0.0
+    },
+    {
+      "feature": "S_Amp_V5",
+      "mean_abs_shap": 0.009964,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "st80_max_abs_mv",
+      "mean_abs_shap": 0.009351,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "QT_Int_V4",
+      "mean_abs_shap": 0.009306,
+      "permutation_importance_sum": -0.000502
+    },
+    {
+      "feature": "P_Amp_aVL",
+      "mean_abs_shap": 0.009289,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "P_Amp_V6",
+      "mean_abs_shap": 0.009246,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "QT_Disp_Global",
+      "mean_abs_shap": 0.0091,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "P_Amp_III",
+      "mean_abs_shap": 0.009089,
+      "permutation_importance_sum": 0.000301
+    },
+    {
+      "feature": "R_Amp_V4",
+      "mean_abs_shap": 0.009057,
+      "permutation_importance_sum": -0.000502
+    },
+    {
+      "feature": "P_Amp_V5",
+      "mean_abs_shap": 0.00902,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "ST_Amp_V5",
+      "mean_abs_shap": 0.008865,
+      "permutation_importance_sum": -0.000502
+    },
+    {
+      "feature": "flag_static_noise",
+      "mean_abs_shap": 0.007947,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "RR_Mean_Global",
+      "mean_abs_shap": 0.007924,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "ST_Amp_aVF",
+      "mean_abs_shap": 0.007878,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "P_Amp_aVF",
+      "mean_abs_shap": 0.007835,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "QRS_Dur_V4",
+      "mean_abs_shap": 0.007728,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "S_Amp_aVR",
+      "mean_abs_shap": 0.007592,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "Q_Amp_aVL",
+      "mean_abs_shap": 0.007491,
+      "permutation_importance_sum": 0.0
     },
     {
       "feature": "ST_Dur_Global",
-      "mean_abs_shap": 0.009888,
+      "mean_abs_shap": 0.006926,
+      "permutation_importance_sum": -0.000903
+    },
+    {
+      "feature": "ST_Amp_V1",
+      "mean_abs_shap": 0.00692,
       "permutation_importance_sum": -0.000201
     },
     {
       "feature": "QT_Int_I",
-      "mean_abs_shap": 0.009843,
+      "mean_abs_shap": 0.006843,
+      "permutation_importance_sum": -0.0
+    },
+    {
+      "feature": "ST_Amp80ms_III",
+      "mean_abs_shap": 0.006841,
       "permutation_importance_sum": 0.0
     },
     {
-      "feature": "QT_IntFridericia_Global",
-      "mean_abs_shap": 0.009688,
+      "feature": "P_AxisFront_Global",
+      "mean_abs_shap": 0.006669,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "Q_Amp_I",
+      "mean_abs_shap": 0.006529,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "QRS_Dur_I",
+      "mean_abs_shap": 0.006526,
+      "permutation_importance_sum": -0.001305
+    },
+    {
+      "feature": "QT_IntCorr_Global",
+      "mean_abs_shap": 0.006407,
       "permutation_importance_sum": 0.0001
     },
     {
-      "feature": "ST_Amp_aVL",
-      "mean_abs_shap": 0.009677,
+      "feature": "Q_Amp_aVR",
+      "mean_abs_shap": 0.006262,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "QT_IntFridericia_Global",
+      "mean_abs_shap": 0.006252,
       "permutation_importance_sum": -0.000401
     },
     {
-      "feature": "QT_Int_V3",
-      "mean_abs_shap": 0.009211,
+      "feature": "QT_Int_V1",
+      "mean_abs_shap": 0.005947,
+      "permutation_importance_sum": -0.000301
+    },
+    {
+      "feature": "ST_Amp_V2",
+      "mean_abs_shap": 0.005926,
       "permutation_importance_sum": -0.000201
     },
     {
-      "feature": "QT_Int_V6",
-      "mean_abs_shap": 0.00905,
-      "permutation_importance_sum": -0.0001
-    },
-    {
-      "feature": "st80_max_elevation_mv",
-      "mean_abs_shap": 0.009015,
-      "permutation_importance_sum": -0.0001
-    },
-    {
-      "feature": "QT_IntFramingham_Global",
-      "mean_abs_shap": 0.008718,
-      "permutation_importance_sum": 0.001405
-    },
-    {
-      "feature": "ST_Amp80ms_II",
-      "mean_abs_shap": 0.008014,
+      "feature": "QT_Int_V3",
+      "mean_abs_shap": 0.005907,
       "permutation_importance_sum": 0.0001
     },
     {
-      "feature": "QT_Int_II",
-      "mean_abs_shap": 0.007461,
+      "feature": "ST_Slope_V5",
+      "mean_abs_shap": 0.00582,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "st80_max_elevation_mv",
+      "mean_abs_shap": 0.005685,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "ST_Slope_II",
+      "mean_abs_shap": 0.00555,
       "permutation_importance_sum": -0.000201
     },
     {
       "feature": "QT_Int_V5",
-      "mean_abs_shap": 0.006202,
+      "mean_abs_shap": 0.005462,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "QT_Int_aVL",
+      "mean_abs_shap": 0.005438,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "ST_Amp80ms_aVL",
+      "mean_abs_shap": 0.005306,
+      "permutation_importance_sum": 0.000301
+    },
+    {
+      "feature": "P_Amp_I",
+      "mean_abs_shap": 0.005295,
+      "permutation_importance_sum": -0.000401
+    },
+    {
+      "feature": "ST_Amp_I",
+      "mean_abs_shap": 0.005121,
+      "permutation_importance_sum": 0.000301
+    },
+    {
+      "feature": "R_Amp_V1",
+      "mean_abs_shap": 0.005121,
+      "permutation_importance_sum": -0.0
+    },
+    {
+      "feature": "QT_Int_II",
+      "mean_abs_shap": 0.005066,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "T_Amp_III",
+      "mean_abs_shap": 0.004859,
+      "permutation_importance_sum": -0.000602
+    },
+    {
+      "feature": "S_Amp_aVF",
+      "mean_abs_shap": 0.004783,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "T_Amp_aVL",
+      "mean_abs_shap": 0.004566,
       "permutation_importance_sum": 0.0
     },
     {
+      "feature": "QT_Int_III",
+      "mean_abs_shap": 0.003954,
+      "permutation_importance_sum": 0.000201
+    },
+    {
+      "feature": "Q_Amp_V4",
+      "mean_abs_shap": 0.003924,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "ST_Amp_aVL",
+      "mean_abs_shap": 0.003858,
+      "permutation_importance_sum": -0.0
+    },
+    {
+      "feature": "T_Amp_V1",
+      "mean_abs_shap": 0.00377,
+      "permutation_importance_sum": 0.000401
+    },
+    {
+      "feature": "Q_Amp_V5",
+      "mean_abs_shap": 0.003681,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "QT_IntFramingham_Global",
+      "mean_abs_shap": 0.003348,
+      "permutation_importance_sum": 0.000301
+    },
+    {
+      "feature": "S_Amp_III",
+      "mean_abs_shap": 0.00301,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "QT_Int_aVR",
+      "mean_abs_shap": 0.002927,
+      "permutation_importance_sum": 0.000401
+    },
+    {
+      "feature": "QRS_Dur_V3",
+      "mean_abs_shap": 0.002888,
+      "permutation_importance_sum": 0.000301
+    },
+    {
+      "feature": "S_Amp_I",
+      "mean_abs_shap": 0.002692,
+      "permutation_importance_sum": -0.0001
+    },
+    {
+      "feature": "ST_Amp_II",
+      "mean_abs_shap": 0.002638,
+      "permutation_importance_sum": -0.000703
+    },
+    {
+      "feature": "QT_Int_V6",
+      "mean_abs_shap": 0.002553,
+      "permutation_importance_sum": -0.000201
+    },
+    {
+      "feature": "ST_Slope_V3",
+      "mean_abs_shap": 0.001775,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "ST_Slope_III",
+      "mean_abs_shap": 0.001767,
+      "permutation_importance_sum": 0.000201
+    },
+    {
       "feature": "HR__Global",
-      "mean_abs_shap": 0.00548,
+      "mean_abs_shap": 0.001487,
+      "permutation_importance_sum": 0.0001
+    },
+    {
+      "feature": "ST_Slope_aVF",
+      "mean_abs_shap": 0.001178,
       "permutation_importance_sum": 0.0
     },
     {
       "feature": "HR_Sinus_Global",
-      "mean_abs_shap": 0.004028,
-      "permutation_importance_sum": 0.000401
-    },
-    {
-      "feature": "QT_Int_aVR",
-      "mean_abs_shap": 0.001885,
-      "permutation_importance_sum": 0.000401
+      "mean_abs_shap": 0.001134,
+      "permutation_importance_sum": -0.000201
     },
     {
       "feature": "QT_Int_Global",
-      "mean_abs_shap": 0.000997,
-      "permutation_importance_sum": 0.0
+      "mean_abs_shap": 0.000754,
+      "permutation_importance_sum": 0.0001
     },
     {
-      "feature": "flag_baseline_drift",
-      "mean_abs_shap": 0.000566,
-      "permutation_importance_sum": -0.0001
-    },
-    {
-      "feature": "flag_pacemaker",
-      "mean_abs_shap": 0.000296,
+      "feature": "Q_Amp_V1",
+      "mean_abs_shap": 0.000313,
       "permutation_importance_sum": 0.0
     },
     {
       "feature": "LVH_Strain_Global",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "flag_baseline_drift",
       "mean_abs_shap": 0.0,
       "permutation_importance_sum": 0.0
     },
@@ -579,390 +904,14 @@
       "feature": "flag_electrodes_problems",
       "mean_abs_shap": 0.0,
       "permutation_importance_sum": 0.0
+    },
+    {
+      "feature": "flag_pacemaker",
+      "mean_abs_shap": 0.0,
+      "permutation_importance_sum": 0.0
     }
   ],
   "pdp_ice": [
-    {
-      "feature_index": 83,
-      "transformed_feature": "num__T_Amp_V6",
-      "original_feature": "T_Amp_V6",
-      "grid_values": [
-        -1.7217,
-        -1.4613,
-        -1.201,
-        -0.9406,
-        -0.6803,
-        -0.4199,
-        -0.1596,
-        0.1008,
-        0.3611,
-        0.6215,
-        0.8819,
-        1.1422,
-        1.4026,
-        1.6629,
-        1.9233
-      ],
-      "average": [
-        0.66141,
-        0.66141,
-        0.66141,
-        0.66139,
-        0.65144,
-        0.65672,
-        0.57576,
-        0.55847,
-        0.55683,
-        0.5576,
-        0.55998,
-        0.56063,
-        0.55832,
-        0.55849,
-        0.55845
-      ],
-      "individual": [
-        [
-          0.4261278510093689,
-          0.4261278510093689,
-          0.4261278510093689,
-          0.4261278510093689,
-          0.3664226830005646,
-          0.3854295015335083,
-          0.252266526222229,
-          0.19869980216026306,
-          0.19443437457084656,
-          0.19443437457084656,
-          0.19443437457084656,
-          0.20449240505695343,
-          0.20449240505695343,
-          0.20449240505695343,
-          0.20449240505695343
-        ],
-        [
-          0.47419267892837524,
-          0.47419267892837524,
-          0.47419267892837524,
-          0.47419267892837524,
-          0.47419267892837524,
-          0.4992316961288452,
-          0.20392662286758423,
-          0.16157393157482147,
-          0.16157393157482147,
-          0.16157393157482147,
-          0.16157393157482147,
-          0.16157393157482147,
-          0.16157393157482147,
-          0.16157393157482147,
-          0.16157393157482147
-        ],
-        [
-          0.996698260307312,
-          0.996698260307312,
-          0.996698260307312,
-          0.996698260307312,
-          0.9965558052062988,
-          0.9964205026626587,
-          0.9939919114112854,
-          0.9933680891990662,
-          0.9920163154602051,
-          0.9920163154602051,
-          0.9919496774673462,
-          0.9915531277656555,
-          0.9915531277656555,
-          0.9915531277656555,
-          0.9915531277656555
-        ],
-        [
-          0.9992813467979431,
-          0.9992813467979431,
-          0.9992813467979431,
-          0.9992813467979431,
-          0.99913090467453,
-          0.9989381432533264,
-          0.998931348323822,
-          0.9989898800849915,
-          0.9991231560707092,
-          0.9990901947021484,
-          0.9989120960235596,
-          0.9987484216690063,
-          0.9985454082489014,
-          0.9985454082489014,
-          0.9985454082489014
-        ],
-        [
-          0.9771187901496887,
-          0.9771187901496887,
-          0.9771187901496887,
-          0.9771187901496887,
-          0.9771187901496887,
-          0.9746360778808594,
-          0.9614096879959106,
-          0.9536868929862976,
-          0.9536868929862976,
-          0.9536868929862976,
-          0.962648868560791,
-          0.9564817547798157,
-          0.9539561867713928,
-          0.9539561867713928,
-          0.9539561867713928
-        ],
-        [
-          0.9981735944747925,
-          0.9981735944747925,
-          0.9981735944747925,
-          0.9981735944747925,
-          0.9980946183204651,
-          0.9976708292961121,
-          0.9970676302909851,
-          0.99722820520401,
-          0.9969906806945801,
-          0.9971092343330383,
-          0.9960821270942688,
-          0.9954946041107178,
-          0.9939091205596924,
-          0.9939091205596924,
-          0.9939091205596924
-        ],
-        [
-          0.3756556212902069,
-          0.3756556212902069,
-          0.3756556212902069,
-          0.3756556212902069,
-          0.34132105112075806,
-          0.35849764943122864,
-          0.1354164332151413,
-          0.12302464991807938,
-          0.12014015018939972,
-          0.12014015018939972,
-          0.13122324645519257,
-          0.13857388496398926,
-          0.140234112739563,
-          0.140234112739563,
-          0.140234112739563
-        ],
-        [
-          0.5364261865615845,
-          0.5364261865615845,
-          0.5364261865615845,
-          0.5364261865615845,
-          0.4740324318408966,
-          0.4942665100097656,
-          0.21854856610298157,
-          0.1458972841501236,
-          0.14587275683879852,
-          0.14587275683879852,
-          0.14587275683879852,
-          0.14587275683879852,
-          0.1386672705411911,
-          0.1386672705411911,
-          0.1386672705411911
-        ],
-        [
-          0.9948878884315491,
-          0.9948878884315491,
-          0.9948878884315491,
-          0.9948878884315491,
-          0.9946171641349792,
-          0.9943162798881531,
-          0.9878240823745728,
-          0.9856234788894653,
-          0.9854887127876282,
-          0.9837607741355896,
-          0.9847036600112915,
-          0.9856241941452026,
-          0.9850753545761108,
-          0.9850753545761108,
-          0.9850753545761108
-        ],
-        [
-          0.40978845953941345,
-          0.40978845953941345,
-          0.40978845953941345,
-          0.40978845953941345,
-          0.37420395016670227,
-          0.3920504152774811,
-          0.18639551103115082,
-          0.1626800298690796,
-          0.16265322268009186,
-          0.16265322268009186,
-          0.16265322268009186,
-          0.16265322268009186,
-          0.16067801415920258,
-          0.16067801415920258,
-          0.16067801415920258
-        ],
-        [
-          0.6949320435523987,
-          0.6949320435523987,
-          0.6949320435523987,
-          0.6949320435523987,
-          0.6562797427177429,
-          0.644832193851471,
-          0.36625397205352783,
-          0.3487236499786377,
-          0.34483784437179565,
-          0.39179131388664246,
-          0.39179131388664246,
-          0.3803020715713501,
-          0.3664854168891907,
-          0.3664854168891907,
-          0.3664854168891907
-        ],
-        [
-          0.11180369555950165,
-          0.11180369555950165,
-          0.11180369555950165,
-          0.11180369555950165,
-          0.11180369555950165,
-          0.12274447828531265,
-          0.04784836247563362,
-          0.03492582216858864,
-          0.029531758278608322,
-          0.029531758278608322,
-          0.029531758278608322,
-          0.029531758278608322,
-          0.029531758278608322,
-          0.029531758278608322,
-          0.029531758278608322
-        ],
-        [
-          0.3014926016330719,
-          0.3014926016330719,
-          0.3014926016330719,
-          0.3014926016330719,
-          0.27099424600601196,
-          0.2861693799495697,
-          0.11160692572593689,
-          0.08737696707248688,
-          0.08736125379800797,
-          0.08736125379800797,
-          0.09952843189239502,
-          0.0971301943063736,
-          0.10514245927333832,
-          0.10514245927333832,
-          0.10514245927333832
-        ],
-        [
-          0.9992035031318665,
-          0.9992035031318665,
-          0.9992035031318665,
-          0.9992035031318665,
-          0.9990979433059692,
-          0.999091386795044,
-          0.999040424823761,
-          0.9990975856781006,
-          0.9990028738975525,
-          0.9990028738975525,
-          0.9989526271820068,
-          0.9988685846328735,
-          0.998768150806427,
-          0.998768150806427,
-          0.998768150806427
-        ],
-        [
-          0.29087725281715393,
-          0.29087725281715393,
-          0.29087725281715393,
-          0.29087725281715393,
-          0.2610514461994171,
-          0.276981920003891,
-          0.11890110373497009,
-          0.08218930661678314,
-          0.08017472177743912,
-          0.08017472177743912,
-          0.10542532801628113,
-          0.11151635646820068,
-          0.11151635646820068,
-          0.11151635646820068,
-          0.11151635646820068
-        ],
-        [
-          0.9486468434333801,
-          0.9486468434333801,
-          0.9486468434333801,
-          0.9486468434333801,
-          0.9486468434333801,
-          0.9442248940467834,
-          0.9074214100837708,
-          0.9003853797912598,
-          0.8979364633560181,
-          0.8906309604644775,
-          0.9000805020332336,
-          0.8956354260444641,
-          0.8899847269058228,
-          0.8899847269058228,
-          0.8899847269058228
-        ],
-        [
-          0.9981834292411804,
-          0.9981834292411804,
-          0.9981834292411804,
-          0.9979077577590942,
-          0.9978173971176147,
-          0.9973793029785156,
-          0.9961028099060059,
-          0.9962916374206543,
-          0.99595707654953,
-          0.995671272277832,
-          0.9948272109031677,
-          0.9940525889396667,
-          0.9936209321022034,
-          0.9936209321022034,
-          0.9936209321022034
-        ],
-        [
-          0.9947927594184875,
-          0.9947927594184875,
-          0.9947927594184875,
-          0.9947927594184875,
-          0.9950937032699585,
-          0.9948981404304504,
-          0.9937419295310974,
-          0.9933943152427673,
-          0.9927603006362915,
-          0.9930798411369324,
-          0.9935802221298218,
-          0.9939697980880737,
-          0.9934709072113037,
-          0.9934709072113037,
-          0.9934709072113037
-        ],
-        [
-          0.6986367702484131,
-          0.6986367702484131,
-          0.6986367702484131,
-          0.6986367702484131,
-          0.6662852764129639,
-          0.6840528249740601,
-          0.5734356641769409,
-          0.47337454557418823,
-          0.4733255207538605,
-          0.4733255207538605,
-          0.4733255207538605,
-          0.4733255207538605,
-          0.4586304724216461,
-          0.4586304724216461,
-          0.4586304724216461
-        ],
-        [
-          0.9982050657272339,
-          0.9982050657272339,
-          0.9982050657272339,
-          0.9982050657272339,
-          0.9981276392936707,
-          0.9981141090393066,
-          0.997967541217804,
-          0.9977774024009705,
-          0.9977774024009705,
-          0.9977774024009705,
-          0.997458279132843,
-          0.9972545504570007,
-          0.9970880150794983,
-          0.9970880150794983,
-          0.9970880150794983
-        ]
-      ]
-    },
     {
       "feature_index": 75,
       "transformed_feature": "num__T_Amp_aVR",
@@ -985,362 +934,743 @@
         1.4561
       ],
       "average": [
-        0.54836,
-        0.54836,
-        0.54859,
-        0.54888,
-        0.55214,
-        0.55537,
-        0.57041,
-        0.57577,
-        0.61477,
-        0.64843,
-        0.65239,
-        0.65239,
-        0.65239,
-        0.65239,
-        0.64909
+        0.51248,
+        0.51248,
+        0.51257,
+        0.51257,
+        0.51371,
+        0.5206,
+        0.53047,
+        0.54297,
+        0.57507,
+        0.59872,
+        0.6007,
+        0.6007,
+        0.6007,
+        0.6007,
+        0.6007
       ],
       "individual": [
         [
-          0.19443437457084656,
-          0.19443437457084656,
-          0.19443437457084656,
-          0.19443437457084656,
-          0.20171324908733368,
-          0.2062375396490097,
-          0.24320733547210693,
-          0.2506629228591919,
-          0.34698694944381714,
-          0.5026344060897827,
-          0.5025030970573425,
-          0.5025030970573425,
-          0.5025030970573425,
-          0.5025030970573425,
-          0.5025030970573425
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.08793062716722488,
+          0.1066436767578125,
+          0.12650510668754578,
+          0.19166187942028046,
+          0.2522691488265991,
+          0.2526204288005829,
+          0.2526204288005829,
+          0.2526204288005829,
+          0.2526204288005829,
+          0.2526204288005829
         ],
         [
-          0.13040822744369507,
-          0.13040822744369507,
-          0.13040822744369507,
-          0.13040822744369507,
-          0.13880740106105804,
-          0.13747113943099976,
-          0.16157393157482147,
-          0.16707956790924072,
-          0.19375012814998627,
-          0.29590168595314026,
-          0.3011309802532196,
-          0.3011309802532196,
-          0.3011309802532196,
-          0.3011309802532196,
-          0.3011309802532196
+          0.0560079924762249,
+          0.0560079924762249,
+          0.0560079924762249,
+          0.0560079924762249,
+          0.0560079924762249,
+          0.05939291790127754,
+          0.06725417077541351,
+          0.07698185741901398,
+          0.11390656232833862,
+          0.1543286144733429,
+          0.1559513807296753,
+          0.1559513807296753,
+          0.1559513807296753,
+          0.1559513807296753,
+          0.1559513807296753
         ],
         [
-          0.9939847588539124,
-          0.9939847588539124,
-          0.9939847588539124,
-          0.9939847588539124,
-          0.994252622127533,
-          0.9946746826171875,
-          0.9946460723876953,
-          0.9946907162666321,
-          0.9962247610092163,
-          0.9966272115707397,
-          0.996698260307312,
-          0.996698260307312,
-          0.996698260307312,
-          0.996698260307312,
-          0.996698260307312
+          0.9922866821289062,
+          0.9922866821289062,
+          0.9922866821289062,
+          0.9922866821289062,
+          0.9922206997871399,
+          0.9922560453414917,
+          0.9925374388694763,
+          0.9934939742088318,
+          0.9947978258132935,
+          0.9956728219985962,
+          0.9957413673400879,
+          0.9957413673400879,
+          0.9957413673400879,
+          0.9957413673400879,
+          0.9957413673400879
         ],
         [
-          0.9991633892059326,
-          0.9991633892059326,
-          0.9991633892059326,
-          0.9991633892059326,
-          0.9993176460266113,
-          0.9992813467979431,
-          0.9992813467979431,
-          0.9992807507514954,
-          0.9992706179618835,
-          0.999320387840271,
-          0.9993346333503723,
-          0.9993346333503723,
-          0.9993346333503723,
-          0.9993346333503723,
-          0.9993346333503723
+          0.9982226490974426,
+          0.9982226490974426,
+          0.9982226490974426,
+          0.9982226490974426,
+          0.9983347058296204,
+          0.9984909296035767,
+          0.9987480640411377,
+          0.9989824891090393,
+          0.9990979433059692,
+          0.9991477727890015,
+          0.9991876482963562,
+          0.9991876482963562,
+          0.9991876482963562,
+          0.9991876482963562,
+          0.9991876482963562
         ],
         [
-          0.9034184217453003,
-          0.9034184217453003,
-          0.9034184217453003,
-          0.9034184217453003,
-          0.9081819653511047,
-          0.9344449639320374,
-          0.9636504650115967,
-          0.9654644727706909,
-          0.9811403751373291,
-          0.9766362309455872,
-          0.9771187901496887,
-          0.9771187901496887,
-          0.9771187901496887,
-          0.9771187901496887,
-          0.9771187901496887
+          0.9979643821716309,
+          0.9979643821716309,
+          0.9979643821716309,
+          0.9979643821716309,
+          0.9979643821716309,
+          0.9980937838554382,
+          0.9986968636512756,
+          0.9987242817878723,
+          0.9991211295127869,
+          0.9992119073867798,
+          0.9992120265960693,
+          0.9992120265960693,
+          0.9992120265960693,
+          0.9992120265960693,
+          0.9992120265960693
         ],
         [
-          0.9884797930717468,
-          0.9884797930717468,
-          0.9884797930717468,
-          0.9884797930717468,
-          0.9902476668357849,
-          0.991119921207428,
-          0.9914387464523315,
-          0.991705060005188,
-          0.9922178983688354,
-          0.9939123392105103,
-          0.9939091205596924,
-          0.9939091205596924,
-          0.9939091205596924,
-          0.9939091205596924,
-          0.9939091205596924
+          0.932744026184082,
+          0.932744026184082,
+          0.9332268238067627,
+          0.9332268238067627,
+          0.9372235536575317,
+          0.944557249546051,
+          0.958013117313385,
+          0.963141143321991,
+          0.9716360569000244,
+          0.9751856327056885,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759
         ],
         [
-          0.09018221497535706,
-          0.09018221497535706,
-          0.09018221497535706,
-          0.09018221497535706,
-          0.09186896681785583,
-          0.10255590826272964,
-          0.11876372992992401,
-          0.12302464991807938,
-          0.14215032756328583,
-          0.23727945983409882,
-          0.24182859063148499,
-          0.24182859063148499,
-          0.24182859063148499,
-          0.24182859063148499,
-          0.24182859063148499
+          0.03573530912399292,
+          0.03573530912399292,
+          0.03573530912399292,
+          0.03573530912399292,
+          0.03573530912399292,
+          0.04004347324371338,
+          0.045398909598588943,
+          0.052142173051834106,
+          0.07202853262424469,
+          0.10358642041683197,
+          0.10474173724651337,
+          0.10474173724651337,
+          0.10474173724651337,
+          0.10474173724651337,
+          0.10474173724651337
         ],
         [
-          0.11976684629917145,
-          0.11976684629917145,
-          0.11976684629917145,
-          0.11976684629917145,
-          0.11966650933027267,
-          0.1263289898633957,
-          0.14587275683879852,
-          0.14271028339862823,
-          0.18434621393680573,
-          0.2628307342529297,
-          0.2676977813243866,
-          0.2676977813243866,
-          0.2676977813243866,
-          0.2676977813243866,
-          0.2676977813243866
+          0.12198423594236374,
+          0.12198423594236374,
+          0.12198423594236374,
+          0.12198423594236374,
+          0.12198423594236374,
+          0.13314899802207947,
+          0.13859421014785767,
+          0.15633977949619293,
+          0.1678915172815323,
+          0.21697869896888733,
+          0.2196984738111496,
+          0.2196984738111496,
+          0.2196984738111496,
+          0.2196984738111496,
+          0.2196984738111496
         ],
         [
-          0.9885423183441162,
-          0.9885423183441162,
-          0.9885423183441162,
-          0.9885423183441162,
-          0.9887709021568298,
-          0.9901115298271179,
-          0.9901115298271179,
-          0.9881248474121094,
-          0.9906598925590515,
-          0.9946392178535461,
-          0.9946171641349792,
-          0.9946171641349792,
-          0.9946171641349792,
-          0.9946171641349792,
-          0.9946171641349792
+          0.9875905513763428,
+          0.9875905513763428,
+          0.9875905513763428,
+          0.9875905513763428,
+          0.9875905513763428,
+          0.9877229928970337,
+          0.9877445101737976,
+          0.9897863864898682,
+          0.9917667508125305,
+          0.9937731623649597,
+          0.9942054152488708,
+          0.9942054152488708,
+          0.9942054152488708,
+          0.9942054152488708,
+          0.9942054152488708
         ],
         [
-          0.16265322268009186,
-          0.16265322268009186,
-          0.16265322268009186,
-          0.16265322268009186,
-          0.16265322268009186,
-          0.1611303687095642,
-          0.1846901923418045,
-          0.19080425798892975,
-          0.29085254669189453,
-          0.33598530292510986,
-          0.34157928824424744,
-          0.34157928824424744,
-          0.34157928824424744,
-          0.34157928824424744,
-          0.34157928824424744
+          0.06221095472574234,
+          0.06221095472574234,
+          0.06221095472574234,
+          0.06221095472574234,
+          0.06221095472574234,
+          0.06894763559103012,
+          0.07989943772554398,
+          0.09253600984811783,
+          0.13903175294399261,
+          0.17197908461093903,
+          0.17531217634677887,
+          0.17531217634677887,
+          0.17531217634677887,
+          0.17531217634677887,
+          0.17531217634677887
         ],
         [
-          0.48477697372436523,
-          0.48477697372436523,
-          0.48477697372436523,
-          0.48477697372436523,
-          0.47804513573646545,
-          0.47804513573646545,
-          0.5208892822265625,
-          0.5553938150405884,
-          0.580192506313324,
-          0.7373059988021851,
-          0.7567726373672485,
-          0.7567726373672485,
-          0.7567726373672485,
-          0.7567726373672485,
-          0.7567726373672485
+          0.39916351437568665,
+          0.39916351437568665,
+          0.39916351437568665,
+          0.39916351437568665,
+          0.39916351437568665,
+          0.4436315596103668,
+          0.4563423693180084,
+          0.4713722765445709,
+          0.5244198441505432,
+          0.6358932256698608,
+          0.6601912379264832,
+          0.6601912379264832,
+          0.6601912379264832,
+          0.6601912379264832,
+          0.6601912379264832
         ],
         [
-          0.029531758278608322,
-          0.029531758278608322,
-          0.029531758278608322,
-          0.029531758278608322,
-          0.030328359454870224,
-          0.03172828257083893,
-          0.04405481368303299,
-          0.04721030592918396,
-          0.10671145468950272,
-          0.10937054455280304,
-          0.11182694882154465,
-          0.11182694882154465,
-          0.11182694882154465,
-          0.11182694882154465,
-          0.10078543424606323
+          0.01776508241891861,
+          0.01776508241891861,
+          0.017900345847010612,
+          0.017900345847010612,
+          0.018114930018782616,
+          0.020670849829912186,
+          0.02814454771578312,
+          0.039132725447416306,
+          0.07278778403997421,
+          0.081504225730896,
+          0.08367285132408142,
+          0.08367285132408142,
+          0.08367285132408142,
+          0.08367285132408142,
+          0.08367285132408142
         ],
         [
-          0.09952843189239502,
-          0.09952843189239502,
-          0.09952843189239502,
-          0.09952843189239502,
-          0.11003384739160538,
-          0.11504656076431274,
-          0.14250417053699493,
-          0.14886145293712616,
-          0.1729583740234375,
-          0.2881816625595093,
-          0.2933313548564911,
-          0.2933313548564911,
-          0.2933313548564911,
-          0.2933313548564911,
-          0.2933313548564911
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06442020833492279,
+          0.07016342878341675,
+          0.08139650523662567,
+          0.11227026581764221,
+          0.14914470911026,
+          0.1521165519952774,
+          0.1521165519952774,
+          0.1521165519952774,
+          0.1521165519952774,
+          0.1521165519952774
         ],
         [
-          0.9984038472175598,
-          0.9984038472175598,
-          0.9984038472175598,
-          0.9984038472175598,
-          0.9985581040382385,
-          0.9987990856170654,
-          0.9989445805549622,
-          0.9990654587745667,
-          0.9991057515144348,
-          0.9992061257362366,
-          0.9992035031318665,
-          0.9992035031318665,
-          0.9992035031318665,
-          0.9992035031318665,
-          0.9992035031318665
+          0.9967142343521118,
+          0.9967142343521118,
+          0.9967418313026428,
+          0.9967418313026428,
+          0.9968394041061401,
+          0.9972694516181946,
+          0.9978708028793335,
+          0.9981378316879272,
+          0.998591959476471,
+          0.9986763596534729,
+          0.9987245202064514,
+          0.9987245202064514,
+          0.9987245202064514,
+          0.9987245202064514,
+          0.9987245202064514
         ],
         [
-          0.06139018386602402,
-          0.06139018386602402,
-          0.06139018386602402,
-          0.06139018386602402,
-          0.06408461928367615,
-          0.06868807226419449,
-          0.08017472177743912,
-          0.07762587815523148,
-          0.10182533413171768,
-          0.17556308209896088,
-          0.19199076294898987,
-          0.19199076294898987,
-          0.19199076294898987,
-          0.19199076294898987,
-          0.19199076294898987
+          0.05084472894668579,
+          0.05084472894668579,
+          0.05084472894668579,
+          0.05084472894668579,
+          0.05084472894668579,
+          0.056387852877378464,
+          0.0628143846988678,
+          0.07498563826084137,
+          0.106760673224926,
+          0.1531948298215866,
+          0.1566583812236786,
+          0.1566583812236786,
+          0.1566583812236786,
+          0.1566583812236786,
+          0.1566583812236786
         ],
         [
-          0.7869667410850525,
-          0.7869667410850525,
-          0.7869667410850525,
-          0.7869667410850525,
-          0.7869667410850525,
-          0.8050357103347778,
-          0.8311489224433899,
-          0.819267988204956,
-          0.8698202967643738,
-          0.9053019881248474,
-          0.9074214100837708,
-          0.9074214100837708,
-          0.9074214100837708,
-          0.9074214100837708,
-          0.9074214100837708
+          0.9707213640213013,
+          0.9707213640213013,
+          0.9707213640213013,
+          0.9707213640213013,
+          0.9707213640213013,
+          0.9729500412940979,
+          0.9764207005500793,
+          0.9765193462371826,
+          0.979476273059845,
+          0.9838629364967346,
+          0.9832944869995117,
+          0.9832944869995117,
+          0.9832944869995117,
+          0.9832944869995117,
+          0.9832944869995117
         ],
         [
-          0.9951187372207642,
-          0.9951187372207642,
-          0.9941123127937317,
-          0.9941123127937317,
-          0.995276927947998,
-          0.9956241250038147,
-          0.9964064955711365,
-          0.9963729381561279,
-          0.9971063733100891,
-          0.9978591799736023,
-          0.9981834292411804,
-          0.9981834292411804,
-          0.9981834292411804,
-          0.9981834292411804,
-          0.9981834292411804
+          0.9928768277168274,
+          0.9928768277168274,
+          0.9929312467575073,
+          0.9929312467575073,
+          0.993188738822937,
+          0.994522213935852,
+          0.9952446818351746,
+          0.9962283372879028,
+          0.997032880783081,
+          0.9973496198654175,
+          0.9973836541175842,
+          0.9973836541175842,
+          0.9973836541175842,
+          0.9973836541175842,
+          0.9973836541175842
         ],
         [
-          0.9930589199066162,
-          0.9930589199066162,
-          0.9930589199066162,
-          0.9930589199066162,
-          0.9939951300621033,
-          0.994429886341095,
-          0.994429886341095,
-          0.9948214292526245,
-          0.9951305389404297,
-          0.9950937032699585,
-          0.9953538179397583,
-          0.9953538179397583,
-          0.9953538179397583,
-          0.9953538179397583,
-          0.9953538179397583
+          0.9978277087211609,
+          0.9978277087211609,
+          0.9978277087211609,
+          0.9978277087211609,
+          0.997809112071991,
+          0.9979318380355835,
+          0.9980213642120361,
+          0.9980406165122986,
+          0.9980751276016235,
+          0.9981316924095154,
+          0.9981895089149475,
+          0.9981895089149475,
+          0.9981895089149475,
+          0.9981895089149475,
+          0.9981895089149475
         ],
         [
-          0.4083854556083679,
-          0.4083854556083679,
-          0.4083854556083679,
-          0.4083854556083679,
-          0.4663845896720886,
-          0.4733255207538605,
-          0.5031542778015137,
-          0.5131751894950867,
-          0.6212274432182312,
-          0.747722864151001,
-          0.7524043321609497,
-          0.7524043321609497,
-          0.7524043321609497,
-          0.7524043321609497,
-          0.7524043321609497
+          0.09235570579767227,
+          0.09235570579767227,
+          0.09235570579767227,
+          0.09235570579767227,
+          0.09235570579767227,
+          0.09662255644798279,
+          0.1142357736825943,
+          0.1269766241312027,
+          0.1879408210515976,
+          0.24442940950393677,
+          0.2467232197523117,
+          0.2467232197523117,
+          0.2467232197523117,
+          0.2467232197523117,
+          0.2467232197523117
         ],
         [
-          0.9968259334564209,
-          0.9968259334564209,
-          0.9968259334564209,
-          0.9968259334564209,
-          0.9970543384552002,
-          0.9975458979606628,
-          0.9978427886962891,
-          0.9979119896888733,
-          0.9980219602584839,
-          0.9982109069824219,
-          0.9982050657272339,
-          0.9982050657272339,
-          0.9982050657272339,
-          0.9982050657272339,
-          0.9982050657272339
+          0.9931229948997498,
+          0.9931229948997498,
+          0.9933362007141113,
+          0.9933362007141113,
+          0.9936099648475647,
+          0.9943680167198181,
+          0.9954856038093567,
+          0.996217668056488,
+          0.997334361076355,
+          0.9976067543029785,
+          0.9975175857543945,
+          0.9975175857543945,
+          0.9975175857543945,
+          0.9975175857543945,
+          0.9975175857543945
+        ]
+      ]
+    },
+    {
+      "feature_index": 83,
+      "transformed_feature": "num__T_Amp_V6",
+      "original_feature": "T_Amp_V6",
+      "grid_values": [
+        -1.7217,
+        -1.4613,
+        -1.201,
+        -0.9406,
+        -0.6803,
+        -0.4199,
+        -0.1596,
+        0.1008,
+        0.3611,
+        0.6215,
+        0.8819,
+        1.1422,
+        1.4026,
+        1.6629,
+        1.9233
+      ],
+      "average": [
+        0.61379,
+        0.61379,
+        0.61379,
+        0.61379,
+        0.60439,
+        0.60044,
+        0.53235,
+        0.52012,
+        0.51825,
+        0.5182,
+        0.5182,
+        0.5182,
+        0.5182,
+        0.5182,
+        0.5182
+      ],
+      "individual": [
+        [
+          0.21591760218143463,
+          0.21591760218143463,
+          0.21591760218143463,
+          0.21591760218143463,
+          0.20924732089042664,
+          0.21176931262016296,
+          0.09366047382354736,
+          0.08060460537672043,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454,
+          0.0786844938993454
+        ],
+        [
+          0.1866419017314911,
+          0.1866419017314911,
+          0.1866419017314911,
+          0.1866419017314911,
+          0.17617982625961304,
+          0.16829338669776917,
+          0.08144625276327133,
+          0.06827840954065323,
+          0.06428831815719604,
+          0.06428831815719604,
+          0.06428831815719604,
+          0.06428831815719604,
+          0.06428831815719604,
+          0.06428831815719604,
+          0.06428831815719604
+        ],
+        [
+          0.9957413673400879,
+          0.9957413673400879,
+          0.9957413673400879,
+          0.9957413673400879,
+          0.995577335357666,
+          0.9953529834747314,
+          0.9905657172203064,
+          0.9895089864730835,
+          0.9894400238990784,
+          0.9894400238990784,
+          0.9894400238990784,
+          0.9894400238990784,
+          0.9894400238990784,
+          0.9894400238990784,
+          0.9894400238990784
+        ],
+        [
+          0.9986814856529236,
+          0.9986814856529236,
+          0.9986814856529236,
+          0.9986814856529236,
+          0.9984845519065857,
+          0.9985527396202087,
+          0.9983590245246887,
+          0.9985396862030029,
+          0.9985374212265015,
+          0.9985374212265015,
+          0.9985374212265015,
+          0.9985374212265015,
+          0.9985374212265015,
+          0.9985374212265015,
+          0.9985374212265015
+        ],
+        [
+          0.9992268085479736,
+          0.9992268085479736,
+          0.9992268085479736,
+          0.9992268085479736,
+          0.9992120265960693,
+          0.9991592168807983,
+          0.9987187385559082,
+          0.9985973238945007,
+          0.9985945820808411,
+          0.9985945820808411,
+          0.9985945820808411,
+          0.9985945820808411,
+          0.9985945820808411,
+          0.9985945820808411,
+          0.9985945820808411
+        ],
+        [
+          0.9906694889068604,
+          0.9906694889068604,
+          0.9906694889068604,
+          0.9906694889068604,
+          0.9879401922225952,
+          0.9872753620147705,
+          0.9800010323524475,
+          0.9764919877052307,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759,
+          0.9754835367202759
+        ],
+        [
+          0.14652875065803528,
+          0.14652875065803528,
+          0.14652875065803528,
+          0.14652875065803528,
+          0.1313544660806656,
+          0.129986971616745,
+          0.05877639725804329,
+          0.04942234605550766,
+          0.04754849895834923,
+          0.04754849895834923,
+          0.04754849895834923,
+          0.04754849895834923,
+          0.04754849895834923,
+          0.04754849895834923,
+          0.04754849895834923
+        ],
+        [
+          0.39705193042755127,
+          0.39705193042755127,
+          0.39705193042755127,
+          0.39705193042755127,
+          0.37806129455566406,
+          0.36510998010635376,
+          0.1836661398410797,
+          0.14613273739814758,
+          0.14184503257274628,
+          0.14184503257274628,
+          0.14184503257274628,
+          0.14184503257274628,
+          0.14184503257274628,
+          0.14184503257274628,
+          0.14184503257274628
+        ],
+        [
+          0.994783341884613,
+          0.994783341884613,
+          0.994783341884613,
+          0.994783341884613,
+          0.9940944314002991,
+          0.9937501549720764,
+          0.9896457195281982,
+          0.9885814785957336,
+          0.9881250858306885,
+          0.9881250858306885,
+          0.9881250858306885,
+          0.9881250858306885,
+          0.9881250858306885,
+          0.9881250858306885,
+          0.9881250858306885
+        ],
+        [
+          0.19710825383663177,
+          0.19710825383663177,
+          0.19710825383663177,
+          0.19710825383663177,
+          0.19087757170200348,
+          0.1824788898229599,
+          0.07776512205600739,
+          0.06432503461837769,
+          0.06358720362186432,
+          0.06358720362186432,
+          0.06358720362186432,
+          0.06358720362186432,
+          0.06358720362186432,
+          0.06358720362186432,
+          0.06358720362186432
+        ],
+        [
+          0.642741858959198,
+          0.642741858959198,
+          0.642741858959198,
+          0.642741858959198,
+          0.5942457914352417,
+          0.5689416527748108,
+          0.30311518907546997,
+          0.2783121168613434,
+          0.2739267945289612,
+          0.2739267945289612,
+          0.2739267945289612,
+          0.2739267945289612,
+          0.2739267945289612,
+          0.2739267945289612,
+          0.2739267945289612
+        ],
+        [
+          0.07835546880960464,
+          0.07835546880960464,
+          0.07835546880960464,
+          0.07835546880960464,
+          0.07354859262704849,
+          0.07010551542043686,
+          0.02399483323097229,
+          0.018450045958161354,
+          0.01776508241891861,
+          0.01776508241891861,
+          0.01776508241891861,
+          0.01776508241891861,
+          0.01776508241891861,
+          0.01776508241891861,
+          0.01776508241891861
+        ],
+        [
+          0.20790612697601318,
+          0.20790612697601318,
+          0.20790612697601318,
+          0.20790612697601318,
+          0.1939777284860611,
+          0.1974310278892517,
+          0.08163511008024216,
+          0.06396466493606567,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132,
+          0.06227010488510132
+        ],
+        [
+          0.9987245202064514,
+          0.9987245202064514,
+          0.9987245202064514,
+          0.9987245202064514,
+          0.9985619187355042,
+          0.9984250068664551,
+          0.9984306693077087,
+          0.9982519745826721,
+          0.9982030391693115,
+          0.9982030391693115,
+          0.9982030391693115,
+          0.9982030391693115,
+          0.9982030391693115,
+          0.9982030391693115,
+          0.9982030391693115
+        ],
+        [
+          0.1623135656118393,
+          0.1623135656118393,
+          0.1623135656118393,
+          0.1623135656118393,
+          0.14899148046970367,
+          0.14747153222560883,
+          0.0756622776389122,
+          0.06337054818868637,
+          0.06105164811015129,
+          0.06105164811015129,
+          0.06105164811015129,
+          0.06105164811015129,
+          0.06105164811015129,
+          0.06105164811015129,
+          0.06105164811015129
+        ],
+        [
+          0.9895442724227905,
+          0.9895442724227905,
+          0.9895442724227905,
+          0.9895442724227905,
+          0.9882978796958923,
+          0.9883025288581848,
+          0.9832944869995117,
+          0.9820622801780701,
+          0.9826551675796509,
+          0.9826551675796509,
+          0.9826551675796509,
+          0.9826551675796509,
+          0.9826551675796509,
+          0.9826551675796509,
+          0.9826551675796509
+        ],
+        [
+          0.9973836541175842,
+          0.9973836541175842,
+          0.9973836541175842,
+          0.9973836541175842,
+          0.9970908164978027,
+          0.9969710111618042,
+          0.9954047203063965,
+          0.9944891929626465,
+          0.9944769740104675,
+          0.9944769740104675,
+          0.9944769740104675,
+          0.9944769740104675,
+          0.9944769740104675,
+          0.9944769740104675,
+          0.9944769740104675
+        ],
+        [
+          0.9982470273971558,
+          0.9982470273971558,
+          0.9982470273971558,
+          0.9982470273971558,
+          0.9981316924095154,
+          0.9980111122131348,
+          0.9977797865867615,
+          0.9978380799293518,
+          0.9978261590003967,
+          0.9978261590003967,
+          0.9978261590003967,
+          0.9978261590003967,
+          0.9978261590003967,
+          0.9978261590003967,
+          0.9978261590003967
+        ],
+        [
+          0.24674451351165771,
+          0.24674451351165771,
+          0.24674451351165771,
+          0.24674451351165771,
+          0.2321431040763855,
+          0.23052683472633362,
+          0.11695487052202225,
+          0.1034754142165184,
+          0.09662255644798279,
+          0.09662255644798279,
+          0.09662255644798279,
+          0.09662255644798279,
+          0.09662255644798279,
+          0.09662255644798279,
+          0.09662255644798279
+        ],
+        [
+          0.9975175857543945,
+          0.9975175857543945,
+          0.9975175857543945,
+          0.9975175857543945,
+          0.9972198009490967,
+          0.9971053004264832,
+          0.9967164397239685,
+          0.9962990880012512,
+          0.9962443113327026,
+          0.9962443113327026,
+          0.9962443113327026,
+          0.9962443113327026,
+          0.9962443113327026,
+          0.9962443113327026,
+          0.9962443113327026
         ]
       ]
     }

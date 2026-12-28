@@ -1,4 +1,3 @@
-import { AlertTriangle, ShieldAlert, Info } from "lucide-react";
 import type { ReactNode } from "react";
 
 interface WarningBannerProps {
@@ -8,37 +7,24 @@ interface WarningBannerProps {
 }
 
 export function WarningBanner({
-  variant = "warning",
+  variant = "info",
   title,
   children,
 }: WarningBannerProps) {
   const styles =
     variant === "critical"
-      ? "border-criticalRed/40 bg-red-50 text-navy"
+      ? "border-amber-200 bg-warmSand/90 text-navy"
       : variant === "warning"
-      ? "border-warnAmber/40 bg-amber-50 text-navy"
-      : "border-tealAccent/30 bg-softTeal/50 text-navy";
-
-  const iconColor =
-    variant === "critical"
-      ? "text-criticalRed"
-      : variant === "warning"
-      ? "text-warnAmber"
-      : "text-tealAccent";
-
-  const Icon =
-    variant === "critical" ? ShieldAlert : variant === "warning" ? AlertTriangle : Info;
+      ? "border-borderSubtle bg-warmSand/60 text-navy"
+      : "border-borderSubtle bg-surface text-navy";
 
   return (
     <div
       role="alert"
-      className={`flex items-start gap-3 rounded-md border px-4 py-3 text-sm ${styles}`}
+      className={`rounded-xl border px-4 py-3.5 text-sm shadow-card ${styles}`}
     >
-      <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`} aria-hidden="true" />
-      <div className="min-w-0 flex-1">
-        <div className="font-semibold">{title}</div>
-        <div className="mt-0.5 text-xs leading-relaxed text-navy/90">{children}</div>
-      </div>
+      <div className="text-xs font-semibold text-navy">{title}</div>
+      <div className="mt-1 text-xs leading-relaxed text-slateMuted">{children}</div>
     </div>
   );
 }

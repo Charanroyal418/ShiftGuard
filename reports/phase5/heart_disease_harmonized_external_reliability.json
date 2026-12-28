@@ -1,6 +1,6 @@
 {
-  "experiment_id": "REL-438A2A8D",
-  "timestamp_utc": "2026-12-21T14:31:37Z",
+  "experiment_id": "REL-C6A40A9E",
+  "timestamp_utc": "2026-12-27T05:12:36Z",
   "task_id": "heart_disease_harmonized_external",
   "mode": "quick",
   "model_name": "gradient_boosting",
@@ -488,10 +488,10 @@
     "external_cohort": {
       "uncalibrated": {
         "n_samples": 303,
-        "brier_score": 0.264166,
-        "log_loss": 0.729297,
-        "ece_confidence": 0.073311,
-        "ece_positive_class": 0.261875,
+        "brier_score": 0.301549,
+        "log_loss": 0.814525,
+        "ece_confidence": 0.219719,
+        "ece_positive_class": 0.338961,
         "reliability_bins": [
           {
             "bin_low": 0.0,
@@ -503,44 +503,44 @@
           {
             "bin_low": 0.1,
             "bin_high": 0.2,
-            "count": 32,
-            "mean_pred_prob": 0.1899,
-            "empirical_positive_rate": 0.5
+            "count": 40,
+            "mean_pred_prob": 0.1523,
+            "empirical_positive_rate": 0.45
           },
           {
             "bin_low": 0.2,
             "bin_high": 0.3,
-            "count": 22,
-            "mean_pred_prob": 0.2683,
-            "empirical_positive_rate": 0.6818
+            "count": 63,
+            "mean_pred_prob": 0.2341,
+            "empirical_positive_rate": 0.6508
           },
           {
             "bin_low": 0.3,
             "bin_high": 0.4,
-            "count": 73,
-            "mean_pred_prob": 0.3323,
-            "empirical_positive_rate": 0.6301
+            "count": 69,
+            "mean_pred_prob": 0.3501,
+            "empirical_positive_rate": 0.6812
           },
           {
             "bin_low": 0.4,
             "bin_high": 0.5,
-            "count": 46,
-            "mean_pred_prob": 0.4561,
-            "empirical_positive_rate": 0.6739
+            "count": 40,
+            "mean_pred_prob": 0.4547,
+            "empirical_positive_rate": 0.725
           },
           {
             "bin_low": 0.5,
             "bin_high": 0.6,
-            "count": 35,
-            "mean_pred_prob": 0.5327,
-            "empirical_positive_rate": 0.8
+            "count": 71,
+            "mean_pred_prob": 0.5262,
+            "empirical_positive_rate": 0.8592
           },
           {
             "bin_low": 0.6,
             "bin_high": 0.7,
-            "count": 95,
-            "mean_pred_prob": 0.6399,
-            "empirical_positive_rate": 0.8421
+            "count": 20,
+            "mean_pred_prob": 0.6373,
+            "empirical_positive_rate": 1.0
           },
           {
             "bin_low": 0.7,
@@ -567,66 +567,66 @@
       },
       "calibrated": {
         "n_samples": 303,
-        "brier_score": 0.267171,
-        "log_loss": 0.738019,
-        "ece_confidence": 0.121341,
-        "ece_positive_class": 0.264965,
+        "brier_score": 0.307714,
+        "log_loss": 0.832952,
+        "ece_confidence": 0.227497,
+        "ece_positive_class": 0.34887,
         "reliability_bins": [
           {
             "bin_low": 0.0,
             "bin_high": 0.1,
-            "count": 0,
-            "mean_pred_prob": null,
-            "empirical_positive_rate": null
+            "count": 3,
+            "mean_pred_prob": 0.0878,
+            "empirical_positive_rate": 0.0
           },
           {
             "bin_low": 0.1,
             "bin_high": 0.2,
-            "count": 32,
-            "mean_pred_prob": 0.1711,
-            "empirical_positive_rate": 0.5
+            "count": 58,
+            "mean_pred_prob": 0.157,
+            "empirical_positive_rate": 0.5862
           },
           {
             "bin_low": 0.2,
             "bin_high": 0.3,
-            "count": 44,
-            "mean_pred_prob": 0.2718,
-            "empirical_positive_rate": 0.75
+            "count": 49,
+            "mean_pred_prob": 0.2379,
+            "empirical_positive_rate": 0.6531
           },
           {
             "bin_low": 0.3,
             "bin_high": 0.4,
-            "count": 53,
-            "mean_pred_prob": 0.3327,
-            "empirical_positive_rate": 0.5472
+            "count": 63,
+            "mean_pred_prob": 0.3437,
+            "empirical_positive_rate": 0.6349
           },
           {
             "bin_low": 0.4,
             "bin_high": 0.5,
-            "count": 44,
-            "mean_pred_prob": 0.455,
-            "empirical_positive_rate": 0.6818
+            "count": 39,
+            "mean_pred_prob": 0.4522,
+            "empirical_positive_rate": 0.7436
           },
           {
             "bin_low": 0.5,
             "bin_high": 0.6,
-            "count": 35,
-            "mean_pred_prob": 0.5356,
-            "empirical_positive_rate": 0.8
+            "count": 71,
+            "mean_pred_prob": 0.5285,
+            "empirical_positive_rate": 0.8592
           },
           {
             "bin_low": 0.6,
             "bin_high": 0.7,
-            "count": 81,
-            "mean_pred_prob": 0.6423,
-            "empirical_positive_rate": 0.8519
+            "count": 19,
+            "mean_pred_prob": 0.6458,
+            "empirical_positive_rate": 1.0
           },
           {
             "bin_low": 0.7,
             "bin_high": 0.8,
-            "count": 14,
+            "count": 1,
             "mean_pred_prob": 0.7043,
-            "empirical_positive_rate": 0.7857
+            "empirical_positive_rate": 1.0
           },
           {
             "bin_low": 0.8,
@@ -677,10 +677,10 @@
       "n_in_distribution": 152,
       "n_ood": 303,
       "threshold": 4.042389,
-      "auroc": 1.0,
-      "average_precision": 1.0,
+      "auroc": 0.5823,
+      "average_precision": 0.7096,
       "false_positive_rate_id": 0.0526,
-      "true_positive_rate_ood": 1.0
+      "true_positive_rate_ood": 0.0264
     }
   },
   "conformal_prediction": {
@@ -700,12 +700,12 @@
     "genuine_external_shift": {
       "n_samples": 303,
       "target_coverage": 0.9,
-      "empirical_coverage": 0.934,
+      "empirical_coverage": 0.8284,
       "coverage_class_0": 1.0,
-      "coverage_class_1": 0.9074,
-      "avg_set_size": 1.868,
-      "singleton_rate": 0.132,
-      "ambiguous_two_class_rate": 0.868,
+      "coverage_class_1": 0.7593,
+      "avg_set_size": 1.6832,
+      "singleton_rate": 0.3168,
+      "ambiguous_two_class_rate": 0.6832,
       "empty_set_rate": 0.0,
       "qhat": 0.748216,
       "exchangeability_assumption_note": "Coverage guarantees assume exchangeability with the calibration split and can break under hospital/population distribution shift."

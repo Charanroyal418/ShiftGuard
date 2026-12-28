@@ -11,6 +11,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from data_processing.pipeline_utils import coerce_raw_df_to_fitted_schema
 from model_training.artifacts import ShiftGuardModelBundle, load_trained_artifact
 from model_training.task_registry import get_task_spec
 from reliability_experiments.calibration import BinaryCalibrator
@@ -193,11 +194,14 @@ class ReliabilityEngine:
         ent_norm_by_idx: dict[int, float] = {}
         ent_nats_by_idx: dict[int, float] = {}
         ood_dist_by_idx: dict[int, float] = {}
+        iso_score_by_idx: dict[int, float] = {}
+        ood_maha_flag_by_idx: dict[int, bool] = {}
+        ood_iso_flag_by_idx: dict[int, bool] = {}
         ood_flag_by_idx: dict[int, bool] = {}
         conformal_by_idx: dict[int, list[int]] = {}
 
         if valid_indices:
-            df_valid = df.iloc[valid_indices][raw_cols]
+            df_valid = coerce_raw_df_to_fitted_schema(df.iloc[valid_indices][raw_cols], bundle.preprocessor)
             X_t = np.asarray(bundle.preprocessor.transform(df_valid), dtype=np.float32)
             proba_mat = bundle.predict_proba(X_t)
             raw_scores = proba_mat[:, 1] if proba_mat is not None else bundle.decision_score(X_t)
@@ -218,6 +222,9 @@ class ReliabilityEngine:
                     ent_norm_by_idx[orig_i] = float(unc["entropy_norm"][pos_idx])
                     ent_nats_by_idx[orig_i] = float(unc["entropy_nats"][pos_idx])
                 ood_dist_by_idx[orig_i] = float(ood_out["mahalanobis_distance"][pos_idx])
+                iso_score_by_idx[orig_i] = float(ood_out["isolation_forest_score"][pos_idx])
+                ood_maha_flag_by_idx[orig_i] = bool(ood_out["is_ood_mahalanobis"][pos_idx])
+                ood_iso_flag_by_idx[orig_i] = bool(ood_out["is_ood_isolation_forest"][pos_idx])
                 ood_flag_by_idx[orig_i] = bool(ood_out["is_ood_combined"][pos_idx])
                 if conformal_sets is not None:
                     conformal_by_idx[orig_i] = conformal_sets[pos_idx]
@@ -225,6 +232,8 @@ class ReliabilityEngine:
         ent_thr = float(pol.get("entropy_threshold_norm", 1.0))
         dec_thr = float(pol.get("decision_threshold", bundle.selected_threshold))
         maha_thr = float(artifacts.ood_detector.mahalanobis_threshold)
+        iso_thr = float(getattr(artifacts.ood_detector, "iso_threshold", pol.get("ood_isolation_forest_threshold", 0.0)))
+        max_miss_thr = float(pol.get("max_missing_fraction_allowed", 0.35))
 
         responses: list[dict[str, Any]] = []
         for i in range(len(df)):
@@ -235,8 +244,10 @@ class ReliabilityEngine:
                 responses.append(
                     {
                         "task_id": task_id,
+                        "model_name": bundle.model_name,
                         "model_version": bundle.model_version,
                         "policy_version": pol.get("policy_version"),
+                        "calibration_method": pol.get("calibration_method"),
                         "prediction_status": "INVALID_INPUT",
                         "predicted_class": None,
                         "predicted_label": None,
@@ -245,8 +256,29 @@ class ReliabilityEngine:
                         "uncertainty_score": None,
                         "uncertainty_nats": None,
                         "ood_score": None,
+                        "isolation_forest_score": None,
+                        "ood_details": {
+                            "mahalanobis_distance": None,
+                            "mahalanobis_threshold": round(maha_thr, 6),
+                            "isolation_forest_score": None,
+                            "isolation_forest_threshold": round(iso_thr, 6),
+                            "is_ood_mahalanobis": False,
+                            "is_ood_isolation_forest": False,
+                            "is_ood_combined": False,
+                        },
                         "conformal_prediction_set": None,
                         "input_quality_status": q_info["input_quality_status"],
+                        "missing_fraction": q_info.get("missing_fraction"),
+                        "missing_count": q_info.get("missing_count"),
+                        "expected_feature_count": q_info.get("expected_feature_count"),
+                        "missing_features": q_info.get("missing_features", []),
+                        "thresholds": {
+                            "decision_threshold": dec_thr,
+                            "entropy_threshold_norm": ent_thr,
+                            "ood_mahalanobis_threshold": round(maha_thr, 6),
+                            "ood_isolation_forest_threshold": round(iso_thr, 6),
+                            "max_missing_fraction_allowed": max_miss_thr,
+                        },
                         "abstention_reasons": reasons,
                         "detail": "Physiologically impossible or malformed input values detected; prediction withheld.",
                         "research_disclaimer": RESEARCH_DISCLAIMER,
@@ -254,9 +286,9 @@ class ReliabilityEngine:
                 )
                 continue
 
-            if i in ent_norm_by_idx and ent_norm_by_idx[i] > ent_thr:
+            if i in ent_norm_by_idx and round(ent_norm_by_idx[i], 6) > round(ent_thr, 6):
                 reasons.append("HIGH_UNCERTAINTY")
-            if ood_flag_by_idx.get(i, False) or ood_dist_by_idx.get(i, 0.0) > maha_thr:
+            if ood_flag_by_idx.get(i, False):
                 reasons.append("OOD_DETECTED")
 
             reasons = list(dict.fromkeys(reasons))
@@ -270,8 +302,10 @@ class ReliabilityEngine:
             responses.append(
                 {
                     "task_id": task_id,
+                    "model_name": bundle.model_name,
                     "model_version": bundle.model_version,
                     "policy_version": pol.get("policy_version"),
+                    "calibration_method": pol.get("calibration_method"),
                     "prediction_status": "ABSTAINED" if abstained else "ACCEPTED",
                     "predicted_class": pred_cls,
                     "predicted_label": pred_lbl,
@@ -280,8 +314,29 @@ class ReliabilityEngine:
                     "uncertainty_score": round(ent_norm_by_idx[i], 6) if i in ent_norm_by_idx else None,
                     "uncertainty_nats": round(ent_nats_by_idx[i], 6) if i in ent_nats_by_idx else None,
                     "ood_score": round(ood_dist_by_idx[i], 6) if i in ood_dist_by_idx else None,
+                    "isolation_forest_score": round(iso_score_by_idx[i], 6) if i in iso_score_by_idx else None,
+                    "ood_details": {
+                        "mahalanobis_distance": round(ood_dist_by_idx[i], 6) if i in ood_dist_by_idx else None,
+                        "mahalanobis_threshold": round(maha_thr, 6),
+                        "isolation_forest_score": round(iso_score_by_idx[i], 6) if i in iso_score_by_idx else None,
+                        "isolation_forest_threshold": round(iso_thr, 6),
+                        "is_ood_mahalanobis": ood_maha_flag_by_idx.get(i, False),
+                        "is_ood_isolation_forest": ood_iso_flag_by_idx.get(i, False),
+                        "is_ood_combined": ood_flag_by_idx.get(i, False),
+                    },
                     "conformal_prediction_set": conformal_by_idx.get(i),
                     "input_quality_status": q_info["input_quality_status"],
+                    "missing_fraction": q_info.get("missing_fraction"),
+                    "missing_count": q_info.get("missing_count"),
+                    "expected_feature_count": q_info.get("expected_feature_count"),
+                    "missing_features": q_info.get("missing_features", []),
+                    "thresholds": {
+                        "decision_threshold": dec_thr,
+                        "entropy_threshold_norm": ent_thr,
+                        "ood_mahalanobis_threshold": round(maha_thr, 6),
+                        "ood_isolation_forest_threshold": round(iso_thr, 6),
+                        "max_missing_fraction_allowed": max_miss_thr,
+                    },
                     "abstention_reasons": reasons,
                     "detail": (
                         "Passed research reliability checks (does NOT imply medical correctness)."

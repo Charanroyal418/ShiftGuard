@@ -1,21 +1,25 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Search } from "lucide-react";
+import { ExternalLink, Search } from "lucide-react";
 import { shiftGuardApi } from "../api/client";
-import { CitationLink } from "../components/CitationLink";
 import { EmptyState } from "../components/EmptyState";
 import { ErrorState } from "../components/ErrorState";
 import { EvidenceCard } from "../components/EvidenceCard";
 import { LoadingSkeleton } from "../components/LoadingSkeleton";
-import { StatusBadge } from "../components/StatusBadge";
-import { WarningBanner } from "../components/WarningBanner";
+import { dedupeEvidenceByDocument } from "../utils/plainEnglish";
+
+const TOPIC_EXAMPLES = [
+  "Chest pain vs. panic attack evaluation",
+  "ECG signs of reduced blood flow",
+  "Why model confidence and calibration matter",
+  "How hospital differences affect heart models",
+] as const;
 
 export function EvidenceExplorerPage() {
   const [queryText, setQueryText] = useState(
-    "How do dataset distribution shift and probability calibration affect clinical ML reliability?",
+    "How do hospital differences and confidence calibration affect heart models?",
   );
   const [method, setMethod] = useState<"hybrid" | "bm25" | "dense">("hybrid");
-  const [searchMode, setSearchMode] = useState<"rag" | "passages">("rag");
 
   const sourcesQ = useQuery({
     queryKey: ["evidence-sources"],
@@ -23,9 +27,9 @@ export function EvidenceExplorerPage() {
   });
 
   const ragMutation = useMutation({
-    mutationFn: () =>
+    mutationFn: (q: string) =>
       shiftGuardApi.queryRag({
-        query: queryText,
+        query: q,
         top_k: 5,
         method,
         retrieval_only: true,
@@ -33,207 +37,198 @@ export function EvidenceExplorerPage() {
   });
 
   const searchMutation = useMutation({
-    mutationFn: () =>
+    mutationFn: (q: string) =>
       shiftGuardApi.searchEvidence({
-        query: queryText,
-        top_k: 5,
+        query: q,
+        top_k: 8,
         method,
       }),
   });
 
+  const runSearch = (q: string) => {
+    if (q.trim().length < 2) return;
+    ragMutation.mutate(q);
+    searchMutation.mutate(q);
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!queryText.trim()) return;
-    if (searchMode === "rag") {
-      ragMutation.mutate();
-    } else {
-      searchMutation.mutate();
-    }
+    runSearch(queryText);
   };
 
   const isLoading = ragMutation.isPending || searchMutation.isPending;
   const activeError = ragMutation.error || searchMutation.error;
+  const dedupedPassages = searchMutation.data
+    ? dedupeEvidenceByDocument(searchMutation.data.passages)
+    : [];
 
   return (
     <div className="space-y-6">
-      <WarningBanner variant="info" title="Evidence Literature Assistant — Untrusted External Literature">
-        Retrieved biomedical documents are indexed for academic research exploration only. Retrieved
-        literature cannot validate individual predictions or diagnose patients.
-      </WarningBanner>
+      <section className="rounded-xl border border-borderSubtle bg-surface p-6 shadow-card">
+        <h2 className="font-display text-lg font-semibold text-navy">Medical Research</h2>
+        <p className="mt-1 text-xs leading-relaxed text-slateMuted">
+          Search peer-reviewed cardiology and AI safety papers. All results quote original source
+          passages directly — ShiftGuard does not generate new AI medical advice.
+        </p>
 
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-3 rounded-md border border-borderSubtle bg-surface p-5 shadow-sm"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <label htmlFor="evidence-query" className="text-sm font-semibold text-navy">
-            Research Question or Evidence Search
-          </label>
-          <div className="flex flex-wrap gap-2 text-xs">
-            <select
-              aria-label="Query mode"
-              value={searchMode}
-              onChange={(e) => setSearchMode(e.target.value as "rag" | "passages")}
-              className="rounded border border-borderSubtle bg-surface px-2.5 py-1 text-navy"
+        <div className="mt-4 flex flex-wrap gap-2">
+          {TOPIC_EXAMPLES.map((topic) => (
+            <button
+              key={topic}
+              type="button"
+              onClick={() => {
+                setQueryText(topic);
+                runSearch(topic);
+              }}
+              className="rounded-lg border border-borderSubtle bg-canvas px-3 py-1 text-xs font-medium text-navy transition-colors hover:border-tealAccent/40 hover:bg-softTeal"
             >
-              <option value="rag">Cited Literature Synthesis (RAG)</option>
-              <option value="passages">Raw Passage Retrieval Only</option>
-            </select>
-            <select
-              aria-label="Retrieval method"
-              value={method}
-              onChange={(e) => setMethod(e.target.value as "hybrid" | "bm25" | "dense")}
-              className="rounded border border-borderSubtle bg-surface px-2.5 py-1 text-navy"
-            >
-              <option value="hybrid">Hybrid (BM25 + FAISS RRF)</option>
-              <option value="bm25">Keyword BM25</option>
-              <option value="dense">Dense Semantic FAISS</option>
-            </select>
-          </div>
+              {topic}
+            </button>
+          ))}
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2.5 sm:flex-row">
           <input
             id="evidence-query"
             type="text"
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
-            placeholder="Ask about coronary risk factors, ST-T ischemia, calibration, or panic vs. MI overlap..."
-            className="flex-1 rounded border border-borderSubtle bg-surface px-3 py-2 text-xs text-navy"
+            placeholder="Search topics like chest pain, troponin, ECG changes, or confidence..."
+            className="flex-1 rounded-lg border border-borderSubtle bg-surface px-3.5 py-2 text-xs text-navy focus:border-tealAccent"
           />
           <button
             type="submit"
             disabled={isLoading || queryText.trim().length < 2}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md bg-tealAccent px-4 py-2 text-xs font-semibold text-white hover:bg-tealAccent/90 disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-tealAccent px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-tealAccent/90 disabled:opacity-60"
           >
             <Search className="h-3.5 w-3.5" />
-            {isLoading ? "Searching..." : "Query Evidence"}
+            {isLoading ? "Searching..." : "Search Research"}
           </button>
-        </div>
-      </form>
+        </form>
 
-      {isLoading && <LoadingSkeleton rows={5} />}
+        <details className="mt-3 text-xs">
+          <summary className="cursor-pointer text-[11px] font-medium text-slateMuted hover:text-navy">
+            Technical Details (Retrieval Mode)
+          </summary>
+          <div className="mt-2 flex items-center gap-3">
+            <label htmlFor="evidence-retrieval-method" className="text-slateMuted">
+              Search method:
+            </label>
+            <select
+              id="evidence-retrieval-method"
+              name="evidence-retrieval-method"
+              aria-label="Retrieval method"
+              value={method}
+              onChange={(e) => setMethod(e.target.value as "hybrid" | "bm25" | "dense")}
+              className="rounded-lg border border-borderSubtle bg-surface px-2.5 py-1 text-xs text-navy"
+            >
+              <option value="hybrid">Hybrid (BM25 + FAISS RRF)</option>
+              <option value="bm25">Keyword BM25</option>
+              <option value="dense">Dense Semantic FAISS</option>
+            </select>
+            <span className="text-[11px] text-slateMuted">Extractive Only</span>
+          </div>
+        </details>
+      </section>
+
+      {isLoading && <LoadingSkeleton rows={4} />}
       {activeError && <ErrorState message={activeError.message} />}
 
-      {searchMode === "rag" && ragMutation.data && (
-        <div className="space-y-4">
+      {ragMutation.data && (
+        <section className="rounded-xl border border-borderSubtle bg-surface p-6 shadow-card">
+          <h3 className="text-sm font-semibold text-navy">Matched Source Summary</h3>
           {ragMutation.data.emergency_safety_notice && (
-            <WarningBanner variant="critical" title="Urgent Clinical Safety Notice">
+            <p className="mt-2 rounded-lg bg-warmSand px-3.5 py-2.5 text-xs text-navy">
               {ragMutation.data.emergency_safety_notice}
-            </WarningBanner>
-          )}
-
-          <div className="rounded-md border border-borderSubtle bg-surface p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3">
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-navy">Evidence-Grounded Summary</h3>
-                <StatusBadge status={ragMutation.data.status} />
-                <StatusBadge
-                  status={
-                    ragMutation.data.evidence_sufficiency.includes("sufficient") &&
-                    !ragMutation.data.evidence_sufficiency.includes("insufficient")
-                      ? "ready"
-                      : "warning"
-                  }
-                  label={ragMutation.data.evidence_sufficiency}
-                />
-              </div>
-              <span className="font-mono text-[11px] text-slateMuted">
-                {ragMutation.data.retrieval_method}
-              </span>
-            </div>
-
-            <p className="mt-3 whitespace-pre-line text-xs leading-relaxed text-navy">
-              {ragMutation.data.answer}
             </p>
-
-            {ragMutation.data.citations.length > 0 ? (
-              <div className="mt-4 space-y-2 border-t border-borderSubtle pt-3">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-slateMuted">
-                  Verified Citations ({ragMutation.data.citations.length})
-                </h4>
-                {ragMutation.data.citations.map((cit) => (
-                  <div
-                    key={cit.chunk_id}
-                    className="rounded border border-borderSubtle bg-canvas p-3"
-                  >
-                    <CitationLink
-                      citationId={cit.citation_id}
-                      title={cit.source_title}
-                      url={cit.source_url}
-                      publicationDate={cit.publication_date}
-                    />
-                    <p className="mt-1.5 text-[11px] text-slateMuted">
-                      Excerpt ({cit.relevant_section ?? "Section"}): {cit.supporting_excerpt}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="mt-4">
-                <EmptyState
-                  title="No citations verified for this query"
-                  description="Evidence sufficiency gate withheld citations because indexed passages did not meet relevance thresholds."
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {searchMode === "passages" && searchMutation.data && (
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs text-slateMuted">
-            <span>
-              Retrieved {searchMutation.data.passages.length} passage(s) via{" "}
-              <span className="font-mono">{searchMutation.data.retrieval_method_used}</span> (
-              {searchMutation.data.latency_ms} ms)
-            </span>
-            <span>{searchMutation.data.retrieval_score_note}</span>
-          </div>
-          {searchMutation.data.passages.length === 0 ? (
-            <EmptyState
-              title="No matching indexed passages found"
-              description="Try broader cardiovascular risk, electrocardiogram, or clinical ML uncertainty terms."
-            />
-          ) : (
-            searchMutation.data.passages.map((p) => <EvidenceCard key={p.chunk_id} passage={p} />)
           )}
-        </div>
+          <p className="mt-2.5 whitespace-pre-line text-xs leading-relaxed text-navy/90">
+            {ragMutation.data.answer}
+          </p>
+
+          {ragMutation.data.citations.length > 0 && (
+            <div className="mt-4 space-y-2 border-t border-borderSubtle pt-3.5">
+              <div className="text-xs font-semibold text-navy">Cited Articles</div>
+              {ragMutation.data.citations.map((cit) => (
+                <div
+                  key={cit.chunk_id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-borderSubtle bg-canvas/60 px-3.5 py-2.5 text-xs"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="font-medium text-navy">{cit.source_title}</div>
+                    <div className="mt-0.5 text-[11px] text-slateMuted">
+                      {cit.supporting_excerpt}
+                    </div>
+                  </div>
+                  <a
+                    href={cit.source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 font-medium text-tealAccent hover:underline"
+                  >
+                    Open Source <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
       )}
 
-      <section className="rounded-md border border-borderSubtle bg-surface p-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3">
-          <h3 className="text-sm font-semibold text-navy">Indexed Open-Access Corpus Provenance</h3>
-          <span className="font-mono text-xs text-slateMuted">
-            {sourcesQ.data?.source_count ?? 0} manifest sources
-          </span>
-        </div>
+      {dedupedPassages.length > 0 ? (
+        <section className="space-y-3">
+          <h3 className="text-sm font-semibold text-navy">
+            Retrieved Articles ({dedupedPassages.length})
+          </h3>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {dedupedPassages.map((p) => (
+              <EvidenceCard key={p.chunk_id} passage={p} />
+            ))}
+          </div>
+        </section>
+      ) : (
+        searchMutation.data && (
+          <EmptyState
+            title="No matching articles found"
+            description="Try broader medical terms such as chest pain, ECG, or heart risk."
+          />
+        )
+      )}
+
+      <details className="rounded-xl border border-borderSubtle bg-surface p-5 shadow-card">
+        <summary className="cursor-pointer text-xs font-semibold text-navy">
+          Browse Full Reference Library ({sourcesQ.data?.source_count ?? 0} indexed papers)
+        </summary>
         {sourcesQ.isLoading ? (
           <div className="mt-3">
             <LoadingSkeleton rows={3} />
           </div>
         ) : (
-          <div className="mt-3 max-h-64 overflow-y-auto">
+          <div className="mt-3 max-h-72 overflow-y-auto rounded-lg border border-borderSubtle">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-borderSubtle bg-canvas text-[11px] uppercase text-slateMuted">
+              <thead className="border-b border-borderSubtle bg-canvas text-[11px] text-slateMuted">
                 <tr>
-                  <th className="px-3 py-2">Source ID</th>
-                  <th className="px-3 py-2">Title</th>
-                  <th className="px-3 py-2">Date</th>
-                  <th className="px-3 py-2">License</th>
+                  <th className="px-4 py-2">Title</th>
+                  <th className="px-3 py-2">Published</th>
+                  <th className="px-4 py-2 text-right">Link</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-borderSubtle">
                 {(sourcesQ.data?.sources ?? []).map((src) => (
                   <tr key={src.source_id}>
-                    <td className="px-3 py-2 font-mono text-navy">{src.source_id}</td>
-                    <td className="px-3 py-2 text-navy">{src.title}</td>
-                    <td className="px-3 py-2 font-mono text-slateMuted">
+                    <td className="px-4 py-2.5 font-medium text-navy">{src.title}</td>
+                    <td className="px-3 py-2.5 text-slateMuted">
                       {src.publication_date ?? "N/A"}
                     </td>
-                    <td className="px-3 py-2 text-slateMuted">
-                      {src.license_or_reuse_conditions ?? "Metadata"}
+                    <td className="px-4 py-2.5 text-right">
+                      <a
+                        href={src.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-tealAccent hover:underline"
+                      >
+                        Source →
+                      </a>
                     </td>
                   </tr>
                 ))}
@@ -241,7 +236,7 @@ export function EvidenceExplorerPage() {
             </table>
           </div>
         )}
-      </section>
+      </details>
     </div>
   );
 }

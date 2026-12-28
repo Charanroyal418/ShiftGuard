@@ -2,128 +2,65 @@
 
 **Explainable, Reliability-Aware Cardiac Prediction and Clinical Research Platform**
 
-> **Research Disclaimer:** ShiftGuard is an academic research prototype. It is **not** a clinically validated diagnostic system and does **not** hold regulatory approval. It must never be used to diagnose cardiovascular disease, rule out a heart attack, classify panic attacks, or replace emergency medical care.
+> **Research Disclaimer:** ShiftGuard is an academic research prototype. It is **not** a clinically validated diagnostic system and holds **no** regulatory approval. It must never be used to diagnose cardiovascular disease, rule out acute myocardial infarction (heart attack), classify panic attacks, or replace professional medical evaluation or emergency care.
 
 ---
 
-## Current Status: Phase 8 — Full-Stack Research Platform
+## Project Scope & Architecture
 
-- **Phases 2–6:** Real open-access dataset ingestion (`UCI Heart Disease`, `Z-Alizadeh Sani`, `PTB-XL+`, `UCI Echocardiogram`), leakage-free preprocessing, trained models across 6 supported tasks, Phase 5 calibration/OOD/conformal abstention, and Phase 6 SHAP explainability (`saved_models/`, `reports/`).
-- **Phase 7:** Modular FastAPI v1 backend (`backend/`), Europe PMC evidence acquisition (`datasets/evidence/`), hybrid BM25 + FAISS retrieval (`rag/`), and citation-verified RAG pipeline ([phase_7.md](docs/phase_7.md)).
-- **Phase 8:** Responsive React + TypeScript + Vite + Tailwind CSS + Recharts research workbench (`frontend/`) integrated directly with the FastAPI backend.
-
----
-
-## Supported & Blocked Prediction Tasks
-
-| Task ID | Model Family | Status | Notes |
-| :--- | :--- | :--- | :--- |
-| `heart_disease_cleveland` | `random_forest` | `supported` | Chronic angiographic CAD (`num > 0`), `n=303` (`train=212 / val=45 / test=46`) |
-| `heart_disease_multisite` | `logistic_regression` | `supported` | Multi-hospital shift benchmark (Cleveland, Hungary, Switzerland, VA Long Beach) |
-| `heart_disease_harmonized_external` | `gradient_boosting` | `supported` | 5 harmonized non-invasive variables across cohorts |
-| `z_alizadeh_sani_cad` | `logistic_regression` | `supported` | Single-hospital cohort (`n=303`) with clinical, lab, and echo features |
-| `ecg_abnormality_ptbxl` | `xgboost` | `supported` | Structured 12-lead ECG intervals/ST-T amplitudes (`PTB-XL+`; raw WFDB waveforms deferred) |
-| `echo_post_mi_survival_baseline` | `decision_tree` | `exploratory_low_sample` | Small labeled echo cohort (`n=74`; high evaluation variance) |
-| `echonet_dynamic_lvef` | `None` | `deferred` | Deferred pending Stanford AIMI DUA approval & video archive |
-| `acute_mi_vs_panic_attack` | `None` | `blocked_clinical_data_required` | **Blocked:** No clinically adjudicated paired AMI vs. panic dataset exists |
+ShiftGuard integrates:
+1. **Data Provenance & Leakage-Free Preprocessing (`data_processing/`):** Real open-access cardiac datasets (`UCI Heart Disease`, `UCI Z-Alizadeh Sani`, `PhysioNet PTB-XL+`, `UCI Echocardiogram`) with strict patient/duplicate separation and train-only `ColumnTransformer` fitting.
+2. **ML Training & Optimization (`model_training/`, `model_optimization/`):** Task registry supporting 6 predictive cohorts, plus Optuna/randomized tuning, domain interactions, CatBoost/LightGBM/XGBoost/ensembles, 100 Hz 12-lead ECG waveform modeling (`ptbxl_waveform.py`), Cleveland regression forensics, 4-site Leave-One-Hospital-Out (LOSO), and cross-hospital adaptation (`forensics.py`).
+3. **Reliability & Abstention Engine (`reliability_experiments/`):** Probability calibration (Platt, isotonic, temperature scaling), predictive entropy, Ledoit-Wolf Mahalanobis & IsolationForest OOD detection, split conformal sets, and selective abstention (`ACCEPTED` / `ABSTAINED` / `INVALID_INPUT`).
+4. **Explainable AI (`explainability/`):** SHAP `TreeExplainer`, `LinearExplainer`, and `PermutationExplainer` adapters mapped back to original clinical feature groups with additivity verification.
+5. **FastAPI v1 Backend & Hybrid RAG (`backend/`, `rag/`):** Modular FastAPI routers, Europe PMC open-access retrieval (`19` documents, `152` chunks), hybrid BM25 + FAISS (`all-MiniLM-L6-v2`) search, citation verification, and acute chest-pain safety banners.
+6. **React Research Workbench (`frontend/`):** 9-page React 18 + TypeScript + Vite + Tailwind + Recharts + TanStack Query frontend with strict memory-only clinical session handling.
 
 ---
 
-## Project Directory Structure
+## Currently Saved Model Performance Summary (`saved_models/*/selected_model/`)
 
-```text
-shiftguard/
-├── backend/                  # FastAPI v1 API (routers, services, schemas, safeguards)
-│   └── app/
-│       ├── core/             # Settings, structured logging, errors, payload/rate middleware
-│       ├── routers/          # /health, /system, /tasks, /models, /predict, /explain, /rag
-│       ├── schemas/          # Pydantic v2 request/response contracts
-│       └── services/         # Registry, prediction orchestration, RAG service, schema builder
-├── frontend/                 # React 18 + TypeScript + Vite + Tailwind + Recharts + TanStack Query
-│   ├── src/
-│   │   ├── api/              # Centralized typed API client with timeout & error handling
-│   │   ├── components/       # AppLayout, Sidebar, TopBar, AssessmentForm, Charts, Evidence, Reports
-│   │   ├── context/          # Memory-only SessionContext (never persists clinical inputs)
-│   │   ├── pages/            # Overview, Assessment, Differential, Reliability, XAI, Evidence, Performance, Reports, Status
-│   │   ├── test/             # Vitest + Testing Library test suite
-│   │   └── types/            # Strict TypeScript interfaces matching FastAPI schemas
-├── configs/                  # Phase 3–7 reproducible JSON configurations & RAG eval benchmark
-├── data_processing/          # Leakage-free cohort splitting, feature engineering & cleaning
-├── datasets/                 # Raw/processed clinical data, evidence corpus & BM25/FAISS index
-├── explainability/           # Phase 6 SHAP adapters, grouped mapping & quality evaluator
-├── model_training/           # Phase 4 task registry & model bundle serialization
-├── rag/                      # Phase 7 Europe PMC acquisition, chunking, BM25+FAISS & citation verification
-├── reliability_experiments/  # Phase 5 calibration, Mahalanobis OOD, conformal sets & abstention
-├── reports/                  # Frozen Phase 4–7 JSON/Markdown evaluation reports & plots
-├── saved_models/             # Trained model, reliability, and XAI artifacts
-├── scripts/                  # CLI pipelines for ingestion, training, reliability, XAI & RAG
-└── tests/                    # Pytest suites covering Phases 1–7 & Phase 8 API extensions
-```
+| Task ID | Model Saved on Disk | Raw Test Acc | Default `0.50` Acc | Balanced Acc | Sensitivity | Specificity | ROC-AUC | Test N |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `z_alizadeh_sani_cad` | `opt_soft_voting_top3` (`opt-v3`) | **89.13%** | 84.78% | 83.10% | 96.97% | 69.23% | 0.9068 | 46 |
+| `heart_disease_cleveland` | `random_forest` (`phase4-quick`, restored) | **86.96%** | 84.78% | 86.48% | 80.95% | 92.00% | 0.9067 | 46 |
+| `ecg_abnormality_ptbxl` | `ptbxl_xgboost_deep_reg` (`opt-v2`, 279 feat) | **86.94%** | **87.12%** | 87.69% | 81.62% | 93.77% | **0.9500** | 2,198 |
+| `heart_disease_harmonized_external` | `gradient_boosting` (`phase4-quick`, restored) | **79.61%** int / **55.12%** Tehran | 78.95% int | 79.66% / 61.65% | 75.32% / 46.30% | 84.00% / 77.01% | **0.8616** / 0.6488 | 152 / 303 |
+| `heart_disease_multisite` | `logistic_regression` (`phase4-quick`, restored) | **78.57%** | **79.22%** | 78.97% | 75.58% | 82.35% | 0.9095 | 154 |
+| `echo_post_mi_survival_baseline` | `decision_tree` (`phase4-quick`) | **66.67%** | **83.33%** | 75.00% | 100.00% | 50.00% | 0.7813 | 12 |
+| `acute_mi_vs_panic_attack` | `None` | — | — | — | — | — | — | Blocked |
+| `echonet_dynamic_lvef` | `None` | — | — | — | — | — | — | Deferred |
+
+> Verification Status: **42/42 backend `pytest`**, **`npm run build`**, and **8/8 frontend `vitest`** tests passed; Phase 5 reliability (**97.29%** PTB-XL selective balanced acc @ `56.01%` coverage, **96.35%** Multisite @ `51.95%` coverage) and Phase 6 SHAP explainability (`0.0–1.3e-05` additivity error across all 6 models) are verified complete.
 
 ---
 
-## Frontend Architecture & Supported Pages
+## Documentation Index
 
-1. **Overview (`/`)**: Loaded model count, active test ROC-AUC, evidence index status, RAG citation validity, registered tasks table, and in-memory session history.
-2. **Clinical Assessment (`/assess`)**: Dynamic `react-hook-form` clinical form driven by `GET /api/v1/models/{task}/schema` (units, descriptions, range validation, blank-to-`null` conversion, clearly labeled synthetic example fixture), displaying predictions, reliability status, local SHAP contributions, and decoupled literature context.
-3. **Differential Research (`/differential`)**: Dedicated AMI vs. panic attack module displaying `"Not available – insufficient validated training data"` when unvalidated, missing clinical evidence requirements, and a persistent urgent chest-pain emergency banner.
-4. **Reliability Analysis (`/reliability`)**: Live policy gate comparison (`HIGH_UNCERTAINTY`, `OUT_OF_DISTRIBUTION`, `MISSING_REQUIRED_FEATURES`), conformal sets, metric limitations, and Phase 5 policy ablation charts.
-5. **Explainability (`/explainability`)**: Recharts horizontal SHAP contribution charts (probability or log-odds scale explicitly labeled, non-causal caveat), feature table, and global grouped SHAP agreement/faithfulness metrics.
-6. **Evidence Explorer (`/evidence`)**: Hybrid BM25 + FAISS / extractive RAG research interface with verified `[Ck]` citations, safe plain-text rendering (no raw HTML execution), acute emergency safety triggers, and corpus provenance table.
-7. **Model Performance (`/performance`)**: Held-out test vs. validation ROC-AUC, PR-AUC, F1, sensitivity, specificity, 2×2 confusion matrices, Phase 5 calibration curves, and candidate model comparisons.
-8. **Research Reports (`/reports`)**: Printable and JSON-exportable in-memory session reports (with explicit history deletion control) plus Phase 7 RAG evaluation metrics.
-9. **System Status (`/system`)**: Live API connectivity, loaded model versions, XAI readiness, retrieval index counts, and generation mode.
+- [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md) — System & ML pipeline architecture
+- [DATASET_DOCUMENTATION.md](DATASET_DOCUMENTATION.md) — Cohort provenance, splits, leakage checks & blocked tasks
+- [MODEL_PERFORMANCE_REPORT.md](MODEL_PERFORMANCE_REPORT.md) — Baseline vs. optimized performance, LOSO & cross-hospital Tehran study
+- [MODEL_RELIABILITY_REPORT.md](MODEL_RELIABILITY_REPORT.md) — Calibration, OOD, conformal sets, selective balanced accuracy & coverage
+- [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — FastAPI v1 endpoints, schemas, privacy & error codes
+- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) — Local PowerShell, Docker Compose & fresh-clone execution steps
+- [FINAL_PROJECT_COMPLETION_REPORT.md](FINAL_PROJECT_COMPLETION_REPORT.md) — Verified status, limitations & next verification steps
 
 ---
 
-## Environment Variables
+## Quick Start (Windows PowerShell)
 
-- **Backend (`.env` copied from `.env.example`):**
-  - `API_HOST=127.0.0.1`, `API_PORT=8000`, `DATABASE_URL=sqlite:///./datasets/shiftguard.db`
-  - `CORS_ORIGINS=http://127.0.0.1:5173,http://localhost:5173`
-  - `MAX_REQUEST_BYTES=262144`, `MAX_BATCH_SIZE=32`, `RATE_LIMIT_PER_MINUTE=120`
-  - `SHIFTGUARD_ALLOW_EXTERNAL_LLM=false`, `SHIFTGUARD_LLM_PROVIDER=none`, `OPENAI_API_KEY=` (optional; retrieval-only extractive mode works without API keys)
-- **Frontend (`frontend/.env` copied from `frontend/.env.example`):**
-  - `VITE_API_BASE_URL=http://127.0.0.1:8000` (optional when using Vite proxy `/api`)
-  - `VITE_API_TIMEOUT_MS=20000`
-  - Never place secret credentials or private keys in `VITE_*` variables.
-
----
-
-## Installation, Startup, Build & Testing Commands (Windows PowerShell)
-
-### 1. Backend Installation & Startup
 ```powershell
+# 1. Backend environment & tests
 Copy-Item .env.example .env
 pip install -r backend\requirements.txt
-
-# Run backend tests (Phases 1–7 + read-only schema/performance endpoints)
 python -m pytest tests\ -v
 
-# Start FastAPI backend on localhost:8000 (OpenAPI docs at /docs)
-python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
-```
+# 2. Start FastAPI backend (http://127.0.0.1:8000/docs)
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 
-### 2. Frontend Installation, Build, Test & Startup (Second Terminal)
-```powershell
+# 3. Start React frontend (second terminal, http://127.0.0.1:5173)
 Push-Location frontend
 npm install
-
-# TypeScript check + production build
-npm run build
-
-# Automated Vitest + Testing Library suite
-npm test
-
-# Start Vite development server (http://127.0.0.1:5173)
 npm run dev
 Pop-Location
 ```
-
----
-
-## Known Limitations, Safety & Privacy Safeguards
-
-- **Non-Diagnostic Research Scope:** Trained on retrospective public cohorts (`UCI`, `Z-Alizadeh Sani`, `PTB-XL+`, `UCI Echocardiogram`). Metrics on small validation/test splits (`Cleveland n=46`, `UCI Echo n=12`) carry sample-size variance and do not establish clinical utility.
-- **Abstention & Emergency Handling:** Predictions exceeding uncertainty, OOD Mahalanobis, or missingness thresholds return `ABSTAINED` / `INVALID_INPUT` with `predicted_class: null`. Literature retrieval (`rag/`) never modifies predictions or overrides abstentions.
-- **Privacy by Design:** Clinical inputs are never logged in backend operational logs (`log_safe_inference_event`), never persisted to browser `localStorage`/`sessionStorage`, and never transmitted to external literature or LLM APIs.

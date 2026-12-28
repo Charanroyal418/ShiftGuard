@@ -1,23 +1,17 @@
 {
-  "mode": "quick",
+  "mode": "optimized_full",
   "supported_tasks": {
     "heart_disease_cleveland": {
       "task_id": "heart_disease_cleveland",
       "task_name": "Chronic Coronary Artery Disease Classification (UCI Cleveland)",
-      "clinical_objective": "Classify presence of angiographically significant chronic coronary artery disease (num > 0; >=50% luminal narrowing) from structured outpatient/stress clinical variables. NOT acute heart attack (AMI) prediction.",
       "dataset_source": "UCI Heart Disease ID 45 \u2014 Cleveland Cohort (n=303)",
+      "mode": "optimized_quick",
       "dataset_fingerprint": "4fce4fa2dfc1a67c",
-      "split_counts": {
-        "train": 212,
-        "val": 45,
-        "test": 46,
-        "total": 303
-      },
-      "feature_count": 29,
-      "mode": "quick",
       "selected_model": "random_forest",
-      "selected_artifact_dir": "saved_models\\heart_disease_cleveland\\selected_model",
-      "selected_artifact_file": "saved_models\\heart_disease_cleveland\\selected_model\\model_bundle.joblib",
+      "selected_candidate_label": "baseline_random_forest",
+      "selected_model_version": "phase4-quick-4fce4fa2",
+      "selected_artifact_dir": "saved_models/heart_disease_cleveland/selected_model",
+      "selected_artifact_file": "saved_models/heart_disease_cleveland/selected_model/model_bundle.joblib",
       "threshold_selection": {
         "selected_threshold": 0.535993,
         "default_threshold": 0.5,
@@ -103,143 +97,14 @@
           "tp": 17
         }
       },
-      "test_bootstrap_95ci": {
-        "accuracy": {
-          "lower": 0.7826,
-          "upper": 0.9565
-        },
-        "balanced_accuracy": {
-          "lower": 0.7608,
-          "upper": 0.9564
-        },
-        "f1": {
-          "lower": 0.7026,
-          "upper": 0.9524
-        },
-        "roc_auc": {
-          "lower": 0.8129,
-          "upper": 0.9807
-        },
-        "pr_auc": {
-          "lower": 0.8059,
-          "upper": 0.9802
-        }
-      },
+      "test_bootstrap_95ci": null,
       "external_validation": null,
-      "imbalance_cv_comparison": [
-        {
-          "model_name": "logistic_regression",
-          "strategy": "unweighted",
-          "cv_folds": 3,
-          "cv_roc_auc_mean": 0.8948,
-          "cv_pr_auc_mean": 0.8896,
-          "cv_sensitivity_mean": 0.7522,
-          "cv_precision_mean": 0.8905,
-          "cv_balanced_acc_mean": 0.8279
-        },
-        {
-          "model_name": "logistic_regression",
-          "strategy": "class_weight",
-          "cv_folds": 3,
-          "cv_roc_auc_mean": 0.8956,
-          "cv_pr_auc_mean": 0.8904,
-          "cv_sensitivity_mean": 0.7831,
-          "cv_precision_mean": 0.846,
-          "cv_balanced_acc_mean": 0.8215
-        },
-        {
-          "model_name": "logistic_regression",
-          "strategy": "smote_train_only",
-          "cv_folds": 3,
-          "cv_roc_auc_mean": 0.8956,
-          "cv_pr_auc_mean": 0.8912,
-          "cv_sensitivity_mean": 0.7831,
-          "cv_precision_mean": 0.8737,
-          "cv_balanced_acc_mean": 0.8346
-        }
-      ],
       "candidates": [
         {
-          "task_id": "heart_disease_cleveland",
-          "model_name": "dummy",
-          "model_family": "Baseline Reference",
-          "why_selected": "Majority/prior baseline floor verifying genuine predictive signal above class prevalence.",
-          "preprocessing_requirements": "Accepts numeric matrix; ignores feature scaling.",
-          "limitations": "Zero discriminative power (ROC-AUC ~ 0.50); predicts constant majority class.",
-          "mode": "quick",
-          "dataset_fingerprint": "4fce4fa2dfc1a67c",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.5,
-          "best_hyperparameters": {
-            "strategy": "prior"
-          },
-          "tuning_candidates": [],
-          "train_duration_sec": 0.002,
-          "validation_metrics": {
-            "n_samples": 45,
-            "positive_support": 21,
-            "negative_support": 24,
-            "accuracy": 0.533333,
-            "balanced_accuracy": 0.5,
-            "precision": 0.0,
-            "recall_sensitivity": 0.0,
-            "specificity": 1.0,
-            "f1": 0.0,
-            "roc_auc": 0.5,
-            "pr_auc": 0.466667,
-            "mcc": 0.0,
-            "confusion_matrix": {
-              "tn": 24,
-              "fp": 0,
-              "fn": 21,
-              "tp": 0
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_cleveland\\candidates\\dummy",
-          "artifact_file": "saved_models\\heart_disease_cleveland\\candidates\\dummy\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_cleveland",
-          "model_name": "logistic_regression",
-          "model_family": "Linear Model",
-          "why_selected": "Interpretable clinical log-odds baseline robust on small tabular medical cohorts.",
-          "preprocessing_requirements": "Requires median imputation, one-hot encoding, and standardized numerical features (supplied by Phase 3 pipeline).",
-          "limitations": "Linear decision boundary cannot directly capture nonlinear feature interactions without basis expansion.",
-          "mode": "quick",
-          "dataset_fingerprint": "4fce4fa2dfc1a67c",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.894784,
-          "best_hyperparameters": {
-            "C": 1.0
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.1
-              },
-              "cv_roc_auc_mean": 0.894047,
-              "cv_roc_auc_std": 0.023248
-            },
-            {
-              "params": {
-                "C": 1.0
-              },
-              "cv_roc_auc_mean": 0.894784,
-              "cv_roc_auc_std": 0.02391
-            },
-            {
-              "params": {
-                "C": 5.0
-              },
-              "cv_roc_auc_mean": 0.88776,
-              "cv_roc_auc_std": 0.026355
-            }
-          ],
-          "train_duration_sec": 0.339,
+          "experiment_id": "OPT-01",
+          "model_name": "opt_logreg_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.906979,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 21,
@@ -250,8 +115,8 @@
             "recall_sensitivity": 0.809524,
             "specificity": 0.916667,
             "f1": 0.85,
-            "roc_auc": 0.946429,
-            "pr_auc": 0.946381,
+            "roc_auc": 0.948413,
+            "pr_auc": 0.949156,
             "mcc": 0.733504,
             "confusion_matrix": {
               "tn": 22,
@@ -260,161 +125,413 @@
               "tp": 17
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_cleveland\\candidates\\logistic_regression",
-          "artifact_file": "saved_models\\heart_disease_cleveland\\candidates\\logistic_regression\\model_bundle.joblib"
+          "train_duration_sec": 0.462,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 0.5
+          }
         },
         {
-          "task_id": "heart_disease_cleveland",
-          "model_name": "decision_tree",
-          "model_family": "Tree Model",
-          "why_selected": "Simple nonlinear rule-based baseline highlighting interpretable clinical threshold splits.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix; invariant to monotonic scaling.",
-          "limitations": "High variance on small datasets unless strictly depth-regularized.",
-          "mode": "quick",
-          "dataset_fingerprint": "4fce4fa2dfc1a67c",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.853127,
-          "best_hyperparameters": {
-            "max_depth": 3,
-            "min_samples_leaf": 5
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.853127,
-              "cv_roc_auc_std": 0.04917
-            },
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.81619,
-              "cv_roc_auc_std": 0.055724
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.847023,
-              "cv_roc_auc_std": 0.060597
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.824536,
-              "cv_roc_auc_std": 0.042127
-            }
-          ],
-          "train_duration_sec": 0.259,
+          "experiment_id": "OPT-02",
+          "model_name": "opt_rf_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.9,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 21,
             "negative_support": 24,
-            "accuracy": 0.777778,
-            "balanced_accuracy": 0.77381,
-            "precision": 0.789474,
-            "recall_sensitivity": 0.714286,
+            "accuracy": 0.844444,
+            "balanced_accuracy": 0.842262,
+            "precision": 0.85,
+            "recall_sensitivity": 0.809524,
+            "specificity": 0.875,
+            "f1": 0.829268,
+            "roc_auc": 0.910714,
+            "pr_auc": 0.910729,
+            "mcc": 0.687256,
+            "confusion_matrix": {
+              "tn": 21,
+              "fp": 3,
+              "fn": 4,
+              "tp": 17
+            }
+          },
+          "train_duration_sec": 13.225,
+          "best_hyperparameters": {
+            "clf__n_estimators": 350,
+            "clf__min_samples_leaf": 4,
+            "clf__max_features": 0.75,
+            "clf__max_depth": 8
+          }
+        },
+        {
+          "experiment_id": "OPT-03",
+          "model_name": "opt_rf_rfe_selected",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.908478,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.886905,
+            "precision": 0.9,
+            "recall_sensitivity": 0.857143,
+            "specificity": 0.916667,
+            "f1": 0.878049,
+            "roc_auc": 0.944444,
+            "pr_auc": 0.946644,
+            "mcc": 0.776899,
+            "confusion_matrix": {
+              "tn": 22,
+              "fp": 2,
+              "fn": 3,
+              "tp": 18
+            }
+          },
+          "train_duration_sec": 9.164,
+          "best_hyperparameters": {
+            "clf__n_estimators": 250,
+            "clf__min_samples_leaf": 2,
+            "clf__max_depth": 8
+          }
+        },
+        {
+          "experiment_id": "OPT-04",
+          "model_name": "opt_logreg_l2_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.907895,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.863095,
+            "precision": 0.894737,
+            "recall_sensitivity": 0.809524,
+            "specificity": 0.916667,
+            "f1": 0.85,
+            "roc_auc": 0.948413,
+            "pr_auc": 0.947511,
+            "mcc": 0.733504,
+            "confusion_matrix": {
+              "tn": 22,
+              "fp": 2,
+              "fn": 4,
+              "tp": 17
+            }
+          },
+          "train_duration_sec": 0.691,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 0.5
+          }
+        },
+        {
+          "experiment_id": "OPT-05",
+          "model_name": "opt_logreg_elasticnet_mi",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.90857,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.822222,
+            "balanced_accuracy": 0.818452,
+            "precision": 0.842105,
+            "recall_sensitivity": 0.761905,
+            "specificity": 0.875,
+            "f1": 0.8,
+            "roc_auc": 0.94246,
+            "pr_auc": 0.942982,
+            "mcc": 0.643319,
+            "confusion_matrix": {
+              "tn": 21,
+              "fp": 3,
+              "fn": 5,
+              "tp": 16
+            }
+          },
+          "train_duration_sec": 4.324,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 0.35
+          }
+        },
+        {
+          "experiment_id": "OPT-06",
+          "model_name": "opt_extratrees_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.897071,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.863095,
+            "precision": 0.894737,
+            "recall_sensitivity": 0.809524,
+            "specificity": 0.916667,
+            "f1": 0.85,
+            "roc_auc": 0.928571,
+            "pr_auc": 0.929071,
+            "mcc": 0.733504,
+            "confusion_matrix": {
+              "tn": 22,
+              "fp": 2,
+              "fn": 4,
+              "tp": 17
+            }
+          },
+          "train_duration_sec": 9.08,
+          "best_hyperparameters": {
+            "clf__n_estimators": 350,
+            "clf__min_samples_leaf": 2,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 6,
+            "clf__class_weight": null
+          }
+        },
+        {
+          "experiment_id": "OPT-07",
+          "model_name": "opt_random_forest_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.903478,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.886905,
+            "precision": 0.9,
+            "recall_sensitivity": 0.857143,
+            "specificity": 0.916667,
+            "f1": 0.878049,
+            "roc_auc": 0.952381,
+            "pr_auc": 0.959853,
+            "mcc": 0.776899,
+            "confusion_matrix": {
+              "tn": 22,
+              "fp": 2,
+              "fn": 3,
+              "tp": 18
+            }
+          },
+          "train_duration_sec": 3.944,
+          "best_hyperparameters": {
+            "clf__n_estimators": 200,
+            "clf__min_samples_leaf": 6,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 4
+          }
+        },
+        {
+          "experiment_id": "OPT-08",
+          "model_name": "opt_svm_rbf_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.883799,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.886905,
+            "precision": 0.9,
+            "recall_sensitivity": 0.857143,
+            "specificity": 0.916667,
+            "f1": 0.878049,
+            "roc_auc": 0.948413,
+            "pr_auc": 0.951725,
+            "mcc": 0.776899,
+            "confusion_matrix": {
+              "tn": 22,
+              "fp": 2,
+              "fn": 3,
+              "tp": 18
+            }
+          },
+          "train_duration_sec": 0.224,
+          "best_hyperparameters": {
+            "clf__gamma": "auto",
+            "clf__class_weight": "balanced",
+            "clf__C": 1.5
+          }
+        },
+        {
+          "experiment_id": "OPT-09",
+          "model_name": "opt_gradient_boosting_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.894851,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.886905,
+            "precision": 0.9,
+            "recall_sensitivity": 0.857143,
+            "specificity": 0.916667,
+            "f1": 0.878049,
+            "roc_auc": 0.948413,
+            "pr_auc": 0.945216,
+            "mcc": 0.776899,
+            "confusion_matrix": {
+              "tn": 22,
+              "fp": 2,
+              "fn": 3,
+              "tp": 18
+            }
+          },
+          "train_duration_sec": 1.551,
+          "best_hyperparameters": {
+            "clf__subsample": 0.85,
+            "clf__n_estimators": 80,
+            "clf__min_samples_leaf": 3,
+            "clf__max_depth": 2,
+            "clf__learning_rate": 0.04
+          }
+        },
+        {
+          "experiment_id": "OPT-10",
+          "model_name": "opt_xgboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.906087,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.822222,
+            "balanced_accuracy": 0.821429,
+            "precision": 0.809524,
+            "recall_sensitivity": 0.809524,
             "specificity": 0.833333,
-            "f1": 0.75,
-            "roc_auc": 0.828373,
-            "pr_auc": 0.76815,
-            "mcc": 0.553134,
+            "f1": 0.809524,
+            "roc_auc": 0.94246,
+            "pr_auc": 0.94089,
+            "mcc": 0.642857,
             "confusion_matrix": {
               "tn": 20,
               "fp": 4,
-              "fn": 6,
-              "tp": 15
+              "fn": 4,
+              "tp": 17
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_cleveland\\candidates\\decision_tree",
-          "artifact_file": "saved_models\\heart_disease_cleveland\\candidates\\decision_tree\\model_bundle.joblib"
+          "train_duration_sec": 0.733,
+          "best_hyperparameters": {
+            "clf__subsample": 0.9,
+            "clf__scale_pos_weight": 1.186,
+            "clf__reg_lambda": 5.0,
+            "clf__n_estimators": 140,
+            "clf__min_child_weight": 5,
+            "clf__max_depth": 3,
+            "clf__learning_rate": 0.04,
+            "clf__colsample_bytree": 0.85
+          }
         },
         {
-          "task_id": "heart_disease_cleveland",
-          "model_name": "random_forest",
-          "model_family": "Bagged Ensemble",
-          "why_selected": "Variance-reducing ensemble resilient to correlated features and nonlinear clinical patterns.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded features; insensitive to feature scaling.",
-          "limitations": "Out-of-box probabilities can be under-confident; depth/leaf limits needed on tiny cohorts.",
-          "mode": "quick",
-          "dataset_fingerprint": "4fce4fa2dfc1a67c",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.898948,
-          "best_hyperparameters": {
-            "max_depth": 8,
-            "min_samples_leaf": 5,
-            "n_estimators": 150
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.892533,
-              "cv_roc_auc_std": 0.015773
-            },
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.894114,
-              "cv_roc_auc_std": 0.015678
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.896727,
-              "cv_roc_auc_std": 0.021896
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.898948,
-              "cv_roc_auc_std": 0.016275
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.895937,
-              "cv_roc_auc_std": 0.020212
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.898948,
-              "cv_roc_auc_std": 0.016275
+          "experiment_id": "OPT-11",
+          "model_name": "opt_lightgbm_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.88889,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.844444,
+            "balanced_accuracy": 0.842262,
+            "precision": 0.85,
+            "recall_sensitivity": 0.809524,
+            "specificity": 0.875,
+            "f1": 0.829268,
+            "roc_auc": 0.930556,
+            "pr_auc": 0.925911,
+            "mcc": 0.687256,
+            "confusion_matrix": {
+              "tn": 21,
+              "fp": 3,
+              "fn": 4,
+              "tp": 17
             }
-          ],
-          "train_duration_sec": 11.272,
+          },
+          "train_duration_sec": 0.827,
+          "best_hyperparameters": {
+            "clf__n_estimators": 100,
+            "clf__num_leaves": 15,
+            "clf__max_depth": 5,
+            "clf__learning_rate": 0.03,
+            "clf__min_child_samples": 8,
+            "clf__reg_lambda": 5.0
+          }
+        },
+        {
+          "experiment_id": "OPT-12",
+          "model_name": "opt_catboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.906407,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.860119,
+            "precision": 0.941176,
+            "recall_sensitivity": 0.761905,
+            "specificity": 0.958333,
+            "f1": 0.842105,
+            "roc_auc": 0.952381,
+            "pr_auc": 0.955528,
+            "mcc": 0.741119,
+            "confusion_matrix": {
+              "tn": 23,
+              "fp": 1,
+              "fn": 5,
+              "tp": 16
+            }
+          },
+          "train_duration_sec": 5.054,
+          "best_hyperparameters": {
+            "clf__iterations": 150,
+            "clf__depth": 3,
+            "clf__learning_rate": 0.02,
+            "clf__l2_leaf_reg": 15.0
+          }
+        },
+        {
+          "experiment_id": "OPT-13",
+          "model_name": "opt_mlp_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.809725,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.822222,
+            "balanced_accuracy": 0.818452,
+            "precision": 0.842105,
+            "recall_sensitivity": 0.761905,
+            "specificity": 0.875,
+            "f1": 0.8,
+            "roc_auc": 0.934524,
+            "pr_auc": 0.941806,
+            "mcc": 0.643319,
+            "confusion_matrix": {
+              "tn": 21,
+              "fp": 3,
+              "fn": 5,
+              "tp": 16
+            }
+          },
+          "train_duration_sec": 0.618,
+          "best_hyperparameters": {
+            "clf__learning_rate_init": 0.003,
+            "clf__alpha": 0.25
+          }
+        },
+        {
+          "experiment_id": "OPT-14",
+          "model_name": "baseline_random_forest",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.897391,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 21,
@@ -435,78 +552,86 @@
               "tp": 18
             }
           },
-          "score_kind": "probability",
-          "selection_status": "selected",
-          "artifact_dir": "saved_models\\heart_disease_cleveland\\candidates\\random_forest",
-          "artifact_file": "saved_models\\heart_disease_cleveland\\candidates\\random_forest\\model_bundle.joblib"
+          "train_duration_sec": 0.0,
+          "best_hyperparameters": {
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "n_estimators": 150
+          }
         },
         {
-          "task_id": "heart_disease_cleveland",
-          "model_name": "svm_rbf",
-          "model_family": "Kernel Method",
-          "why_selected": "Maximum-margin nonlinear RBF kernel baseline aligned with ShiftGuard kernel reliability research.",
-          "preprocessing_requirements": "Strictly requires standardized features and one-hot encoding.",
-          "limitations": "Quadratic/cubic scaling with large n (>10k rows); Platt probabilities via internal CV are uncalibrated out-of-distribution.",
-          "mode": "quick",
-          "dataset_fingerprint": "4fce4fa2dfc1a67c",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.895281,
-          "best_hyperparameters": {
-            "C": 1.0,
-            "gamma": 0.05
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.891231,
-              "cv_roc_auc_std": 0.028333
-            },
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.893949,
-              "cv_roc_auc_std": 0.0272
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.892017,
-              "cv_roc_auc_std": 0.029609
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.895281,
-              "cv_roc_auc_std": 0.026916
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.860071,
-              "cv_roc_auc_std": 0.028004
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.879114,
-              "cv_roc_auc_std": 0.02971
+          "experiment_id": "OPT-15",
+          "model_name": "opt_soft_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.909291,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.911111,
+            "balanced_accuracy": 0.907738,
+            "precision": 0.947368,
+            "recall_sensitivity": 0.857143,
+            "specificity": 0.958333,
+            "f1": 0.9,
+            "roc_auc": 0.952381,
+            "pr_auc": 0.95838,
+            "mcc": 0.823689,
+            "confusion_matrix": {
+              "tn": 23,
+              "fp": 1,
+              "fn": 3,
+              "tp": 18
             }
-          ],
-          "train_duration_sec": 0.328,
+          },
+          "train_duration_sec": 3.415,
+          "best_hyperparameters": {
+            "members": [
+              "opt_random_forest_domain",
+              "opt_rf_rfe_selected",
+              "opt_catboost_regularized"
+            ]
+          }
+        },
+        {
+          "experiment_id": "OPT-16",
+          "model_name": "opt_stacking_top3",
+          "selection_status": "selected",
+          "cv_roc_auc_mean": 0.909748,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 21,
+            "negative_support": 24,
+            "accuracy": 0.911111,
+            "balanced_accuracy": 0.907738,
+            "precision": 0.947368,
+            "recall_sensitivity": 0.857143,
+            "specificity": 0.958333,
+            "f1": 0.9,
+            "roc_auc": 0.954365,
+            "pr_auc": 0.959388,
+            "mcc": 0.823689,
+            "confusion_matrix": {
+              "tn": 23,
+              "fp": 1,
+              "fn": 3,
+              "tp": 18
+            }
+          },
+          "train_duration_sec": 33.712,
+          "best_hyperparameters": {
+            "members": [
+              "opt_random_forest_domain",
+              "opt_rf_rfe_selected",
+              "opt_catboost_regularized"
+            ]
+          }
+        },
+        {
+          "experiment_id": "OPT-17",
+          "model_name": "opt_calibrated_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.908421,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 21,
@@ -517,8 +642,8 @@
             "recall_sensitivity": 0.857143,
             "specificity": 0.916667,
             "f1": 0.878049,
-            "roc_auc": 0.952381,
-            "pr_auc": 0.960717,
+            "roc_auc": 0.954365,
+            "pr_auc": 0.959343,
             "mcc": 0.776899,
             "confusion_matrix": {
               "tn": 22,
@@ -527,275 +652,33 @@
               "tp": 18
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_cleveland\\candidates\\svm_rbf",
-          "artifact_file": "saved_models\\heart_disease_cleveland\\candidates\\svm_rbf\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_cleveland",
-          "model_name": "gradient_boosting",
-          "model_family": "Boosted Ensemble",
-          "why_selected": "Sequential residual tree boosting strong on structured medium/small tabular datasets.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix.",
-          "limitations": "Sensitive to small-sample noise if learning_rate/n_estimators are unregularized; slower than HistGB on >10k rows.",
-          "mode": "quick",
-          "dataset_fingerprint": "4fce4fa2dfc1a67c",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.89262,
+          "train_duration_sec": 11.631,
           "best_hyperparameters": {
-            "learning_rate": 0.05,
-            "max_depth": 2,
-            "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.89262,
-              "cv_roc_auc_std": 0.034866
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.885924,
-              "cv_roc_auc_std": 0.032683
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.877339,
-              "cv_roc_auc_std": 0.031104
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.868197,
-              "cv_roc_auc_std": 0.040827
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.886763,
-              "cv_roc_auc_std": 0.03029
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.881692,
-              "cv_roc_auc_std": 0.037886
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.87466,
-              "cv_roc_auc_std": 0.040492
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.871206,
-              "cv_roc_auc_std": 0.037442
-            }
-          ],
-          "train_duration_sec": 4.046,
-          "validation_metrics": {
-            "n_samples": 45,
-            "positive_support": 21,
-            "negative_support": 24,
-            "accuracy": 0.822222,
-            "balanced_accuracy": 0.818452,
-            "precision": 0.842105,
-            "recall_sensitivity": 0.761905,
-            "specificity": 0.875,
-            "f1": 0.8,
-            "roc_auc": 0.924603,
-            "pr_auc": 0.925145,
-            "mcc": 0.643319,
-            "confusion_matrix": {
-              "tn": 21,
-              "fp": 3,
-              "fn": 5,
-              "tp": 16
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_cleveland\\candidates\\gradient_boosting",
-          "artifact_file": "saved_models\\heart_disease_cleveland\\candidates\\gradient_boosting\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_cleveland",
-          "model_name": "xgboost",
-          "model_family": "Regularized Gradient Boosting",
-          "why_selected": "L1/L2-regularized gradient boosted trees providing strong tabular and structured ECG discrimination.",
-          "preprocessing_requirements": "Requires numeric array; supports regularized depth and subsampling.",
-          "limitations": "Requires careful shallow-depth regularization on n=212 tabular cohorts to avoid overfitting.",
-          "mode": "quick",
-          "dataset_fingerprint": "4fce4fa2dfc1a67c",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.900215,
-          "best_hyperparameters": {
-            "learning_rate": 0.05,
-            "max_depth": 2,
-            "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.900215,
-              "cv_roc_auc_std": 0.029976
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.898491,
-              "cv_roc_auc_std": 0.028222
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.899543,
-              "cv_roc_auc_std": 0.029994
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.891559,
-              "cv_roc_auc_std": 0.024785
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.894841,
-              "cv_roc_auc_std": 0.029759
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.885907,
-              "cv_roc_auc_std": 0.034008
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.891028,
-              "cv_roc_auc_std": 0.024648
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.885591,
-              "cv_roc_auc_std": 0.030261
-            }
-          ],
-          "train_duration_sec": 1.275,
-          "validation_metrics": {
-            "n_samples": 45,
-            "positive_support": 21,
-            "negative_support": 24,
-            "accuracy": 0.822222,
-            "balanced_accuracy": 0.818452,
-            "precision": 0.842105,
-            "recall_sensitivity": 0.761905,
-            "specificity": 0.875,
-            "f1": 0.8,
-            "roc_auc": 0.924603,
-            "pr_auc": 0.919318,
-            "mcc": 0.643319,
-            "confusion_matrix": {
-              "tn": 21,
-              "fp": 3,
-              "fn": 5,
-              "tp": 16
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_cleveland\\candidates\\xgboost",
-          "artifact_file": "saved_models\\heart_disease_cleveland\\candidates\\xgboost\\model_bundle.joblib"
+            "members": [
+              "opt_random_forest_domain",
+              "opt_rf_rfe_selected",
+              "opt_catboost_regularized"
+            ]
+          }
         }
       ],
       "plots": {
-        "validation_comparison": "reports\\phase4\\plots\\heart_disease_cleveland_val_comparison.png",
-        "roc_pr_curves": "reports\\phase4\\plots\\heart_disease_cleveland_roc_pr_curves.png",
-        "test_confusion_matrix": "reports\\phase4\\plots\\heart_disease_cleveland_test_confusion_matrix.png",
-        "training_times": "reports\\phase4\\plots\\heart_disease_cleveland_training_time.png",
-        "imbalance_comparison": "reports\\phase4\\plots\\heart_disease_cleveland_imbalance_cv.png"
-      },
-      "limitations": [
-        "Small sample size (train=212, val=45, test=46) increases test variance.",
-        "Referral angiography population; not representative of undifferentiated ED chest pain or acute AMI."
-      ]
+        "diagnostics": "reports/optimization/plots/heart_disease_cleveland_diagnostics.png",
+        "roc_pr": "reports/phase4/plots/heart_disease_cleveland_roc_pr.png",
+        "confusion_matrix": "reports/phase4/plots/heart_disease_cleveland_confusion_matrix.png"
+      }
     },
     "heart_disease_multisite": {
       "task_id": "heart_disease_multisite",
       "task_name": "Multi-Site Chronic CAD Classification (UCI 4 Hospitals)",
-      "clinical_objective": "Classify chronic angiographic CAD across pooled Cleveland, Hungarian, Switzerland, and VA Long Beach hospital cohorts under cross-center missingness and population heterogeneity.",
       "dataset_source": "UCI Heart Disease ID 45 \u2014 4 Sites Combined (n=920)",
+      "mode": "optimized_quick",
       "dataset_fingerprint": "a34112b17febd94d",
-      "split_counts": {
-        "train": 613,
-        "val": 153,
-        "test": 154,
-        "total": 920
-      },
-      "feature_count": 41,
-      "mode": "quick",
       "selected_model": "logistic_regression",
-      "selected_artifact_dir": "saved_models\\heart_disease_multisite\\selected_model",
-      "selected_artifact_file": "saved_models\\heart_disease_multisite\\selected_model\\model_bundle.joblib",
+      "selected_candidate_label": "baseline_logistic_regression",
+      "selected_model_version": "phase4-quick-a34112b1",
+      "selected_artifact_dir": "saved_models/heart_disease_multisite/selected_model",
+      "selected_artifact_file": "saved_models/heart_disease_multisite/selected_model/model_bundle.joblib",
       "threshold_selection": {
         "selected_threshold": 0.550304,
         "default_threshold": 0.5,
@@ -881,112 +764,441 @@
           "tp": 68
         }
       },
-      "test_bootstrap_95ci": {
-        "accuracy": {
-          "lower": 0.7208,
-          "upper": 0.8571
-        },
-        "balanced_accuracy": {
-          "lower": 0.7262,
-          "upper": 0.8597
-        },
-        "f1": {
-          "lower": 0.7248,
-          "upper": 0.8667
-        },
-        "roc_auc": {
-          "lower": 0.8658,
-          "upper": 0.9535
-        },
-        "pr_auc": {
-          "lower": 0.8839,
-          "upper": 0.9631
-        }
-      },
+      "test_bootstrap_95ci": null,
       "external_validation": null,
-      "imbalance_cv_comparison": [],
       "candidates": [
         {
-          "task_id": "heart_disease_multisite",
-          "model_name": "dummy",
-          "model_family": "Baseline Reference",
-          "why_selected": "Majority/prior baseline floor verifying genuine predictive signal above class prevalence.",
-          "preprocessing_requirements": "Accepts numeric matrix; ignores feature scaling.",
-          "limitations": "Zero discriminative power (ROC-AUC ~ 0.50); predicts constant majority class.",
-          "mode": "quick",
-          "dataset_fingerprint": "a34112b17febd94d",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.5,
-          "best_hyperparameters": {
-            "strategy": "prior"
-          },
-          "tuning_candidates": [],
-          "train_duration_sec": 0.001,
+          "experiment_id": "OPT-01",
+          "model_name": "opt_logreg_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.899741,
           "validation_metrics": {
             "n_samples": 153,
             "positive_support": 84,
             "negative_support": 69,
-            "accuracy": 0.54902,
-            "balanced_accuracy": 0.5,
-            "precision": 0.54902,
-            "recall_sensitivity": 1.0,
-            "specificity": 0.0,
-            "f1": 0.708861,
-            "roc_auc": 0.5,
-            "pr_auc": 0.54902,
-            "mcc": 0.0,
+            "accuracy": 0.803922,
+            "balanced_accuracy": 0.808489,
+            "precision": 0.864865,
+            "recall_sensitivity": 0.761905,
+            "specificity": 0.855072,
+            "f1": 0.810127,
+            "roc_auc": 0.888371,
+            "pr_auc": 0.922845,
+            "mcc": 0.614333,
             "confusion_matrix": {
-              "tn": 0,
-              "fp": 69,
-              "fn": 0,
-              "tp": 84
+              "tn": 59,
+              "fp": 10,
+              "fn": 20,
+              "tp": 64
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_multisite\\candidates\\dummy",
-          "artifact_file": "saved_models\\heart_disease_multisite\\candidates\\dummy\\model_bundle.joblib"
+          "train_duration_sec": 0.528,
+          "best_hyperparameters": {
+            "clf__class_weight": "balanced",
+            "clf__C": 0.25
+          }
         },
         {
-          "task_id": "heart_disease_multisite",
-          "model_name": "logistic_regression",
-          "model_family": "Linear Model",
-          "why_selected": "Interpretable clinical log-odds baseline robust on small tabular medical cohorts.",
-          "preprocessing_requirements": "Requires median imputation, one-hot encoding, and standardized numerical features (supplied by Phase 3 pipeline).",
-          "limitations": "Linear decision boundary cannot directly capture nonlinear feature interactions without basis expansion.",
-          "mode": "quick",
-          "dataset_fingerprint": "a34112b17febd94d",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.8934,
-          "best_hyperparameters": {
-            "C": 0.1
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.1
-              },
-              "cv_roc_auc_mean": 0.8934,
-              "cv_roc_auc_std": 0.003275
-            },
-            {
-              "params": {
-                "C": 1.0
-              },
-              "cv_roc_auc_mean": 0.890501,
-              "cv_roc_auc_std": 0.005002
-            },
-            {
-              "params": {
-                "C": 5.0
-              },
-              "cv_roc_auc_mean": 0.885261,
-              "cv_roc_auc_std": 0.006988
+          "experiment_id": "OPT-02",
+          "model_name": "opt_rf_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.894626,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.777778,
+            "balanced_accuracy": 0.775621,
+            "precision": 0.797619,
+            "recall_sensitivity": 0.797619,
+            "specificity": 0.753623,
+            "f1": 0.797619,
+            "roc_auc": 0.86784,
+            "pr_auc": 0.89443,
+            "mcc": 0.551242,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 17,
+              "fn": 17,
+              "tp": 67
             }
-          ],
-          "train_duration_sec": 0.306,
+          },
+          "train_duration_sec": 6.266,
+          "best_hyperparameters": {
+            "clf__n_estimators": 250,
+            "clf__min_samples_leaf": 4,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 4
+          }
+        },
+        {
+          "experiment_id": "OPT-03",
+          "model_name": "opt_rf_rfe_selected",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.903216,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.75817,
+            "balanced_accuracy": 0.755176,
+            "precision": 0.776471,
+            "recall_sensitivity": 0.785714,
+            "specificity": 0.724638,
+            "f1": 0.781065,
+            "roc_auc": 0.865079,
+            "pr_auc": 0.893184,
+            "mcc": 0.511058,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 19,
+              "fn": 18,
+              "tp": 66
+            }
+          },
+          "train_duration_sec": 13.137,
+          "best_hyperparameters": {
+            "clf__n_estimators": 250,
+            "clf__min_samples_leaf": 2,
+            "clf__max_depth": 8
+          }
+        },
+        {
+          "experiment_id": "OPT-04",
+          "model_name": "opt_logreg_l2_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.899848,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.797386,
+            "balanced_accuracy": 0.798654,
+            "precision": 0.835443,
+            "recall_sensitivity": 0.785714,
+            "specificity": 0.811594,
+            "f1": 0.809816,
+            "roc_auc": 0.888716,
+            "pr_auc": 0.92218,
+            "mcc": 0.594749,
+            "confusion_matrix": {
+              "tn": 56,
+              "fp": 13,
+              "fn": 18,
+              "tp": 66
+            }
+          },
+          "train_duration_sec": 2.12,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 0.1
+          }
+        },
+        {
+          "experiment_id": "OPT-05",
+          "model_name": "opt_logreg_elasticnet_mi",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.897178,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.75817,
+            "balanced_accuracy": 0.759058,
+            "precision": 0.797468,
+            "recall_sensitivity": 0.75,
+            "specificity": 0.768116,
+            "f1": 0.773006,
+            "roc_auc": 0.868875,
+            "pr_auc": 0.906675,
+            "mcc": 0.515895,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 16,
+              "fn": 21,
+              "tp": 63
+            }
+          },
+          "train_duration_sec": 8.959,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 0.35
+          }
+        },
+        {
+          "experiment_id": "OPT-06",
+          "model_name": "opt_extratrees_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.89744,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.75817,
+            "balanced_accuracy": 0.757764,
+            "precision": 0.790123,
+            "recall_sensitivity": 0.761905,
+            "specificity": 0.753623,
+            "f1": 0.775758,
+            "roc_auc": 0.863182,
+            "pr_auc": 0.888542,
+            "mcc": 0.513934,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 17,
+              "fn": 20,
+              "tp": 64
+            }
+          },
+          "train_duration_sec": 12.624,
+          "best_hyperparameters": {
+            "clf__n_estimators": 350,
+            "clf__min_samples_leaf": 2,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 6,
+            "clf__class_weight": null
+          }
+        },
+        {
+          "experiment_id": "OPT-07",
+          "model_name": "opt_random_forest_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.893088,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.79085,
+            "balanced_accuracy": 0.790114,
+            "precision": 0.817073,
+            "recall_sensitivity": 0.797619,
+            "specificity": 0.782609,
+            "f1": 0.807229,
+            "roc_auc": 0.857833,
+            "pr_auc": 0.876315,
+            "mcc": 0.578931,
+            "confusion_matrix": {
+              "tn": 54,
+              "fp": 15,
+              "fn": 17,
+              "tp": 67
+            }
+          },
+          "train_duration_sec": 9.604,
+          "best_hyperparameters": {
+            "clf__n_estimators": 200,
+            "clf__min_samples_leaf": 2,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 4
+          }
+        },
+        {
+          "experiment_id": "OPT-08",
+          "model_name": "opt_svm_rbf_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.898458,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.75817,
+            "balanced_accuracy": 0.759058,
+            "precision": 0.797468,
+            "recall_sensitivity": 0.75,
+            "specificity": 0.768116,
+            "f1": 0.773006,
+            "roc_auc": 0.86784,
+            "pr_auc": 0.904566,
+            "mcc": 0.515895,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 16,
+              "fn": 21,
+              "tp": 63
+            }
+          },
+          "train_duration_sec": 1.155,
+          "best_hyperparameters": {
+            "clf__gamma": "auto",
+            "clf__class_weight": "balanced",
+            "clf__C": 1.5
+          }
+        },
+        {
+          "experiment_id": "OPT-09",
+          "model_name": "opt_gradient_boosting_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.896862,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.771242,
+            "balanced_accuracy": 0.769669,
+            "precision": 0.795181,
+            "recall_sensitivity": 0.785714,
+            "specificity": 0.753623,
+            "f1": 0.790419,
+            "roc_auc": 0.863699,
+            "pr_auc": 0.895955,
+            "mcc": 0.538687,
+            "confusion_matrix": {
+              "tn": 52,
+              "fp": 17,
+              "fn": 18,
+              "tp": 66
+            }
+          },
+          "train_duration_sec": 3.83,
+          "best_hyperparameters": {
+            "clf__subsample": 0.85,
+            "clf__n_estimators": 80,
+            "clf__min_samples_leaf": 3,
+            "clf__max_depth": 2,
+            "clf__learning_rate": 0.08
+          }
+        },
+        {
+          "experiment_id": "OPT-10",
+          "model_name": "opt_xgboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.892343,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.79085,
+            "balanced_accuracy": 0.792702,
+            "precision": 0.833333,
+            "recall_sensitivity": 0.77381,
+            "specificity": 0.811594,
+            "f1": 0.802469,
+            "roc_auc": 0.869048,
+            "pr_auc": 0.898899,
+            "mcc": 0.582696,
+            "confusion_matrix": {
+              "tn": 56,
+              "fp": 13,
+              "fn": 19,
+              "tp": 65
+            }
+          },
+          "train_duration_sec": 1.556,
+          "best_hyperparameters": {
+            "clf__subsample": 0.9,
+            "clf__scale_pos_weight": 0.808,
+            "clf__reg_lambda": 5.0,
+            "clf__n_estimators": 140,
+            "clf__min_child_weight": 5,
+            "clf__max_depth": 3,
+            "clf__learning_rate": 0.04,
+            "clf__colsample_bytree": 0.85
+          }
+        },
+        {
+          "experiment_id": "OPT-11",
+          "model_name": "opt_lightgbm_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.893353,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.784314,
+            "balanced_accuracy": 0.782867,
+            "precision": 0.807229,
+            "recall_sensitivity": 0.797619,
+            "specificity": 0.768116,
+            "f1": 0.802395,
+            "roc_auc": 0.86715,
+            "pr_auc": 0.899941,
+            "mcc": 0.565053,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 16,
+              "fn": 17,
+              "tp": 67
+            }
+          },
+          "train_duration_sec": 1.193,
+          "best_hyperparameters": {
+            "clf__n_estimators": 100,
+            "clf__num_leaves": 7,
+            "clf__max_depth": 3,
+            "clf__learning_rate": 0.06,
+            "clf__min_child_samples": 15,
+            "clf__reg_lambda": 5.0
+          }
+        },
+        {
+          "experiment_id": "OPT-12",
+          "model_name": "opt_catboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.898797,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.777778,
+            "balanced_accuracy": 0.776915,
+            "precision": 0.804878,
+            "recall_sensitivity": 0.785714,
+            "specificity": 0.768116,
+            "f1": 0.795181,
+            "roc_auc": 0.875949,
+            "pr_auc": 0.909688,
+            "mcc": 0.552592,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 16,
+              "fn": 18,
+              "tp": 66
+            }
+          },
+          "train_duration_sec": 7.825,
+          "best_hyperparameters": {
+            "clf__iterations": 260,
+            "clf__depth": 4,
+            "clf__learning_rate": 0.02,
+            "clf__l2_leaf_reg": 8.0
+          }
+        },
+        {
+          "experiment_id": "OPT-13",
+          "model_name": "opt_mlp_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.88139,
+          "validation_metrics": {
+            "n_samples": 153,
+            "positive_support": 84,
+            "negative_support": 69,
+            "accuracy": 0.784314,
+            "balanced_accuracy": 0.76734,
+            "precision": 0.738318,
+            "recall_sensitivity": 0.940476,
+            "specificity": 0.594203,
+            "f1": 0.827225,
+            "roc_auc": 0.878192,
+            "pr_auc": 0.895187,
+            "mcc": 0.580212,
+            "confusion_matrix": {
+              "tn": 41,
+              "fp": 28,
+              "fn": 5,
+              "tp": 79
+            }
+          },
+          "train_duration_sec": 1.343,
+          "best_hyperparameters": {
+            "clf__learning_rate_init": 0.003,
+            "clf__alpha": 1.0
+          }
+        },
+        {
+          "experiment_id": "OPT-14",
+          "model_name": "baseline_logistic_regression",
+          "selection_status": "selected",
+          "cv_roc_auc_mean": 0.90011,
           "validation_metrics": {
             "n_samples": 153,
             "positive_support": 84,
@@ -1007,540 +1219,131 @@
               "tp": 66
             }
           },
-          "score_kind": "probability",
-          "selection_status": "selected",
-          "artifact_dir": "saved_models\\heart_disease_multisite\\candidates\\logistic_regression",
-          "artifact_file": "saved_models\\heart_disease_multisite\\candidates\\logistic_regression\\model_bundle.joblib"
+          "train_duration_sec": 0.0,
+          "best_hyperparameters": {
+            "C": 0.1
+          }
         },
         {
-          "task_id": "heart_disease_multisite",
-          "model_name": "decision_tree",
-          "model_family": "Tree Model",
-          "why_selected": "Simple nonlinear rule-based baseline highlighting interpretable clinical threshold splits.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix; invariant to monotonic scaling.",
-          "limitations": "High variance on small datasets unless strictly depth-regularized.",
-          "mode": "quick",
-          "dataset_fingerprint": "a34112b17febd94d",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.865414,
-          "best_hyperparameters": {
-            "max_depth": 5,
-            "min_samples_leaf": 10
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.853054,
-              "cv_roc_auc_std": 0.018873
-            },
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.849027,
-              "cv_roc_auc_std": 0.023341
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.860593,
-              "cv_roc_auc_std": 0.00849
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.865414,
-              "cv_roc_auc_std": 0.008916
-            }
-          ],
-          "train_duration_sec": 0.124,
+          "experiment_id": "OPT-15",
+          "model_name": "opt_soft_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.901241,
           "validation_metrics": {
             "n_samples": 153,
             "positive_support": 84,
             "negative_support": 69,
-            "accuracy": 0.751634,
-            "balanced_accuracy": 0.746636,
-            "precision": 0.761364,
-            "recall_sensitivity": 0.797619,
-            "specificity": 0.695652,
-            "f1": 0.77907,
-            "roc_auc": 0.840752,
-            "pr_auc": 0.831078,
-            "mcc": 0.496537,
+            "accuracy": 0.79085,
+            "balanced_accuracy": 0.792702,
+            "precision": 0.833333,
+            "recall_sensitivity": 0.77381,
+            "specificity": 0.811594,
+            "f1": 0.802469,
+            "roc_auc": 0.886301,
+            "pr_auc": 0.92115,
+            "mcc": 0.582696,
             "confusion_matrix": {
-              "tn": 48,
-              "fp": 21,
-              "fn": 17,
-              "tp": 67
+              "tn": 56,
+              "fp": 13,
+              "fn": 19,
+              "tp": 65
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_multisite\\candidates\\decision_tree",
-          "artifact_file": "saved_models\\heart_disease_multisite\\candidates\\decision_tree\\model_bundle.joblib"
+          "train_duration_sec": 2.224,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_l2_domain",
+              "opt_logreg_raw_pruned",
+              "opt_catboost_regularized"
+            ]
+          }
         },
         {
-          "task_id": "heart_disease_multisite",
-          "model_name": "random_forest",
-          "model_family": "Bagged Ensemble",
-          "why_selected": "Variance-reducing ensemble resilient to correlated features and nonlinear clinical patterns.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded features; insensitive to feature scaling.",
-          "limitations": "Out-of-box probabilities can be under-confident; depth/leaf limits needed on tiny cohorts.",
-          "mode": "quick",
-          "dataset_fingerprint": "a34112b17febd94d",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.887311,
-          "best_hyperparameters": {
-            "max_depth": 4,
-            "min_samples_leaf": 2,
-            "n_estimators": 150
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.887311,
-              "cv_roc_auc_std": 0.004232
-            },
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.886206,
-              "cv_roc_auc_std": 0.004261
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.882957,
-              "cv_roc_auc_std": 0.000632
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.883922,
-              "cv_roc_auc_std": 0.003018
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.883122,
-              "cv_roc_auc_std": 0.001438
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.884021,
-              "cv_roc_auc_std": 0.002174
-            }
-          ],
-          "train_duration_sec": 8.511,
+          "experiment_id": "OPT-16",
+          "model_name": "opt_stacking_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.901299,
           "validation_metrics": {
             "n_samples": 153,
             "positive_support": 84,
             "negative_support": 69,
             "accuracy": 0.784314,
-            "balanced_accuracy": 0.782867,
-            "precision": 0.807229,
-            "recall_sensitivity": 0.797619,
-            "specificity": 0.768116,
-            "f1": 0.802395,
-            "roc_auc": 0.867667,
-            "pr_auc": 0.895931,
-            "mcc": 0.565053,
+            "balanced_accuracy": 0.785455,
+            "precision": 0.822785,
+            "recall_sensitivity": 0.77381,
+            "specificity": 0.797101,
+            "f1": 0.797546,
+            "roc_auc": 0.886473,
+            "pr_auc": 0.921203,
+            "mcc": 0.568464,
             "confusion_matrix": {
-              "tn": 53,
-              "fp": 16,
-              "fn": 17,
-              "tp": 67
+              "tn": 55,
+              "fp": 14,
+              "fn": 19,
+              "tp": 65
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_multisite\\candidates\\random_forest",
-          "artifact_file": "saved_models\\heart_disease_multisite\\candidates\\random_forest\\model_bundle.joblib"
+          "train_duration_sec": 12.327,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_l2_domain",
+              "opt_logreg_raw_pruned",
+              "opt_catboost_regularized"
+            ]
+          }
         },
         {
-          "task_id": "heart_disease_multisite",
-          "model_name": "svm_rbf",
-          "model_family": "Kernel Method",
-          "why_selected": "Maximum-margin nonlinear RBF kernel baseline aligned with ShiftGuard kernel reliability research.",
-          "preprocessing_requirements": "Strictly requires standardized features and one-hot encoding.",
-          "limitations": "Quadratic/cubic scaling with large n (>10k rows); Platt probabilities via internal CV are uncalibrated out-of-distribution.",
-          "mode": "quick",
-          "dataset_fingerprint": "a34112b17febd94d",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.886281,
-          "best_hyperparameters": {
-            "C": 1.0,
-            "gamma": "scale"
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.884198,
-              "cv_roc_auc_std": 0.010092
-            },
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.883197,
-              "cv_roc_auc_std": 0.010024
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.886281,
-              "cv_roc_auc_std": 0.006467
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.885281,
-              "cv_roc_auc_std": 0.006658
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.883039,
-              "cv_roc_auc_std": 0.005298
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.879817,
-              "cv_roc_auc_std": 0.006779
-            }
-          ],
-          "train_duration_sec": 1.786,
+          "experiment_id": "OPT-17",
+          "model_name": "opt_calibrated_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.894578,
           "validation_metrics": {
             "n_samples": 153,
             "positive_support": 84,
             "negative_support": 69,
-            "accuracy": 0.771242,
-            "balanced_accuracy": 0.769669,
-            "precision": 0.795181,
-            "recall_sensitivity": 0.785714,
-            "specificity": 0.753623,
-            "f1": 0.790419,
-            "roc_auc": 0.877847,
-            "pr_auc": 0.911201,
-            "mcc": 0.538687,
+            "accuracy": 0.777778,
+            "balanced_accuracy": 0.778209,
+            "precision": 0.8125,
+            "recall_sensitivity": 0.77381,
+            "specificity": 0.782609,
+            "f1": 0.792683,
+            "roc_auc": 0.877157,
+            "pr_auc": 0.910433,
+            "mcc": 0.554318,
             "confusion_matrix": {
-              "tn": 52,
-              "fp": 17,
-              "fn": 18,
-              "tp": 66
+              "tn": 54,
+              "fp": 15,
+              "fn": 19,
+              "tp": 65
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_multisite\\candidates\\svm_rbf",
-          "artifact_file": "saved_models\\heart_disease_multisite\\candidates\\svm_rbf\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_multisite",
-          "model_name": "gradient_boosting",
-          "model_family": "Boosted Ensemble",
-          "why_selected": "Sequential residual tree boosting strong on structured medium/small tabular datasets.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix.",
-          "limitations": "Sensitive to small-sample noise if learning_rate/n_estimators are unregularized; slower than HistGB on >10k rows.",
-          "mode": "quick",
-          "dataset_fingerprint": "a34112b17febd94d",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.890985,
+          "train_duration_sec": 6.189,
           "best_hyperparameters": {
-            "learning_rate": 0.05,
-            "max_depth": 2,
-            "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.890985,
-              "cv_roc_auc_std": 0.002256
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.888899,
-              "cv_roc_auc_std": 0.006337
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.885517,
-              "cv_roc_auc_std": 0.003934
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.881723,
-              "cv_roc_auc_std": 0.002846
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.890834,
-              "cv_roc_auc_std": 0.003987
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.884473,
-              "cv_roc_auc_std": 0.004296
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.881545,
-              "cv_roc_auc_std": 0.003054
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.872758,
-              "cv_roc_auc_std": 0.005807
-            }
-          ],
-          "train_duration_sec": 9.628,
-          "validation_metrics": {
-            "n_samples": 153,
-            "positive_support": 84,
-            "negative_support": 69,
-            "accuracy": 0.771242,
-            "balanced_accuracy": 0.769669,
-            "precision": 0.795181,
-            "recall_sensitivity": 0.785714,
-            "specificity": 0.753623,
-            "f1": 0.790419,
-            "roc_auc": 0.866891,
-            "pr_auc": 0.89865,
-            "mcc": 0.538687,
-            "confusion_matrix": {
-              "tn": 52,
-              "fp": 17,
-              "fn": 18,
-              "tp": 66
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_multisite\\candidates\\gradient_boosting",
-          "artifact_file": "saved_models\\heart_disease_multisite\\candidates\\gradient_boosting\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_multisite",
-          "model_name": "xgboost",
-          "model_family": "Regularized Gradient Boosting",
-          "why_selected": "L1/L2-regularized gradient boosted trees providing strong tabular and structured ECG discrimination.",
-          "preprocessing_requirements": "Requires numeric array; supports regularized depth and subsampling.",
-          "limitations": "Requires careful shallow-depth regularization on n=212 tabular cohorts to avoid overfitting.",
-          "mode": "quick",
-          "dataset_fingerprint": "a34112b17febd94d",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.891958,
-          "best_hyperparameters": {
-            "learning_rate": 0.05,
-            "max_depth": 2,
-            "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.891958,
-              "cv_roc_auc_std": 0.001331
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.890248,
-              "cv_roc_auc_std": 0.008076
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.881551,
-              "cv_roc_auc_std": 0.003787
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.873969,
-              "cv_roc_auc_std": 0.010801
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.889661,
-              "cv_roc_auc_std": 0.008146
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.884274,
-              "cv_roc_auc_std": 0.01096
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.870894,
-              "cv_roc_auc_std": 0.010552
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.866251,
-              "cv_roc_auc_std": 0.011237
-            }
-          ],
-          "train_duration_sec": 1.942,
-          "validation_metrics": {
-            "n_samples": 153,
-            "positive_support": 84,
-            "negative_support": 69,
-            "accuracy": 0.771242,
-            "balanced_accuracy": 0.769669,
-            "precision": 0.795181,
-            "recall_sensitivity": 0.785714,
-            "specificity": 0.753623,
-            "f1": 0.790419,
-            "roc_auc": 0.870083,
-            "pr_auc": 0.905332,
-            "mcc": 0.538687,
-            "confusion_matrix": {
-              "tn": 52,
-              "fp": 17,
-              "fn": 18,
-              "tp": 66
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_multisite\\candidates\\xgboost",
-          "artifact_file": "saved_models\\heart_disease_multisite\\candidates\\xgboost\\model_bundle.joblib"
+            "members": [
+              "opt_logreg_l2_domain",
+              "opt_logreg_raw_pruned",
+              "opt_catboost_regularized"
+            ]
+          }
         }
       ],
       "plots": {
-        "validation_comparison": "reports\\phase4\\plots\\heart_disease_multisite_val_comparison.png",
-        "roc_pr_curves": "reports\\phase4\\plots\\heart_disease_multisite_roc_pr_curves.png",
-        "test_confusion_matrix": "reports\\phase4\\plots\\heart_disease_multisite_test_confusion_matrix.png",
-        "training_times": "reports\\phase4\\plots\\heart_disease_multisite_training_time.png"
-      },
-      "limitations": [
-        "Missingness mechanisms correlate with site (Switzerland lacks cholesterol; Hungary/VA lack ca/thal).",
-        "MissingIndicator features may partially capture site-specific clinical ordering patterns."
-      ]
+        "diagnostics": "reports/optimization/plots/heart_disease_multisite_diagnostics.png",
+        "roc_pr": "reports/phase4/plots/heart_disease_multisite_roc_pr.png",
+        "confusion_matrix": "reports/phase4/plots/heart_disease_multisite_confusion_matrix.png"
+      }
     },
     "heart_disease_harmonized_external": {
       "task_id": "heart_disease_harmonized_external",
       "task_name": "Cross-Cohort Harmonized CAD + Independent External Validation",
-      "clinical_objective": "Train solely on harmonized non-invasive variables overlapping between UCI Heart Disease (4 sites) and Z-Alizadeh Sani (Tehran), then evaluate generalizability on the held-out independent Tehran cohort.",
       "dataset_source": "UCI Heart Disease ID 45 (n=920) -> External: UCI Z-Alizadeh Sani ID 412 (n=303)",
+      "mode": "optimized_quick",
       "dataset_fingerprint": "161f995e0115586b",
-      "split_counts": {
-        "train": 612,
-        "val": 156,
-        "test": 152
-      },
-      "feature_count": 11,
-      "mode": "quick",
       "selected_model": "gradient_boosting",
-      "selected_artifact_dir": "saved_models\\heart_disease_harmonized_external\\selected_model",
-      "selected_artifact_file": "saved_models\\heart_disease_harmonized_external\\selected_model\\model_bundle.joblib",
+      "selected_candidate_label": "baseline_gradient_boosting",
+      "selected_model_version": "phase4-quick-161f995e",
+      "selected_artifact_dir": "saved_models/heart_disease_harmonized_external/selected_model",
+      "selected_artifact_file": "saved_models/heart_disease_harmonized_external/selected_model/model_bundle.joblib",
       "threshold_selection": {
         "selected_threshold": 0.513887,
         "default_threshold": 0.5,
@@ -1626,28 +1429,7 @@
           "tp": 60
         }
       },
-      "test_bootstrap_95ci": {
-        "accuracy": {
-          "lower": 0.7303,
-          "upper": 0.8554
-        },
-        "balanced_accuracy": {
-          "lower": 0.7282,
-          "upper": 0.857
-        },
-        "f1": {
-          "lower": 0.7006,
-          "upper": 0.8552
-        },
-        "roc_auc": {
-          "lower": 0.7923,
-          "upper": 0.916
-        },
-        "pr_auc": {
-          "lower": 0.7411,
-          "upper": 0.9132
-        }
-      },
+      "test_bootstrap_95ci": null,
       "external_validation": {
         "cohort": "z_alizadeh_sani_tehran_harmonized",
         "n_records": 303,
@@ -1655,490 +1437,479 @@
           "n_samples": 303,
           "positive_support": 216,
           "negative_support": 87,
-          "accuracy": 0.551155,
-          "balanced_accuracy": 0.616539,
-          "precision": 0.833333,
-          "recall_sensitivity": 0.462963,
-          "specificity": 0.770115,
-          "f1": 0.595238,
-          "roc_auc": 0.648813,
-          "pr_auc": 0.809234,
-          "mcc": 0.215611,
+          "accuracy": 0.531353,
+          "balanced_accuracy": 0.630109,
+          "precision": 0.877551,
+          "recall_sensitivity": 0.398148,
+          "specificity": 0.862069,
+          "f1": 0.547771,
+          "roc_auc": 0.709956,
+          "pr_auc": 0.852116,
+          "mcc": 0.251671,
           "confusion_matrix": {
-            "tn": 67,
-            "fp": 20,
-            "fn": 116,
-            "tp": 100
+            "tn": 75,
+            "fp": 12,
+            "fn": 130,
+            "tp": 86
+          }
+        },
+        "unsupervised_saerens_em_adaptation": {
+          "estimated_target_prevalence_zero_labels": 0.0001,
+          "metrics_at_frozen_threshold": {
+            "n_samples": 303,
+            "positive_support": 216,
+            "negative_support": 87,
+            "accuracy": 0.287129,
+            "balanced_accuracy": 0.5,
+            "precision": 0.0,
+            "recall_sensitivity": 0.0,
+            "specificity": 1.0,
+            "f1": 0.0,
+            "roc_auc": 0.709956,
+            "pr_auc": 0.852116,
+            "mcc": 0.0,
+            "confusion_matrix": {
+              "tn": 87,
+              "fp": 0,
+              "fn": 216,
+              "tp": 0
+            }
           }
         }
       },
-      "imbalance_cv_comparison": [],
       "candidates": [
         {
-          "task_id": "heart_disease_harmonized_external",
-          "model_name": "dummy",
-          "model_family": "Baseline Reference",
-          "why_selected": "Majority/prior baseline floor verifying genuine predictive signal above class prevalence.",
-          "preprocessing_requirements": "Accepts numeric matrix; ignores feature scaling.",
-          "limitations": "Zero discriminative power (ROC-AUC ~ 0.50); predicts constant majority class.",
-          "mode": "quick",
-          "dataset_fingerprint": "161f995e0115586b",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.5,
-          "best_hyperparameters": {
-            "strategy": "prior"
-          },
-          "tuning_candidates": [],
-          "train_duration_sec": 0.001,
+          "experiment_id": "OPT-01",
+          "model_name": "opt_logreg_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.823821,
           "validation_metrics": {
             "n_samples": 156,
             "positive_support": 94,
             "negative_support": 62,
-            "accuracy": 0.602564,
-            "balanced_accuracy": 0.5,
-            "precision": 0.602564,
-            "recall_sensitivity": 1.0,
-            "specificity": 0.0,
-            "f1": 0.752,
-            "roc_auc": 0.5,
-            "pr_auc": 0.602564,
-            "mcc": 0.0,
-            "confusion_matrix": {
-              "tn": 0,
-              "fp": 62,
-              "fn": 0,
-              "tp": 94
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_harmonized_external\\candidates\\dummy",
-          "artifact_file": "saved_models\\heart_disease_harmonized_external\\candidates\\dummy\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_harmonized_external",
-          "model_name": "logistic_regression",
-          "model_family": "Linear Model",
-          "why_selected": "Interpretable clinical log-odds baseline robust on small tabular medical cohorts.",
-          "preprocessing_requirements": "Requires median imputation, one-hot encoding, and standardized numerical features (supplied by Phase 3 pipeline).",
-          "limitations": "Linear decision boundary cannot directly capture nonlinear feature interactions without basis expansion.",
-          "mode": "quick",
-          "dataset_fingerprint": "161f995e0115586b",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.826628,
-          "best_hyperparameters": {
-            "C": 5.0
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.1
-              },
-              "cv_roc_auc_mean": 0.82196,
-              "cv_roc_auc_std": 0.020005
-            },
-            {
-              "params": {
-                "C": 1.0
-              },
-              "cv_roc_auc_mean": 0.826206,
-              "cv_roc_auc_std": 0.018083
-            },
-            {
-              "params": {
-                "C": 5.0
-              },
-              "cv_roc_auc_mean": 0.826628,
-              "cv_roc_auc_std": 0.017586
-            }
-          ],
-          "train_duration_sec": 0.149,
-          "validation_metrics": {
-            "n_samples": 156,
-            "positive_support": 94,
-            "negative_support": 62,
-            "accuracy": 0.75641,
-            "balanced_accuracy": 0.767673,
-            "precision": 0.858974,
-            "recall_sensitivity": 0.712766,
+            "accuracy": 0.762821,
+            "balanced_accuracy": 0.772992,
+            "precision": 0.860759,
+            "recall_sensitivity": 0.723404,
             "specificity": 0.822581,
-            "f1": 0.77907,
+            "f1": 0.786127,
             "roc_auc": 0.827042,
-            "pr_auc": 0.864351,
-            "mcc": 0.523963,
+            "pr_auc": 0.864408,
+            "mcc": 0.534419,
             "confusion_matrix": {
               "tn": 51,
               "fp": 11,
-              "fn": 27,
-              "tp": 67
+              "fn": 26,
+              "tp": 68
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_harmonized_external\\candidates\\logistic_regression",
-          "artifact_file": "saved_models\\heart_disease_harmonized_external\\candidates\\logistic_regression\\model_bundle.joblib"
+          "train_duration_sec": 0.259,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 5.0
+          }
         },
         {
-          "task_id": "heart_disease_harmonized_external",
-          "model_name": "decision_tree",
-          "model_family": "Tree Model",
-          "why_selected": "Simple nonlinear rule-based baseline highlighting interpretable clinical threshold splits.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix; invariant to monotonic scaling.",
-          "limitations": "High variance on small datasets unless strictly depth-regularized.",
-          "mode": "quick",
-          "dataset_fingerprint": "161f995e0115586b",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.764673,
-          "best_hyperparameters": {
-            "max_depth": 3,
-            "min_samples_leaf": 5
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.764673,
-              "cv_roc_auc_std": 0.018381
-            },
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.762784,
-              "cv_roc_auc_std": 0.029996
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.755117,
-              "cv_roc_auc_std": 0.001612
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.760737,
-              "cv_roc_auc_std": 0.009153
-            }
-          ],
-          "train_duration_sec": 0.077,
-          "validation_metrics": {
-            "n_samples": 156,
-            "positive_support": 94,
-            "negative_support": 62,
-            "accuracy": 0.705128,
-            "balanced_accuracy": 0.727865,
-            "precision": 0.852941,
-            "recall_sensitivity": 0.617021,
-            "specificity": 0.83871,
-            "f1": 0.716049,
-            "roc_auc": 0.803706,
-            "pr_auc": 0.821146,
-            "mcc": 0.449751,
-            "confusion_matrix": {
-              "tn": 52,
-              "fp": 10,
-              "fn": 36,
-              "tp": 58
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_harmonized_external\\candidates\\decision_tree",
-          "artifact_file": "saved_models\\heart_disease_harmonized_external\\candidates\\decision_tree\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_harmonized_external",
-          "model_name": "random_forest",
-          "model_family": "Bagged Ensemble",
-          "why_selected": "Variance-reducing ensemble resilient to correlated features and nonlinear clinical patterns.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded features; insensitive to feature scaling.",
-          "limitations": "Out-of-box probabilities can be under-confident; depth/leaf limits needed on tiny cohorts.",
-          "mode": "quick",
-          "dataset_fingerprint": "161f995e0115586b",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.821791,
-          "best_hyperparameters": {
-            "max_depth": 4,
-            "min_samples_leaf": 2,
-            "n_estimators": 150
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.821791,
-              "cv_roc_auc_std": 0.011132
-            },
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.821629,
-              "cv_roc_auc_std": 0.010827
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.800071,
-              "cv_roc_auc_std": 0.011211
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.815294,
-              "cv_roc_auc_std": 0.014447
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.790775,
-              "cv_roc_auc_std": 0.009508
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.81251,
-              "cv_roc_auc_std": 0.01186
-            }
-          ],
-          "train_duration_sec": 5.947,
-          "validation_metrics": {
-            "n_samples": 156,
-            "positive_support": 94,
-            "negative_support": 62,
-            "accuracy": 0.737179,
-            "balanced_accuracy": 0.746225,
-            "precision": 0.835443,
-            "recall_sensitivity": 0.702128,
-            "specificity": 0.790323,
-            "f1": 0.763006,
-            "roc_auc": 0.822066,
-            "pr_auc": 0.860324,
-            "mcc": 0.482018,
-            "confusion_matrix": {
-              "tn": 49,
-              "fp": 13,
-              "fn": 28,
-              "tp": 66
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_harmonized_external\\candidates\\random_forest",
-          "artifact_file": "saved_models\\heart_disease_harmonized_external\\candidates\\random_forest\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_harmonized_external",
-          "model_name": "svm_rbf",
-          "model_family": "Kernel Method",
-          "why_selected": "Maximum-margin nonlinear RBF kernel baseline aligned with ShiftGuard kernel reliability research.",
-          "preprocessing_requirements": "Strictly requires standardized features and one-hot encoding.",
-          "limitations": "Quadratic/cubic scaling with large n (>10k rows); Platt probabilities via internal CV are uncalibrated out-of-distribution.",
-          "mode": "quick",
-          "dataset_fingerprint": "161f995e0115586b",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.817397,
-          "best_hyperparameters": {
-            "C": 5.0,
-            "gamma": 0.05
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.807317,
-              "cv_roc_auc_std": 0.022862
-            },
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.815843,
-              "cv_roc_auc_std": 0.020113
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.804532,
-              "cv_roc_auc_std": 0.022065
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.816169,
-              "cv_roc_auc_std": 0.019028
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.791582,
-              "cv_roc_auc_std": 0.012012
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.817397,
-              "cv_roc_auc_std": 0.016477
-            }
-          ],
-          "train_duration_sec": 0.822,
+          "experiment_id": "OPT-02",
+          "model_name": "opt_rf_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.821204,
           "validation_metrics": {
             "n_samples": 156,
             "positive_support": 94,
             "negative_support": 62,
             "accuracy": 0.74359,
-            "balanced_accuracy": 0.757035,
-            "precision": 0.855263,
-            "recall_sensitivity": 0.691489,
-            "specificity": 0.822581,
-            "f1": 0.764706,
-            "roc_auc": 0.804564,
-            "pr_auc": 0.842404,
-            "mcc": 0.503304,
+            "balanced_accuracy": 0.751544,
+            "precision": 0.8375,
+            "recall_sensitivity": 0.712766,
+            "specificity": 0.790323,
+            "f1": 0.770115,
+            "roc_auc": 0.821036,
+            "pr_auc": 0.862304,
+            "mcc": 0.492552,
             "confusion_matrix": {
-              "tn": 51,
-              "fp": 11,
+              "tn": 49,
+              "fp": 13,
+              "fn": 27,
+              "tp": 67
+            }
+          },
+          "train_duration_sec": 6.554,
+          "best_hyperparameters": {
+            "clf__n_estimators": 250,
+            "clf__min_samples_leaf": 4,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 4
+          }
+        },
+        {
+          "experiment_id": "OPT-03",
+          "model_name": "opt_rf_rfe_selected",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.80429,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.75,
+            "balanced_accuracy": 0.759609,
+            "precision": 0.848101,
+            "recall_sensitivity": 0.712766,
+            "specificity": 0.806452,
+            "f1": 0.774566,
+            "roc_auc": 0.808511,
+            "pr_auc": 0.827225,
+            "mcc": 0.508218,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 12,
+              "fn": 27,
+              "tp": 67
+            }
+          },
+          "train_duration_sec": 6.23,
+          "best_hyperparameters": {
+            "clf__n_estimators": 250,
+            "clf__min_samples_leaf": 2,
+            "clf__max_depth": 8
+          }
+        },
+        {
+          "experiment_id": "OPT-04",
+          "model_name": "opt_logreg_l2_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.819107,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.75,
+            "balanced_accuracy": 0.767845,
+            "precision": 0.876712,
+            "recall_sensitivity": 0.680851,
+            "specificity": 0.854839,
+            "f1": 0.766467,
+            "roc_auc": 0.824296,
+            "pr_auc": 0.860519,
+            "mcc": 0.525379,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 9,
+              "fn": 30,
+              "tp": 64
+            }
+          },
+          "train_duration_sec": 0.298,
+          "best_hyperparameters": {
+            "clf__class_weight": "balanced",
+            "clf__C": 5.0
+          }
+        },
+        {
+          "experiment_id": "OPT-05",
+          "model_name": "opt_logreg_elasticnet_mi",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.817118,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.75641,
+            "balanced_accuracy": 0.773164,
+            "precision": 0.878378,
+            "recall_sensitivity": 0.691489,
+            "specificity": 0.854839,
+            "f1": 0.77381,
+            "roc_auc": 0.825326,
+            "pr_auc": 0.862053,
+            "mcc": 0.535415,
+            "confusion_matrix": {
+              "tn": 53,
+              "fp": 9,
               "fn": 29,
               "tp": 65
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_harmonized_external\\candidates\\svm_rbf",
-          "artifact_file": "saved_models\\heart_disease_harmonized_external\\candidates\\svm_rbf\\model_bundle.joblib"
+          "train_duration_sec": 1.025,
+          "best_hyperparameters": {
+            "clf__class_weight": "balanced",
+            "clf__C": 1.5
+          }
         },
         {
-          "task_id": "heart_disease_harmonized_external",
-          "model_name": "gradient_boosting",
-          "model_family": "Boosted Ensemble",
-          "why_selected": "Sequential residual tree boosting strong on structured medium/small tabular datasets.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix.",
-          "limitations": "Sensitive to small-sample noise if learning_rate/n_estimators are unregularized; slower than HistGB on >10k rows.",
-          "mode": "quick",
-          "dataset_fingerprint": "161f995e0115586b",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.809322,
-          "best_hyperparameters": {
-            "learning_rate": 0.05,
-            "max_depth": 2,
-            "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.809322,
-              "cv_roc_auc_std": 0.008275
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.80788,
-              "cv_roc_auc_std": 0.008763
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.801353,
-              "cv_roc_auc_std": 0.007673
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.792883,
-              "cv_roc_auc_std": 0.00699
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.809144,
-              "cv_roc_auc_std": 0.007635
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.800285,
-              "cv_roc_auc_std": 0.007327
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.790098,
-              "cv_roc_auc_std": 0.007377
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.778652,
-              "cv_roc_auc_std": 0.001965
+          "experiment_id": "OPT-06",
+          "model_name": "opt_extratrees_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.816441,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.74359,
+            "balanced_accuracy": 0.748799,
+            "precision": 0.829268,
+            "recall_sensitivity": 0.723404,
+            "specificity": 0.774194,
+            "f1": 0.772727,
+            "roc_auc": 0.808854,
+            "pr_auc": 0.84654,
+            "mcc": 0.487658,
+            "confusion_matrix": {
+              "tn": 48,
+              "fp": 14,
+              "fn": 26,
+              "tp": 68
             }
-          ],
-          "train_duration_sec": 3.997,
+          },
+          "train_duration_sec": 6.217,
+          "best_hyperparameters": {
+            "clf__n_estimators": 350,
+            "clf__min_samples_leaf": 4,
+            "clf__max_features": 0.5,
+            "clf__max_depth": 12,
+            "clf__class_weight": "balanced"
+          }
+        },
+        {
+          "experiment_id": "OPT-07",
+          "model_name": "opt_random_forest_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.813977,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.75641,
+            "balanced_accuracy": 0.753946,
+            "precision": 0.818182,
+            "recall_sensitivity": 0.765957,
+            "specificity": 0.741935,
+            "f1": 0.791209,
+            "roc_auc": 0.823095,
+            "pr_auc": 0.859609,
+            "mcc": 0.501229,
+            "confusion_matrix": {
+              "tn": 46,
+              "fp": 16,
+              "fn": 22,
+              "tp": 72
+            }
+          },
+          "train_duration_sec": 4.311,
+          "best_hyperparameters": {
+            "clf__n_estimators": 200,
+            "clf__min_samples_leaf": 6,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 4
+          }
+        },
+        {
+          "experiment_id": "OPT-08",
+          "model_name": "opt_svm_rbf_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.811943,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.730769,
+            "balanced_accuracy": 0.740906,
+            "precision": 0.833333,
+            "recall_sensitivity": 0.691489,
+            "specificity": 0.790323,
+            "f1": 0.755814,
+            "roc_auc": 0.800446,
+            "pr_auc": 0.829586,
+            "mcc": 0.471566,
+            "confusion_matrix": {
+              "tn": 49,
+              "fp": 13,
+              "fn": 29,
+              "tp": 65
+            }
+          },
+          "train_duration_sec": 0.604,
+          "best_hyperparameters": {
+            "clf__gamma": "auto",
+            "clf__class_weight": "balanced",
+            "clf__C": 1.5
+          }
+        },
+        {
+          "experiment_id": "OPT-09",
+          "model_name": "opt_gradient_boosting_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.810818,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.775641,
+            "balanced_accuracy": 0.775395,
+            "precision": 0.83908,
+            "recall_sensitivity": 0.776596,
+            "specificity": 0.774194,
+            "f1": 0.80663,
+            "roc_auc": 0.830817,
+            "pr_auc": 0.869988,
+            "mcc": 0.542702,
+            "confusion_matrix": {
+              "tn": 48,
+              "fp": 14,
+              "fn": 21,
+              "tp": 73
+            }
+          },
+          "train_duration_sec": 2.094,
+          "best_hyperparameters": {
+            "clf__subsample": 0.85,
+            "clf__n_estimators": 80,
+            "clf__min_samples_leaf": 3,
+            "clf__max_depth": 2,
+            "clf__learning_rate": 0.04
+          }
+        },
+        {
+          "experiment_id": "OPT-10",
+          "model_name": "opt_xgboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.816173,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.75641,
+            "balanced_accuracy": 0.764928,
+            "precision": 0.85,
+            "recall_sensitivity": 0.723404,
+            "specificity": 0.806452,
+            "f1": 0.781609,
+            "roc_auc": 0.826613,
+            "pr_auc": 0.861188,
+            "mcc": 0.518759,
+            "confusion_matrix": {
+              "tn": 50,
+              "fp": 12,
+              "fn": 26,
+              "tp": 68
+            }
+          },
+          "train_duration_sec": 1.098,
+          "best_hyperparameters": {
+            "clf__subsample": 0.75,
+            "clf__scale_pos_weight": 0.811,
+            "clf__reg_lambda": 15.0,
+            "clf__n_estimators": 220,
+            "clf__min_child_weight": 10,
+            "clf__max_depth": 4,
+            "clf__learning_rate": 0.02,
+            "clf__colsample_bytree": 0.85
+          }
+        },
+        {
+          "experiment_id": "OPT-11",
+          "model_name": "opt_lightgbm_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.797776,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.762821,
+            "balanced_accuracy": 0.762011,
+            "precision": 0.827586,
+            "recall_sensitivity": 0.765957,
+            "specificity": 0.758065,
+            "f1": 0.79558,
+            "roc_auc": 0.820951,
+            "pr_auc": 0.85908,
+            "mcc": 0.516327,
+            "confusion_matrix": {
+              "tn": 47,
+              "fp": 15,
+              "fn": 22,
+              "tp": 72
+            }
+          },
+          "train_duration_sec": 0.675,
+          "best_hyperparameters": {
+            "clf__n_estimators": 100,
+            "clf__num_leaves": 7,
+            "clf__max_depth": 5,
+            "clf__learning_rate": 0.06,
+            "clf__min_child_samples": 15,
+            "clf__reg_lambda": 5.0
+          }
+        },
+        {
+          "experiment_id": "OPT-12",
+          "model_name": "opt_catboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.817921,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.769231,
+            "balanced_accuracy": 0.772821,
+            "precision": 0.845238,
+            "recall_sensitivity": 0.755319,
+            "specificity": 0.790323,
+            "f1": 0.797753,
+            "roc_auc": 0.816918,
+            "pr_auc": 0.85799,
+            "mcc": 0.535626,
+            "confusion_matrix": {
+              "tn": 49,
+              "fp": 13,
+              "fn": 23,
+              "tp": 71
+            }
+          },
+          "train_duration_sec": 4.226,
+          "best_hyperparameters": {
+            "clf__iterations": 260,
+            "clf__depth": 3,
+            "clf__learning_rate": 0.02,
+            "clf__l2_leaf_reg": 3.0
+          }
+        },
+        {
+          "experiment_id": "OPT-13",
+          "model_name": "opt_mlp_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.807657,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.711538,
+            "balanced_accuracy": 0.656314,
+            "precision": 0.696,
+            "recall_sensitivity": 0.925532,
+            "specificity": 0.387097,
+            "f1": 0.794521,
+            "roc_auc": 0.805079,
+            "pr_auc": 0.851812,
+            "mcc": 0.383401,
+            "confusion_matrix": {
+              "tn": 24,
+              "fp": 38,
+              "fn": 7,
+              "tp": 87
+            }
+          },
+          "train_duration_sec": 0.899,
+          "best_hyperparameters": {
+            "clf__learning_rate_init": 0.003,
+            "clf__alpha": 1.0
+          }
+        },
+        {
+          "experiment_id": "OPT-14",
+          "model_name": "baseline_gradient_boosting",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.814853,
           "validation_metrics": {
             "n_samples": 156,
             "positive_support": 94,
@@ -2159,179 +1930,155 @@
               "tp": 74
             }
           },
-          "score_kind": "probability",
-          "selection_status": "selected",
-          "artifact_dir": "saved_models\\heart_disease_harmonized_external\\candidates\\gradient_boosting",
-          "artifact_file": "saved_models\\heart_disease_harmonized_external\\candidates\\gradient_boosting\\model_bundle.joblib"
-        },
-        {
-          "task_id": "heart_disease_harmonized_external",
-          "model_name": "xgboost",
-          "model_family": "Regularized Gradient Boosting",
-          "why_selected": "L1/L2-regularized gradient boosted trees providing strong tabular and structured ECG discrimination.",
-          "preprocessing_requirements": "Requires numeric array; supports regularized depth and subsampling.",
-          "limitations": "Requires careful shallow-depth regularization on n=212 tabular cohorts to avoid overfitting.",
-          "mode": "quick",
-          "dataset_fingerprint": "161f995e0115586b",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.81515,
+          "train_duration_sec": 0.0,
           "best_hyperparameters": {
             "learning_rate": 0.05,
             "max_depth": 2,
             "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.81515,
-              "cv_roc_auc_std": 0.010944
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.810051,
-              "cv_roc_auc_std": 0.008145
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.788021,
-              "cv_roc_auc_std": 0.013639
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.785929,
-              "cv_roc_auc_std": 0.014439
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.810618,
-              "cv_roc_auc_std": 0.007659
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.805158,
-              "cv_roc_auc_std": 0.009801
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.784342,
-              "cv_roc_auc_std": 0.01503
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.775562,
-              "cv_roc_auc_std": 0.014888
-            }
-          ],
-          "train_duration_sec": 1.358,
+          }
+        },
+        {
+          "experiment_id": "OPT-15",
+          "model_name": "opt_soft_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.822269,
           "validation_metrics": {
             "n_samples": 156,
             "positive_support": 94,
             "negative_support": 62,
             "accuracy": 0.762821,
-            "balanced_accuracy": 0.75652,
-            "precision": 0.813187,
-            "recall_sensitivity": 0.787234,
-            "specificity": 0.725806,
-            "f1": 0.8,
-            "roc_auc": 0.827042,
-            "pr_auc": 0.863575,
-            "mcc": 0.509254,
+            "balanced_accuracy": 0.772992,
+            "precision": 0.860759,
+            "recall_sensitivity": 0.723404,
+            "specificity": 0.822581,
+            "f1": 0.786127,
+            "roc_auc": 0.827213,
+            "pr_auc": 0.859489,
+            "mcc": 0.534419,
             "confusion_matrix": {
-              "tn": 45,
-              "fp": 17,
-              "fn": 20,
-              "tp": 74
+              "tn": 51,
+              "fp": 11,
+              "fn": 26,
+              "tp": 68
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\heart_disease_harmonized_external\\candidates\\xgboost",
-          "artifact_file": "saved_models\\heart_disease_harmonized_external\\candidates\\xgboost\\model_bundle.joblib"
+          "train_duration_sec": 0.465,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_raw_pruned",
+              "opt_gradient_boosting_domain",
+              "opt_logreg_l2_domain"
+            ]
+          }
+        },
+        {
+          "experiment_id": "OPT-16",
+          "model_name": "opt_stacking_top3",
+          "selection_status": "selected",
+          "cv_roc_auc_mean": 0.822234,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.775641,
+            "balanced_accuracy": 0.783631,
+            "precision": 0.864198,
+            "recall_sensitivity": 0.744681,
+            "specificity": 0.822581,
+            "f1": 0.8,
+            "roc_auc": 0.8279,
+            "pr_auc": 0.861493,
+            "mcc": 0.55561,
+            "confusion_matrix": {
+              "tn": 51,
+              "fp": 11,
+              "fn": 24,
+              "tp": 70
+            }
+          },
+          "train_duration_sec": 2.926,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_raw_pruned",
+              "opt_gradient_boosting_domain",
+              "opt_logreg_l2_domain"
+            ]
+          }
+        },
+        {
+          "experiment_id": "OPT-17",
+          "model_name": "opt_calibrated_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.818432,
+          "validation_metrics": {
+            "n_samples": 156,
+            "positive_support": 94,
+            "negative_support": 62,
+            "accuracy": 0.775641,
+            "balanced_accuracy": 0.775395,
+            "precision": 0.83908,
+            "recall_sensitivity": 0.776596,
+            "specificity": 0.774194,
+            "f1": 0.80663,
+            "roc_auc": 0.818463,
+            "pr_auc": 0.847222,
+            "mcc": 0.542702,
+            "confusion_matrix": {
+              "tn": 48,
+              "fp": 14,
+              "fn": 21,
+              "tp": 73
+            }
+          },
+          "train_duration_sec": 1.398,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_raw_pruned",
+              "opt_gradient_boosting_domain",
+              "opt_logreg_l2_domain"
+            ]
+          }
         }
       ],
       "plots": {
-        "validation_comparison": "reports\\phase4\\plots\\heart_disease_harmonized_external_val_comparison.png",
-        "roc_pr_curves": "reports\\phase4\\plots\\heart_disease_harmonized_external_roc_pr_curves.png",
-        "test_confusion_matrix": "reports\\phase4\\plots\\heart_disease_harmonized_external_test_confusion_matrix.png",
-        "training_times": "reports\\phase4\\plots\\heart_disease_harmonized_external_training_time.png"
-      },
-      "limitations": [
-        "Restricted to 5 harmonized non-invasive variables (age, sex, trestbps, fbs>120, exertional/exercise angina).",
-        "Excludes stress ECG slope/oldpeak and thallium/fluoroscopy unavailable in Z-Alizadeh Sani."
-      ]
+        "diagnostics": "reports/optimization/plots/heart_disease_harmonized_external_diagnostics.png",
+        "roc_pr": "reports/phase4/plots/heart_disease_harmonized_external_roc_pr.png",
+        "confusion_matrix": "reports/phase4/plots/heart_disease_harmonized_external_confusion_matrix.png"
+      }
     },
     "z_alizadeh_sani_cad": {
       "task_id": "z_alizadeh_sani_cad",
       "task_name": "Comprehensive CAD Classification (Z-Alizadeh Sani Tehran Cohort)",
-      "clinical_objective": "Classify angiographic CAD using rich demographics, symptoms, rest ECG, lipid/blood biomarkers, and TTE echo features (EF-TTE, RWMA) in an independent single-center hospital cohort.",
       "dataset_source": "UCI Z-Alizadeh Sani ID 412 (n=303)",
+      "mode": "optimized_quick",
       "dataset_fingerprint": "b552a4bfc8f947e9",
-      "split_counts": {
-        "train": 212,
-        "val": 45,
-        "test": 46,
-        "total": 303
-      },
-      "feature_count": 82,
-      "mode": "quick",
-      "selected_model": "logistic_regression",
-      "selected_artifact_dir": "saved_models\\z_alizadeh_sani_cad\\selected_model",
-      "selected_artifact_file": "saved_models\\z_alizadeh_sani_cad\\selected_model\\model_bundle.joblib",
+      "selected_model": "soft_voting_ensemble",
+      "selected_candidate_label": "opt_soft_voting_top3",
+      "selected_model_version": "opt-v3-b552a4bf",
+      "selected_artifact_dir": "saved_models/z_alizadeh_sani_cad/selected_model",
+      "selected_artifact_file": "saved_models/z_alizadeh_sani_cad/selected_model/model_bundle.joblib",
       "threshold_selection": {
-        "selected_threshold": 0.5,
+        "selected_threshold": 0.413154,
         "default_threshold": 0.5,
-        "selection_rationale": "Validation balanced accuracy maximized (0.891827) subject to sensitivity >= 0.75 (research threshold only).",
+        "selection_rationale": "Validation balanced accuracy maximized (0.891827) subject to sensitivity >= 0.85 (research threshold only).",
         "validation_at_default": {
           "n_samples": 45,
           "positive_support": 32,
           "negative_support": 13,
-          "accuracy": 0.911111,
-          "balanced_accuracy": 0.891827,
-          "precision": 0.9375,
-          "recall_sensitivity": 0.9375,
+          "accuracy": 0.888889,
+          "balanced_accuracy": 0.876202,
+          "precision": 0.935484,
+          "recall_sensitivity": 0.90625,
           "specificity": 0.846154,
-          "f1": 0.9375,
-          "roc_auc": 0.915865,
-          "pr_auc": 0.955977,
-          "mcc": 0.783654,
+          "f1": 0.920635,
+          "roc_auc": 0.925481,
+          "pr_auc": 0.960696,
+          "mcc": 0.736636,
           "confusion_matrix": {
             "tn": 11,
             "fp": 2,
-            "fn": 2,
-            "tp": 30
+            "fn": 3,
+            "tp": 29
           }
         },
         "validation_at_selected": {
@@ -2344,8 +2091,8 @@
           "recall_sensitivity": 0.9375,
           "specificity": 0.846154,
           "f1": 0.9375,
-          "roc_auc": 0.915865,
-          "pr_auc": 0.955977,
+          "roc_auc": 0.925481,
+          "pr_auc": 0.960696,
           "mcc": 0.783654,
           "confusion_matrix": {
             "tn": 11,
@@ -2365,8 +2112,8 @@
         "recall_sensitivity": 0.969697,
         "specificity": 0.692308,
         "f1": 0.927536,
-        "roc_auc": 0.911422,
-        "pr_auc": 0.962624,
+        "roc_auc": 0.90676,
+        "pr_auc": 0.961271,
         "mcc": 0.722667,
         "confusion_matrix": {
           "tn": 9,
@@ -2379,159 +2126,478 @@
         "n_samples": 46,
         "positive_support": 33,
         "negative_support": 13,
-        "accuracy": 0.891304,
-        "balanced_accuracy": 0.831002,
-        "precision": 0.888889,
-        "recall_sensitivity": 0.969697,
+        "accuracy": 0.847826,
+        "balanced_accuracy": 0.800699,
+        "precision": 0.882353,
+        "recall_sensitivity": 0.909091,
         "specificity": 0.692308,
-        "f1": 0.927536,
-        "roc_auc": 0.911422,
-        "pr_auc": 0.962624,
-        "mcc": 0.722667,
+        "f1": 0.895522,
+        "roc_auc": 0.90676,
+        "pr_auc": 0.961271,
+        "mcc": 0.616682,
         "confusion_matrix": {
           "tn": 9,
           "fp": 4,
-          "fn": 1,
-          "tp": 32
+          "fn": 3,
+          "tp": 30
         }
       },
       "test_bootstrap_95ci": {
         "accuracy": {
-          "lower": 0.7826,
+          "lower": 0.7658,
           "upper": 0.9565
         },
         "balanced_accuracy": {
-          "lower": 0.6666,
-          "upper": 0.95
+          "lower": 0.6733,
+          "upper": 0.9464
         },
         "f1": {
-          "lower": 0.8437,
-          "upper": 0.9744
+          "lower": 0.8391,
+          "upper": 0.973
         },
         "roc_auc": {
-          "lower": 0.7879,
-          "upper": 0.977
+          "lower": 0.7924,
+          "upper": 0.9735
         },
         "pr_auc": {
-          "lower": 0.901,
-          "upper": 0.9932
+          "lower": 0.9085,
+          "upper": 0.9905
         }
       },
       "external_validation": null,
-      "imbalance_cv_comparison": [
-        {
-          "model_name": "logistic_regression",
-          "strategy": "unweighted",
-          "cv_folds": 3,
-          "cv_roc_auc_mean": 0.9006,
-          "cv_pr_auc_mean": 0.9582,
-          "cv_sensitivity_mean": 0.8937,
-          "cv_precision_mean": 0.895,
-          "cv_balanced_acc_mean": 0.8147
-        },
-        {
-          "model_name": "logistic_regression",
-          "strategy": "class_weight",
-          "cv_folds": 3,
-          "cv_roc_auc_mean": 0.9,
-          "cv_pr_auc_mean": 0.9579,
-          "cv_sensitivity_mean": 0.8342,
-          "cv_precision_mean": 0.9078,
-          "cv_balanced_acc_mean": 0.8096
-        },
-        {
-          "model_name": "logistic_regression",
-          "strategy": "smote_train_only",
-          "cv_folds": 3,
-          "cv_roc_auc_mean": 0.9066,
-          "cv_pr_auc_mean": 0.9609,
-          "cv_sensitivity_mean": 0.8541,
-          "cv_precision_mean": 0.9225,
-          "cv_balanced_acc_mean": 0.8362
-        }
-      ],
       "candidates": [
         {
-          "task_id": "z_alizadeh_sani_cad",
-          "model_name": "dummy",
-          "model_family": "Baseline Reference",
-          "why_selected": "Majority/prior baseline floor verifying genuine predictive signal above class prevalence.",
-          "preprocessing_requirements": "Accepts numeric matrix; ignores feature scaling.",
-          "limitations": "Zero discriminative power (ROC-AUC ~ 0.50); predicts constant majority class.",
-          "mode": "quick",
-          "dataset_fingerprint": "b552a4bfc8f947e9",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.5,
-          "best_hyperparameters": {
-            "strategy": "prior"
-          },
-          "tuning_candidates": [],
-          "train_duration_sec": 0.0,
+          "experiment_id": "OPT-01",
+          "model_name": "opt_logreg_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.924537,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 32,
             "negative_support": 13,
-            "accuracy": 0.711111,
-            "balanced_accuracy": 0.5,
-            "precision": 0.711111,
-            "recall_sensitivity": 1.0,
-            "specificity": 0.0,
-            "f1": 0.831169,
-            "roc_auc": 0.5,
-            "pr_auc": 0.711111,
-            "mcc": 0.0,
+            "accuracy": 0.777778,
+            "balanced_accuracy": 0.820913,
+            "precision": 0.958333,
+            "recall_sensitivity": 0.71875,
+            "specificity": 0.923077,
+            "f1": 0.821429,
+            "roc_auc": 0.920673,
+            "pr_auc": 0.956344,
+            "mcc": 0.583108,
             "confusion_matrix": {
-              "tn": 0,
-              "fp": 13,
-              "fn": 0,
-              "tp": 32
+              "tn": 12,
+              "fp": 1,
+              "fn": 9,
+              "tp": 23
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\z_alizadeh_sani_cad\\candidates\\dummy",
-          "artifact_file": "saved_models\\z_alizadeh_sani_cad\\candidates\\dummy\\model_bundle.joblib"
+          "train_duration_sec": 0.55,
+          "best_hyperparameters": {
+            "clf__class_weight": "balanced",
+            "clf__C": 0.02
+          }
         },
         {
-          "task_id": "z_alizadeh_sani_cad",
-          "model_name": "logistic_regression",
-          "model_family": "Linear Model",
-          "why_selected": "Interpretable clinical log-odds baseline robust on small tabular medical cohorts.",
-          "preprocessing_requirements": "Requires median imputation, one-hot encoding, and standardized numerical features (supplied by Phase 3 pipeline).",
-          "limitations": "Linear decision boundary cannot directly capture nonlinear feature interactions without basis expansion.",
-          "mode": "quick",
-          "dataset_fingerprint": "b552a4bfc8f947e9",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.916793,
-          "best_hyperparameters": {
-            "C": 0.1
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.1
-              },
-              "cv_roc_auc_mean": 0.916793,
-              "cv_roc_auc_std": 0.010517
-            },
-            {
-              "params": {
-                "C": 1.0
-              },
-              "cv_roc_auc_mean": 0.900613,
-              "cv_roc_auc_std": 0.002
-            },
-            {
-              "params": {
-                "C": 5.0
-              },
-              "cv_roc_auc_mean": 0.890022,
-              "cv_roc_auc_std": 0.012744
+          "experiment_id": "OPT-02",
+          "model_name": "opt_rf_raw_pruned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.921911,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.814904,
+            "precision": 0.882353,
+            "recall_sensitivity": 0.9375,
+            "specificity": 0.692308,
+            "f1": 0.909091,
+            "roc_auc": 0.882212,
+            "pr_auc": 0.942051,
+            "mcc": 0.664231,
+            "confusion_matrix": {
+              "tn": 9,
+              "fp": 4,
+              "fn": 2,
+              "tp": 30
             }
-          ],
-          "train_duration_sec": 0.458,
+          },
+          "train_duration_sec": 6.89,
+          "best_hyperparameters": {
+            "clf__n_estimators": 350,
+            "clf__min_samples_leaf": 2,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 12
+          }
+        },
+        {
+          "experiment_id": "OPT-03",
+          "model_name": "opt_rf_rfe_selected",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.926179,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.844444,
+            "balanced_accuracy": 0.844952,
+            "precision": 0.931034,
+            "recall_sensitivity": 0.84375,
+            "specificity": 0.846154,
+            "f1": 0.885246,
+            "roc_auc": 0.896635,
+            "pr_auc": 0.938152,
+            "mcc": 0.653245,
+            "confusion_matrix": {
+              "tn": 11,
+              "fp": 2,
+              "fn": 5,
+              "tp": 27
+            }
+          },
+          "train_duration_sec": 7.991,
+          "best_hyperparameters": {
+            "clf__n_estimators": 150,
+            "clf__min_samples_leaf": 4,
+            "clf__max_depth": 8
+          }
+        },
+        {
+          "experiment_id": "OPT-04",
+          "model_name": "opt_logreg_l2_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.918515,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.911111,
+            "balanced_accuracy": 0.891827,
+            "precision": 0.9375,
+            "recall_sensitivity": 0.9375,
+            "specificity": 0.846154,
+            "f1": 0.9375,
+            "roc_auc": 0.927885,
+            "pr_auc": 0.967078,
+            "mcc": 0.783654,
+            "confusion_matrix": {
+              "tn": 11,
+              "fp": 2,
+              "fn": 2,
+              "tp": 30
+            }
+          },
+          "train_duration_sec": 0.667,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 0.1
+          }
+        },
+        {
+          "experiment_id": "OPT-05",
+          "model_name": "opt_logreg_elasticnet_mi",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.914817,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.860577,
+            "precision": 0.933333,
+            "recall_sensitivity": 0.875,
+            "specificity": 0.846154,
+            "f1": 0.903226,
+            "roc_auc": 0.899038,
+            "pr_auc": 0.948598,
+            "mcc": 0.693375,
+            "confusion_matrix": {
+              "tn": 11,
+              "fp": 2,
+              "fn": 4,
+              "tp": 28
+            }
+          },
+          "train_duration_sec": 4.047,
+          "best_hyperparameters": {
+            "clf__class_weight": null,
+            "clf__C": 0.15
+          }
+        },
+        {
+          "experiment_id": "OPT-06",
+          "model_name": "opt_extratrees_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.935815,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.822222,
+            "balanced_accuracy": 0.80649,
+            "precision": 0.9,
+            "recall_sensitivity": 0.84375,
+            "specificity": 0.769231,
+            "f1": 0.870968,
+            "roc_auc": 0.879808,
+            "pr_auc": 0.951512,
+            "mcc": 0.589369,
+            "confusion_matrix": {
+              "tn": 10,
+              "fp": 3,
+              "fn": 5,
+              "tp": 27
+            }
+          },
+          "train_duration_sec": 3.953,
+          "best_hyperparameters": {
+            "clf__n_estimators": 200,
+            "clf__min_samples_leaf": 2,
+            "clf__max_features": 0.5,
+            "clf__max_depth": 8,
+            "clf__class_weight": null
+          }
+        },
+        {
+          "experiment_id": "OPT-07",
+          "model_name": "opt_random_forest_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.927381,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.83774,
+            "precision": 0.90625,
+            "recall_sensitivity": 0.90625,
+            "specificity": 0.769231,
+            "f1": 0.90625,
+            "roc_auc": 0.887019,
+            "pr_auc": 0.943306,
+            "mcc": 0.675481,
+            "confusion_matrix": {
+              "tn": 10,
+              "fp": 3,
+              "fn": 3,
+              "tp": 29
+            }
+          },
+          "train_duration_sec": 3.698,
+          "best_hyperparameters": {
+            "clf__n_estimators": 200,
+            "clf__min_samples_leaf": 2,
+            "clf__max_features": "sqrt",
+            "clf__max_depth": 6
+          }
+        },
+        {
+          "experiment_id": "OPT-08",
+          "model_name": "opt_svm_rbf_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.903547,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.853365,
+            "precision": 0.909091,
+            "recall_sensitivity": 0.9375,
+            "specificity": 0.769231,
+            "f1": 0.923077,
+            "roc_auc": 0.903846,
+            "pr_auc": 0.956312,
+            "mcc": 0.724358,
+            "confusion_matrix": {
+              "tn": 10,
+              "fp": 3,
+              "fn": 2,
+              "tp": 30
+            }
+          },
+          "train_duration_sec": 0.328,
+          "best_hyperparameters": {
+            "clf__gamma": "auto",
+            "clf__class_weight": "balanced",
+            "clf__C": 1.5
+          }
+        },
+        {
+          "experiment_id": "OPT-09",
+          "model_name": "opt_gradient_boosting_domain",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.900703,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.83774,
+            "precision": 0.90625,
+            "recall_sensitivity": 0.90625,
+            "specificity": 0.769231,
+            "f1": 0.90625,
+            "roc_auc": 0.884615,
+            "pr_auc": 0.946533,
+            "mcc": 0.675481,
+            "confusion_matrix": {
+              "tn": 10,
+              "fp": 3,
+              "fn": 3,
+              "tp": 29
+            }
+          },
+          "train_duration_sec": 1.974,
+          "best_hyperparameters": {
+            "clf__subsample": 0.85,
+            "clf__n_estimators": 80,
+            "clf__min_samples_leaf": 3,
+            "clf__max_depth": 2,
+            "clf__learning_rate": 0.08
+          }
+        },
+        {
+          "experiment_id": "OPT-10",
+          "model_name": "opt_xgboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.92566,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.822222,
+            "balanced_accuracy": 0.760817,
+            "precision": 0.852941,
+            "recall_sensitivity": 0.90625,
+            "specificity": 0.615385,
+            "f1": 0.878788,
+            "roc_auc": 0.894231,
+            "pr_auc": 0.950833,
+            "mcc": 0.550145,
+            "confusion_matrix": {
+              "tn": 8,
+              "fp": 5,
+              "fn": 3,
+              "tp": 29
+            }
+          },
+          "train_duration_sec": 0.849,
+          "best_hyperparameters": {
+            "clf__subsample": 0.75,
+            "clf__scale_pos_weight": 1.0,
+            "clf__reg_lambda": 15.0,
+            "clf__n_estimators": 220,
+            "clf__min_child_weight": 10,
+            "clf__max_depth": 3,
+            "clf__learning_rate": 0.08,
+            "clf__colsample_bytree": 0.65
+          }
+        },
+        {
+          "experiment_id": "OPT-11",
+          "model_name": "opt_lightgbm_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.886459,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.8,
+            "balanced_accuracy": 0.790865,
+            "precision": 0.896552,
+            "recall_sensitivity": 0.8125,
+            "specificity": 0.769231,
+            "f1": 0.852459,
+            "roc_auc": 0.862981,
+            "pr_auc": 0.938816,
+            "mcc": 0.55082,
+            "confusion_matrix": {
+              "tn": 10,
+              "fp": 3,
+              "fn": 6,
+              "tp": 26
+            }
+          },
+          "train_duration_sec": 0.865,
+          "best_hyperparameters": {
+            "clf__n_estimators": 180,
+            "clf__num_leaves": 15,
+            "clf__max_depth": 3,
+            "clf__learning_rate": 0.03,
+            "clf__min_child_samples": 15,
+            "clf__reg_lambda": 1.0
+          }
+        },
+        {
+          "experiment_id": "OPT-12",
+          "model_name": "opt_catboost_regularized",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.924038,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.83774,
+            "precision": 0.90625,
+            "recall_sensitivity": 0.90625,
+            "specificity": 0.769231,
+            "f1": 0.90625,
+            "roc_auc": 0.894231,
+            "pr_auc": 0.947625,
+            "mcc": 0.675481,
+            "confusion_matrix": {
+              "tn": 10,
+              "fp": 3,
+              "fn": 3,
+              "tp": 29
+            }
+          },
+          "train_duration_sec": 15.965,
+          "best_hyperparameters": {
+            "clf__iterations": 260,
+            "clf__depth": 4,
+            "clf__learning_rate": 0.02,
+            "clf__l2_leaf_reg": 8.0
+          }
+        },
+        {
+          "experiment_id": "OPT-13",
+          "model_name": "opt_mlp_robust",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.838715,
+          "validation_metrics": {
+            "n_samples": 45,
+            "positive_support": 32,
+            "negative_support": 13,
+            "accuracy": 0.866667,
+            "balanced_accuracy": 0.814904,
+            "precision": 0.882353,
+            "recall_sensitivity": 0.9375,
+            "specificity": 0.692308,
+            "f1": 0.909091,
+            "roc_auc": 0.838942,
+            "pr_auc": 0.916336,
+            "mcc": 0.664231,
+            "confusion_matrix": {
+              "tn": 9,
+              "fp": 4,
+              "fn": 2,
+              "tp": 30
+            }
+          },
+          "train_duration_sec": 1.216,
+          "best_hyperparameters": {
+            "clf__learning_rate_init": 0.003,
+            "clf__alpha": 0.25
+          }
+        },
+        {
+          "experiment_id": "OPT-14",
+          "model_name": "baseline_logistic_regression",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.925936,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 32,
@@ -2552,584 +2618,173 @@
               "tp": 30
             }
           },
-          "score_kind": "probability",
+          "train_duration_sec": 0.0,
+          "best_hyperparameters": {
+            "C": 0.1
+          }
+        },
+        {
+          "experiment_id": "OPT-15",
+          "model_name": "opt_soft_voting_top3",
           "selection_status": "selected",
-          "artifact_dir": "saved_models\\z_alizadeh_sani_cad\\candidates\\logistic_regression",
-          "artifact_file": "saved_models\\z_alizadeh_sani_cad\\candidates\\logistic_regression\\model_bundle.joblib"
-        },
-        {
-          "task_id": "z_alizadeh_sani_cad",
-          "model_name": "decision_tree",
-          "model_family": "Tree Model",
-          "why_selected": "Simple nonlinear rule-based baseline highlighting interpretable clinical threshold splits.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix; invariant to monotonic scaling.",
-          "limitations": "High variance on small datasets unless strictly depth-regularized.",
-          "mode": "quick",
-          "dataset_fingerprint": "b552a4bfc8f947e9",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.865551,
-          "best_hyperparameters": {
-            "max_depth": 5,
-            "min_samples_leaf": 10
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.856471,
-              "cv_roc_auc_std": 0.034732
-            },
-            {
-              "params": {
-                "max_depth": 3,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.859967,
-              "cv_roc_auc_std": 0.017669
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 5
-              },
-              "cv_roc_auc_mean": 0.806306,
-              "cv_roc_auc_std": 0.048588
-            },
-            {
-              "params": {
-                "max_depth": 5,
-                "min_samples_leaf": 10
-              },
-              "cv_roc_auc_mean": 0.865551,
-              "cv_roc_auc_std": 0.023197
-            }
-          ],
-          "train_duration_sec": 0.204,
+          "cv_roc_auc_mean": 0.93375,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 32,
             "negative_support": 13,
-            "accuracy": 0.8,
-            "balanced_accuracy": 0.790865,
-            "precision": 0.896552,
-            "recall_sensitivity": 0.8125,
-            "specificity": 0.769231,
-            "f1": 0.852459,
-            "roc_auc": 0.850962,
-            "pr_auc": 0.911697,
-            "mcc": 0.55082,
-            "confusion_matrix": {
-              "tn": 10,
-              "fp": 3,
-              "fn": 6,
-              "tp": 26
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\z_alizadeh_sani_cad\\candidates\\decision_tree",
-          "artifact_file": "saved_models\\z_alizadeh_sani_cad\\candidates\\decision_tree\\model_bundle.joblib"
-        },
-        {
-          "task_id": "z_alizadeh_sani_cad",
-          "model_name": "random_forest",
-          "model_family": "Bagged Ensemble",
-          "why_selected": "Variance-reducing ensemble resilient to correlated features and nonlinear clinical patterns.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded features; insensitive to feature scaling.",
-          "limitations": "Out-of-box probabilities can be under-confident; depth/leaf limits needed on tiny cohorts.",
-          "mode": "quick",
-          "dataset_fingerprint": "b552a4bfc8f947e9",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.921121,
-          "best_hyperparameters": {
-            "max_depth": 8,
-            "min_samples_leaf": 2,
-            "n_estimators": 150
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.917201,
-              "cv_roc_auc_std": 0.022235
-            },
-            {
-              "params": {
-                "max_depth": 4,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.912693,
-              "cv_roc_auc_std": 0.021732
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.921121,
-              "cv_roc_auc_std": 0.020435
-            },
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.915296,
-              "cv_roc_auc_std": 0.02072
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.919518,
-              "cv_roc_auc_std": 0.019713
-            },
-            {
-              "params": {
-                "max_depth": null,
-                "min_samples_leaf": 5,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.914629,
-              "cv_roc_auc_std": 0.021663
-            }
-          ],
-          "train_duration_sec": 10.339,
-          "validation_metrics": {
-            "n_samples": 45,
-            "positive_support": 32,
-            "negative_support": 13,
-            "accuracy": 0.822222,
-            "balanced_accuracy": 0.737981,
-            "precision": 0.833333,
-            "recall_sensitivity": 0.9375,
-            "specificity": 0.538462,
-            "f1": 0.882353,
-            "roc_auc": 0.879808,
-            "pr_auc": 0.941089,
-            "mcc": 0.539319,
-            "confusion_matrix": {
-              "tn": 7,
-              "fp": 6,
-              "fn": 2,
-              "tp": 30
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\z_alizadeh_sani_cad\\candidates\\random_forest",
-          "artifact_file": "saved_models\\z_alizadeh_sani_cad\\candidates\\random_forest\\model_bundle.joblib"
-        },
-        {
-          "task_id": "z_alizadeh_sani_cad",
-          "model_name": "svm_rbf",
-          "model_family": "Kernel Method",
-          "why_selected": "Maximum-margin nonlinear RBF kernel baseline aligned with ShiftGuard kernel reliability research.",
-          "preprocessing_requirements": "Strictly requires standardized features and one-hot encoding.",
-          "limitations": "Quadratic/cubic scaling with large n (>10k rows); Platt probabilities via internal CV are uncalibrated out-of-distribution.",
-          "mode": "quick",
-          "dataset_fingerprint": "b552a4bfc8f947e9",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.903914,
-          "best_hyperparameters": {
-            "C": 5.0,
-            "gamma": "scale"
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.89799,
-              "cv_roc_auc_std": 0.019384
-            },
-            {
-              "params": {
-                "C": 0.5,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.878471,
-              "cv_roc_auc_std": 0.022931
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.899284,
-              "cv_roc_auc_std": 0.01619
-            },
-            {
-              "params": {
-                "C": 1.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.884285,
-              "cv_roc_auc_std": 0.020839
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": "scale"
-              },
-              "cv_roc_auc_mean": 0.903914,
-              "cv_roc_auc_std": 0.013985
-            },
-            {
-              "params": {
-                "C": 5.0,
-                "gamma": 0.05
-              },
-              "cv_roc_auc_mean": 0.887644,
-              "cv_roc_auc_std": 0.014403
-            }
-          ],
-          "train_duration_sec": 0.275,
-          "validation_metrics": {
-            "n_samples": 45,
-            "positive_support": 32,
-            "negative_support": 13,
-            "accuracy": 0.822222,
-            "balanced_accuracy": 0.760817,
-            "precision": 0.852941,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.876202,
+            "precision": 0.935484,
             "recall_sensitivity": 0.90625,
-            "specificity": 0.615385,
-            "f1": 0.878788,
-            "roc_auc": 0.872596,
-            "pr_auc": 0.935802,
-            "mcc": 0.550145,
+            "specificity": 0.846154,
+            "f1": 0.920635,
+            "roc_auc": 0.925481,
+            "pr_auc": 0.960696,
+            "mcc": 0.736636,
             "confusion_matrix": {
-              "tn": 8,
-              "fp": 5,
+              "tn": 11,
+              "fp": 2,
               "fn": 3,
               "tp": 29
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\z_alizadeh_sani_cad\\candidates\\svm_rbf",
-          "artifact_file": "saved_models\\z_alizadeh_sani_cad\\candidates\\svm_rbf\\model_bundle.joblib"
+          "train_duration_sec": 3.513,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_l2_domain",
+              "opt_logreg_raw_pruned",
+              "opt_rf_rfe_selected"
+            ]
+          }
         },
         {
-          "task_id": "z_alizadeh_sani_cad",
-          "model_name": "gradient_boosting",
-          "model_family": "Boosted Ensemble",
-          "why_selected": "Sequential residual tree boosting strong on structured medium/small tabular datasets.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix.",
-          "limitations": "Sensitive to small-sample noise if learning_rate/n_estimators are unregularized; slower than HistGB on >10k rows.",
-          "mode": "quick",
-          "dataset_fingerprint": "b552a4bfc8f947e9",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.916509,
-          "best_hyperparameters": {
-            "learning_rate": 0.05,
-            "max_depth": 2,
-            "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.916509,
-              "cv_roc_auc_std": 0.013448
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.911886,
-              "cv_roc_auc_std": 0.012149
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.901621,
-              "cv_roc_auc_std": 0.015644
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.907993,
-              "cv_roc_auc_std": 0.010747
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.910497,
-              "cv_roc_auc_std": 0.017108
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.90588,
-              "cv_roc_auc_std": 0.024017
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.911358,
-              "cv_roc_auc_std": 0.008489
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 3,
-                "n_estimators": 150
-              },
-              "cv_roc_auc_mean": 0.90983,
-              "cv_roc_auc_std": 0.003077
-            }
-          ],
-          "train_duration_sec": 7.33,
+          "experiment_id": "OPT-16",
+          "model_name": "opt_stacking_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.932681,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 32,
             "negative_support": 13,
-            "accuracy": 0.8,
-            "balanced_accuracy": 0.768029,
-            "precision": 0.870968,
-            "recall_sensitivity": 0.84375,
-            "specificity": 0.692308,
-            "f1": 0.857143,
-            "roc_auc": 0.882212,
-            "pr_auc": 0.951159,
-            "mcc": 0.524824,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.876202,
+            "precision": 0.935484,
+            "recall_sensitivity": 0.90625,
+            "specificity": 0.846154,
+            "f1": 0.920635,
+            "roc_auc": 0.923077,
+            "pr_auc": 0.959657,
+            "mcc": 0.736636,
             "confusion_matrix": {
-              "tn": 9,
-              "fp": 4,
-              "fn": 5,
-              "tp": 27
+              "tn": 11,
+              "fp": 2,
+              "fn": 3,
+              "tp": 29
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\z_alizadeh_sani_cad\\candidates\\gradient_boosting",
-          "artifact_file": "saved_models\\z_alizadeh_sani_cad\\candidates\\gradient_boosting\\model_bundle.joblib"
+          "train_duration_sec": 16.943,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_l2_domain",
+              "opt_logreg_raw_pruned",
+              "opt_rf_rfe_selected"
+            ]
+          }
         },
         {
-          "task_id": "z_alizadeh_sani_cad",
-          "model_name": "xgboost",
-          "model_family": "Regularized Gradient Boosting",
-          "why_selected": "L1/L2-regularized gradient boosted trees providing strong tabular and structured ECG discrimination.",
-          "preprocessing_requirements": "Requires numeric array; supports regularized depth and subsampling.",
-          "limitations": "Requires careful shallow-depth regularization on n=212 tabular cohorts to avoid overfitting.",
-          "mode": "quick",
-          "dataset_fingerprint": "b552a4bfc8f947e9",
-          "cv_folds": 3,
-          "patient_aware_cv": false,
-          "cv_roc_auc_mean": 0.914653,
-          "best_hyperparameters": {
-            "learning_rate": 0.05,
-            "max_depth": 2,
-            "n_estimators": 80
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.914653,
-              "cv_roc_auc_std": 0.016884
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.912162,
-              "cv_roc_auc_std": 0.020875
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.905312,
-              "cv_roc_auc_std": 0.012412
-            },
-            {
-              "params": {
-                "learning_rate": 0.05,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.913166,
-              "cv_roc_auc_std": 0.015621
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.91414,
-              "cv_roc_auc_std": 0.024193
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 2,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.912557,
-              "cv_roc_auc_std": 0.027906
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 80
-              },
-              "cv_roc_auc_mean": 0.909822,
-              "cv_roc_auc_std": 0.020476
-            },
-            {
-              "params": {
-                "learning_rate": 0.1,
-                "max_depth": 4,
-                "n_estimators": 140
-              },
-              "cv_roc_auc_mean": 0.911178,
-              "cv_roc_auc_std": 0.023418
-            }
-          ],
-          "train_duration_sec": 2.045,
+          "experiment_id": "OPT-17",
+          "model_name": "opt_calibrated_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.931082,
           "validation_metrics": {
             "n_samples": 45,
             "positive_support": 32,
             "negative_support": 13,
-            "accuracy": 0.844444,
-            "balanced_accuracy": 0.822115,
-            "precision": 0.903226,
-            "recall_sensitivity": 0.875,
-            "specificity": 0.769231,
-            "f1": 0.888889,
-            "roc_auc": 0.862981,
-            "pr_auc": 0.938639,
-            "mcc": 0.63073,
+            "accuracy": 0.888889,
+            "balanced_accuracy": 0.876202,
+            "precision": 0.935484,
+            "recall_sensitivity": 0.90625,
+            "specificity": 0.846154,
+            "f1": 0.920635,
+            "roc_auc": 0.918269,
+            "pr_auc": 0.958864,
+            "mcc": 0.736636,
             "confusion_matrix": {
-              "tn": 10,
-              "fp": 3,
-              "fn": 4,
-              "tp": 28
+              "tn": 11,
+              "fp": 2,
+              "fn": 3,
+              "tp": 29
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\z_alizadeh_sani_cad\\candidates\\xgboost",
-          "artifact_file": "saved_models\\z_alizadeh_sani_cad\\candidates\\xgboost\\model_bundle.joblib"
+          "train_duration_sec": 8.45,
+          "best_hyperparameters": {
+            "members": [
+              "opt_logreg_l2_domain",
+              "opt_logreg_raw_pruned",
+              "opt_rf_rfe_selected"
+            ]
+          }
         }
       ],
       "plots": {
-        "validation_comparison": "reports\\phase4\\plots\\z_alizadeh_sani_cad_val_comparison.png",
-        "roc_pr_curves": "reports\\phase4\\plots\\z_alizadeh_sani_cad_roc_pr_curves.png",
-        "test_confusion_matrix": "reports\\phase4\\plots\\z_alizadeh_sani_cad_test_confusion_matrix.png",
-        "training_times": "reports\\phase4\\plots\\z_alizadeh_sani_cad_training_time.png",
-        "imbalance_comparison": "reports\\phase4\\plots\\z_alizadeh_sani_cad_imbalance_cv.png"
-      },
-      "limitations": [
-        "Single-hospital cohort (n=303; test=46) with 71.3% CAD prevalence; moderate class imbalance.",
-        "82 transformed features vs 212 training records requires regularization/CV restraint to prevent overfitting."
-      ]
+        "diagnostics": "reports/optimization/plots/z_alizadeh_sani_cad_diagnostics.png",
+        "roc_pr": "reports/phase4/plots/z_alizadeh_sani_cad_roc_pr.png",
+        "confusion_matrix": "reports/phase4/plots/z_alizadeh_sani_cad_confusion_matrix.png"
+      }
     },
     "ecg_abnormality_ptbxl": {
       "task_id": "ecg_abnormality_ptbxl",
       "task_name": "12-Lead ECG Abnormality Screening (PTB-XL + Uni-G Intervals)",
-      "clinical_objective": "Distinguish normal resting 12-lead ECGs (NORM) from abnormal electrocardiographic statements (MI, STTC, CD, HYP) using structured Uni-G intervals, frontal axes, and 12-lead ST/T measurements under strict patient-disjoint folds.",
       "dataset_source": "PhysioNet PTB-XL v1.0.3 + PTB-XL+ v1.0.1 (n=21,795 ECGs / 18,868 matched patients)",
-      "dataset_fingerprint": "cdca3fe0fb7759d7",
-      "split_counts": {
-        "train": 17414,
-        "val": 2183,
-        "test": 2198,
-        "total_matched": 21795
-      },
-      "feature_count": 160,
-      "mode": "quick",
+      "mode": "optimized_full",
+      "dataset_fingerprint": "4b8ca42c4292971f",
       "selected_model": "xgboost",
+      "selected_candidate_label": "ptbxl_xgboost_deep_reg",
+      "selected_model_version": "opt-v2-4b8ca42c",
       "selected_artifact_dir": "saved_models\\ecg_abnormality_ptbxl\\selected_model",
       "selected_artifact_file": "saved_models\\ecg_abnormality_ptbxl\\selected_model\\model_bundle.joblib",
       "threshold_selection": {
-        "selected_threshold": 0.66621,
+        "selected_threshold": 0.508806,
         "default_threshold": 0.5,
-        "selection_rationale": "Validation balanced accuracy maximized (0.861734) subject to sensitivity >= 0.75 (research threshold only).",
+        "selection_rationale": "Validation balanced accuracy maximized (0.877613) subject to sensitivity >= 0.82 (research threshold only).",
         "validation_at_default": {
           "n_samples": 2183,
           "positive_support": 1228,
           "negative_support": 955,
-          "accuracy": 0.854787,
-          "balanced_accuracy": 0.85731,
-          "precision": 0.897817,
-          "recall_sensitivity": 0.837134,
-          "specificity": 0.877487,
-          "f1": 0.866414,
-          "roc_auc": 0.927547,
-          "pr_auc": 0.949113,
-          "mcc": 0.709864,
+          "accuracy": 0.871278,
+          "balanced_accuracy": 0.876624,
+          "precision": 0.930064,
+          "recall_sensitivity": 0.833876,
+          "specificity": 0.919372,
+          "f1": 0.879347,
+          "roc_auc": 0.950106,
+          "pr_auc": 0.963115,
+          "mcc": 0.747363,
           "confusion_matrix": {
-            "tn": 838,
-            "fp": 117,
-            "fn": 200,
-            "tp": 1028
+            "tn": 878,
+            "fp": 77,
+            "fn": 204,
+            "tp": 1024
           }
         },
         "validation_at_selected": {
           "n_samples": 2183,
           "positive_support": 1228,
           "negative_support": 955,
-          "accuracy": 0.852955,
-          "balanced_accuracy": 0.861734,
-          "precision": 0.937319,
-          "recall_sensitivity": 0.791531,
-          "specificity": 0.931937,
-          "f1": 0.858278,
-          "roc_auc": 0.927547,
-          "pr_auc": 0.949113,
-          "mcc": 0.718685,
+          "accuracy": 0.871736,
+          "balanced_accuracy": 0.877613,
+          "precision": 0.934066,
+          "recall_sensitivity": 0.830619,
+          "specificity": 0.924607,
+          "f1": 0.87931,
+          "roc_auc": 0.950106,
+          "pr_auc": 0.963115,
+          "mcc": 0.749297,
           "confusion_matrix": {
-            "tn": 890,
-            "fp": 65,
-            "fn": 256,
-            "tp": 972
+            "tn": 883,
+            "fp": 72,
+            "fn": 208,
+            "tp": 1020
           }
         }
       },
@@ -3137,433 +2792,240 @@
         "n_samples": 2198,
         "positive_support": 1235,
         "negative_support": 963,
-        "accuracy": 0.844859,
-        "balanced_accuracy": 0.856111,
-        "precision": 0.948795,
-        "recall_sensitivity": 0.765182,
-        "specificity": 0.94704,
-        "f1": 0.847154,
-        "roc_auc": 0.926786,
-        "pr_auc": 0.952237,
-        "mcc": 0.709873,
+        "accuracy": 0.869427,
+        "balanced_accuracy": 0.876945,
+        "precision": 0.94382,
+        "recall_sensitivity": 0.816194,
+        "specificity": 0.937695,
+        "f1": 0.87538,
+        "roc_auc": 0.949982,
+        "pr_auc": 0.965946,
+        "mcc": 0.748392,
         "confusion_matrix": {
-          "tn": 912,
-          "fp": 51,
-          "fn": 290,
-          "tp": 945
+          "tn": 903,
+          "fp": 60,
+          "fn": 227,
+          "tp": 1008
         }
       },
       "test_metrics_at_default_threshold": {
         "n_samples": 2198,
         "positive_support": 1235,
         "negative_support": 963,
-        "accuracy": 0.856688,
-        "balanced_accuracy": 0.862407,
-        "precision": 0.919708,
-        "recall_sensitivity": 0.816194,
-        "specificity": 0.908619,
-        "f1": 0.864865,
-        "roc_auc": 0.926786,
-        "pr_auc": 0.952237,
-        "mcc": 0.719245,
+        "accuracy": 0.871247,
+        "balanced_accuracy": 0.878564,
+        "precision": 0.94403,
+        "recall_sensitivity": 0.819433,
+        "specificity": 0.937695,
+        "f1": 0.87733,
+        "roc_auc": 0.949982,
+        "pr_auc": 0.965946,
+        "mcc": 0.751535,
         "confusion_matrix": {
-          "tn": 875,
-          "fp": 88,
-          "fn": 227,
-          "tp": 1008
+          "tn": 903,
+          "fp": 60,
+          "fn": 223,
+          "tp": 1012
         }
       },
       "test_bootstrap_95ci": {
         "accuracy": {
-          "lower": 0.8289,
-          "upper": 0.8594
+          "lower": 0.8554,
+          "upper": 0.8835
         },
         "balanced_accuracy": {
-          "lower": 0.8419,
-          "upper": 0.8697
+          "lower": 0.8638,
+          "upper": 0.8899
         },
         "f1": {
-          "lower": 0.8299,
-          "upper": 0.8635
+          "lower": 0.8608,
+          "upper": 0.8894
         },
         "roc_auc": {
-          "lower": 0.9163,
-          "upper": 0.9377
+          "lower": 0.9417,
+          "upper": 0.9587
         },
         "pr_auc": {
-          "lower": 0.9446,
-          "upper": 0.96
+          "lower": 0.9599,
+          "upper": 0.9721
         }
       },
       "external_validation": null,
-      "imbalance_cv_comparison": [],
       "candidates": [
         {
-          "task_id": "ecg_abnormality_ptbxl",
-          "model_name": "dummy",
-          "model_family": "Baseline Reference",
-          "why_selected": "Majority/prior baseline floor verifying genuine predictive signal above class prevalence.",
-          "preprocessing_requirements": "Accepts numeric matrix; ignores feature scaling.",
-          "limitations": "Zero discriminative power (ROC-AUC ~ 0.50); predicts constant majority class.",
-          "mode": "quick",
-          "dataset_fingerprint": "cdca3fe0fb7759d7",
-          "cv_folds": 3,
-          "patient_aware_cv": true,
-          "cv_roc_auc_mean": 0.5,
-          "best_hyperparameters": {
-            "strategy": "prior"
-          },
-          "tuning_candidates": [],
-          "train_duration_sec": 0.002,
+          "experiment_id": "OPT-01",
+          "model_name": "ptbxl_logreg_l2",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.935804,
           "validation_metrics": {
             "n_samples": 2183,
             "positive_support": 1228,
             "negative_support": 955,
-            "accuracy": 0.562529,
-            "balanced_accuracy": 0.5,
-            "precision": 0.562529,
-            "recall_sensitivity": 1.0,
-            "specificity": 0.0,
-            "f1": 0.720023,
-            "roc_auc": 0.5,
-            "pr_auc": 0.562529,
-            "mcc": 0.0,
+            "accuracy": 0.846541,
+            "balanced_accuracy": 0.851844,
+            "precision": 0.907763,
+            "recall_sensitivity": 0.809446,
+            "specificity": 0.894241,
+            "f1": 0.85579,
+            "roc_auc": 0.919919,
+            "pr_auc": 0.944175,
+            "mcc": 0.698166,
             "confusion_matrix": {
-              "tn": 0,
-              "fp": 955,
-              "fn": 0,
-              "tp": 1228
+              "tn": 854,
+              "fp": 101,
+              "fn": 234,
+              "tp": 994
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\ecg_abnormality_ptbxl\\candidates\\dummy",
-          "artifact_file": "saved_models\\ecg_abnormality_ptbxl\\candidates\\dummy\\model_bundle.joblib"
+          "train_duration_sec": 51.271,
+          "best_hyperparameters": {
+            "C": 1.5
+          }
         },
         {
-          "task_id": "ecg_abnormality_ptbxl",
-          "model_name": "logistic_regression",
-          "model_family": "Linear Model",
-          "why_selected": "Interpretable clinical log-odds baseline robust on small tabular medical cohorts.",
-          "preprocessing_requirements": "Requires median imputation, one-hot encoding, and standardized numerical features (supplied by Phase 3 pipeline).",
-          "limitations": "Linear decision boundary cannot directly capture nonlinear feature interactions without basis expansion.",
-          "mode": "quick",
-          "dataset_fingerprint": "cdca3fe0fb7759d7",
-          "cv_folds": 3,
-          "patient_aware_cv": true,
-          "cv_roc_auc_mean": 0.922761,
-          "best_hyperparameters": {
-            "C": 1.0
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "C": 0.1
-              },
-              "cv_roc_auc_mean": 0.922101,
-              "cv_roc_auc_std": 0.003558
-            },
-            {
-              "params": {
-                "C": 1.0
-              },
-              "cv_roc_auc_mean": 0.922761,
-              "cv_roc_auc_std": 0.003329
-            },
-            {
-              "params": {
-                "C": 5.0
-              },
-              "cv_roc_auc_mean": 0.922535,
-              "cv_roc_auc_std": 0.00341
-            }
-          ],
-          "train_duration_sec": 14.085,
+          "experiment_id": "OPT-02",
+          "model_name": "ptbxl_histgb_tuned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.961732,
           "validation_metrics": {
             "n_samples": 2183,
             "positive_support": 1228,
             "negative_support": 955,
-            "accuracy": 0.828676,
-            "balanced_accuracy": 0.831774,
-            "precision": 0.878546,
-            "recall_sensitivity": 0.807003,
-            "specificity": 0.856545,
-            "f1": 0.841256,
-            "roc_auc": 0.909435,
-            "pr_auc": 0.936575,
-            "mcc": 0.658707,
+            "accuracy": 0.874027,
+            "balanced_accuracy": 0.87639,
+            "precision": 0.91327,
+            "recall_sensitivity": 0.857492,
+            "specificity": 0.895288,
+            "f1": 0.884502,
+            "roc_auc": 0.948743,
+            "pr_auc": 0.962247,
+            "mcc": 0.748059,
             "confusion_matrix": {
-              "tn": 818,
-              "fp": 137,
-              "fn": 237,
-              "tp": 991
+              "tn": 855,
+              "fp": 100,
+              "fn": 175,
+              "tp": 1053
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\ecg_abnormality_ptbxl\\candidates\\logistic_regression",
-          "artifact_file": "saved_models\\ecg_abnormality_ptbxl\\candidates\\logistic_regression\\model_bundle.joblib"
+          "train_duration_sec": 428.266,
+          "best_hyperparameters": {
+            "min_samples_leaf": 20,
+            "max_iter": 420,
+            "max_depth": 9,
+            "learning_rate": 0.03,
+            "l2_regularization": 1.0
+          }
         },
         {
-          "task_id": "ecg_abnormality_ptbxl",
-          "model_name": "random_forest",
-          "model_family": "Bagged Ensemble",
-          "why_selected": "Variance-reducing ensemble resilient to correlated features and nonlinear clinical patterns.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded features; insensitive to feature scaling.",
-          "limitations": "Out-of-box probabilities can be under-confident; depth/leaf limits needed on tiny cohorts.",
-          "mode": "quick",
-          "dataset_fingerprint": "cdca3fe0fb7759d7",
-          "cv_folds": 3,
-          "patient_aware_cv": true,
-          "cv_roc_auc_mean": 0.937657,
-          "best_hyperparameters": {
-            "max_depth": 14,
-            "min_samples_leaf": 5,
-            "n_estimators": 100
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "max_depth": 8,
-                "min_samples_leaf": 5,
-                "n_estimators": 100
-              },
-              "cv_roc_auc_mean": 0.933043,
-              "cv_roc_auc_std": 0.001863
-            },
-            {
-              "params": {
-                "max_depth": 14,
-                "min_samples_leaf": 5,
-                "n_estimators": 100
-              },
-              "cv_roc_auc_mean": 0.937657,
-              "cv_roc_auc_std": 0.001415
-            }
-          ],
-          "train_duration_sec": 32.673,
+          "experiment_id": "OPT-03",
+          "model_name": "ptbxl_extratrees_tuned",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.955351,
           "validation_metrics": {
             "n_samples": 2183,
             "positive_support": 1228,
             "negative_support": 955,
-            "accuracy": 0.853413,
-            "balanced_accuracy": 0.856903,
-            "precision": 0.902482,
-            "recall_sensitivity": 0.82899,
-            "specificity": 0.884817,
-            "f1": 0.864177,
-            "roc_auc": 0.925535,
-            "pr_auc": 0.945465,
-            "mcc": 0.7086,
+            "accuracy": 0.867155,
+            "balanced_accuracy": 0.870166,
+            "precision": 0.911404,
+            "recall_sensitivity": 0.846091,
+            "specificity": 0.894241,
+            "f1": 0.877534,
+            "roc_auc": 0.945747,
+            "pr_auc": 0.956979,
+            "mcc": 0.735246,
             "confusion_matrix": {
-              "tn": 845,
-              "fp": 110,
-              "fn": 210,
-              "tp": 1018
+              "tn": 854,
+              "fp": 101,
+              "fn": 189,
+              "tp": 1039
             }
           },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\ecg_abnormality_ptbxl\\candidates\\random_forest",
-          "artifact_file": "saved_models\\ecg_abnormality_ptbxl\\candidates\\random_forest\\model_bundle.joblib"
+          "train_duration_sec": 212.87,
+          "best_hyperparameters": {
+            "n_estimators": 200,
+            "min_samples_leaf": 3,
+            "max_features": 0.3,
+            "max_depth": null
+          }
         },
         {
-          "task_id": "ecg_abnormality_ptbxl",
-          "model_name": "linear_svc_calibrated",
-          "model_family": "Kernel / Linear Margin",
-          "why_selected": "O(n) linear maximum-margin classifier wrapped with CV sigmoid calibration for 21k-record PTB-XL ECG screening.",
-          "preprocessing_requirements": "Requires standardized numerical features.",
-          "limitations": "Linear margin only; assumes roughly linear separability across engineered ECG interval/ST amplitudes.",
-          "mode": "quick",
-          "dataset_fingerprint": "cdca3fe0fb7759d7",
-          "cv_folds": 3,
-          "patient_aware_cv": true,
-          "cv_roc_auc_mean": 0.923049,
-          "best_hyperparameters": {
-            "estimator__C": 1.0
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "estimator__C": 0.1
-              },
-              "cv_roc_auc_mean": 0.922952,
-              "cv_roc_auc_std": 0.003454
-            },
-            {
-              "params": {
-                "estimator__C": 1.0
-              },
-              "cv_roc_auc_mean": 0.923049,
-              "cv_roc_auc_std": 0.00329
-            }
-          ],
-          "train_duration_sec": 88.366,
-          "validation_metrics": {
-            "n_samples": 2183,
-            "positive_support": 1228,
-            "negative_support": 955,
-            "accuracy": 0.829134,
-            "balanced_accuracy": 0.83253,
-            "precision": 0.880677,
-            "recall_sensitivity": 0.805375,
-            "specificity": 0.859686,
-            "f1": 0.841344,
-            "roc_auc": 0.90892,
-            "pr_auc": 0.936128,
-            "mcc": 0.660114,
-            "confusion_matrix": {
-              "tn": 821,
-              "fp": 134,
-              "fn": 239,
-              "tp": 989
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\ecg_abnormality_ptbxl\\candidates\\linear_svc_calibrated",
-          "artifact_file": "saved_models\\ecg_abnormality_ptbxl\\candidates\\linear_svc_calibrated\\model_bundle.joblib"
-        },
-        {
-          "task_id": "ecg_abnormality_ptbxl",
-          "model_name": "hist_gradient_boosting",
-          "model_family": "Histogram Boosted Ensemble",
-          "why_selected": "Fast histogram-based gradient boosting tailored to large 17k x 160 ECG feature tables.",
-          "preprocessing_requirements": "Requires imputed numeric/encoded matrix.",
-          "limitations": "Histogram binning can smooth subtle continuous tail splits.",
-          "mode": "quick",
-          "dataset_fingerprint": "cdca3fe0fb7759d7",
-          "cv_folds": 3,
-          "patient_aware_cv": true,
-          "cv_roc_auc_mean": 0.942456,
-          "best_hyperparameters": {
-            "learning_rate": 0.08,
-            "max_depth": 6,
-            "max_iter": 120
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.08,
-                "max_depth": 4,
-                "max_iter": 120
-              },
-              "cv_roc_auc_mean": 0.941651,
-              "cv_roc_auc_std": 0.001108
-            },
-            {
-              "params": {
-                "learning_rate": 0.08,
-                "max_depth": 6,
-                "max_iter": 120
-              },
-              "cv_roc_auc_mean": 0.942456,
-              "cv_roc_auc_std": 0.001572
-            }
-          ],
-          "train_duration_sec": 25.299,
-          "validation_metrics": {
-            "n_samples": 2183,
-            "positive_support": 1228,
-            "negative_support": 955,
-            "accuracy": 0.856619,
-            "balanced_accuracy": 0.859637,
-            "precision": 0.902375,
-            "recall_sensitivity": 0.835505,
-            "specificity": 0.88377,
-            "f1": 0.867653,
-            "roc_auc": 0.926397,
-            "pr_auc": 0.94901,
-            "mcc": 0.714249,
-            "confusion_matrix": {
-              "tn": 844,
-              "fp": 111,
-              "fn": 202,
-              "tp": 1026
-            }
-          },
-          "score_kind": "probability",
-          "selection_status": "baseline_candidate",
-          "artifact_dir": "saved_models\\ecg_abnormality_ptbxl\\candidates\\hist_gradient_boosting",
-          "artifact_file": "saved_models\\ecg_abnormality_ptbxl\\candidates\\hist_gradient_boosting\\model_bundle.joblib"
-        },
-        {
-          "task_id": "ecg_abnormality_ptbxl",
-          "model_name": "xgboost",
-          "model_family": "Regularized Gradient Boosting",
-          "why_selected": "L1/L2-regularized gradient boosted trees providing strong tabular and structured ECG discrimination.",
-          "preprocessing_requirements": "Requires numeric array; supports regularized depth and subsampling.",
-          "limitations": "Requires careful shallow-depth regularization on n=212 tabular cohorts to avoid overfitting.",
-          "mode": "quick",
-          "dataset_fingerprint": "cdca3fe0fb7759d7",
-          "cv_folds": 3,
-          "patient_aware_cv": true,
-          "cv_roc_auc_mean": 0.943548,
-          "best_hyperparameters": {
-            "learning_rate": 0.08,
-            "max_depth": 6,
-            "n_estimators": 120,
-            "subsample": 0.8
-          },
-          "tuning_candidates": [
-            {
-              "params": {
-                "learning_rate": 0.08,
-                "max_depth": 4,
-                "n_estimators": 120,
-                "subsample": 0.8
-              },
-              "cv_roc_auc_mean": 0.942964,
-              "cv_roc_auc_std": 0.001058
-            },
-            {
-              "params": {
-                "learning_rate": 0.08,
-                "max_depth": 6,
-                "n_estimators": 120,
-                "subsample": 0.8
-              },
-              "cv_roc_auc_mean": 0.943548,
-              "cv_roc_auc_std": 0.001456
-            }
-          ],
-          "train_duration_sec": 15.776,
-          "validation_metrics": {
-            "n_samples": 2183,
-            "positive_support": 1228,
-            "negative_support": 955,
-            "accuracy": 0.854787,
-            "balanced_accuracy": 0.85731,
-            "precision": 0.897817,
-            "recall_sensitivity": 0.837134,
-            "specificity": 0.877487,
-            "f1": 0.866414,
-            "roc_auc": 0.927547,
-            "pr_auc": 0.949113,
-            "mcc": 0.709864,
-            "confusion_matrix": {
-              "tn": 838,
-              "fp": 117,
-              "fn": 200,
-              "tp": 1028
-            }
-          },
-          "score_kind": "probability",
+          "experiment_id": "OPT-04",
+          "model_name": "ptbxl_xgboost_deep_reg",
           "selection_status": "selected",
-          "artifact_dir": "saved_models\\ecg_abnormality_ptbxl\\candidates\\xgboost",
-          "artifact_file": "saved_models\\ecg_abnormality_ptbxl\\candidates\\xgboost\\model_bundle.joblib"
+          "cv_roc_auc_mean": 0.962283,
+          "validation_metrics": {
+            "n_samples": 2183,
+            "positive_support": 1228,
+            "negative_support": 955,
+            "accuracy": 0.871278,
+            "balanced_accuracy": 0.876624,
+            "precision": 0.930064,
+            "recall_sensitivity": 0.833876,
+            "specificity": 0.919372,
+            "f1": 0.879347,
+            "roc_auc": 0.950106,
+            "pr_auc": 0.963115,
+            "mcc": 0.747363,
+            "confusion_matrix": {
+              "tn": 878,
+              "fp": 77,
+              "fn": 204,
+              "tp": 1024
+            }
+          },
+          "train_duration_sec": 195.509,
+          "best_hyperparameters": {
+            "subsample": 0.8,
+            "scale_pos_weight": 0.774,
+            "reg_lambda": 2.0,
+            "n_estimators": 420,
+            "min_child_weight": 10,
+            "max_depth": 5,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.85
+          }
+        },
+        {
+          "experiment_id": "OPT-05",
+          "model_name": "opt_soft_voting_top3",
+          "selection_status": "candidate",
+          "cv_roc_auc_mean": 0.961937,
+          "validation_metrics": {
+            "n_samples": 2183,
+            "positive_support": 1228,
+            "negative_support": 955,
+            "accuracy": 0.875859,
+            "balanced_accuracy": 0.879648,
+            "precision": 0.923826,
+            "recall_sensitivity": 0.849349,
+            "specificity": 0.909948,
+            "f1": 0.885023,
+            "roc_auc": 0.949842,
+            "pr_auc": 0.961586,
+            "mcc": 0.75378,
+            "confusion_matrix": {
+              "tn": 869,
+              "fp": 86,
+              "fn": 185,
+              "tp": 1043
+            }
+          },
+          "train_duration_sec": 201.08,
+          "best_hyperparameters": {
+            "members": [
+              "ptbxl_xgboost_deep_reg",
+              "ptbxl_histgb_tuned",
+              "ptbxl_extratrees_tuned"
+            ]
+          }
         }
       ],
       "plots": {
-        "validation_comparison": "reports\\phase4\\plots\\ecg_abnormality_ptbxl_val_comparison.png",
-        "roc_pr_curves": "reports\\phase4\\plots\\ecg_abnormality_ptbxl_roc_pr_curves.png",
-        "test_confusion_matrix": "reports\\phase4\\plots\\ecg_abnormality_ptbxl_test_confusion_matrix.png",
-        "training_times": "reports\\phase4\\plots\\ecg_abnormality_ptbxl_training_time.png"
-      },
-      "limitations": [
-        "Uses extracted Uni-G structured ECG measurements because 1.7 GB raw WFDB waveforms were not downloaded.",
-        "Resting ECG abnormality screening cannot independently rule in/out acute NSTEMI without serial troponin."
-      ]
+        "diagnostics": "reports\\optimization\\plots\\ecg_abnormality_ptbxl_diagnostics.png",
+        "roc_pr": "reports\\phase4\\plots\\ecg_abnormality_ptbxl_roc_pr.png",
+        "confusion_matrix": "reports\\phase4\\plots\\ecg_abnormality_ptbxl_confusion_matrix.png"
+      }
     },
     "echo_post_mi_survival_baseline": {
       "task_id": "echo_post_mi_survival_baseline",

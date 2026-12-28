@@ -120,15 +120,55 @@ _BOUNDS: dict[str, tuple[float, float]] = {
     "wall_motion_index": (0.5, 4.0),
 }
 
+_FRIENDLY_LABELS: dict[str, str] = {
+    "age": "Patient Age",
+    "Age": "Patient Age",
+    "age_at_heart_attack": "Age at Acute Heart Attack",
+    "sex": "Biological Sex",
+    "Sex": "Biological Sex",
+    "cp": "Chest Pain Type",
+    "trestbps": "Resting Blood Pressure",
+    "BP": "Resting Blood Pressure",
+    "chol": "Serum Cholesterol",
+    "fbs": "Fasting Blood Sugar (> 120 mg/dL)",
+    "fbs_gt_120": "Fasting Blood Sugar (> 120 mg/dL)",
+    "restecg": "Resting ECG Findings",
+    "thalach": "Maximum Heart Rate Achieved (Exercise Stress Test)",
+    "exang": "Exercise-Induced Angina",
+    "exertional_or_exercise_angina": "Exertional / Exercise-Induced Angina",
+    "oldpeak": "Exercise ST Depression (Oldpeak)",
+    "slope": "Peak Exercise ST Segment Slope",
+    "ca": "Major Vessels Colored by Fluoroscopy",
+    "thal": "Thalassemia Stress Test Result",
+    "PR": "Resting Pulse Rate (Manual Clinical Entry)",
+    "EF-TTE": "Ejection Fraction (Transthoracic Echo)",
+    "Region RWMA": "Regional Wall Motion Abnormality",
+    "fractional_shortening": "LV Fractional Shortening (Echo)",
+    "epss": "E-Point Septal Separation (EPSS)",
+    "lvdd": "LV End-Diastolic Dimension (LVDD)",
+    "wall_motion_score": "Wall Motion Score",
+    "wall_motion_index": "Wall Motion Index",
+    "pericardial_effusion": "Pericardial Effusion",
+}
+
+_FRIENDLY_DESCRIPTIONS: dict[str, str] = {
+    "trestbps": "Manually entered resting systolic blood pressure on hospital admission (mmHg, not a live sensor reading).",
+    "BP": "Manually entered resting systolic blood pressure (mmHg, not a live sensor reading).",
+    "thalach": "Peak heart rate achieved during a structured exercise stress test (bpm, NOT real-time continuous heart-rate monitoring).",
+    "chol": "Manually entered serum total cholesterol measurement (mg/dL).",
+    "exang": "Exercise-induced angina observed during stress testing (1 = Yes, 0 = No).",
+    "oldpeak": "ST segment depression induced by exercise relative to rest (mm).",
+}
+
 _SYNTHETIC_EXAMPLES: dict[str, dict[str, Any]] = {
     "heart_disease_cleveland": {
-        "age": 58.0, "sex": 1.0, "cp": 4.0, "trestbps": 140.0, "chol": 240.0,
-        "fbs": 0.0, "restecg": 2.0, "thalach": 132.0, "exang": 1.0, "oldpeak": 1.6,
-        "slope": 2.0, "ca": 1.0, "thal": 7.0,
+        "age": 61.0, "sex": 1.0, "cp": 4.0, "trestbps": 144.0, "chol": 254.0,
+        "fbs": 0.0, "restecg": 2.0, "thalach": 118.0, "exang": 1.0, "oldpeak": 2.2,
+        "slope": 2.0, "ca": 2.0, "thal": 7.0,
     },
     "heart_disease_multisite": {
-        "age": 56.0, "sex": 1.0, "cp": 4.0, "trestbps": 138.0, "chol": 230.0,
-        "fbs": 0.0, "restecg": 0.0, "thalach": 128.0, "exang": 1.0, "oldpeak": 1.5,
+        "age": 58.0, "sex": 1.0, "cp": 4.0, "trestbps": 140.0, "chol": 240.0,
+        "fbs": 0.0, "restecg": 0.0, "thalach": 120.0, "exang": 1.0, "oldpeak": 1.8,
         "slope": 2.0, "ca": None, "thal": None,
     },
     "heart_disease_harmonized_external": {
@@ -166,14 +206,26 @@ def build_model_input_schema(arts: TaskReliabilityArtifacts) -> dict[str, Any]:
     cat_choices: dict[str, list[Any]] = {}
 
     if ct is not None:
+        num_medians: dict[str, float] = {}
         for name, trans, cols in ct.transformers_:
-            if name == "cat":
+            if name == "num" and hasattr(trans, "named_steps"):
+                imp = trans.named_steps.get("imputer")
+                stats = getattr(imp, "statistics_", None) if imp is not None else None
+                if stats is not None:
+                    for col, med in zip(cols, stats):
+                        try:
+                            num_medians[col] = round(float(med), 4)
+                        except (TypeError, ValueError):
+                            pass
+            elif name == "cat":
                 cat_cols.update(cols)
                 ohe = trans.named_steps.get("encoder") if hasattr(trans, "named_steps") else None
                 if ohe is not None and hasattr(ohe, "categories_"):
                     for col, cats in zip(cols, ohe.categories_):
                         cleaned = [c for c in cats.tolist() if str(c) != "MISSING"]
                         cat_choices[col] = cleaned
+    else:
+        num_medians = {}
 
     dict_lookup = _load_dict_lookup()
     fields: list[dict[str, Any]] = []
@@ -190,14 +242,16 @@ def build_model_input_schema(arts: TaskReliabilityArtifacts) -> dict[str, Any]:
             options = [{"value": v, "label": str(v)} for v in cat_choices[col]]
 
         lo, hi = _BOUNDS.get(col, (None, None))
+        label = _FRIENDLY_LABELS.get(col, col.replace("_", " ").title())
+        desc = _FRIENDLY_DESCRIPTIONS.get(col) or meta.get("description") or f"Manually entered clinical parameter '{col}'"
         fields.append(
             {
                 "name": col,
-                "label": col.replace("_", " ").title(),
+                "label": label,
                 "group": group,
                 "data_type": dtype,
                 "unit": meta.get("unit") or ("category" if is_cat else "numeric"),
-                "description": meta.get("description") or f"Model input feature '{col}'",
+                "description": desc,
                 "required_for_low_missingness": True,
                 "allow_null": True,
                 "min_value": lo,
@@ -207,6 +261,8 @@ def build_model_input_schema(arts: TaskReliabilityArtifacts) -> dict[str, Any]:
         )
         if options:
             synthetic_fallback[col] = options[0]["value"]
+        elif col in num_medians:
+            synthetic_fallback[col] = num_medians[col]
         elif lo is not None and hi is not None:
             synthetic_fallback[col] = round((lo + hi) * 0.45, 2)
         else:

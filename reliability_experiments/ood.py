@@ -189,10 +189,14 @@ def assess_raw_input_quality(
                 reasons.append("LOW_SIGNAL_QUALITY")
 
         status = "PASS" if not reasons else ("INVALID" if "INVALID_INPUT" in reasons else "FLAGGED")
+        missing_cols_in_row = [str(col) for col in raw_input_columns if pd.isna(row[col])]
         results.append(
             {
                 "input_quality_status": status,
                 "missing_fraction": round(miss_frac, 4),
+                "missing_count": len(missing_cols_in_row),
+                "expected_feature_count": len(raw_input_columns),
+                "missing_features": missing_cols_in_row,
                 "ecg_noise_flag_count": ecg_noise_count,
                 "quality_reasons": reasons,
             }

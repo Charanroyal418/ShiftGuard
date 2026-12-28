@@ -127,6 +127,12 @@ export interface FeatureContributionItem {
   raw_value?: unknown;
   unit?: string;
   description?: string;
+  is_engineered?: boolean;
+  transformed_components?: Array<{
+    transformed_feature: string;
+    contribution: number;
+    component_type: string;
+  }>;
   components?: Array<{
     transformed_feature: string;
     contribution: number;
@@ -218,25 +224,43 @@ export interface PredictionRequest {
 export interface PredictionResponse {
   request_id: string;
   task_id: string;
+  prediction_timestamp_utc?: string | null;
+  model_name?: string | null;
   model_version: string | null;
   prediction_status: PredictionStatus;
   predicted_class: number | null;
   predicted_label: string | null;
   model_score: number | null;
   calibrated_probability: number | null;
+  calibration?: {
+    method?: string | null;
+    status?: string | null;
+  };
   uncertainty: {
     entropy_norm?: number | null;
+    entropy_threshold_norm?: number | null;
     conformal_set?: number[] | null;
   };
   ood_assessment: {
     mahalanobis_distance?: number | null;
+    mahalanobis_threshold?: number | null;
+    isolation_forest_score?: number | null;
+    isolation_forest_threshold?: number | null;
+    is_ood_mahalanobis?: boolean;
+    is_ood_isolation_forest?: boolean;
+    is_ood_combined?: boolean;
     is_ood_flagged?: boolean;
   };
   input_quality: {
     status?: string | null;
     missing_fraction?: number | null;
+    missing_count?: number | null;
+    expected_feature_count?: number | null;
+    missing_features?: string[];
+    max_missing_fraction_allowed?: number | null;
     warnings?: string[];
   };
+  thresholds?: Record<string, number>;
   abstention_reasons: string[];
   explanation: ExplainResponse | null;
   evidence: EvidencePassage[];
@@ -247,15 +271,31 @@ export interface PredictionResponse {
 export interface ReliabilityEvaluateResponse {
   request_id: string;
   task_id: string;
+  model_name?: string | null;
   model_version: string | null;
   prediction_status: PredictionStatus;
   predicted_class: number | null;
   predicted_label: string | null;
   raw_score: number | null;
   calibrated_probability: number | null;
+  calibration_method?: string | null;
   uncertainty_score: number | null;
   ood_score: number | null;
+  isolation_forest_score?: number | null;
+  ood_details?: {
+    mahalanobis_distance?: number | null;
+    mahalanobis_threshold?: number | null;
+    isolation_forest_score?: number | null;
+    isolation_forest_threshold?: number | null;
+    is_ood_mahalanobis?: boolean;
+    is_ood_isolation_forest?: boolean;
+    is_ood_combined?: boolean;
+  };
   missing_fraction: number | null;
+  missing_count?: number | null;
+  expected_feature_count?: number | null;
+  missing_features?: string[];
+  thresholds?: Record<string, number>;
   input_quality_status: string | null;
   conformal_prediction_set: number[] | null;
   abstention_reasons: string[];
@@ -464,6 +504,10 @@ export interface SessionAssessmentRecord {
   id: string;
   timestampIso: string;
   taskId: string;
+  taskName?: string;
+  modelName?: string | null;
+  featureLabels?: Record<string, string>;
+  featureUnits?: Record<string, string>;
   submittedFeatures: Record<string, unknown>;
   prediction: PredictionResponse;
   reliability: ReliabilityEvaluateResponse | null;

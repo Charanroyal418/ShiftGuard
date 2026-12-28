@@ -67,13 +67,13 @@ def _verify_fastapi_backend_sync(root: Path) -> dict:
         t = client.get("/api/v1/tasks")
         results["checks"]["health_status"] = h.status_code
         results["checks"]["tasks_status"] = t.status_code
-        tasks_data = t.json().get("tasks", []) if t.status_code == 200 else []
-        results["checks"]["models_loaded"] = sum(1 for row in tasks_data if row.get("model_loaded"))
+        tasks_data = t.json() if t.status_code == 200 and isinstance(t.json(), list) else []
+        results["checks"]["models_loaded"] = sum(1 for row in tasks_data if isinstance(row, dict) and row.get("model_loaded"))
 
         perf_sync: dict = {}
         for tid in list_supported_task_ids(include_exploratory=True):
             pr = client.get(f"/api/v1/models/{tid}/performance")
-            xr = client.get(f"/api/v1/models/{tid}/explanations/global")
+            xr = client.get(f"/api/v1/models/{tid}/global-explanation")
             meta_p = root / "saved_models" / tid / "selected_model" / "model_metadata.json"
             disk_meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.is_file() else {}
             api_acc = (pr.json().get("test_metrics_at_selected_threshold") or {}).get("accuracy") if pr.status_code == 200 else None
@@ -91,8 +91,14 @@ def _verify_fastapi_backend_sync(root: Path) -> dict:
         for tid in ("heart_disease_cleveland", "heart_disease_multisite"):
             sch = client.get(f"/api/v1/models/{tid}/schema")
             ex = (sch.json().get("synthetic_example_case") or {}).get("features", {}) if sch.status_code == 200 else {}
-            resp = client.post(f"/api/v1/predict/{tid}", json={"features": ex, "include_explanation": True, "include_evidence": False})
-            pred_checks[tid] = {"http_status": resp.status_code, "decision_status": resp.json().get("decision_status") if resp.status_code == 200 else None}
+            resp = client.post(
+                "/api/v1/predict",
+                json={"task_id": tid, "features": ex, "include_explanation": True, "include_evidence": False},
+            )
+            pred_checks[tid] = {
+                "http_status": resp.status_code,
+                "prediction_status": resp.json().get("prediction_status") if resp.status_code == 200 else None,
+            }
         results["checks"]["live_prediction_smoke"] = pred_checks
 
     if results["checks"].get("models_loaded", 0) < 6 or not all(v.get("matches_disk_accuracy") for v in results["checks"]["performance_and_xai_sync"].values()):

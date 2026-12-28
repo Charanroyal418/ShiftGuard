@@ -37,6 +37,49 @@ def cast_categoricals_to_str(X: Any) -> pd.DataFrame:
     return df
 
 
+def coerce_raw_df_to_fitted_schema(df: pd.DataFrame, preprocessor: Any) -> pd.DataFrame:
+    """Align JSON/API numeric and categorical dtypes (e.g., 1 -> '1.0') to match the fitted ColumnTransformer."""
+    work = df.copy()
+    ct = preprocessor.named_steps.get("column_transformer") if hasattr(preprocessor, "named_steps") else None
+    if ct is None:
+        return work
+
+    for name, trans, cols in ct.transformers_:
+        if name == "cat":
+            ohe = trans.named_steps.get("encoder") if hasattr(trans, "named_steps") else None
+            cats_list = getattr(ohe, "categories_", []) if ohe is not None else []
+            for idx, col in enumerate(cols):
+                if col not in work.columns:
+                    continue
+                learned = {str(c) for c in cats_list[idx]} if idx < len(cats_list) else set()
+                new_vals: list[Any] = []
+                for val in work[col].tolist():
+                    if pd.isna(val) or val == "":
+                        new_vals.append(np.nan)
+                        continue
+                    s_val = str(val).strip()
+                    if s_val in learned:
+                        new_vals.append(s_val)
+                    else:
+                        try:
+                            f_str = str(float(s_val))
+                            i_str = str(int(float(s_val))) if float(s_val).is_integer() else f_str
+                            if f_str in learned:
+                                new_vals.append(f_str)
+                            elif i_str in learned:
+                                new_vals.append(i_str)
+                            else:
+                                new_vals.append(val)
+                        except (TypeError, ValueError):
+                            new_vals.append(val)
+                work[col] = pd.Series(new_vals, index=work.index, dtype="object")
+        elif name == "num":
+            for col in cols:
+                if col in work.columns:
+                    work[col] = pd.to_numeric(work[col], errors="coerce")
+    return work
+
+
 def build_tabular_preprocessor(
     numeric_cols: list[str],
     categorical_cols: list[str],
