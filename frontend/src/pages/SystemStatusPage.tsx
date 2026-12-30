@@ -15,10 +15,12 @@ export function SystemStatusPage() {
   }
 
   if (statusQ.isError || healthQ.isError || !statusQ.data || !healthQ.data) {
+    const activeErr = statusQ.error ?? healthQ.error;
     return (
       <ErrorState
         title="Backend Service Unreachable"
-        error={statusQ.error ?? healthQ.error}
+        message={activeErr instanceof Error ? activeErr.message : "Unable to reach ShiftGuard API."}
+        error={activeErr}
         onRetry={() => {
           healthQ.refetch();
           statusQ.refetch();

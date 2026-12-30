@@ -47,6 +47,12 @@ datasets/processed/*
 !datasets/interim/.gitkeep
 !datasets/processed/.gitkeep
 
+# AMI vs Panic datasets (preserve raw credentialed/large files outside Git)
+data/ami_vs_panic/raw/*
+!data/ami_vs_panic/raw/.gitkeep
+data/ami_vs_panic/processed/*
+!data/ami_vs_panic/processed/.gitkeep
+
 # Frontend
 frontend/node_modules/
 frontend/dist/

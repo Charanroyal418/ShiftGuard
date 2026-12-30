@@ -2347,8 +2347,8 @@
     "train_duration_sec": 13.028
   },
   {
-    "experiment_id": "EXP-978E04BC",
-    "timestamp_utc": "2026-12-28T00:06:07Z",
+    "experiment_id": "EXP-944BBB96",
+    "timestamp_utc": "2026-12-30T13:51:30Z",
     "task_id": "acute_mi_vs_panic_attack",
     "dataset_fingerprint": "none",
     "mode": "quick",
@@ -2358,8 +2358,8 @@
     "error_details": "BLOCKED \u2014 CLINICAL DATA REQUIRED. ShiftGuard refuses to relabel non-CAD patients as panic attacks, substitute chronic CAD for acute AMI, or fabricate clinical labels. Requires IRB-approved acute ED registry."
   },
   {
-    "experiment_id": "EXP-930EAFAB",
-    "timestamp_utc": "2026-12-28T00:06:07Z",
+    "experiment_id": "EXP-65E08A92",
+    "timestamp_utc": "2026-12-30T13:51:30Z",
     "task_id": "echonet_dynamic_lvef",
     "dataset_fingerprint": "none",
     "mode": "quick",

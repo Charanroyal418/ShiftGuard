@@ -512,3 +512,65 @@ export interface SessionAssessmentRecord {
   prediction: PredictionResponse;
   reliability: ReliabilityEvaluateResponse | null;
 }
+
+export interface AmiPanicDatasetCatalogItem {
+  dataset_id: string;
+  name: string;
+  source_platform: string;
+  official_url: string;
+  doi: string | null;
+  license_name: string;
+  access_type: string;
+  automated_download_allowed: boolean;
+  target_subdir: string;
+  clinical_setting: string;
+  sampling_unit: string;
+  expected_cohort_summary: string;
+  ami_label_support: string;
+  panic_label_support: string;
+  manual_access_steps: string[];
+}
+
+export interface AmiPanicCompatibility {
+  cross_dataset_pooling_allowed: boolean;
+  cross_dataset_incompatibility_reasons: string[];
+  modeling_eligible: boolean;
+  eligible_dataset_id: string | null;
+  min_patients_per_class_threshold: number;
+  eligibility_verdict: string;
+}
+
+export interface AmiPanicOverviewResponse {
+  pipeline_status: string;
+  generated_utc: string | null;
+  research_use_only: boolean;
+  clinical_safety_notice: string | null;
+  catalog: AmiPanicDatasetCatalogItem[];
+  audited_datasets: Record<string, Record<string, unknown>>;
+  compatibility: AmiPanicCompatibility;
+  model_evaluation: {
+    dataset_id: string;
+    selected_model: string;
+    split_counts: Record<string, number>;
+    model_comparisons: Array<{
+      model_name: string;
+      selected_threshold: number;
+      validation_roc_auc: number | null;
+      test_metrics: Record<string, unknown>;
+    }>;
+  } | null;
+}
+
+export interface AmiPanicFeatureInventoryResponse {
+  research_use_only: boolean;
+  feature_count: number;
+  features: Array<{
+    feature_name: string;
+    display_name: string;
+    unit: string;
+    mimic_iv_ed: string;
+    impending_panic_zenodo: string;
+    mendeley_erbil: string;
+    comparability_note: string;
+  }>;
+}

@@ -227,6 +227,60 @@ function installStandardMockFetch(overrides?: Record<string, (init?: RequestInit
         research_use_only: true,
       });
     }
+    if (path === "/api/v1/ami-panic/overview") {
+      return jsonResponse({
+        pipeline_status: "pending_local_run",
+        generated_utc: null,
+        research_use_only: true,
+        clinical_safety_notice: "Academic research prototype only.",
+        catalog: [
+          {
+            dataset_id: "mimic_iv_ed_demo",
+            name: "MIMIC-IV-ED Demo v2.2",
+            source_platform: "PhysioNet",
+            official_url: "https://physionet.org/content/mimic-iv-ed-demo/2.2/",
+            doi: "10.13026/jzz5-vs76",
+            license_name: "ODbL-1.0",
+            access_type: "public_open",
+            automated_download_allowed: true,
+            target_subdir: "mimic_iv_ed_demo",
+            clinical_setting: "Emergency Department",
+            sampling_unit: "ED stay",
+            expected_cohort_summary: "100 patients (~222 ED stays).",
+            ami_label_support: "ICD-9 410* / ICD-10 I21*",
+            panic_label_support: "ICD-10 F41.0 / ICD-9 300.01",
+            manual_access_steps: [],
+          },
+        ],
+        audited_datasets: {},
+        compatibility: {
+          cross_dataset_pooling_allowed: false,
+          cross_dataset_incompatibility_reasons: ["Outpatient longitudinal wearables vs. acute ED triage."],
+          modeling_eligible: false,
+          eligible_dataset_id: null,
+          min_patients_per_class_threshold: 20,
+          eligibility_verdict: "Research and compatibility audit mode.",
+        },
+        model_evaluation: null,
+      });
+    }
+    if (path === "/api/v1/ami-panic/features") {
+      return jsonResponse({
+        research_use_only: true,
+        feature_count: 1,
+        features: [
+          {
+            feature_name: "heartrate",
+            display_name: "Heart Rate (Triage & Serial)",
+            unit: "bpm",
+            mimic_iv_ed: "Available",
+            impending_panic_zenodo: "Wearable HR",
+            mendeley_erbil: "HR snapshot",
+            comparability_note: "Both AMI and panic raise heart rate.",
+          },
+        ],
+      });
+    }
     return jsonResponse({}, 404);
   });
   vi.stubGlobal("fetch", fetchSpy);
@@ -254,7 +308,7 @@ describe("ShiftGuard Phase 8 Frontend", () => {
       screen.getByText(/Academic research prototype\. Not intended for medical diagnosis\./i),
     ).toBeInTheDocument();
     await waitFor(() =>
-      expect(screen.getByText("Heart Disease Risk (Cleveland)")).toBeInTheDocument(),
+      expect(screen.getAllByText("Heart Disease Risk (Cleveland)").length).toBeGreaterThanOrEqual(1),
     );
     expect(screen.getByText("Service Ready")).toBeInTheDocument();
     expect(screen.getByText("87%")).toBeInTheDocument();
@@ -360,7 +414,7 @@ describe("ShiftGuard Phase 8 Frontend", () => {
     fireEvent.change(ageInput, { target: { value: "5" } });
     fireEvent.blur(ageInput);
     fireEvent.click(screen.getByRole("button", { name: /Review Information/i }));
-    await waitFor(() => expect(screen.getByText(/Must be >= 18/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/Please enter 18 or higher/i)).toBeInTheDocument());
 
     // Blank submission converts to null, shows Step 3 Review, and triggers ABSTAINED with "Not issued"
     fireEvent.change(ageInput, { target: { value: "" } });
@@ -422,6 +476,9 @@ describe("ShiftGuard Phase 8 Frontend", () => {
     ).toBeInTheDocument();
     await waitFor(() =>
       expect(screen.getByText("Literature Guide")).toBeInTheDocument(),
+    );
+    await waitFor(() =>
+      expect(screen.getByText("MIMIC-IV-ED Demo v2.2")).toBeInTheDocument(),
     );
     fireEvent.click(screen.getByRole("button", { name: /Search Studies/i }));
     await waitFor(() =>

@@ -11,7 +11,7 @@ from backend.app.core.errors import register_exception_handlers
 from backend.app.core.logging_config import setup_logging
 from backend.app.core.middleware import SafeguardMiddleware
 from backend.app.db.database import init_db
-from backend.app.routers import models, prediction, rag, system
+from backend.app.routers import ami_panic, models, prediction, rag, system
 from backend.app.services.prediction_service import PredictionService
 from backend.app.services.rag_service import RagService
 from backend.app.services.registry import ShiftGuardRegistry
@@ -66,6 +66,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     app.include_router(models.router)
     app.include_router(prediction.router)
     app.include_router(rag.router)
+    app.include_router(ami_panic.router)
     return app
 
 

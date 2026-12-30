@@ -32,7 +32,11 @@ python scripts\run_phase5_pipeline.py --mode quick
 python scripts\run_phase6_pipeline.py --mode quick
 python scripts\run_phase7_pipeline.py --mode quick
 
-# 5. Optional: Download 100Hz PTB-XL waveforms (~1.65 GB) and train SE-ResNet1D fusion (needs >= 2 GB free RAM)
+# 5. Optional: Download & audit AMI vs. Panic open datasets into data/ami_vs_panic/
+python scripts\run_ami_panic_pipeline.py
+# (If you hold PhysioNet credentialed approval for MIMIC-IV-ED v2.2, place CSV.GZ files in data/ami_vs_panic/raw/mimic_iv_ed/ first, then re-run.)
+
+# 6. Optional: Download 100Hz PTB-XL waveforms (~1.65 GB) and train SE-ResNet1D fusion (needs >= 2 GB free RAM)
 python scripts\run_ptbxl_waveforms_only.py
 ```
 

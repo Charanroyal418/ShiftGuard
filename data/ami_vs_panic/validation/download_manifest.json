@@ -1,0 +1,495 @@
+{
+  "generated_utc": "2026-12-30T13:49:28Z",
+  "datasets": [
+    {
+      "dataset_id": "mimic_iv_ed_demo",
+      "status": "downloaded_verified",
+      "checksum_mismatches": [],
+      "files": [
+        {
+          "file": "SHA256SUMS.txt",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/SHA256SUMS.txt",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\SHA256SUMS.txt",
+          "status": "already_present_verified",
+          "size_bytes": 577,
+          "sha256": "0622cbe82d3fd9def18d1b910bb1082b92c025bb5c2ec60e1c6042154274cb81"
+        },
+        {
+          "file": "LICENSE.txt",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/LICENSE.txt",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\LICENSE.txt",
+          "status": "already_present_verified",
+          "size_bytes": 25815,
+          "sha256": "bcdfcd4f31c790e30fb645dc36414907172405897adff329ad379eed85d12017"
+        },
+        {
+          "file": "ed/edstays.csv.gz",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/edstays.csv.gz",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\ed\\edstays.csv.gz",
+          "status": "already_present_verified",
+          "size_bytes": 6258,
+          "sha256": "fc185cb111a70e9dfd8457c6e1da4f9366dee729e072282995dcd7045a5a3c52"
+        },
+        {
+          "file": "ed/diagnosis.csv.gz",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/diagnosis.csv.gz",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\ed\\diagnosis.csv.gz",
+          "status": "already_present_verified",
+          "size_bytes": 8992,
+          "sha256": "3a2d6bfb402d5783f1950f4729dd378e825475719f0535fb6b0209c2bc0744e9"
+        },
+        {
+          "file": "ed/triage.csv.gz",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/triage.csv.gz",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\ed\\triage.csv.gz",
+          "status": "already_present_verified",
+          "size_bytes": 5489,
+          "sha256": "086dadcb49adc5f24bdda0e342ec9cf0fbcb2e9595516c5c101d408434e1e09b"
+        },
+        {
+          "file": "ed/vitalsign.csv.gz",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/vitalsign.csv.gz",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\ed\\vitalsign.csv.gz",
+          "status": "already_present_verified",
+          "size_bytes": 15307,
+          "sha256": "89967d8b9dd139d540e9d08270bb6282dd2df0eb7111d38bfe2a79c0b291ab78"
+        },
+        {
+          "file": "ed/medrecon.csv.gz",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/medrecon.csv.gz",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\ed\\medrecon.csv.gz",
+          "status": "already_present_verified",
+          "size_bytes": 39662,
+          "sha256": "efdab040cede0ef19997d6c5f55f3e8cbaccdfdf7b502fc779420ddcbf47804c"
+        },
+        {
+          "file": "ed/pyxis.csv.gz",
+          "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/pyxis.csv.gz",
+          "local_path": "data\\ami_vs_panic\\raw\\mimic_iv_ed_demo\\ed\\pyxis.csv.gz",
+          "status": "already_present_verified",
+          "size_bytes": 12430,
+          "sha256": "9019853bc68c0467ee26d3dcedf4d3dcbaa7a01ffb2f819adb99b2072fa84ec0"
+        }
+      ]
+    },
+    {
+      "dataset_id": "impending_panic_symptoms",
+      "status": "downloaded_curated",
+      "skipped_large_files": [
+        "hr_stactistics.feather (218.5 MB)"
+      ],
+      "files": [
+        {
+          "file": "panic.feather",
+          "url": "https://zenodo.org/api/records/14184111/files/panic.feather/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\panic.feather",
+          "status": "already_present_verified",
+          "size_bytes": 12178,
+          "sha256": "eab99c5c3cc8a4d0eeb4fa134490f85de4bfe9a827e5f5026a278612e8fadf67"
+        },
+        {
+          "file": "6BFNE.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/6BFNE.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\6BFNE.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 15996,
+          "sha256": "006127ecf226e766a25d6a91c048caa9e3ce5c1b57ea901ab8c8debf64a950fe"
+        },
+        {
+          "file": "8GAD_7.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/8GAD_7.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\8GAD_7.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 49581,
+          "sha256": "eb854b5d3fdb5ffc2fc70657121320748b6d76c88d0d6a8ed3718c9e8891c01b"
+        },
+        {
+          "file": "2MDQ.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/2MDQ.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\2MDQ.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 26446,
+          "sha256": "71b87b2376c627f65e1205878e40f16fcb21f6ce6b405055cb0ddaea69dc0050"
+        },
+        {
+          "file": "26Medication.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/26Medication.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\26Medication.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 15048,
+          "sha256": "ce92e4f355702748c9363365cd147f63d0f5e7dbe432acb56e4764c5e8a5bd1d"
+        },
+        {
+          "file": "merged_df.feather",
+          "url": "https://zenodo.org/api/records/14184111/files/merged_df.feather/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\merged_df.feather",
+          "status": "already_present_verified",
+          "size_bytes": 774930,
+          "sha256": "4971a0c6ef8cf9fd52604e77709f9ef3ac1485d10ebfc219271e5a9a07ea7ff2"
+        },
+        {
+          "file": "7SADS.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/7SADS.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\7SADS.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 20603,
+          "sha256": "348172e4be19d8aab2f68aef66066364f273bdde8fd68c0942a1b7afcb46ceb9"
+        },
+        {
+          "file": "13KRQ.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/13KRQ.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\13KRQ.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 40924,
+          "sha256": "7383b7dc6c18bbdfecfc3baf2475c2b5893a2d9a667182d0aef1809896dfcbf4"
+        },
+        {
+          "file": "19Smart-phone habits.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/19Smart-phone%20habits.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\19Smart-phone habits.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 43088,
+          "sha256": "6b1901a7eb971b67243d7ccc7caa9188d181198448623c22d731c4969f0a2cc3"
+        },
+        {
+          "file": "Lifelog-Step count.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Lifelog-Step%20count.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Lifelog-Step count.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 2392538,
+          "sha256": "eed68ac3f89cebb01704f5e60abd44785d5fbbb2ba0c6ae5cff3337b035b79cb"
+        },
+        {
+          "file": "1PHQ_9.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/1PHQ_9.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\1PHQ_9.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 110291,
+          "sha256": "3d311cf6908d19704e136d0a08bd9ebab9213fb6e0806256ed4abb0990614f9e"
+        },
+        {
+          "file": "10BSQ.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/10BSQ.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\10BSQ.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 33561,
+          "sha256": "41c4167e74c0620fb62f050fde38a8b88c22f23c07aece215914af88238a3f95"
+        },
+        {
+          "file": "12KOSSSF.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/12KOSSSF.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\12KOSSSF.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 39929,
+          "sha256": "59e98a3e85c1ead8159d01cc9092114d16a2ab1e3e18be3dd6bce60d7f90126b"
+        },
+        {
+          "file": "5STAI_X2.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/5STAI_X2.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\5STAI_X2.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 23943,
+          "sha256": "f57baf2a68b5493713bb4a527667470330ffdb8089a637a93b49cffb0b69c08f"
+        },
+        {
+          "file": "17Substance_abuse_screening.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/17Substance_abuse_screening.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\17Substance_abuse_screening.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 42218,
+          "sha256": "f5e61626b84aa98550884ae0a1d580801efafc4eae07726fce6497112956479b"
+        },
+        {
+          "file": "22BRIAN.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/22BRIAN.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\22BRIAN.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 41204,
+          "sha256": "71e148b8ff077990d7f1507bacbcac271b0f974846583d22c5b06f0817f7904f"
+        },
+        {
+          "file": "3CES_D.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/3CES_D.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\3CES_D.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 10448,
+          "sha256": "7a9a780e2943c8ab4c967bf7476de3b6e608e9611cf208eb7f06e60d461dfe09"
+        },
+        {
+          "file": "18Internet habits.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/18Internet%20habits.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\18Internet habits.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 42854,
+          "sha256": "fcdcce074b954ac2707bd626d8741a3e0cd483eaff902c199c9f5d2554ea97c8"
+        },
+        {
+          "file": "30Annoying.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/30Annoying.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\30Annoying.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 23648,
+          "sha256": "69f9ef84b5f3699044bf928c4c16832732d546334d35c20e6e03bae1424e9df3"
+        },
+        {
+          "file": "11ACQ.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/11ACQ.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\11ACQ.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 99520,
+          "sha256": "477042ddc7852f5f8693e45ea2b63d9bfb9eb08390d1a328a34241c5de60f39f"
+        },
+        {
+          "file": "Dailylog-Workouts.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Workouts.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Workouts.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 45489,
+          "sha256": "b6eb67968b090fcc837ad117940c6e20dbb1423125a6b5d4c792aa8fcdc60b81"
+        },
+        {
+          "file": "15Alcohol_drinking_history.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/15Alcohol_drinking_history.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\15Alcohol_drinking_history.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 35607,
+          "sha256": "d0c93b46e9776b07e0d4edfa664f264a59c78398975340d30e653370503689e8"
+        },
+        {
+          "file": "4STAI_X1.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/4STAI_X1.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\4STAI_X1.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 79370,
+          "sha256": "6b2923b284261a5efcd8f8bdfc20d0190610c13bffb497f821ec276ecd8c06a7"
+        },
+        {
+          "file": "9APPQ.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/9APPQ.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\9APPQ.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 31625,
+          "sha256": "bab887e19e3b52ba42f6a1d0144c5ce5536533556e6e4b4659ef2bf454ed5e3e"
+        },
+        {
+          "file": "16Smoking_history.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/16Smoking_history.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\16Smoking_history.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 24953,
+          "sha256": "1ae284da76674522990febbf739bb756a599416ce0c6b659c6d7f3c033b96226"
+        },
+        {
+          "file": "14Suicide_history.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/14Suicide_history.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\14Suicide_history.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 35618,
+          "sha256": "794db26970a33adfa5e5ba7b5f56a7ae2a7c24c8ca96da57dfaec407a781f2d3"
+        },
+        {
+          "file": "20CSM.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/20CSM.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\20CSM.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 32414,
+          "sha256": "951d7830b52ad15c1ebb5cc82108b7a48dd62e30973a68bd968a8413a3e480d8"
+        },
+        {
+          "file": "21SPAQ.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/21SPAQ.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\21SPAQ.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 20102,
+          "sha256": "0921dcd2d85b8e0535cceab1ed994c481b998befacc60cca79c24df45b203284"
+        },
+        {
+          "file": "Dailylog-Message sending history.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Message%20sending%20history.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Message sending history.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 883001,
+          "sha256": "4b4cb38b845cf94f0db62f095ebb354a5c8c1068c88ec8e96aadf7f4cf9204bd"
+        },
+        {
+          "file": "Dailylog-Smoking_Eating_Menstruation.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Smoking_Eating_Menstruation.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Smoking_Eating_Menstruation.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 61803,
+          "sha256": "dee540c834a5cbb5fefbf2a5bb2a3d78aa86d59a07f8e0df79b83a91a71be06a"
+        },
+        {
+          "file": "27CTQ.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/27CTQ.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\27CTQ.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 21672,
+          "sha256": "f69853d7477e9d82afc9794bd0052d90a3575a9e1f1885481cebcc83b01c6a5b"
+        },
+        {
+          "file": "25Positive_energy.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/25Positive_energy.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\25Positive_energy.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 38077,
+          "sha256": "3f335a94bc1c4bcdf95857c56ce156d2cf5ec5694f9a2c008fb7162beb508991"
+        },
+        {
+          "file": "Lifelog-Heart rate.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Lifelog-Heart%20rate.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Lifelog-Heart rate.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 6334280,
+          "sha256": "c717e7073068d36953740784db54980dda30413a7127c4544426aeca9715227b"
+        },
+        {
+          "file": "Panic Diary.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Panic%20Diary.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Panic Diary.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 39279,
+          "sha256": "9cacdc6caa46a41cd8e3fff1d692065732f3f5439e00915dd62217ec389d7e85"
+        },
+        {
+          "file": "23Negative_feeling.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/23Negative_feeling.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\23Negative_feeling.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 37911,
+          "sha256": "f3a73981c088341598dfd291b700d58263bf7d44eda1c485b0cfc52eadcb58e5"
+        },
+        {
+          "file": "31Exercise.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/31Exercise.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\31Exercise.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 36472,
+          "sha256": "88669a45d693ddbefd579f0f9a689a52982ca4e668ca6e52679a917d9a6c8b03"
+        },
+        {
+          "file": "Dailylog-Illuminance.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Illuminance.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Illuminance.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 205096,
+          "sha256": "f7983418777c51f09ac076e221e09c58b9c817b182ec6b4cb1260b0e6119b8d3"
+        },
+        {
+          "file": "28Positive_feeling.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/28Positive_feeling.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\28Positive_feeling.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 23507,
+          "sha256": "6ed6befa4b1fd886243998f6aca16eff10c570e98e45fcbd084c7c0c8fb7c2b4"
+        },
+        {
+          "file": "32CES_D.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/32CES_D.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\32CES_D.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 44476,
+          "sha256": "b1fcef3407251cb1a82bb836a34caddd9e3214f70be3bf54911db78550f547c1"
+        },
+        {
+          "file": "Dailylog-Caffeine.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Caffeine.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Caffeine.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 85870,
+          "sha256": "fe565921166e0535f5d986d337a2dfb3e7b73688ab361f872e6ded216347caa1"
+        },
+        {
+          "file": "Dailylog-Drinking.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Drinking.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Drinking.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 25028,
+          "sha256": "4b13f407ef2892744ba01442edf3b795fe3139783e9661fe3d8139f1c5178506"
+        },
+        {
+          "file": "Lifelog-Sleep.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Lifelog-Sleep.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Lifelog-Sleep.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 720160,
+          "sha256": "f78479cb6acc642d5565e07b0049e7eb0d664de44c9e9e59dc86f977743c73ec"
+        },
+        {
+          "file": "Dailylog-Emotion Diary.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Emotion%20Diary.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Emotion Diary.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 233206,
+          "sha256": "4217db94ec0bf33fcd50eca3c771e458ed1706c1c9b9a8c9e7b0f0f1297526a1"
+        },
+        {
+          "file": "29Negative_energy.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/29Negative_energy.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\29Negative_energy.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 19598,
+          "sha256": "894eea9749367bc19180d264eb72d05788309f7171e07c23a02fb70a9a74926e"
+        },
+        {
+          "file": "Project_information.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Project_information.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Project_information.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 9693,
+          "sha256": "e09fb9abf832b22d7ab49d6965eebc192bdced3d9673a83ab018fbb1d60d7206"
+        },
+        {
+          "file": "Basic research participation information.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Basic%20research%20participation%20information.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Basic research participation information.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 24405,
+          "sha256": "ffb02b8e5729004aa2013e66276d4c32e8410f323e0966137677af4f2b2c3106"
+        },
+        {
+          "file": "Dailylog-Diary.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Dailylog-Diary.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Dailylog-Diary.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 88124,
+          "sha256": "62e644c8488db84cec82965fefc6388cd0d73d4c681c1074bf3cf1d5dc798f29"
+        },
+        {
+          "file": "Message sending history.xlsx",
+          "url": "https://zenodo.org/api/records/14184111/files/Message%20sending%20history.xlsx/content",
+          "local_path": "data\\ami_vs_panic\\raw\\impending_panic_symptoms\\Message sending history.xlsx",
+          "status": "already_present_verified",
+          "size_bytes": 876943,
+          "sha256": "6e1d795618f6a5fa4f96ee02d6079e9f87c35a2c1299ee79697ee902fd9ff9ab"
+        }
+      ]
+    },
+    {
+      "dataset_id": "mendeley_erbil_heart_attack",
+      "status": "manual_download_required (network_error: HTTP Error 401: Unauthorized)",
+      "files": []
+    },
+    {
+      "dataset_id": "mimic_iv_ed_full",
+      "status": "manual_credentialing_required",
+      "files": [],
+      "manual_access_steps": [
+        "Create and verify a PhysioNet account at https://physionet.org/.",
+        "Complete CITI Program human-subjects training (Data or Specimens Only Research) and upload certificate.",
+        "Complete government-ID verification on PhysioNet.",
+        "Sign the PhysioNet Credentialed Health Data Use Agreement for MIMIC-IV-ED v2.2.",
+        "Download edstays.csv.gz, triage.csv.gz, vitalsign.csv.gz, and diagnosis.csv.gz into data/ami_vs_panic/raw/mimic_iv_ed/."
+      ]
+    },
+    {
+      "dataset_id": "mc_med_physionet",
+      "status": "manual_credentialing_required",
+      "files": [],
+      "manual_access_steps": [
+        "Requires approved PhysioNet credentialing, CITI training, ID verification, and signed MC-MED DUA.",
+        "Never downloaded automatically without user authorization."
+      ]
+    }
+  ]
+}

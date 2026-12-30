@@ -1,4 +1,6 @@
 import type {
+  AmiPanicFeatureInventoryResponse,
+  AmiPanicOverviewResponse,
   EvidenceSearchResponse,
   EvidenceSourcesResponse,
   ExplainResponse,
@@ -110,6 +112,8 @@ export const shiftGuardApi = {
     requestJson<GlobalExplanationResponse>(`/api/v1/models/${encodeURIComponent(modelId)}/global-explanation`),
   getEvidenceSources: () => requestJson<EvidenceSourcesResponse>("/api/v1/evidence/sources"),
   getRagEvaluation: () => requestJson<RagEvaluationReport>("/api/v1/evaluation/rag"),
+  getAmiPanicOverview: () => requestJson<AmiPanicOverviewResponse>("/api/v1/ami-panic/overview"),
+  getAmiPanicFeatures: () => requestJson<AmiPanicFeatureInventoryResponse>("/api/v1/ami-panic/features"),
 
   // Mutations are NEVER retried automatically to guarantee idempotent single submissions
   submitPrediction: (payload: PredictionRequest) =>
