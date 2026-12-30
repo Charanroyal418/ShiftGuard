@@ -124,15 +124,15 @@ class ExplainerAdapter:
 
         if isinstance(estimator, (GradientBoostingClassifier, HistGradientBoostingClassifier)) or (
             XGBClassifier is not None and isinstance(estimator, XGBClassifier)
-        ):
-            # GBDT and XGBoost TreeExplainer output raw log-odds by default
+        ) or type(estimator).__name__ in {"LGBMClassifier", "CatBoostClassifier"}:
+            # GBDT/XGBoost/LightGBM/CatBoost TreeExplainer outputs raw log-odds by default
             probs = np.clip(estimator.predict_proba(X_mat)[:, 1], 1e-12, 1.0 - 1e-12)
             actual_logits = np.log(probs / (1.0 - probs))
             try:
                 exp = shap.TreeExplainer(estimator)
                 return exp, "shap_tree_explainer", "log_odds", actual_logits
             except Exception:
-                # Safe fallback to PermutationExplainer on probabilities if SHAP/XGB version mismatch
+                # Safe fallback to PermutationExplainer on probabilities if SHAP/tree wrapper mismatch
                 actual_p = estimator.predict_proba(X_mat)[:, 1].astype(float)
                 exp = shap.PermutationExplainer(lambda z: estimator.predict_proba(z)[:, 1], self.background_reference, seed=self.random_state)
                 return exp, "shap_permutation", "probability", actual_p

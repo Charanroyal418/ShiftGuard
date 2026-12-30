@@ -1,10 +1,10 @@
 [
   {
-    "experiment_id": "OPT-01",
+    "experiment_id": "P3-01",
     "task_id": "heart_disease_cleveland",
-    "model_name": "opt_logreg_raw_pruned",
+    "model_name": "p3_logreg_l2_pruned",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.906979,
+    "cv_roc_auc_mean": 0.911129,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 21,
@@ -15,8 +15,8 @@
       "recall_sensitivity": 0.809524,
       "specificity": 0.916667,
       "f1": 0.85,
-      "roc_auc": 0.948413,
-      "pr_auc": 0.949156,
+      "roc_auc": 0.946429,
+      "pr_auc": 0.945655,
       "mcc": 0.733504,
       "confusion_matrix": {
         "tn": 22,
@@ -26,333 +26,130 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.462
+    "train_duration_sec": 2.988
   },
   {
-    "experiment_id": "OPT-02",
+    "experiment_id": "P3-02",
     "task_id": "heart_disease_cleveland",
-    "model_name": "opt_rf_raw_pruned",
+    "model_name": "p3_logreg_l1_selected",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.9,
+    "cv_roc_auc_mean": 0.910488,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 21,
       "negative_support": 24,
       "accuracy": 0.844444,
-      "balanced_accuracy": 0.842262,
-      "precision": 0.85,
-      "recall_sensitivity": 0.809524,
-      "specificity": 0.875,
-      "f1": 0.829268,
-      "roc_auc": 0.910714,
-      "pr_auc": 0.910729,
-      "mcc": 0.687256,
-      "confusion_matrix": {
-        "tn": 21,
-        "fp": 3,
-        "fn": 4,
-        "tp": 17
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 13.225
-  },
-  {
-    "experiment_id": "OPT-03",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_rf_rfe_selected",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.908478,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.888889,
-      "balanced_accuracy": 0.886905,
-      "precision": 0.9,
-      "recall_sensitivity": 0.857143,
-      "specificity": 0.916667,
-      "f1": 0.878049,
-      "roc_auc": 0.944444,
-      "pr_auc": 0.946644,
-      "mcc": 0.776899,
-      "confusion_matrix": {
-        "tn": 22,
-        "fp": 2,
-        "fn": 3,
-        "tp": 18
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 9.164
-  },
-  {
-    "experiment_id": "OPT-04",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_logreg_l2_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.907895,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.863095,
-      "precision": 0.894737,
-      "recall_sensitivity": 0.809524,
-      "specificity": 0.916667,
-      "f1": 0.85,
-      "roc_auc": 0.948413,
-      "pr_auc": 0.947511,
-      "mcc": 0.733504,
-      "confusion_matrix": {
-        "tn": 22,
-        "fp": 2,
-        "fn": 4,
-        "tp": 17
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.691
-  },
-  {
-    "experiment_id": "OPT-05",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_logreg_elasticnet_mi",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.90857,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.822222,
-      "balanced_accuracy": 0.818452,
-      "precision": 0.842105,
+      "balanced_accuracy": 0.839286,
+      "precision": 0.888889,
       "recall_sensitivity": 0.761905,
-      "specificity": 0.875,
-      "f1": 0.8,
-      "roc_auc": 0.94246,
-      "pr_auc": 0.942982,
-      "mcc": 0.643319,
+      "specificity": 0.916667,
+      "f1": 0.820513,
+      "roc_auc": 0.958333,
+      "pr_auc": 0.95629,
+      "mcc": 0.691023,
       "confusion_matrix": {
-        "tn": 21,
-        "fp": 3,
+        "tn": 22,
+        "fp": 2,
         "fn": 5,
         "tp": 16
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 4.324
+    "train_duration_sec": 2.151
   },
   {
-    "experiment_id": "OPT-06",
+    "experiment_id": "P3-03",
     "task_id": "heart_disease_cleveland",
-    "model_name": "opt_extratrees_domain",
+    "model_name": "p3_rf_mi_selected",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.897071,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.863095,
-      "precision": 0.894737,
-      "recall_sensitivity": 0.809524,
-      "specificity": 0.916667,
-      "f1": 0.85,
-      "roc_auc": 0.928571,
-      "pr_auc": 0.929071,
-      "mcc": 0.733504,
-      "confusion_matrix": {
-        "tn": 22,
-        "fp": 2,
-        "fn": 4,
-        "tp": 17
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 9.08
-  },
-  {
-    "experiment_id": "OPT-07",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_random_forest_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.903478,
+    "cv_roc_auc_mean": 0.894615,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 21,
       "negative_support": 24,
       "accuracy": 0.888889,
-      "balanced_accuracy": 0.886905,
-      "precision": 0.9,
-      "recall_sensitivity": 0.857143,
-      "specificity": 0.916667,
-      "f1": 0.878049,
-      "roc_auc": 0.952381,
-      "pr_auc": 0.959853,
-      "mcc": 0.776899,
-      "confusion_matrix": {
-        "tn": 22,
-        "fp": 2,
-        "fn": 3,
-        "tp": 18
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 3.944
-  },
-  {
-    "experiment_id": "OPT-08",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_svm_rbf_robust",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.883799,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.888889,
-      "balanced_accuracy": 0.886905,
-      "precision": 0.9,
-      "recall_sensitivity": 0.857143,
-      "specificity": 0.916667,
-      "f1": 0.878049,
-      "roc_auc": 0.948413,
-      "pr_auc": 0.951725,
-      "mcc": 0.776899,
-      "confusion_matrix": {
-        "tn": 22,
-        "fp": 2,
-        "fn": 3,
-        "tp": 18
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.224
-  },
-  {
-    "experiment_id": "OPT-09",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_gradient_boosting_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.894851,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.888889,
-      "balanced_accuracy": 0.886905,
-      "precision": 0.9,
-      "recall_sensitivity": 0.857143,
-      "specificity": 0.916667,
-      "f1": 0.878049,
-      "roc_auc": 0.948413,
-      "pr_auc": 0.945216,
-      "mcc": 0.776899,
-      "confusion_matrix": {
-        "tn": 22,
-        "fp": 2,
-        "fn": 3,
-        "tp": 18
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 1.551
-  },
-  {
-    "experiment_id": "OPT-10",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_xgboost_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.906087,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.822222,
-      "balanced_accuracy": 0.821429,
-      "precision": 0.809524,
+      "balanced_accuracy": 0.883929,
+      "precision": 0.944444,
       "recall_sensitivity": 0.809524,
-      "specificity": 0.833333,
-      "f1": 0.809524,
-      "roc_auc": 0.94246,
-      "pr_auc": 0.94089,
-      "mcc": 0.642857,
-      "confusion_matrix": {
-        "tn": 20,
-        "fp": 4,
-        "fn": 4,
-        "tp": 17
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.733
-  },
-  {
-    "experiment_id": "OPT-11",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_lightgbm_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.88889,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.844444,
-      "balanced_accuracy": 0.842262,
-      "precision": 0.85,
-      "recall_sensitivity": 0.809524,
-      "specificity": 0.875,
-      "f1": 0.829268,
-      "roc_auc": 0.930556,
-      "pr_auc": 0.925911,
-      "mcc": 0.687256,
-      "confusion_matrix": {
-        "tn": 21,
-        "fp": 3,
-        "fn": 4,
-        "tp": 17
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.827
-  },
-  {
-    "experiment_id": "OPT-12",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_catboost_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.906407,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.860119,
-      "precision": 0.941176,
-      "recall_sensitivity": 0.761905,
       "specificity": 0.958333,
-      "f1": 0.842105,
-      "roc_auc": 0.952381,
-      "pr_auc": 0.955528,
-      "mcc": 0.741119,
+      "f1": 0.871795,
+      "roc_auc": 0.938492,
+      "pr_auc": 0.94628,
+      "mcc": 0.781947,
       "confusion_matrix": {
         "tn": 23,
         "fp": 1,
-        "fn": 5,
-        "tp": 16
+        "fn": 4,
+        "tp": 17
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 5.054
+    "train_duration_sec": 56.424
   },
   {
-    "experiment_id": "OPT-13",
+    "experiment_id": "P3-04",
     "task_id": "heart_disease_cleveland",
-    "model_name": "opt_mlp_robust",
+    "model_name": "p3_extratrees_balanced",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.809725,
+    "cv_roc_auc_mean": 0.900221,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.869048,
+      "precision": 0.826087,
+      "recall_sensitivity": 0.904762,
+      "specificity": 0.833333,
+      "f1": 0.863636,
+      "roc_auc": 0.93254,
+      "pr_auc": 0.931505,
+      "mcc": 0.736635,
+      "confusion_matrix": {
+        "tn": 20,
+        "fp": 4,
+        "fn": 2,
+        "tp": 19
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 42.698
+  },
+  {
+    "experiment_id": "P3-05",
+    "task_id": "heart_disease_cleveland",
+    "model_name": "p3_svc_rbf_robust",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.888063,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.863095,
+      "precision": 0.894737,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.916667,
+      "f1": 0.85,
+      "roc_auc": 0.950397,
+      "pr_auc": 0.951126,
+      "mcc": 0.733504,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 4,
+        "tp": 17
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 2.679
+  },
+  {
+    "experiment_id": "P3-06",
+    "task_id": "heart_disease_cleveland",
+    "model_name": "p3_gradient_boosting",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.8991,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 21,
@@ -363,8 +160,8 @@
       "recall_sensitivity": 0.761905,
       "specificity": 0.875,
       "f1": 0.8,
-      "roc_auc": 0.934524,
-      "pr_auc": 0.941806,
+      "roc_auc": 0.938492,
+      "pr_auc": 0.933602,
       "mcc": 0.643319,
       "confusion_matrix": {
         "tn": 21,
@@ -374,14 +171,130 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.618
+    "train_duration_sec": 21.965
   },
   {
-    "experiment_id": "OPT-14",
+    "experiment_id": "P3-07",
     "task_id": "heart_disease_cleveland",
-    "model_name": "baseline_random_forest",
+    "model_name": "p3_rf_smote_cv",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.897391,
+    "cv_roc_auc_mean": 0.890069,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.824405,
+      "precision": 0.782609,
+      "recall_sensitivity": 0.857143,
+      "specificity": 0.791667,
+      "f1": 0.818182,
+      "roc_auc": 0.928571,
+      "pr_auc": 0.928493,
+      "mcc": 0.647526,
+      "confusion_matrix": {
+        "tn": 19,
+        "fp": 5,
+        "fn": 3,
+        "tp": 18
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 33.482
+  },
+  {
+    "experiment_id": "P3-08",
+    "task_id": "heart_disease_cleveland",
+    "model_name": "p3_xgboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.901991,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.818452,
+      "precision": 0.842105,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.875,
+      "f1": 0.8,
+      "roc_auc": 0.924603,
+      "pr_auc": 0.926177,
+      "mcc": 0.643319,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 3,
+        "fn": 5,
+        "tp": 16
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 4.848
+  },
+  {
+    "experiment_id": "P3-09",
+    "task_id": "heart_disease_cleveland",
+    "model_name": "p3_lightgbm_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.88624,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.844444,
+      "balanced_accuracy": 0.839286,
+      "precision": 0.888889,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.916667,
+      "f1": 0.820513,
+      "roc_auc": 0.93254,
+      "pr_auc": 0.926629,
+      "mcc": 0.691023,
+      "confusion_matrix": {
+        "tn": 22,
+        "fp": 2,
+        "fn": 5,
+        "tp": 16
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 3.48
+  },
+  {
+    "experiment_id": "P3-10",
+    "task_id": "heart_disease_cleveland",
+    "model_name": "p3_catboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.905294,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 21,
+      "negative_support": 24,
+      "accuracy": 0.822222,
+      "balanced_accuracy": 0.818452,
+      "precision": 0.842105,
+      "recall_sensitivity": 0.761905,
+      "specificity": 0.875,
+      "f1": 0.8,
+      "roc_auc": 0.94246,
+      "pr_auc": 0.945083,
+      "mcc": 0.643319,
+      "confusion_matrix": {
+        "tn": 21,
+        "fp": 3,
+        "fn": 5,
+        "tp": 16
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 21.399
+  },
+  {
+    "experiment_id": "P3-11",
+    "task_id": "heart_disease_cleveland",
+    "model_name": "existing_baseline_random_forest",
+    "selection_status": "selected",
+    "cv_roc_auc_mean": 0.896186,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 21,
@@ -394,64 +307,6 @@
       "f1": 0.9,
       "roc_auc": 0.962302,
       "pr_auc": 0.967614,
-      "mcc": 0.823689,
-      "confusion_matrix": {
-        "tn": 23,
-        "fp": 1,
-        "fn": 3,
-        "tp": 18
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.0
-  },
-  {
-    "experiment_id": "OPT-15",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_soft_voting_top3",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.909291,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.911111,
-      "balanced_accuracy": 0.907738,
-      "precision": 0.947368,
-      "recall_sensitivity": 0.857143,
-      "specificity": 0.958333,
-      "f1": 0.9,
-      "roc_auc": 0.952381,
-      "pr_auc": 0.95838,
-      "mcc": 0.823689,
-      "confusion_matrix": {
-        "tn": 23,
-        "fp": 1,
-        "fn": 3,
-        "tp": 18
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 3.415
-  },
-  {
-    "experiment_id": "OPT-16",
-    "task_id": "heart_disease_cleveland",
-    "model_name": "opt_stacking_top3",
-    "selection_status": "selected",
-    "cv_roc_auc_mean": 0.909748,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 21,
-      "negative_support": 24,
-      "accuracy": 0.911111,
-      "balanced_accuracy": 0.907738,
-      "precision": 0.947368,
-      "recall_sensitivity": 0.857143,
-      "specificity": 0.958333,
-      "f1": 0.9,
-      "roc_auc": 0.954365,
-      "pr_auc": 0.959388,
       "mcc": 0.823689,
       "confusion_matrix": {
         "tn": 23,
@@ -480,275 +335,188 @@
         "tp": 17
       }
     },
-    "train_duration_sec": 33.712
+    "train_duration_sec": 0.0
   },
   {
-    "experiment_id": "OPT-17",
+    "experiment_id": "P3-12",
     "task_id": "heart_disease_cleveland",
-    "model_name": "opt_calibrated_voting_top3",
+    "model_name": "p3_soft_voting_top3",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.908421,
+    "cv_roc_auc_mean": 0.911724,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 21,
       "negative_support": 24,
       "accuracy": 0.888889,
-      "balanced_accuracy": 0.886905,
-      "precision": 0.9,
-      "recall_sensitivity": 0.857143,
-      "specificity": 0.916667,
-      "f1": 0.878049,
-      "roc_auc": 0.954365,
-      "pr_auc": 0.959343,
-      "mcc": 0.776899,
+      "balanced_accuracy": 0.883929,
+      "precision": 0.944444,
+      "recall_sensitivity": 0.809524,
+      "specificity": 0.958333,
+      "f1": 0.871795,
+      "roc_auc": 0.952381,
+      "pr_auc": 0.954048,
+      "mcc": 0.781947,
       "confusion_matrix": {
-        "tn": 22,
-        "fp": 2,
-        "fn": 3,
-        "tp": 18
+        "tn": 23,
+        "fp": 1,
+        "fn": 4,
+        "tp": 17
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 11.631
+    "train_duration_sec": 23.01
   },
   {
-    "experiment_id": "OPT-01",
+    "experiment_id": "P3-01",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_logreg_raw_pruned",
+    "model_name": "p3_logreg_l2_pruned",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.899741,
+    "cv_roc_auc_mean": 0.892991,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
-      "accuracy": 0.803922,
-      "balanced_accuracy": 0.808489,
-      "precision": 0.864865,
-      "recall_sensitivity": 0.761905,
-      "specificity": 0.855072,
-      "f1": 0.810127,
-      "roc_auc": 0.888371,
-      "pr_auc": 0.922845,
-      "mcc": 0.614333,
+      "accuracy": 0.784314,
+      "balanced_accuracy": 0.785455,
+      "precision": 0.822785,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.797101,
+      "f1": 0.797546,
+      "roc_auc": 0.880952,
+      "pr_auc": 0.908565,
+      "mcc": 0.568464,
       "confusion_matrix": {
-        "tn": 59,
-        "fp": 10,
-        "fn": 20,
-        "tp": 64
+        "tn": 55,
+        "fp": 14,
+        "fn": 19,
+        "tp": 65
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.528
+    "train_duration_sec": 4.005
   },
   {
-    "experiment_id": "OPT-02",
+    "experiment_id": "P3-02",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_rf_raw_pruned",
+    "model_name": "p3_logreg_l1_selected",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.894626,
+    "cv_roc_auc_mean": 0.894273,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
       "accuracy": 0.777778,
-      "balanced_accuracy": 0.775621,
-      "precision": 0.797619,
-      "recall_sensitivity": 0.797619,
-      "specificity": 0.753623,
-      "f1": 0.797619,
-      "roc_auc": 0.86784,
-      "pr_auc": 0.89443,
-      "mcc": 0.551242,
+      "balanced_accuracy": 0.778209,
+      "precision": 0.8125,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.782609,
+      "f1": 0.792683,
+      "roc_auc": 0.879745,
+      "pr_auc": 0.907336,
+      "mcc": 0.554318,
       "confusion_matrix": {
-        "tn": 52,
-        "fp": 17,
-        "fn": 17,
-        "tp": 67
+        "tn": 54,
+        "fp": 15,
+        "fn": 19,
+        "tp": 65
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 6.266
+    "train_duration_sec": 2.438
   },
   {
-    "experiment_id": "OPT-03",
+    "experiment_id": "P3-03",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_rf_rfe_selected",
+    "model_name": "p3_rf_mi_selected",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.903216,
+    "cv_roc_auc_mean": 0.886007,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.745098,
+      "balanced_accuracy": 0.741977,
+      "precision": 0.764706,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.710145,
+      "f1": 0.769231,
+      "roc_auc": 0.847826,
+      "pr_auc": 0.852525,
+      "mcc": 0.484624,
+      "confusion_matrix": {
+        "tn": 49,
+        "fp": 20,
+        "fn": 19,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 44.948
+  },
+  {
+    "experiment_id": "P3-04",
+    "task_id": "heart_disease_multisite",
+    "model_name": "p3_extratrees_balanced",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.892242,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
       "accuracy": 0.75817,
-      "balanced_accuracy": 0.755176,
-      "precision": 0.776471,
-      "recall_sensitivity": 0.785714,
-      "specificity": 0.724638,
-      "f1": 0.781065,
-      "roc_auc": 0.865079,
-      "pr_auc": 0.893184,
-      "mcc": 0.511058,
+      "balanced_accuracy": 0.760352,
+      "precision": 0.805195,
+      "recall_sensitivity": 0.738095,
+      "specificity": 0.782609,
+      "f1": 0.770186,
+      "roc_auc": 0.85766,
+      "pr_auc": 0.882281,
+      "mcc": 0.518207,
       "confusion_matrix": {
-        "tn": 50,
-        "fp": 19,
-        "fn": 18,
-        "tp": 66
+        "tn": 54,
+        "fp": 15,
+        "fn": 22,
+        "tp": 62
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 13.137
+    "train_duration_sec": 36.734
   },
   {
-    "experiment_id": "OPT-04",
+    "experiment_id": "P3-05",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_logreg_l2_domain",
+    "model_name": "p3_svc_rbf_robust",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.899848,
+    "cv_roc_auc_mean": 0.896822,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
-      "accuracy": 0.797386,
-      "balanced_accuracy": 0.798654,
-      "precision": 0.835443,
-      "recall_sensitivity": 0.785714,
+      "accuracy": 0.784314,
+      "balanced_accuracy": 0.786749,
+      "precision": 0.831169,
+      "recall_sensitivity": 0.761905,
       "specificity": 0.811594,
-      "f1": 0.809816,
-      "roc_auc": 0.888716,
-      "pr_auc": 0.92218,
-      "mcc": 0.594749,
+      "f1": 0.795031,
+      "roc_auc": 0.88009,
+      "pr_auc": 0.908418,
+      "mcc": 0.570748,
       "confusion_matrix": {
         "tn": 56,
         "fp": 13,
-        "fn": 18,
-        "tp": 66
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 2.12
-  },
-  {
-    "experiment_id": "OPT-05",
-    "task_id": "heart_disease_multisite",
-    "model_name": "opt_logreg_elasticnet_mi",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.897178,
-    "validation_metrics": {
-      "n_samples": 153,
-      "positive_support": 84,
-      "negative_support": 69,
-      "accuracy": 0.75817,
-      "balanced_accuracy": 0.759058,
-      "precision": 0.797468,
-      "recall_sensitivity": 0.75,
-      "specificity": 0.768116,
-      "f1": 0.773006,
-      "roc_auc": 0.868875,
-      "pr_auc": 0.906675,
-      "mcc": 0.515895,
-      "confusion_matrix": {
-        "tn": 53,
-        "fp": 16,
-        "fn": 21,
-        "tp": 63
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 8.959
-  },
-  {
-    "experiment_id": "OPT-06",
-    "task_id": "heart_disease_multisite",
-    "model_name": "opt_extratrees_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.89744,
-    "validation_metrics": {
-      "n_samples": 153,
-      "positive_support": 84,
-      "negative_support": 69,
-      "accuracy": 0.75817,
-      "balanced_accuracy": 0.757764,
-      "precision": 0.790123,
-      "recall_sensitivity": 0.761905,
-      "specificity": 0.753623,
-      "f1": 0.775758,
-      "roc_auc": 0.863182,
-      "pr_auc": 0.888542,
-      "mcc": 0.513934,
-      "confusion_matrix": {
-        "tn": 52,
-        "fp": 17,
         "fn": 20,
         "tp": 64
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 12.624
+    "train_duration_sec": 4.845
   },
   {
-    "experiment_id": "OPT-07",
+    "experiment_id": "P3-06",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_random_forest_domain",
+    "model_name": "p3_gradient_boosting",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.893088,
-    "validation_metrics": {
-      "n_samples": 153,
-      "positive_support": 84,
-      "negative_support": 69,
-      "accuracy": 0.79085,
-      "balanced_accuracy": 0.790114,
-      "precision": 0.817073,
-      "recall_sensitivity": 0.797619,
-      "specificity": 0.782609,
-      "f1": 0.807229,
-      "roc_auc": 0.857833,
-      "pr_auc": 0.876315,
-      "mcc": 0.578931,
-      "confusion_matrix": {
-        "tn": 54,
-        "fp": 15,
-        "fn": 17,
-        "tp": 67
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 9.604
-  },
-  {
-    "experiment_id": "OPT-08",
-    "task_id": "heart_disease_multisite",
-    "model_name": "opt_svm_rbf_robust",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.898458,
-    "validation_metrics": {
-      "n_samples": 153,
-      "positive_support": 84,
-      "negative_support": 69,
-      "accuracy": 0.75817,
-      "balanced_accuracy": 0.759058,
-      "precision": 0.797468,
-      "recall_sensitivity": 0.75,
-      "specificity": 0.768116,
-      "f1": 0.773006,
-      "roc_auc": 0.86784,
-      "pr_auc": 0.904566,
-      "mcc": 0.515895,
-      "confusion_matrix": {
-        "tn": 53,
-        "fp": 16,
-        "fn": 21,
-        "tp": 63
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 1.155
-  },
-  {
-    "experiment_id": "OPT-09",
-    "task_id": "heart_disease_multisite",
-    "model_name": "opt_gradient_boosting_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.896862,
+    "cv_roc_auc_mean": 0.896108,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
@@ -759,8 +527,8 @@
       "recall_sensitivity": 0.785714,
       "specificity": 0.753623,
       "f1": 0.790419,
-      "roc_auc": 0.863699,
-      "pr_auc": 0.895955,
+      "roc_auc": 0.869651,
+      "pr_auc": 0.902916,
       "mcc": 0.538687,
       "confusion_matrix": {
         "tn": 52,
@@ -770,128 +538,128 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 3.83
+    "train_duration_sec": 17.429
   },
   {
-    "experiment_id": "OPT-10",
+    "experiment_id": "P3-07",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_xgboost_regularized",
+    "model_name": "p3_rf_smote_cv",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.892343,
+    "cv_roc_auc_mean": 0.888246,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
-      "accuracy": 0.79085,
-      "balanced_accuracy": 0.792702,
-      "precision": 0.833333,
+      "accuracy": 0.745098,
+      "balanced_accuracy": 0.741977,
+      "precision": 0.764706,
       "recall_sensitivity": 0.77381,
-      "specificity": 0.811594,
-      "f1": 0.802469,
-      "roc_auc": 0.869048,
-      "pr_auc": 0.898899,
-      "mcc": 0.582696,
+      "specificity": 0.710145,
+      "f1": 0.769231,
+      "roc_auc": 0.8593,
+      "pr_auc": 0.88232,
+      "mcc": 0.484624,
       "confusion_matrix": {
-        "tn": 56,
-        "fp": 13,
+        "tn": 49,
+        "fp": 20,
         "fn": 19,
         "tp": 65
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 1.556
+    "train_duration_sec": 17.435
   },
   {
-    "experiment_id": "OPT-11",
+    "experiment_id": "P3-08",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_lightgbm_regularized",
+    "model_name": "p3_xgboost_reg",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.893353,
-    "validation_metrics": {
-      "n_samples": 153,
-      "positive_support": 84,
-      "negative_support": 69,
-      "accuracy": 0.784314,
-      "balanced_accuracy": 0.782867,
-      "precision": 0.807229,
-      "recall_sensitivity": 0.797619,
-      "specificity": 0.768116,
-      "f1": 0.802395,
-      "roc_auc": 0.86715,
-      "pr_auc": 0.899941,
-      "mcc": 0.565053,
-      "confusion_matrix": {
-        "tn": 53,
-        "fp": 16,
-        "fn": 17,
-        "tp": 67
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 1.193
-  },
-  {
-    "experiment_id": "OPT-12",
-    "task_id": "heart_disease_multisite",
-    "model_name": "opt_catboost_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.898797,
+    "cv_roc_auc_mean": 0.892543,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
       "accuracy": 0.777778,
-      "balanced_accuracy": 0.776915,
-      "precision": 0.804878,
-      "recall_sensitivity": 0.785714,
-      "specificity": 0.768116,
-      "f1": 0.795181,
-      "roc_auc": 0.875949,
-      "pr_auc": 0.909688,
-      "mcc": 0.552592,
+      "balanced_accuracy": 0.775621,
+      "precision": 0.797619,
+      "recall_sensitivity": 0.797619,
+      "specificity": 0.753623,
+      "f1": 0.797619,
+      "roc_auc": 0.865424,
+      "pr_auc": 0.896375,
+      "mcc": 0.551242,
       "confusion_matrix": {
-        "tn": 53,
-        "fp": 16,
-        "fn": 18,
-        "tp": 66
+        "tn": 52,
+        "fp": 17,
+        "fn": 17,
+        "tp": 67
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 7.825
+    "train_duration_sec": 5.556
   },
   {
-    "experiment_id": "OPT-13",
+    "experiment_id": "P3-09",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_mlp_robust",
+    "model_name": "p3_lightgbm_reg",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.88139,
+    "cv_roc_auc_mean": 0.890293,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
-      "accuracy": 0.784314,
-      "balanced_accuracy": 0.76734,
-      "precision": 0.738318,
-      "recall_sensitivity": 0.940476,
-      "specificity": 0.594203,
-      "f1": 0.827225,
-      "roc_auc": 0.878192,
-      "pr_auc": 0.895187,
-      "mcc": 0.580212,
+      "accuracy": 0.764706,
+      "balanced_accuracy": 0.761128,
+      "precision": 0.77907,
+      "recall_sensitivity": 0.797619,
+      "specificity": 0.724638,
+      "f1": 0.788235,
+      "roc_auc": 0.868357,
+      "pr_auc": 0.89962,
+      "mcc": 0.523795,
       "confusion_matrix": {
-        "tn": 41,
-        "fp": 28,
-        "fn": 5,
-        "tp": 79
+        "tn": 50,
+        "fp": 19,
+        "fn": 17,
+        "tp": 67
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 1.343
+    "train_duration_sec": 2.813
   },
   {
-    "experiment_id": "OPT-14",
+    "experiment_id": "P3-10",
     "task_id": "heart_disease_multisite",
-    "model_name": "baseline_logistic_regression",
+    "model_name": "p3_catboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.898513,
+    "validation_metrics": {
+      "n_samples": 153,
+      "positive_support": 84,
+      "negative_support": 69,
+      "accuracy": 0.777778,
+      "balanced_accuracy": 0.778209,
+      "precision": 0.8125,
+      "recall_sensitivity": 0.77381,
+      "specificity": 0.782609,
+      "f1": 0.792683,
+      "roc_auc": 0.874569,
+      "pr_auc": 0.909758,
+      "mcc": 0.554318,
+      "confusion_matrix": {
+        "tn": 54,
+        "fp": 15,
+        "fn": 19,
+        "tp": 65
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 16.154
+  },
+  {
+    "experiment_id": "P3-11",
+    "task_id": "heart_disease_multisite",
+    "model_name": "existing_baseline_logistic_regression",
     "selection_status": "selected",
     "cv_roc_auc_mean": 0.90011,
     "validation_metrics": {
@@ -937,40 +705,11 @@
     "train_duration_sec": 0.0
   },
   {
-    "experiment_id": "OPT-15",
+    "experiment_id": "P3-12",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_soft_voting_top3",
+    "model_name": "p3_soft_voting_top3",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.901241,
-    "validation_metrics": {
-      "n_samples": 153,
-      "positive_support": 84,
-      "negative_support": 69,
-      "accuracy": 0.79085,
-      "balanced_accuracy": 0.792702,
-      "precision": 0.833333,
-      "recall_sensitivity": 0.77381,
-      "specificity": 0.811594,
-      "f1": 0.802469,
-      "roc_auc": 0.886301,
-      "pr_auc": 0.92115,
-      "mcc": 0.582696,
-      "confusion_matrix": {
-        "tn": 56,
-        "fp": 13,
-        "fn": 19,
-        "tp": 65
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 2.224
-  },
-  {
-    "experiment_id": "OPT-16",
-    "task_id": "heart_disease_multisite",
-    "model_name": "opt_stacking_top3",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.901299,
+    "cv_roc_auc_mean": 0.897284,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
@@ -981,8 +720,8 @@
       "recall_sensitivity": 0.77381,
       "specificity": 0.797101,
       "f1": 0.797546,
-      "roc_auc": 0.886473,
-      "pr_auc": 0.921203,
+      "roc_auc": 0.882333,
+      "pr_auc": 0.909939,
       "mcc": 0.568464,
       "confusion_matrix": {
         "tn": 55,
@@ -992,159 +731,72 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 12.327
+    "train_duration_sec": 2.57
   },
   {
-    "experiment_id": "OPT-17",
+    "experiment_id": "P3-13",
     "task_id": "heart_disease_multisite",
-    "model_name": "opt_calibrated_voting_top3",
+    "model_name": "p3_stacking_top3",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.894578,
+    "cv_roc_auc_mean": 0.897557,
     "validation_metrics": {
       "n_samples": 153,
       "positive_support": 84,
       "negative_support": 69,
-      "accuracy": 0.777778,
-      "balanced_accuracy": 0.778209,
-      "precision": 0.8125,
+      "accuracy": 0.784314,
+      "balanced_accuracy": 0.785455,
+      "precision": 0.822785,
       "recall_sensitivity": 0.77381,
-      "specificity": 0.782609,
-      "f1": 0.792683,
-      "roc_auc": 0.877157,
-      "pr_auc": 0.910433,
-      "mcc": 0.554318,
+      "specificity": 0.797101,
+      "f1": 0.797546,
+      "roc_auc": 0.882678,
+      "pr_auc": 0.91007,
+      "mcc": 0.568464,
       "confusion_matrix": {
-        "tn": 54,
-        "fp": 15,
+        "tn": 55,
+        "fp": 14,
         "fn": 19,
         "tp": 65
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 6.189
+    "train_duration_sec": 11.026
   },
   {
-    "experiment_id": "OPT-01",
+    "experiment_id": "P3-01",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_logreg_raw_pruned",
+    "model_name": "p3_logreg_l2_pruned",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.823821,
+    "cv_roc_auc_mean": 0.820539,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
       "negative_support": 62,
-      "accuracy": 0.762821,
-      "balanced_accuracy": 0.772992,
-      "precision": 0.860759,
-      "recall_sensitivity": 0.723404,
+      "accuracy": 0.769231,
+      "balanced_accuracy": 0.778312,
+      "precision": 0.8625,
+      "recall_sensitivity": 0.734043,
       "specificity": 0.822581,
-      "f1": 0.786127,
-      "roc_auc": 0.827042,
-      "pr_auc": 0.864408,
-      "mcc": 0.534419,
+      "f1": 0.793103,
+      "roc_auc": 0.826184,
+      "pr_auc": 0.864919,
+      "mcc": 0.544966,
       "confusion_matrix": {
         "tn": 51,
         "fp": 11,
-        "fn": 26,
-        "tp": 68
+        "fn": 25,
+        "tp": 69
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.259
+    "train_duration_sec": 2.996
   },
   {
-    "experiment_id": "OPT-02",
+    "experiment_id": "P3-02",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_rf_raw_pruned",
+    "model_name": "p3_logreg_l1_selected",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.821204,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.74359,
-      "balanced_accuracy": 0.751544,
-      "precision": 0.8375,
-      "recall_sensitivity": 0.712766,
-      "specificity": 0.790323,
-      "f1": 0.770115,
-      "roc_auc": 0.821036,
-      "pr_auc": 0.862304,
-      "mcc": 0.492552,
-      "confusion_matrix": {
-        "tn": 49,
-        "fp": 13,
-        "fn": 27,
-        "tp": 67
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 6.554
-  },
-  {
-    "experiment_id": "OPT-03",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_rf_rfe_selected",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.80429,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.75,
-      "balanced_accuracy": 0.759609,
-      "precision": 0.848101,
-      "recall_sensitivity": 0.712766,
-      "specificity": 0.806452,
-      "f1": 0.774566,
-      "roc_auc": 0.808511,
-      "pr_auc": 0.827225,
-      "mcc": 0.508218,
-      "confusion_matrix": {
-        "tn": 50,
-        "fp": 12,
-        "fn": 27,
-        "tp": 67
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 6.23
-  },
-  {
-    "experiment_id": "OPT-04",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_logreg_l2_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.819107,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.75,
-      "balanced_accuracy": 0.767845,
-      "precision": 0.876712,
-      "recall_sensitivity": 0.680851,
-      "specificity": 0.854839,
-      "f1": 0.766467,
-      "roc_auc": 0.824296,
-      "pr_auc": 0.860519,
-      "mcc": 0.525379,
-      "confusion_matrix": {
-        "tn": 53,
-        "fp": 9,
-        "fn": 30,
-        "tp": 64
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.298
-  },
-  {
-    "experiment_id": "OPT-05",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_logreg_elasticnet_mi",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.817118,
+    "cv_roc_auc_mean": 0.819513,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
@@ -1155,8 +807,8 @@
       "recall_sensitivity": 0.691489,
       "specificity": 0.854839,
       "f1": 0.77381,
-      "roc_auc": 0.825326,
-      "pr_auc": 0.862053,
+      "roc_auc": 0.820522,
+      "pr_auc": 0.857439,
       "mcc": 0.535415,
       "confusion_matrix": {
         "tn": 53,
@@ -1166,101 +818,217 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 1.025
+    "train_duration_sec": 1.926
   },
   {
-    "experiment_id": "OPT-06",
+    "experiment_id": "P3-03",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_extratrees_domain",
+    "model_name": "p3_rf_mi_selected",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.816441,
+    "cv_roc_auc_mean": 0.813114,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.762821,
+      "balanced_accuracy": 0.759266,
+      "precision": 0.820225,
+      "recall_sensitivity": 0.776596,
+      "specificity": 0.741935,
+      "f1": 0.797814,
+      "roc_auc": 0.823353,
+      "pr_auc": 0.861418,
+      "mcc": 0.512628,
+      "confusion_matrix": {
+        "tn": 46,
+        "fp": 16,
+        "fn": 21,
+        "tp": 73
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 42.15
+  },
+  {
+    "experiment_id": "P3-04",
+    "task_id": "heart_disease_harmonized_external",
+    "model_name": "p3_extratrees_balanced",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.824954,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
       "negative_support": 62,
       "accuracy": 0.74359,
-      "balanced_accuracy": 0.748799,
-      "precision": 0.829268,
-      "recall_sensitivity": 0.723404,
-      "specificity": 0.774194,
-      "f1": 0.772727,
-      "roc_auc": 0.808854,
-      "pr_auc": 0.84654,
-      "mcc": 0.487658,
+      "balanced_accuracy": 0.762526,
+      "precision": 0.875,
+      "recall_sensitivity": 0.670213,
+      "specificity": 0.854839,
+      "f1": 0.759036,
+      "roc_auc": 0.829101,
+      "pr_auc": 0.86351,
+      "mcc": 0.515413,
       "confusion_matrix": {
-        "tn": 48,
-        "fp": 14,
-        "fn": 26,
-        "tp": 68
+        "tn": 53,
+        "fp": 9,
+        "fn": 31,
+        "tp": 63
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 6.217
+    "train_duration_sec": 19.882
   },
   {
-    "experiment_id": "OPT-07",
+    "experiment_id": "P3-05",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_random_forest_domain",
+    "model_name": "p3_svc_rbf_robust",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.813977,
+    "cv_roc_auc_mean": 0.818344,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
       "negative_support": 62,
       "accuracy": 0.75641,
-      "balanced_accuracy": 0.753946,
-      "precision": 0.818182,
-      "recall_sensitivity": 0.765957,
-      "specificity": 0.741935,
-      "f1": 0.791209,
-      "roc_auc": 0.823095,
-      "pr_auc": 0.859609,
-      "mcc": 0.501229,
+      "balanced_accuracy": 0.762183,
+      "precision": 0.841463,
+      "recall_sensitivity": 0.734043,
+      "specificity": 0.790323,
+      "f1": 0.784091,
+      "roc_auc": 0.800275,
+      "pr_auc": 0.833388,
+      "mcc": 0.513891,
       "confusion_matrix": {
-        "tn": 46,
-        "fp": 16,
-        "fn": 22,
-        "tp": 72
+        "tn": 49,
+        "fp": 13,
+        "fn": 25,
+        "tp": 69
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 4.311
+    "train_duration_sec": 1.158
   },
   {
-    "experiment_id": "OPT-08",
+    "experiment_id": "P3-06",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_svm_rbf_robust",
+    "model_name": "p3_gradient_boosting",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.811943,
+    "cv_roc_auc_mean": 0.810647,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
       "negative_support": 62,
-      "accuracy": 0.730769,
-      "balanced_accuracy": 0.740906,
-      "precision": 0.833333,
-      "recall_sensitivity": 0.691489,
-      "specificity": 0.790323,
-      "f1": 0.755814,
-      "roc_auc": 0.800446,
-      "pr_auc": 0.829586,
-      "mcc": 0.471566,
+      "accuracy": 0.769231,
+      "balanced_accuracy": 0.76733,
+      "precision": 0.829545,
+      "recall_sensitivity": 0.776596,
+      "specificity": 0.758065,
+      "f1": 0.802198,
+      "roc_auc": 0.828586,
+      "pr_auc": 0.859677,
+      "mcc": 0.527645,
       "confusion_matrix": {
-        "tn": 49,
-        "fp": 13,
-        "fn": 29,
-        "tp": 65
+        "tn": 47,
+        "fp": 15,
+        "fn": 21,
+        "tp": 73
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.604
+    "train_duration_sec": 12.227
   },
   {
-    "experiment_id": "OPT-09",
+    "experiment_id": "P3-07",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_gradient_boosting_domain",
+    "model_name": "p3_rf_smote_cv",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.810818,
+    "cv_roc_auc_mean": 0.803307,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.724359,
+      "balanced_accuracy": 0.752059,
+      "precision": 0.892308,
+      "recall_sensitivity": 0.617021,
+      "specificity": 0.887097,
+      "f1": 0.72956,
+      "roc_auc": 0.811428,
+      "pr_auc": 0.828051,
+      "mcc": 0.500397,
+      "confusion_matrix": {
+        "tn": 55,
+        "fp": 7,
+        "fn": 36,
+        "tp": 58
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 20.842
+  },
+  {
+    "experiment_id": "P3-08",
+    "task_id": "heart_disease_harmonized_external",
+    "model_name": "p3_xgboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.811376,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.762821,
+      "balanced_accuracy": 0.759266,
+      "precision": 0.820225,
+      "recall_sensitivity": 0.776596,
+      "specificity": 0.741935,
+      "f1": 0.797814,
+      "roc_auc": 0.8279,
+      "pr_auc": 0.856702,
+      "mcc": 0.512628,
+      "confusion_matrix": {
+        "tn": 46,
+        "fp": 16,
+        "fn": 21,
+        "tp": 73
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 5.104
+  },
+  {
+    "experiment_id": "P3-09",
+    "task_id": "heart_disease_harmonized_external",
+    "model_name": "p3_lightgbm_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.804159,
+    "validation_metrics": {
+      "n_samples": 156,
+      "positive_support": 94,
+      "negative_support": 62,
+      "accuracy": 0.769231,
+      "balanced_accuracy": 0.764585,
+      "precision": 0.822222,
+      "recall_sensitivity": 0.787234,
+      "specificity": 0.741935,
+      "f1": 0.804348,
+      "roc_auc": 0.820865,
+      "pr_auc": 0.850557,
+      "mcc": 0.524157,
+      "confusion_matrix": {
+        "tn": 46,
+        "fp": 16,
+        "fn": 20,
+        "tp": 74
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 3.245
+  },
+  {
+    "experiment_id": "P3-10",
+    "task_id": "heart_disease_harmonized_external",
+    "model_name": "p3_catboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.819057,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
@@ -1271,8 +1039,8 @@
       "recall_sensitivity": 0.776596,
       "specificity": 0.774194,
       "f1": 0.80663,
-      "roc_auc": 0.830817,
-      "pr_auc": 0.869988,
+      "roc_auc": 0.822066,
+      "pr_auc": 0.858521,
       "mcc": 0.542702,
       "confusion_matrix": {
         "tn": 48,
@@ -1282,128 +1050,12 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 2.094
+    "train_duration_sec": 8.703
   },
   {
-    "experiment_id": "OPT-10",
+    "experiment_id": "P3-11",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_xgboost_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.816173,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.75641,
-      "balanced_accuracy": 0.764928,
-      "precision": 0.85,
-      "recall_sensitivity": 0.723404,
-      "specificity": 0.806452,
-      "f1": 0.781609,
-      "roc_auc": 0.826613,
-      "pr_auc": 0.861188,
-      "mcc": 0.518759,
-      "confusion_matrix": {
-        "tn": 50,
-        "fp": 12,
-        "fn": 26,
-        "tp": 68
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 1.098
-  },
-  {
-    "experiment_id": "OPT-11",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_lightgbm_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.797776,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.762821,
-      "balanced_accuracy": 0.762011,
-      "precision": 0.827586,
-      "recall_sensitivity": 0.765957,
-      "specificity": 0.758065,
-      "f1": 0.79558,
-      "roc_auc": 0.820951,
-      "pr_auc": 0.85908,
-      "mcc": 0.516327,
-      "confusion_matrix": {
-        "tn": 47,
-        "fp": 15,
-        "fn": 22,
-        "tp": 72
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.675
-  },
-  {
-    "experiment_id": "OPT-12",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_catboost_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.817921,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.769231,
-      "balanced_accuracy": 0.772821,
-      "precision": 0.845238,
-      "recall_sensitivity": 0.755319,
-      "specificity": 0.790323,
-      "f1": 0.797753,
-      "roc_auc": 0.816918,
-      "pr_auc": 0.85799,
-      "mcc": 0.535626,
-      "confusion_matrix": {
-        "tn": 49,
-        "fp": 13,
-        "fn": 23,
-        "tp": 71
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 4.226
-  },
-  {
-    "experiment_id": "OPT-13",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_mlp_robust",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.807657,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.711538,
-      "balanced_accuracy": 0.656314,
-      "precision": 0.696,
-      "recall_sensitivity": 0.925532,
-      "specificity": 0.387097,
-      "f1": 0.794521,
-      "roc_auc": 0.805079,
-      "pr_auc": 0.851812,
-      "mcc": 0.383401,
-      "confusion_matrix": {
-        "tn": 24,
-        "fp": 38,
-        "fn": 7,
-        "tp": 87
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.899
-  },
-  {
-    "experiment_id": "OPT-14",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "baseline_gradient_boosting",
+    "model_name": "existing_baseline_gradient_boosting",
     "selection_status": "candidate",
     "cv_roc_auc_mean": 0.814853,
     "validation_metrics": {
@@ -1430,204 +1082,88 @@
     "train_duration_sec": 0.0
   },
   {
-    "experiment_id": "OPT-15",
+    "experiment_id": "P3-12",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_soft_voting_top3",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.822269,
-    "validation_metrics": {
-      "n_samples": 156,
-      "positive_support": 94,
-      "negative_support": 62,
-      "accuracy": 0.762821,
-      "balanced_accuracy": 0.772992,
-      "precision": 0.860759,
-      "recall_sensitivity": 0.723404,
-      "specificity": 0.822581,
-      "f1": 0.786127,
-      "roc_auc": 0.827213,
-      "pr_auc": 0.859489,
-      "mcc": 0.534419,
-      "confusion_matrix": {
-        "tn": 51,
-        "fp": 11,
-        "fn": 26,
-        "tp": 68
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.465
-  },
-  {
-    "experiment_id": "OPT-16",
-    "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_stacking_top3",
+    "model_name": "p3_soft_voting_top3",
     "selection_status": "selected",
-    "cv_roc_auc_mean": 0.822234,
+    "cv_roc_auc_mean": 0.822556,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
       "negative_support": 62,
-      "accuracy": 0.775641,
-      "balanced_accuracy": 0.783631,
-      "precision": 0.864198,
-      "recall_sensitivity": 0.744681,
+      "accuracy": 0.769231,
+      "balanced_accuracy": 0.778312,
+      "precision": 0.8625,
+      "recall_sensitivity": 0.734043,
       "specificity": 0.822581,
-      "f1": 0.8,
-      "roc_auc": 0.8279,
-      "pr_auc": 0.861493,
-      "mcc": 0.55561,
+      "f1": 0.793103,
+      "roc_auc": 0.824811,
+      "pr_auc": 0.856919,
+      "mcc": 0.544966,
       "confusion_matrix": {
         "tn": 51,
         "fp": 11,
-        "fn": 24,
-        "tp": 70
+        "fn": 25,
+        "tp": 69
       }
     },
     "test_metrics": {
       "n_samples": 152,
       "positive_support": 77,
       "negative_support": 75,
-      "accuracy": 0.796053,
-      "balanced_accuracy": 0.796623,
-      "precision": 0.828571,
-      "recall_sensitivity": 0.753247,
-      "specificity": 0.84,
-      "f1": 0.789116,
-      "roc_auc": 0.861558,
-      "pr_auc": 0.841161,
-      "mcc": 0.595053,
+      "accuracy": 0.782895,
+      "balanced_accuracy": 0.782771,
+      "precision": 0.782051,
+      "recall_sensitivity": 0.792208,
+      "specificity": 0.773333,
+      "f1": 0.787097,
+      "roc_auc": 0.863896,
+      "pr_auc": 0.84226,
+      "mcc": 0.565688,
       "confusion_matrix": {
-        "tn": 63,
-        "fp": 12,
-        "fn": 19,
-        "tp": 58
+        "tn": 58,
+        "fp": 17,
+        "fn": 16,
+        "tp": 61
       }
     },
-    "train_duration_sec": 2.926
+    "train_duration_sec": 8.534
   },
   {
-    "experiment_id": "OPT-17",
+    "experiment_id": "P3-13",
     "task_id": "heart_disease_harmonized_external",
-    "model_name": "opt_calibrated_voting_top3",
+    "model_name": "p3_stacking_top3",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.818432,
+    "cv_roc_auc_mean": 0.823274,
     "validation_metrics": {
       "n_samples": 156,
       "positive_support": 94,
       "negative_support": 62,
-      "accuracy": 0.775641,
-      "balanced_accuracy": 0.775395,
-      "precision": 0.83908,
-      "recall_sensitivity": 0.776596,
-      "specificity": 0.774194,
-      "f1": 0.80663,
-      "roc_auc": 0.818463,
-      "pr_auc": 0.847222,
-      "mcc": 0.542702,
+      "accuracy": 0.769231,
+      "balanced_accuracy": 0.778312,
+      "precision": 0.8625,
+      "recall_sensitivity": 0.734043,
+      "specificity": 0.822581,
+      "f1": 0.793103,
+      "roc_auc": 0.824983,
+      "pr_auc": 0.861332,
+      "mcc": 0.544966,
       "confusion_matrix": {
-        "tn": 48,
-        "fp": 14,
-        "fn": 21,
-        "tp": 73
+        "tn": 51,
+        "fp": 11,
+        "fn": 25,
+        "tp": 69
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 1.398
+    "train_duration_sec": 51.762
   },
   {
-    "experiment_id": "OPT-01",
+    "experiment_id": "P3-01",
     "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_logreg_raw_pruned",
+    "model_name": "p3_logreg_l2_pruned",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.924537,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.777778,
-      "balanced_accuracy": 0.820913,
-      "precision": 0.958333,
-      "recall_sensitivity": 0.71875,
-      "specificity": 0.923077,
-      "f1": 0.821429,
-      "roc_auc": 0.920673,
-      "pr_auc": 0.956344,
-      "mcc": 0.583108,
-      "confusion_matrix": {
-        "tn": 12,
-        "fp": 1,
-        "fn": 9,
-        "tp": 23
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.55
-  },
-  {
-    "experiment_id": "OPT-02",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_rf_raw_pruned",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.921911,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.814904,
-      "precision": 0.882353,
-      "recall_sensitivity": 0.9375,
-      "specificity": 0.692308,
-      "f1": 0.909091,
-      "roc_auc": 0.882212,
-      "pr_auc": 0.942051,
-      "mcc": 0.664231,
-      "confusion_matrix": {
-        "tn": 9,
-        "fp": 4,
-        "fn": 2,
-        "tp": 30
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 6.89
-  },
-  {
-    "experiment_id": "OPT-03",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_rf_rfe_selected",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.926179,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.844444,
-      "balanced_accuracy": 0.844952,
-      "precision": 0.931034,
-      "recall_sensitivity": 0.84375,
-      "specificity": 0.846154,
-      "f1": 0.885246,
-      "roc_auc": 0.896635,
-      "pr_auc": 0.938152,
-      "mcc": 0.653245,
-      "confusion_matrix": {
-        "tn": 11,
-        "fp": 2,
-        "fn": 5,
-        "tp": 27
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 7.991
-  },
-  {
-    "experiment_id": "OPT-04",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_logreg_l2_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.918515,
+    "cv_roc_auc_mean": 0.925495,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 32,
@@ -1649,275 +1185,14 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.667
+    "train_duration_sec": 6.0
   },
   {
-    "experiment_id": "OPT-05",
+    "experiment_id": "P3-02",
     "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_logreg_elasticnet_mi",
+    "model_name": "p3_logreg_l1_selected",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.914817,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.860577,
-      "precision": 0.933333,
-      "recall_sensitivity": 0.875,
-      "specificity": 0.846154,
-      "f1": 0.903226,
-      "roc_auc": 0.899038,
-      "pr_auc": 0.948598,
-      "mcc": 0.693375,
-      "confusion_matrix": {
-        "tn": 11,
-        "fp": 2,
-        "fn": 4,
-        "tp": 28
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 4.047
-  },
-  {
-    "experiment_id": "OPT-06",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_extratrees_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.935815,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.822222,
-      "balanced_accuracy": 0.80649,
-      "precision": 0.9,
-      "recall_sensitivity": 0.84375,
-      "specificity": 0.769231,
-      "f1": 0.870968,
-      "roc_auc": 0.879808,
-      "pr_auc": 0.951512,
-      "mcc": 0.589369,
-      "confusion_matrix": {
-        "tn": 10,
-        "fp": 3,
-        "fn": 5,
-        "tp": 27
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 3.953
-  },
-  {
-    "experiment_id": "OPT-07",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_random_forest_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.927381,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.83774,
-      "precision": 0.90625,
-      "recall_sensitivity": 0.90625,
-      "specificity": 0.769231,
-      "f1": 0.90625,
-      "roc_auc": 0.887019,
-      "pr_auc": 0.943306,
-      "mcc": 0.675481,
-      "confusion_matrix": {
-        "tn": 10,
-        "fp": 3,
-        "fn": 3,
-        "tp": 29
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 3.698
-  },
-  {
-    "experiment_id": "OPT-08",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_svm_rbf_robust",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.903547,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.888889,
-      "balanced_accuracy": 0.853365,
-      "precision": 0.909091,
-      "recall_sensitivity": 0.9375,
-      "specificity": 0.769231,
-      "f1": 0.923077,
-      "roc_auc": 0.903846,
-      "pr_auc": 0.956312,
-      "mcc": 0.724358,
-      "confusion_matrix": {
-        "tn": 10,
-        "fp": 3,
-        "fn": 2,
-        "tp": 30
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.328
-  },
-  {
-    "experiment_id": "OPT-09",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_gradient_boosting_domain",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.900703,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.83774,
-      "precision": 0.90625,
-      "recall_sensitivity": 0.90625,
-      "specificity": 0.769231,
-      "f1": 0.90625,
-      "roc_auc": 0.884615,
-      "pr_auc": 0.946533,
-      "mcc": 0.675481,
-      "confusion_matrix": {
-        "tn": 10,
-        "fp": 3,
-        "fn": 3,
-        "tp": 29
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 1.974
-  },
-  {
-    "experiment_id": "OPT-10",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_xgboost_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.92566,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.822222,
-      "balanced_accuracy": 0.760817,
-      "precision": 0.852941,
-      "recall_sensitivity": 0.90625,
-      "specificity": 0.615385,
-      "f1": 0.878788,
-      "roc_auc": 0.894231,
-      "pr_auc": 0.950833,
-      "mcc": 0.550145,
-      "confusion_matrix": {
-        "tn": 8,
-        "fp": 5,
-        "fn": 3,
-        "tp": 29
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.849
-  },
-  {
-    "experiment_id": "OPT-11",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_lightgbm_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.886459,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.8,
-      "balanced_accuracy": 0.790865,
-      "precision": 0.896552,
-      "recall_sensitivity": 0.8125,
-      "specificity": 0.769231,
-      "f1": 0.852459,
-      "roc_auc": 0.862981,
-      "pr_auc": 0.938816,
-      "mcc": 0.55082,
-      "confusion_matrix": {
-        "tn": 10,
-        "fp": 3,
-        "fn": 6,
-        "tp": 26
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 0.865
-  },
-  {
-    "experiment_id": "OPT-12",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_catboost_regularized",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.924038,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.83774,
-      "precision": 0.90625,
-      "recall_sensitivity": 0.90625,
-      "specificity": 0.769231,
-      "f1": 0.90625,
-      "roc_auc": 0.894231,
-      "pr_auc": 0.947625,
-      "mcc": 0.675481,
-      "confusion_matrix": {
-        "tn": 10,
-        "fp": 3,
-        "fn": 3,
-        "tp": 29
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 15.965
-  },
-  {
-    "experiment_id": "OPT-13",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_mlp_robust",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.838715,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.866667,
-      "balanced_accuracy": 0.814904,
-      "precision": 0.882353,
-      "recall_sensitivity": 0.9375,
-      "specificity": 0.692308,
-      "f1": 0.909091,
-      "roc_auc": 0.838942,
-      "pr_auc": 0.916336,
-      "mcc": 0.664231,
-      "confusion_matrix": {
-        "tn": 9,
-        "fp": 4,
-        "fn": 2,
-        "tp": 30
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 1.216
-  },
-  {
-    "experiment_id": "OPT-14",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "baseline_logistic_regression",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.925936,
+    "cv_roc_auc_mean": 0.936126,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 32,
@@ -1929,7 +1204,7 @@
       "specificity": 0.846154,
       "f1": 0.9375,
       "roc_auc": 0.915865,
-      "pr_auc": 0.955977,
+      "pr_auc": 0.957825,
       "mcc": 0.783654,
       "confusion_matrix": {
         "tn": 11,
@@ -1939,14 +1214,246 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.0
+    "train_duration_sec": 5.367
   },
   {
-    "experiment_id": "OPT-15",
+    "experiment_id": "P3-03",
     "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_soft_voting_top3",
+    "model_name": "p3_rf_mi_selected",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.921956,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.844444,
+      "balanced_accuracy": 0.822115,
+      "precision": 0.903226,
+      "recall_sensitivity": 0.875,
+      "specificity": 0.769231,
+      "f1": 0.888889,
+      "roc_auc": 0.879808,
+      "pr_auc": 0.939455,
+      "mcc": 0.63073,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 4,
+        "tp": 28
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 35.53
+  },
+  {
+    "experiment_id": "P3-04",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "p3_extratrees_balanced",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.932729,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.83774,
+      "precision": 0.90625,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.769231,
+      "f1": 0.90625,
+      "roc_auc": 0.891827,
+      "pr_auc": 0.949103,
+      "mcc": 0.675481,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 9.384
+  },
+  {
+    "experiment_id": "P3-05",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "p3_svc_rbf_robust",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.897368,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.911111,
+      "balanced_accuracy": 0.86899,
+      "precision": 0.911765,
+      "recall_sensitivity": 0.96875,
+      "specificity": 0.769231,
+      "f1": 0.939394,
+      "roc_auc": 0.908654,
+      "pr_auc": 0.959837,
+      "mcc": 0.778316,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 1,
+        "tp": 31
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 1.103
+  },
+  {
+    "experiment_id": "P3-06",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "p3_gradient_boosting",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.917651,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.83774,
+      "precision": 0.90625,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.769231,
+      "f1": 0.90625,
+      "roc_auc": 0.911058,
+      "pr_auc": 0.958817,
+      "mcc": 0.675481,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 8.234
+  },
+  {
+    "experiment_id": "P3-07",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "p3_rf_smote_cv",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.930771,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.844444,
+      "balanced_accuracy": 0.844952,
+      "precision": 0.931034,
+      "recall_sensitivity": 0.84375,
+      "specificity": 0.846154,
+      "f1": 0.885246,
+      "roc_auc": 0.903846,
+      "pr_auc": 0.94644,
+      "mcc": 0.653245,
+      "confusion_matrix": {
+        "tn": 11,
+        "fp": 2,
+        "fn": 5,
+        "tp": 27
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 21.681
+  },
+  {
+    "experiment_id": "P3-08",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "p3_xgboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.919326,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.844444,
+      "balanced_accuracy": 0.822115,
+      "precision": 0.903226,
+      "recall_sensitivity": 0.875,
+      "specificity": 0.769231,
+      "f1": 0.888889,
+      "roc_auc": 0.889423,
+      "pr_auc": 0.951522,
+      "mcc": 0.63073,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 4,
+        "tp": 28
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 3.377
+  },
+  {
+    "experiment_id": "P3-09",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "p3_lightgbm_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.904461,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.790865,
+      "precision": 0.896552,
+      "recall_sensitivity": 0.8125,
+      "specificity": 0.769231,
+      "f1": 0.852459,
+      "roc_auc": 0.867788,
+      "pr_auc": 0.939341,
+      "mcc": 0.55082,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 6,
+        "tp": 26
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 2.001
+  },
+  {
+    "experiment_id": "P3-10",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "p3_catboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.931012,
+    "validation_metrics": {
+      "n_samples": 45,
+      "positive_support": 32,
+      "negative_support": 13,
+      "accuracy": 0.866667,
+      "balanced_accuracy": 0.83774,
+      "precision": 0.90625,
+      "recall_sensitivity": 0.90625,
+      "specificity": 0.769231,
+      "f1": 0.90625,
+      "roc_auc": 0.901442,
+      "pr_auc": 0.956671,
+      "mcc": 0.675481,
+      "confusion_matrix": {
+        "tn": 10,
+        "fp": 3,
+        "fn": 3,
+        "tp": 29
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 22.523
+  },
+  {
+    "experiment_id": "P3-11",
+    "task_id": "z_alizadeh_sani_cad",
+    "model_name": "existing_baseline_soft_voting_ensemble",
     "selection_status": "selected",
-    "cv_roc_auc_mean": 0.93375,
+    "cv_roc_auc_mean": 0.939045,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 32,
@@ -1987,14 +1494,14 @@
         "tp": 32
       }
     },
-    "train_duration_sec": 3.513
+    "train_duration_sec": 0.0
   },
   {
-    "experiment_id": "OPT-16",
+    "experiment_id": "P3-12",
     "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_stacking_top3",
+    "model_name": "p3_soft_voting_top3",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.932681,
+    "cv_roc_auc_mean": 0.935805,
     "validation_metrics": {
       "n_samples": 45,
       "positive_support": 32,
@@ -2005,8 +1512,8 @@
       "recall_sensitivity": 0.90625,
       "specificity": 0.846154,
       "f1": 0.920635,
-      "roc_auc": 0.923077,
-      "pr_auc": 0.959657,
+      "roc_auc": 0.920673,
+      "pr_auc": 0.957451,
       "mcc": 0.736636,
       "confusion_matrix": {
         "tn": 11,
@@ -2016,130 +1523,188 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 16.943
+    "train_duration_sec": 20.79
   },
   {
-    "experiment_id": "OPT-17",
-    "task_id": "z_alizadeh_sani_cad",
-    "model_name": "opt_calibrated_voting_top3",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.931082,
-    "validation_metrics": {
-      "n_samples": 45,
-      "positive_support": 32,
-      "negative_support": 13,
-      "accuracy": 0.888889,
-      "balanced_accuracy": 0.876202,
-      "precision": 0.935484,
-      "recall_sensitivity": 0.90625,
-      "specificity": 0.846154,
-      "f1": 0.920635,
-      "roc_auc": 0.918269,
-      "pr_auc": 0.958864,
-      "mcc": 0.736636,
-      "confusion_matrix": {
-        "tn": 11,
-        "fp": 2,
-        "fn": 3,
-        "tp": 29
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 8.45
-  },
-  {
-    "experiment_id": "OPT-01",
+    "experiment_id": "P3-01",
     "task_id": "ecg_abnormality_ptbxl",
-    "model_name": "ptbxl_logreg_l2",
+    "model_name": "p3_ptbxl_logreg_pruned",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.935804,
+    "cv_roc_auc_mean": 0.935748,
     "validation_metrics": {
       "n_samples": 2183,
       "positive_support": 1228,
       "negative_support": 955,
-      "accuracy": 0.846541,
-      "balanced_accuracy": 0.851844,
-      "precision": 0.907763,
-      "recall_sensitivity": 0.809446,
-      "specificity": 0.894241,
-      "f1": 0.85579,
-      "roc_auc": 0.919919,
-      "pr_auc": 0.944175,
-      "mcc": 0.698166,
+      "accuracy": 0.849748,
+      "balanced_accuracy": 0.854926,
+      "precision": 0.909836,
+      "recall_sensitivity": 0.813518,
+      "specificity": 0.896335,
+      "f1": 0.858985,
+      "roc_auc": 0.919543,
+      "pr_auc": 0.94393,
+      "mcc": 0.704293,
       "confusion_matrix": {
-        "tn": 854,
-        "fp": 101,
-        "fn": 234,
-        "tp": 994
+        "tn": 856,
+        "fp": 99,
+        "fn": 229,
+        "tp": 999
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 51.271
+    "train_duration_sec": 21.988
   },
   {
-    "experiment_id": "OPT-02",
+    "experiment_id": "P3-02",
     "task_id": "ecg_abnormality_ptbxl",
-    "model_name": "ptbxl_histgb_tuned",
+    "model_name": "p3_ptbxl_histgb",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.961732,
+    "cv_roc_auc_mean": 0.961369,
     "validation_metrics": {
       "n_samples": 2183,
       "positive_support": 1228,
       "negative_support": 955,
-      "accuracy": 0.874027,
-      "balanced_accuracy": 0.87639,
-      "precision": 0.91327,
-      "recall_sensitivity": 0.857492,
-      "specificity": 0.895288,
-      "f1": 0.884502,
-      "roc_auc": 0.948743,
-      "pr_auc": 0.962247,
-      "mcc": 0.748059,
+      "accuracy": 0.870362,
+      "balanced_accuracy": 0.872551,
+      "precision": 0.909091,
+      "recall_sensitivity": 0.855049,
+      "specificity": 0.890052,
+      "f1": 0.881242,
+      "roc_auc": 0.948794,
+      "pr_auc": 0.962623,
+      "mcc": 0.740506,
       "confusion_matrix": {
-        "tn": 855,
-        "fp": 100,
-        "fn": 175,
-        "tp": 1053
+        "tn": 850,
+        "fp": 105,
+        "fn": 178,
+        "tp": 1050
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 428.266
+    "train_duration_sec": 109.503
   },
   {
-    "experiment_id": "OPT-03",
+    "experiment_id": "P3-03",
     "task_id": "ecg_abnormality_ptbxl",
-    "model_name": "ptbxl_extratrees_tuned",
+    "model_name": "p3_ptbxl_mlp_pruned",
     "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.955351,
+    "cv_roc_auc_mean": 0.949629,
     "validation_metrics": {
       "n_samples": 2183,
       "positive_support": 1228,
       "negative_support": 955,
-      "accuracy": 0.867155,
-      "balanced_accuracy": 0.870166,
-      "precision": 0.911404,
-      "recall_sensitivity": 0.846091,
-      "specificity": 0.894241,
-      "f1": 0.877534,
-      "roc_auc": 0.945747,
-      "pr_auc": 0.956979,
-      "mcc": 0.735246,
+      "accuracy": 0.871736,
+      "balanced_accuracy": 0.873889,
+      "precision": 0.910035,
+      "recall_sensitivity": 0.856678,
+      "specificity": 0.891099,
+      "f1": 0.88255,
+      "roc_auc": 0.943884,
+      "pr_auc": 0.959243,
+      "mcc": 0.743205,
       "confusion_matrix": {
-        "tn": 854,
-        "fp": 101,
-        "fn": 189,
-        "tp": 1039
+        "tn": 851,
+        "fp": 104,
+        "fn": 176,
+        "tp": 1052
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 212.87
+    "train_duration_sec": 45.421
   },
   {
-    "experiment_id": "OPT-04",
+    "experiment_id": "P3-04",
     "task_id": "ecg_abnormality_ptbxl",
-    "model_name": "ptbxl_xgboost_deep_reg",
+    "model_name": "p3_ptbxl_xgboost_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.962569,
+    "validation_metrics": {
+      "n_samples": 2183,
+      "positive_support": 1228,
+      "negative_support": 955,
+      "accuracy": 0.872194,
+      "balanced_accuracy": 0.876507,
+      "precision": 0.924039,
+      "recall_sensitivity": 0.84202,
+      "specificity": 0.910995,
+      "f1": 0.881125,
+      "roc_auc": 0.949369,
+      "pr_auc": 0.962577,
+      "mcc": 0.74734,
+      "confusion_matrix": {
+        "tn": 870,
+        "fp": 85,
+        "fn": 194,
+        "tp": 1034
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 99.241
+  },
+  {
+    "experiment_id": "P3-05",
+    "task_id": "ecg_abnormality_ptbxl",
+    "model_name": "p3_ptbxl_lightgbm",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.962707,
+    "validation_metrics": {
+      "n_samples": 2183,
+      "positive_support": 1228,
+      "negative_support": 955,
+      "accuracy": 0.86853,
+      "balanced_accuracy": 0.870922,
+      "precision": 0.908775,
+      "recall_sensitivity": 0.851792,
+      "specificity": 0.890052,
+      "f1": 0.879361,
+      "roc_auc": 0.948429,
+      "pr_auc": 0.961992,
+      "mcc": 0.737116,
+      "confusion_matrix": {
+        "tn": 850,
+        "fp": 105,
+        "fn": 182,
+        "tp": 1046
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 97.706
+  },
+  {
+    "experiment_id": "P3-06",
+    "task_id": "ecg_abnormality_ptbxl",
+    "model_name": "p3_ptbxl_catboost",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.961402,
+    "validation_metrics": {
+      "n_samples": 2183,
+      "positive_support": 1228,
+      "negative_support": 955,
+      "accuracy": 0.865781,
+      "balanced_accuracy": 0.867897,
+      "precision": 0.904762,
+      "recall_sensitivity": 0.850977,
+      "specificity": 0.884817,
+      "f1": 0.877046,
+      "roc_auc": 0.947203,
+      "pr_auc": 0.961375,
+      "mcc": 0.731256,
+      "confusion_matrix": {
+        "tn": 845,
+        "fp": 110,
+        "fn": 183,
+        "tp": 1045
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 262.048
+  },
+  {
+    "experiment_id": "P3-07",
+    "task_id": "ecg_abnormality_ptbxl",
+    "model_name": "existing_baseline_xgboost",
     "selection_status": "selected",
-    "cv_roc_auc_mean": 0.962283,
+    "cv_roc_auc_mean": 0.962282,
     "validation_metrics": {
       "n_samples": 2183,
       "positive_support": 1228,
@@ -2180,43 +1745,14 @@
         "tp": 1008
       }
     },
-    "train_duration_sec": 195.509
+    "train_duration_sec": 0.0
   },
   {
-    "experiment_id": "OPT-05",
-    "task_id": "ecg_abnormality_ptbxl",
-    "model_name": "opt_soft_voting_top3",
-    "selection_status": "candidate",
-    "cv_roc_auc_mean": 0.961937,
-    "validation_metrics": {
-      "n_samples": 2183,
-      "positive_support": 1228,
-      "negative_support": 955,
-      "accuracy": 0.875859,
-      "balanced_accuracy": 0.879648,
-      "precision": 0.923826,
-      "recall_sensitivity": 0.849349,
-      "specificity": 0.909948,
-      "f1": 0.885023,
-      "roc_auc": 0.949842,
-      "pr_auc": 0.961586,
-      "mcc": 0.75378,
-      "confusion_matrix": {
-        "tn": 869,
-        "fp": 86,
-        "fn": 185,
-        "tp": 1043
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 201.08
-  },
-  {
-    "experiment_id": null,
+    "experiment_id": "P3-01",
     "task_id": "echo_post_mi_survival_baseline",
-    "model_name": "dummy",
-    "selection_status": "baseline_candidate",
-    "cv_roc_auc_mean": 0.5,
+    "model_name": "p3_echo_logreg_l2",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.780952,
     "validation_metrics": {
       "n_samples": 11,
       "positive_support": 3,
@@ -2227,8 +1763,8 @@
       "recall_sensitivity": 0.0,
       "specificity": 1.0,
       "f1": 0.0,
-      "roc_auc": 0.5,
-      "pr_auc": 0.272727,
+      "roc_auc": 0.583333,
+      "pr_auc": 0.433333,
       "mcc": 0.0,
       "confusion_matrix": {
         "tn": 8,
@@ -2238,14 +1774,14 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.003
+    "train_duration_sec": 0.53
   },
   {
-    "experiment_id": null,
+    "experiment_id": "P3-02",
     "task_id": "echo_post_mi_survival_baseline",
-    "model_name": "logistic_regression",
-    "selection_status": "baseline_candidate",
-    "cv_roc_auc_mean": 0.792424,
+    "model_name": "p3_echo_decision_tree_reg",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.721627,
     "validation_metrics": {
       "n_samples": 11,
       "positive_support": 3,
@@ -2256,8 +1792,8 @@
       "recall_sensitivity": 0.0,
       "specificity": 0.875,
       "f1": 0.0,
-      "roc_auc": 0.625,
-      "pr_auc": 0.444444,
+      "roc_auc": 0.666667,
+      "pr_auc": 0.424242,
       "mcc": -0.193649,
       "confusion_matrix": {
         "tn": 7,
@@ -2267,14 +1803,72 @@
       }
     },
     "test_metrics": null,
-    "train_duration_sec": 0.162
+    "train_duration_sec": 0.124
   },
   {
-    "experiment_id": null,
+    "experiment_id": "P3-03",
     "task_id": "echo_post_mi_survival_baseline",
-    "model_name": "decision_tree",
+    "model_name": "p3_echo_random_forest_shallow",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.846429,
+    "validation_metrics": {
+      "n_samples": 11,
+      "positive_support": 3,
+      "negative_support": 8,
+      "accuracy": 0.727273,
+      "balanced_accuracy": 0.604167,
+      "precision": 0.5,
+      "recall_sensitivity": 0.333333,
+      "specificity": 0.875,
+      "f1": 0.4,
+      "roc_auc": 0.625,
+      "pr_auc": 0.444444,
+      "mcc": 0.240563,
+      "confusion_matrix": {
+        "tn": 7,
+        "fp": 1,
+        "fn": 2,
+        "tp": 1
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 4.609
+  },
+  {
+    "experiment_id": "P3-04",
+    "task_id": "echo_post_mi_survival_baseline",
+    "model_name": "p3_echo_extratrees_shallow",
+    "selection_status": "candidate",
+    "cv_roc_auc_mean": 0.80873,
+    "validation_metrics": {
+      "n_samples": 11,
+      "positive_support": 3,
+      "negative_support": 8,
+      "accuracy": 0.727273,
+      "balanced_accuracy": 0.708333,
+      "precision": 0.5,
+      "recall_sensitivity": 0.666667,
+      "specificity": 0.75,
+      "f1": 0.571429,
+      "roc_auc": 0.666667,
+      "pr_auc": 0.5,
+      "mcc": 0.385758,
+      "confusion_matrix": {
+        "tn": 6,
+        "fp": 2,
+        "fn": 1,
+        "tp": 2
+      }
+    },
+    "test_metrics": null,
+    "train_duration_sec": 3.126
+  },
+  {
+    "experiment_id": "P3-05",
+    "task_id": "echo_post_mi_survival_baseline",
+    "model_name": "existing_baseline_decision_tree",
     "selection_status": "selected",
-    "cv_roc_auc_mean": 0.727273,
+    "cv_roc_auc_mean": 0.700992,
     "validation_metrics": {
       "n_samples": 11,
       "positive_support": 3,
@@ -2315,40 +1909,11 @@
         "tp": 4
       }
     },
-    "train_duration_sec": 0.123
+    "train_duration_sec": 0.0
   },
   {
-    "experiment_id": null,
-    "task_id": "echo_post_mi_survival_baseline",
-    "model_name": "random_forest",
-    "selection_status": "baseline_candidate",
-    "cv_roc_auc_mean": 0.814141,
-    "validation_metrics": {
-      "n_samples": 11,
-      "positive_support": 3,
-      "negative_support": 8,
-      "accuracy": 0.727273,
-      "balanced_accuracy": 0.604167,
-      "precision": 0.5,
-      "recall_sensitivity": 0.333333,
-      "specificity": 0.875,
-      "f1": 0.4,
-      "roc_auc": 0.666667,
-      "pr_auc": 0.5,
-      "mcc": 0.240563,
-      "confusion_matrix": {
-        "tn": 7,
-        "fp": 1,
-        "fn": 2,
-        "tp": 1
-      }
-    },
-    "test_metrics": null,
-    "train_duration_sec": 13.028
-  },
-  {
-    "experiment_id": "EXP-944BBB96",
-    "timestamp_utc": "2026-12-30T13:51:30Z",
+    "experiment_id": "EXP-C12C8CB4",
+    "timestamp_utc": "2026-12-30T16:11:35Z",
     "task_id": "acute_mi_vs_panic_attack",
     "dataset_fingerprint": "none",
     "mode": "quick",
@@ -2358,8 +1923,8 @@
     "error_details": "BLOCKED \u2014 CLINICAL DATA REQUIRED. ShiftGuard refuses to relabel non-CAD patients as panic attacks, substitute chronic CAD for acute AMI, or fabricate clinical labels. Requires IRB-approved acute ED registry."
   },
   {
-    "experiment_id": "EXP-65E08A92",
-    "timestamp_utc": "2026-12-30T13:51:30Z",
+    "experiment_id": "EXP-A8F6656B",
+    "timestamp_utc": "2026-12-30T16:11:35Z",
     "task_id": "echonet_dynamic_lvef",
     "dataset_fingerprint": "none",
     "mode": "quick",

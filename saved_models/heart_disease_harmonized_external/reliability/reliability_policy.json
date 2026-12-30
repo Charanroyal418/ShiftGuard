@@ -1,14 +1,14 @@
 {
   "policy_version": "shiftguard-rel-v1.0",
   "task_id": "heart_disease_harmonized_external",
-  "model_version": "phase4-quick-161f995e",
-  "decision_threshold": 0.513887,
-  "calibration_method": "temperature_scaling",
-  "entropy_threshold_norm": 0.881316,
+  "model_version": "phase3-opt-161f995e",
+  "decision_threshold": 0.410354,
+  "calibration_method": "isotonic",
+  "entropy_threshold_norm": 0.764205,
   "ood_mahalanobis_threshold": 4.042389,
   "ood_isolation_forest_threshold": 0.628633,
   "max_missing_fraction_allowed": 0.35,
   "max_ecg_noise_flags_allowed": 2,
-  "selection_rationale": "Validation selective risk reduced from 0.2372 to 0.1702 at 60.3% coverage (min_target_coverage=0.60).",
+  "selection_rationale": "Validation selective risk reduced from 0.2244 to 0.1809 at 60.3% coverage (min_target_coverage=0.60).",
   "random_seed": 42
 }

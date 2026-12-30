@@ -1,6 +1,6 @@
 {
-  "experiment_id": "REL-79386BA7",
-  "timestamp_utc": "2026-12-27T05:12:25Z",
+  "experiment_id": "REL-62476388",
+  "timestamp_utc": "2026-12-30T16:07:38Z",
   "task_id": "heart_disease_multisite",
   "mode": "quick",
   "model_name": "logistic_regression",

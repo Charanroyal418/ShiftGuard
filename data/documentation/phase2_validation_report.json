@@ -1,0 +1,205 @@
+{
+  "generated_utc": "2026-12-30T15:33:48Z",
+  "v2_bundles": {
+    "uci_heart_cleveland_v2": {
+      "bundle_name": "uci_heart_cleveland_v2",
+      "counts": {
+        "train": 193,
+        "val": 49,
+        "test": 61,
+        "total": 303
+      },
+      "class_balance": {
+        "train": {
+          "0": 104,
+          "1": 89
+        },
+        "val": {
+          "0": 27,
+          "1": 22
+        },
+        "test": {
+          "0": 33,
+          "1": 28
+        }
+      },
+      "transformed_feature_count": 38,
+      "leakage_checks": {
+        "patient_uid_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "quality_improvements": {
+        "negative_oldpeak_cleaned": 0,
+        "duplicates_removed": 0
+      }
+    },
+    "uci_heart_multisite_v2": {
+      "bundle_name": "uci_heart_multisite_v2",
+      "counts": {
+        "train": 587,
+        "val": 147,
+        "test": 184,
+        "total": 918
+      },
+      "class_balance": {
+        "train": {
+          "1": 324,
+          "0": 263
+        },
+        "val": {
+          "1": 81,
+          "0": 66
+        },
+        "test": {
+          "1": 103,
+          "0": 81
+        }
+      },
+      "transformed_feature_count": 39,
+      "leakage_checks": {
+        "patient_uid_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "quality_improvements": {
+        "negative_oldpeak_cleaned": 12,
+        "duplicates_removed": 2,
+        "site_missing_indicators_dropped": true
+      }
+    },
+    "uci_harmonized_cross_cohort_v2": {
+      "bundle_name": "uci_harmonized_cross_cohort_v2",
+      "counts": {
+        "train": 587,
+        "val": 147,
+        "test": 184,
+        "total": 918
+      },
+      "class_balance": {
+        "train": {
+          "1": 325,
+          "0": 262
+        },
+        "val": {
+          "1": 81,
+          "0": 66
+        },
+        "test": {
+          "1": 102,
+          "0": 82
+        }
+      },
+      "transformed_feature_count": 12,
+      "leakage_checks": {
+        "patient_uid_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "quality_improvements": {
+        "excluded_mismatched_exang": true,
+        "shared_non_invasive_features": 6
+      }
+    },
+    "z_alizadeh_sani_v2": {
+      "bundle_name": "z_alizadeh_sani_v2",
+      "counts": {
+        "train": 193,
+        "val": 49,
+        "test": 61,
+        "total": 303
+      },
+      "class_balance": {
+        "train": {
+          "1": 137,
+          "0": 56
+        },
+        "val": {
+          "1": 35,
+          "0": 14
+        },
+        "test": {
+          "1": 44,
+          "0": 17
+        }
+      },
+      "transformed_feature_count": 106,
+      "leakage_checks": {
+        "patient_uid_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "quality_improvements": {
+        "binary_indicators_separated_from_scaler": 35,
+        "continuous_features_scaled": 29
+      }
+    },
+    "uci_echocardiogram_v2": {
+      "bundle_name": "uci_echocardiogram_v2",
+      "counts": {
+        "train": 47,
+        "val": 12,
+        "test": 15,
+        "total": 74
+      },
+      "class_balance": {
+        "train": {
+          "0": 32,
+          "1": 15
+        },
+        "val": {
+          "0": 8,
+          "1": 4
+        },
+        "test": {
+          "0": 10,
+          "1": 5
+        }
+      },
+      "transformed_feature_count": 18,
+      "leakage_checks": {
+        "echo_record_id_overlap": 0,
+        "train_val_exact_overlap": 0,
+        "train_test_exact_overlap": 0,
+        "val_test_exact_overlap": 0,
+        "preprocessor_fitted_on": "train_only"
+      },
+      "quality_improvements": {
+        "leaky_followup_cols_excluded": 6
+      }
+    },
+    "ptbxl_ecg_v2_audit": {
+      "status": "audited_existing_279_features",
+      "train_rows": 17414,
+      "feature_count": 279,
+      "collinear_pairs_ge_0_94_sample5k": 372,
+      "all_finite_train": true
+    }
+  },
+  "statlog_overlap_audit": {
+    "status": "audited",
+    "statlog_rows": 270,
+    "cleveland_rows": 303,
+    "exact_13_feature_overlap_rows": 270,
+    "overlap_percentage_of_statlog": 100.0,
+    "merge_decision": "REJECT_POOLING_DUPLICATE_COHORT"
+  },
+  "heart_failure_external": {
+    "status": "cleaned_external_benchmark",
+    "rows": 299,
+    "duplicates": 0,
+    "missing_total": 0,
+    "death_event_positive": 96,
+    "poolable_with_uci_echo": false,
+    "compatibility_note": "Heart failure cohort with serum creatinine/sodium/EF% and follow-up 'time' column; incompatible for pooling with post-MI M-mode UCI Echocardiogram."
+  },
+  "validation_passed": true
+}

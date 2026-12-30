@@ -1,6 +1,6 @@
 {
-  "experiment_id": "XAI-CBB9CA56",
-  "timestamp_utc": "2026-12-27T05:18:33Z",
+  "experiment_id": "XAI-F1FCCA24",
+  "timestamp_utc": "2026-12-30T16:10:23Z",
   "task_id": "z_alizadeh_sani_cad",
   "mode": "quick",
   "model_name": "soft_voting_ensemble",
@@ -974,8 +974,8 @@
     "n_evaluated": 15,
     "explainer_method": "shap_permutation",
     "output_scale": "probability",
-    "runtime_total_sec": 1.2914,
-    "runtime_ms_per_sample": 86.093,
+    "runtime_total_sec": 1.1595,
+    "runtime_ms_per_sample": 77.3,
     "additivity_max_abs_error": 0.0,
     "additivity_mean_abs_error": 0.0,
     "grouped_conservation_max_diff": 3.578e-06,
@@ -1159,7 +1159,21 @@
             "measured_score": 4.851845,
             "threshold": 10.509407,
             "comparison": "PASS (distance <= threshold)",
-            "explanation": "Mahalanobis distance (4.852) is within the validation 95th-percentile threshold (10.509)."
+            "explanation": "Ledoit-Wolf Mahalanobis distance (4.852) is within the validation 95th-percentile threshold (10.509)."
+          },
+          {
+            "reason_code": "ISOLATION_FOREST_WITHIN_THRESHOLD",
+            "measured_score": 0.370843,
+            "threshold": 0.522928,
+            "comparison": "PASS (score <= threshold)",
+            "explanation": "Isolation Forest anomaly score (0.3708) is within the validation 95th-percentile cutoff (0.5229)."
+          },
+          {
+            "reason_code": "MISSINGNESS_WITHIN_LIMIT",
+            "measured_score": "0.0%",
+            "threshold": "<= 35%",
+            "comparison": "PASS (missing <= limit)",
+            "explanation": "Missing feature fraction (0.0%) is within the 35% policy limit."
           }
         ],
         "next_steps": [
@@ -1177,6 +1191,7 @@
           "calibrated_probability": {
             "value": 0.949384,
             "available": true,
+            "note": "Calibration method: platt_sigmoid.",
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
             "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
@@ -1214,6 +1229,14 @@
             "range": "[0.0, +inf)",
             "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
             "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "ood_isolation_forest_score": {
+            "value": 0.370843,
+            "available": true,
+            "definition": "Negated Isolation Forest sample score (-score_samples) trained on in-distribution covariates.",
+            "range": "Real-valued (higher = more isolated / anomalous)",
+            "direction": "Scores above the 95th validation percentile flag anomaly alongside Mahalanobis.",
+            "limitations": "Non-parametric density isolation; paired via logical AND with Mahalanobis OOD detection."
           },
           "input_quality_status": {
             "value": "PASS",
@@ -1278,11 +1301,25 @@
             "measured_score": 6.402764,
             "threshold": 10.509407,
             "comparison": "PASS (distance <= threshold)",
-            "explanation": "Mahalanobis distance (6.403) is within the validation 95th-percentile threshold (10.509)."
+            "explanation": "Ledoit-Wolf Mahalanobis distance (6.403) is within the validation 95th-percentile threshold (10.509)."
+          },
+          {
+            "reason_code": "ISOLATION_FOREST_WITHIN_THRESHOLD",
+            "measured_score": 0.398837,
+            "threshold": 0.522928,
+            "comparison": "PASS (score <= threshold)",
+            "explanation": "Isolation Forest anomaly score (0.3988) is within the validation 95th-percentile cutoff (0.5229)."
+          },
+          {
+            "reason_code": "MISSINGNESS_WITHIN_LIMIT",
+            "measured_score": "0.0%",
+            "threshold": "<= 35%",
+            "comparison": "PASS (missing <= limit)",
+            "explanation": "Missing feature fraction (0.0%) is within the 35% policy limit."
           }
         ],
         "next_steps": [
-          "Prediction withheld; review input completeness, cohort similarity, and conduct standard domain evaluation."
+          "Model uncertainty exceeded the validation entropy threshold. Seek independent domain review rather than relying on an automated score."
         ],
         "uncertainty_and_calibration_glossary": {
           "raw_score": {
@@ -1296,6 +1333,7 @@
           "calibrated_probability": {
             "value": 0.389783,
             "available": true,
+            "note": "Calibration method: platt_sigmoid.",
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
             "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
@@ -1333,6 +1371,14 @@
             "range": "[0.0, +inf)",
             "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
             "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "ood_isolation_forest_score": {
+            "value": 0.398837,
+            "available": true,
+            "definition": "Negated Isolation Forest sample score (-score_samples) trained on in-distribution covariates.",
+            "range": "Real-valued (higher = more isolated / anomalous)",
+            "direction": "Scores above the 95th validation percentile flag anomaly alongside Mahalanobis.",
+            "limitations": "Non-parametric density isolation; paired via logical AND with Mahalanobis OOD detection."
           },
           "input_quality_status": {
             "value": "PASS",
@@ -1408,6 +1454,7 @@
           "calibrated_probability": {
             "value": null,
             "available": false,
+            "note": "Calibration method: platt_sigmoid.",
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
             "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
@@ -1445,6 +1492,14 @@
             "range": "[0.0, +inf)",
             "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
             "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
+          },
+          "ood_isolation_forest_score": {
+            "value": null,
+            "available": false,
+            "definition": "Negated Isolation Forest sample score (-score_samples) trained on in-distribution covariates.",
+            "range": "Real-valued (higher = more isolated / anomalous)",
+            "direction": "Scores above the 95th validation percentile flag anomaly alongside Mahalanobis.",
+            "limitations": "Non-parametric density isolation; paired via logical AND with Mahalanobis OOD detection."
           },
           "input_quality_status": {
             "value": "INVALID_SCHEMA",

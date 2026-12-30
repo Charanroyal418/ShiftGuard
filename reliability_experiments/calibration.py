@@ -249,11 +249,19 @@ def fit_and_compare_calibrators(
         val_p = cal.predict_positive_proba(val_raw_scores)
         val_comparisons[cname] = evaluate_calibration_metrics(y_val, val_p, n_bins=n_ece_bins)
 
-    # Select calibrator strictly on validation Brier score (tie-break: validation ECE positive class)
+    # Select calibrator strictly on validation Brier score, guarding small validation sets (n < 100)
+    # against overfitting Platt/temperature scaling without meaningful validation improvement.
     best_name = min(
         val_comparisons.keys(),
         key=lambda k: (val_comparisons[k]["brier_score"], val_comparisons[k]["ece_positive_class"]),
     )
+    if len(y_val) < 100 and best_name != "uncalibrated":
+        uncal = val_comparisons["uncalibrated"]
+        best_m = val_comparisons[best_name]
+        brier_gain = float(uncal["brier_score"]) - float(best_m["brier_score"])
+        ece_worsened = float(best_m["ece_positive_class"]) > float(uncal["ece_positive_class"]) + 0.02
+        if brier_gain < 0.005 or ece_worsened:
+            best_name = "uncalibrated"
     return {
         "protocol": "calibrators_fitted_on_train_oof_only_evaluated_and_selected_on_validation",
         "oof_samples": int(len(yt)),

@@ -49,6 +49,10 @@ def main() -> int:
                 sdata["test_metrics_at_selected_threshold"] = meta.get("test_metrics_at_selected_threshold")
                 sdata["test_metrics_at_default_threshold"] = meta.get("test_metrics_at_default_threshold")
                 sdata["test_bootstrap_95ci"] = meta.get("test_bootstrap_95ci")
+                restored_mname = meta.get("model_name")
+                for c in sdata.get("candidates", []):
+                    c_name = str(c.get("model_name") or "")
+                    c["selection_status"] = "selected" if (c_name == restored_mname or c_name == f"baseline_{restored_mname}") else "candidate"
                 summary_p.write_text(json.dumps(sdata, indent=2), encoding="utf-8")
             restored.append(f"{tid}: restored baseline (Val AUC {bak_auc:.4f} > {sel_auc:.4f})")
 

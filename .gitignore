@@ -47,7 +47,13 @@ datasets/processed/*
 !datasets/interim/.gitkeep
 !datasets/processed/.gitkeep
 
-# AMI vs Panic datasets (preserve raw credentialed/large files outside Git)
+# AMI vs Panic & Phase 2 downloaded raw/processed/external artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
 data/ami_vs_panic/raw/*
 !data/ami_vs_panic/raw/.gitkeep
 data/ami_vs_panic/processed/*
