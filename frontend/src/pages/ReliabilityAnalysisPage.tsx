@@ -10,7 +10,9 @@ import { getTaskFriendlyTitle } from "../utils/plainEnglish";
 
 export function ReliabilityAnalysisPage() {
   const { activeSession, selectedTaskId } = useResearchSession();
-  const taskId = activeSession?.taskId ?? selectedTaskId;
+  const matchingSession =
+    activeSession && activeSession.taskId === selectedTaskId ? activeSession : null;
+  const taskId = selectedTaskId || activeSession?.taskId || "heart_disease_cleveland";
 
   const perfQ = useQuery({
     queryKey: ["performance", taskId],
@@ -38,12 +40,12 @@ export function ReliabilityAnalysisPage() {
         </p>
       </section>
 
-      {activeSession?.reliability ? (
-        <ReliabilityPanel data={activeSession.reliability} />
+      {matchingSession?.reliability ? (
+        <ReliabilityPanel data={matchingSession.reliability} />
       ) : (
         <EmptyState
-          title="No active assessment to check"
-          description="Complete a Patient Assessment first to inspect the reliability checks for your entered values."
+          title={`No active assessment for ${getTaskFriendlyTitle(taskId)}`}
+          description="Complete a Patient Assessment for the currently selected model to inspect its Uncertainty Level, Unusual Input Check, and completeness checks."
           action={
             <Link
               to="/assess"

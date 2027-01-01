@@ -235,7 +235,7 @@ export function PredictionResult({
             <div>
               <dt className="text-slateMuted">Internal Pre-Gate Score</dt>
               <dd className="text-navy">
-                {result.model_score !== null ? result.model_score.toFixed(4) : "N/A"}
+                {isAccepted && result.model_score !== null ? result.model_score.toFixed(4) : "Withheld"}
               </dd>
             </div>
           </dl>

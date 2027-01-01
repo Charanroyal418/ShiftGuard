@@ -1,6 +1,6 @@
 {
-  "experiment_id": "REL-EB04134D",
-  "timestamp_utc": "2026-12-30T16:08:45Z",
+  "experiment_id": "REL-B35B00FE",
+  "timestamp_utc": "2027-01-01T04:04:22Z",
   "task_id": "echo_post_mi_survival_baseline",
   "mode": "quick",
   "model_name": "decision_tree",
@@ -91,10 +91,10 @@
       },
       "platt_sigmoid": {
         "n_samples": 11,
-        "brier_score": 0.173111,
-        "log_loss": 0.506033,
-        "ece_confidence": 0.290894,
-        "ece_positive_class": 0.290894,
+        "brier_score": 0.179278,
+        "log_loss": 0.537069,
+        "ece_confidence": 0.323452,
+        "ece_positive_class": 0.323452,
         "reliability_bins": [
           {
             "bin_low": 0.0,
@@ -106,30 +106,30 @@
           {
             "bin_low": 0.1,
             "bin_high": 0.2,
-            "count": 6,
-            "mean_pred_prob": 0.1682,
-            "empirical_positive_rate": 0.0
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
           },
           {
             "bin_low": 0.2,
             "bin_high": 0.3,
-            "count": 0,
-            "mean_pred_prob": null,
-            "empirical_positive_rate": null
+            "count": 6,
+            "mean_pred_prob": 0.2501,
+            "empirical_positive_rate": 0.0
           },
           {
             "bin_low": 0.3,
             "bin_high": 0.4,
             "count": 4,
-            "mean_pred_prob": 0.3562,
+            "mean_pred_prob": 0.358,
             "empirical_positive_rate": 0.75
           },
           {
             "bin_low": 0.4,
             "bin_high": 0.5,
-            "count": 0,
-            "mean_pred_prob": null,
-            "empirical_positive_rate": null
+            "count": 1,
+            "mean_pred_prob": 0.4896,
+            "empirical_positive_rate": 0.0
           },
           {
             "bin_low": 0.5,
@@ -141,9 +141,9 @@
           {
             "bin_low": 0.6,
             "bin_high": 0.7,
-            "count": 1,
-            "mean_pred_prob": 0.6153,
-            "empirical_positive_rate": 0.0
+            "count": 0,
+            "mean_pred_prob": null,
+            "empirical_positive_rate": null
           },
           {
             "bin_low": 0.7,
@@ -415,15 +415,34 @@
       "mean_entropy_norm_correct": 0.578,
       "mean_entropy_norm_errors": 0.659,
       "mean_max_prob_all": 0.7663,
-      "mean_margin_all": 0.5327
+      "mean_confidence_uncertainty_all": 0.2337,
+      "mean_margin_all": 0.5327,
+      "error_uncertainty_auroc": 0.3438,
+      "error_uncertainty_spearman": -0.2635
     },
     "ensemble_disagreement": {
-      "status": "skipped_in_quick_mode",
+      "status": "not_ensemble_and_quick_mode",
       "mean_disagreement_rate": null,
       "mean_std": null
     }
   },
   "ood_detection": {
+    "validation_threshold_stability": {
+      "n_val": 11,
+      "n_bootstrap": 200,
+      "mahalanobis_threshold_mean": 3.6159,
+      "mahalanobis_threshold_std": 0.333,
+      "mahalanobis_threshold_ci95": [
+        2.9601,
+        3.9783
+      ],
+      "isolation_forest_threshold_mean": 0.534,
+      "isolation_forest_threshold_std": 0.0141,
+      "isolation_forest_threshold_ci95": [
+        0.5046,
+        0.5407
+      ]
+    },
     "synthetic_covariate_shift": {
       "shift_label": "SYNTHETIC_2.5SD_SHIFT",
       "n_in_distribution": 12,
@@ -432,7 +451,33 @@
       "auroc": 1.0,
       "average_precision": 1.0,
       "false_positive_rate_id": 0.25,
-      "true_positive_rate_ood": 1.0
+      "true_negative_rate_id": 0.75,
+      "true_positive_rate_ood": 1.0,
+      "false_negative_rate_ood": 0.0,
+      "isolation_forest": {
+        "shift_label": "SYNTHETIC_2.5SD_SHIFT_IF",
+        "n_in_distribution": 12,
+        "n_ood": 12,
+        "threshold": 0.539254,
+        "auroc": 1.0,
+        "average_precision": 1.0,
+        "false_positive_rate_id": 0.0833,
+        "true_negative_rate_id": 0.9167,
+        "true_positive_rate_ood": 1.0,
+        "false_negative_rate_ood": 0.0
+      },
+      "combined_gate": {
+        "shift_label": "SYNTHETIC_2.5SD_SHIFT_COMBINED",
+        "n_in_distribution": 12,
+        "n_ood": 12,
+        "threshold": 1.0,
+        "auroc": 1.0,
+        "average_precision": 1.0,
+        "false_positive_rate_id": 0.0833,
+        "true_negative_rate_id": 0.9167,
+        "true_positive_rate_ood": 1.0,
+        "false_negative_rate_ood": 0.0
+      }
     }
   },
   "conformal_prediction": {

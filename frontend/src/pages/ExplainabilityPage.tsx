@@ -23,7 +23,9 @@ function formatInputForUser(f: FeatureContributionItem): string {
 
 export function ExplainabilityPage() {
   const { activeSession, selectedTaskId } = useResearchSession();
-  const taskId = activeSession?.taskId ?? selectedTaskId;
+  const matchingSession =
+    activeSession && activeSession.taskId === selectedTaskId ? activeSession : null;
+  const taskId = selectedTaskId || activeSession?.taskId || "heart_disease_cleveland";
 
   const globalQ = useQuery({
     queryKey: ["global-xai", taskId],
@@ -31,7 +33,7 @@ export function ExplainabilityPage() {
     enabled: Boolean(taskId),
   });
 
-  const localExp = activeSession?.prediction.explanation;
+  const localExp = matchingSession?.prediction.explanation;
   const isAccepted = localExp?.prediction_status === "ACCEPTED" && (localExp.feature_contributions?.length ?? 0) > 0;
   const positiveContribs = (localExp?.feature_contributions ?? []).filter((f) => f.contribution >= 0);
   const negativeContribs = (localExp?.feature_contributions ?? []).filter((f) => f.contribution < 0);
@@ -54,11 +56,11 @@ export function ExplainabilityPage() {
         </p>
       </section>
 
-      {activeSession && localExp ? (
+      {matchingSession && localExp ? (
         isAccepted ? (
           <div className="space-y-6">
             <FeatureContributionChart
-              title={`Key Factors for This Assessment (${getTaskFriendlyTitle(activeSession.taskId)})`}
+              title={`Key Factors for This Assessment (${getTaskFriendlyTitle(matchingSession.taskId)})`}
               items={localExp.feature_contributions}
               scaleLabel={localExp.output_scale}
             />
@@ -142,8 +144,12 @@ export function ExplainabilityPage() {
               </summary>
               <div className="mt-3 space-y-3 border-t border-borderSubtle pt-3">
                 <p className="font-mono text-[11px] text-slateMuted">
-                  session_id: {activeSession.id} · method: {localExp.explanation_method} · scale:{" "}
+                  session_id: {matchingSession.id} · method: {localExp.explanation_method} · scale:{" "}
                   {localExp.output_scale}
+                  {localExp.additivity_max_abs_error !== null &&
+                  localExp.additivity_max_abs_error !== undefined
+                    ? ` · additivity_max_err: ${localExp.additivity_max_abs_error}`
+                    : ""}
                 </p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">

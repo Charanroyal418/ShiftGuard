@@ -7,12 +7,12 @@
 
 | Task | Model | Explainer (`Scale`) | Top-3 Grouped Features (`Mean |SHAP|`) | Additivity Err | SHAP vs Perm Spearman | Mask Top-3 Drop | Runtime (ms/rec) |
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: |
-| `heart_disease_cleveland` | `random_forest` | `shap_tree_explainer` (`probability`) | thal (0.115), cp (0.075), ca (0.053) | 0.0 | 0.5039 | 0.1124 | 1.867 |
-| `heart_disease_multisite` | `logistic_regression` | `shap_linear_explainer` (`log_odds`) | cp (0.693), chol (0.370), exang (0.321) | 0.0 | 0.6436 | 0.1939 | 0.02 |
-| `heart_disease_harmonized_external` | `soft_voting_ensemble` | `shap_permutation` (`probability`) | exertional_or_exercise_angina (0.191), sex (0.065), age (0.058) | 0.0 | 0.7685 | 0.1494 | 373.94 |
-| `z_alizadeh_sani_cad` | `soft_voting_ensemble` | `shap_permutation` (`probability`) | Typical Chest Pain (0.159), Age (0.097), Region RWMA (0.066) | 0.0 | 0.8626 | 0.1884 | 77.3 |
-| `ecg_abnormality_ptbxl` | `xgboost` | `shap_tree_explainer` (`log_odds`) | T_Amp_aVR (0.469), T_Amp_V6 (0.445), T_Amp_V5 (0.308) | 1.3e-05 | -0.2111 | 0.1151 | 7.1 |
-| `echo_post_mi_survival_baseline` | `decision_tree` | `shap_tree_explainer` (`probability`) | wall_motion_score (0.196), wall_motion_index (0.132), lvdd (0.046) | 0.0 | 0.9307 | 0.0503 | 0.045 |
+| `heart_disease_cleveland` | `random_forest` | `shap_tree_explainer` (`probability`) | thal (0.115), cp (0.075), ca (0.053) | 0.0 | 0.5039 | 0.1124 | 5.513 |
+| `heart_disease_multisite` | `logistic_regression` | `shap_linear_explainer` (`log_odds`) | cp (0.693), chol (0.370), exang (0.321) | 0.0 | 0.6436 | 0.1939 | 0.06 |
+| `heart_disease_harmonized_external` | `soft_voting_ensemble` | `shap_permutation` (`probability`) | exertional_or_exercise_angina (0.191), sex (0.065), age (0.058) | 0.0 | 0.7685 | 0.1494 | 1934.42 |
+| `z_alizadeh_sani_cad` | `soft_voting_ensemble` | `shap_permutation` (`probability`) | Typical Chest Pain (0.159), Age (0.097), Region RWMA (0.066) | 0.0 | 0.8626 | 0.1884 | 431.833 |
+| `ecg_abnormality_ptbxl` | `xgboost` | `shap_tree_explainer` (`log_odds`) | T_Amp_aVR (0.469), T_Amp_V6 (0.445), T_Amp_V5 (0.308) | 1.3e-05 | -0.2111 | 0.1151 | 19.767 |
+| `echo_post_mi_survival_baseline` | `decision_tree` | `shap_tree_explainer` (`probability`) | wall_motion_score (0.196), wall_motion_index (0.132), lvdd (0.046) | 0.0 | 0.9307 | 0.0503 | 0.155 |
 
 ## 2. ECG & ECHO Modality Explainability Status
 

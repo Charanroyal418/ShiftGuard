@@ -61,9 +61,12 @@ class PredictionService:
         from datetime import datetime, timezone
 
         status = rel_out["prediction_status"]
-        # Ensure abstained/invalid/unsupported predictions NEVER leak a class label
-        pred_cls = rel_out.get("predicted_class") if status == "ACCEPTED" else None
-        pred_lbl = rel_out.get("predicted_label") if status == "ACCEPTED" else None
+        is_accepted = status == "ACCEPTED"
+        # Ensure abstained/invalid/unsupported predictions NEVER leak a class label or accepted score
+        pred_cls = rel_out.get("predicted_class") if is_accepted else None
+        pred_lbl = rel_out.get("predicted_label") if is_accepted else None
+        model_score = rel_out.get("raw_score") if is_accepted else None
+        cal_prob = rel_out.get("calibrated_probability") if is_accepted else None
         reasons = list(rel_out.get("abstention_reasons") or [])
         thresholds = dict(rel_out.get("thresholds") or {})
         ood_det = dict(rel_out.get("ood_details") or {})
@@ -80,8 +83,8 @@ class PredictionService:
             "prediction_status": status,
             "predicted_class": pred_cls,
             "predicted_label": pred_lbl,
-            "model_score": rel_out.get("raw_score"),
-            "calibrated_probability": rel_out.get("calibrated_probability"),
+            "model_score": model_score,
+            "calibrated_probability": cal_prob,
             "calibration": {
                 "method": cal_method,
                 "status": "calibrated" if cal_method and cal_method != "uncalibrated" else "uncalibrated",
@@ -89,7 +92,9 @@ class PredictionService:
             "uncertainty": {
                 "entropy_norm": rel_out.get("uncertainty_score"),
                 "entropy_threshold_norm": thresholds.get("entropy_threshold_norm"),
-                "conformal_set": rel_out.get("conformal_prediction_set"),
+                "ensemble_std": rel_out.get("ensemble_std"),
+                "ensemble_disagreement_rate": rel_out.get("ensemble_disagreement_rate"),
+                "conformal_set": rel_out.get("conformal_prediction_set") if is_accepted else None,
             },
             "ood_assessment": {
                 "mahalanobis_distance": rel_out.get("ood_score"),
@@ -98,6 +103,7 @@ class PredictionService:
                 "isolation_forest_threshold": ood_det.get("isolation_forest_threshold", thresholds.get("ood_isolation_forest_threshold")),
                 "is_ood_mahalanobis": ood_det.get("is_ood_mahalanobis", False),
                 "is_ood_isolation_forest": ood_det.get("is_ood_isolation_forest", False),
+                "is_ood_severe_mahalanobis": ood_det.get("is_ood_severe_mahalanobis", False),
                 "is_ood_combined": ood_det.get("is_ood_combined", False),
                 "is_ood_flagged": any(r in {"OOD_DETECTED", "OUT_OF_DISTRIBUTION"} for r in reasons),
             },

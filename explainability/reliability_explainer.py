@@ -130,6 +130,7 @@ def explain_reliability_decision(
         if ood_val is not None and ood_thr is not None:
             passed_ood = float(ood_val) <= float(ood_thr)
             combined_flagged = bool(ood_det.get("is_ood_combined", False))
+            severe_maha = bool(ood_det.get("is_ood_severe_mahalanobis", False))
             details.append(
                 {
                     "reason_code": "OOD_DETECTED" if combined_flagged else "IN_DISTRIBUTION_WITHIN_THRESHOLD",
@@ -138,15 +139,23 @@ def explain_reliability_decision(
                     "comparison": (
                         "PASS (distance <= threshold)"
                         if passed_ood
-                        else ("ABSTAIN (combined AND OOD triggered)" if combined_flagged else "CAUTION (Mahalanobis > cutoff; IF within cutoff)")
+                        else (
+                            "ABSTAIN (severe Mahalanobis shift > 1.5x threshold)"
+                            if severe_maha
+                            else ("ABSTAIN (combined AND OOD triggered)" if combined_flagged else "CAUTION (Mahalanobis > cutoff; IF within cutoff)")
+                        )
                     ),
                     "explanation": (
-                        f"Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) is within the validation 95th-percentile threshold ({ood_thr:.3f})."
+                        f"Unusual Input Check: Mahalanobis distance ({ood_val:.3f}) is within the validation 95th-percentile threshold ({ood_thr:.3f})."
                         if passed_ood
                         else (
-                            f"Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) exceeded validation threshold ({ood_thr:.3f}) alongside Isolation Forest anomaly check."
-                            if combined_flagged
-                            else f"Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) exceeded {ood_thr:.3f}, but Isolation Forest remained within distribution (Logical-AND OOD=False)."
+                            f"Unusual Input Check: Mahalanobis distance ({ood_val:.3f}) exceeded 1.5x validation cutoff ({ood_thr:.3f}), triggering severe distribution-shift abstention."
+                            if severe_maha
+                            else (
+                                f"Unusual Input Check: Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) exceeded validation threshold ({ood_thr:.3f}) alongside Isolation Forest anomaly check."
+                                if combined_flagged
+                                else f"Unusual Input Check: Ledoit-Wolf Mahalanobis distance ({ood_val:.3f}) exceeded {ood_thr:.3f}, while Isolation Forest remained within distribution."
+                            )
                         )
                     ),
                 }
@@ -215,13 +224,25 @@ def explain_reliability_decision(
 
     cal_p = reliability_result.get("calibrated_probability")
     margin = round(abs(2.0 * float(cal_p) - 1.0), 6) if cal_p is not None else None
+    ens_dis = reliability_result.get("ensemble_disagreement_rate")
+    ens_std = reliability_result.get("ensemble_std")
 
     score_glossary = {
         "raw_score": {"value": reliability_result.get("raw_score"), "available": reliability_result.get("raw_score") is not None, **RELIABILITY_SCORE_DEFINITIONS["raw_score"]},
-        "calibrated_probability": {"value": cal_p, "available": cal_p is not None, "note": f"Calibration method: {cal_method}.", **RELIABILITY_SCORE_DEFINITIONS["calibrated_probability"]},
+        "calibrated_probability": {"value": cal_p, "available": cal_p is not None, "note": f"Probability Adjustment method: {cal_method}.", **RELIABILITY_SCORE_DEFINITIONS["calibrated_probability"]},
         "predictive_entropy_norm": {"value": ent_val, "available": ent_val is not None, **RELIABILITY_SCORE_DEFINITIONS["predictive_entropy_norm"]},
         "probability_margin": {"value": margin, "available": margin is not None, **RELIABILITY_SCORE_DEFINITIONS["probability_margin"]},
-        "ensemble_disagreement": {"value": None, "available": False, "note": "Computed in Phase 5 full-mode evaluations only.", **RELIABILITY_SCORE_DEFINITIONS["ensemble_disagreement"]},
+        "ensemble_disagreement": {
+            "value": ens_dis,
+            "ensemble_std": ens_std,
+            "available": ens_dis is not None,
+            "note": (
+                f"Measured native member disagreement rate={ens_dis:.4f}, std={ens_std:.4f}."
+                if ens_dis is not None and ens_std is not None
+                else "Available for forest/voting ensembles or full bootstrap reliability mode."
+            ),
+            **RELIABILITY_SCORE_DEFINITIONS["ensemble_disagreement"],
+        },
         "ood_mahalanobis_distance": {"value": ood_val, "available": ood_val is not None, **RELIABILITY_SCORE_DEFINITIONS["ood_mahalanobis_distance"]},
         "ood_isolation_forest_score": {
             "value": iso_val,

@@ -146,8 +146,8 @@ def build_assessment_report_pdf(payload: AssessmentReportPdfRequest) -> bytes:
     )
     prob_text = (
         f"{_fmt_pct(pred.get('calibrated_probability'))} (raw score: {_fmt_num(pred.get('model_score'))}; note: statistical probability is NOT clinical certainty)"
-        if pred.get("calibrated_probability") is not None
-        else "Unavailable"
+        if is_accepted and pred.get("calibrated_probability") is not None
+        else ("Withheld — prediction did not pass reliability checks" if not is_accepted else "Unavailable")
     )
     y = _draw_kv_rows(
         ax,

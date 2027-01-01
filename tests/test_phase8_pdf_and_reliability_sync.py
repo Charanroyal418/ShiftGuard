@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -44,6 +45,8 @@ def test_cleveland_schema_labels_missing_fraction_and_pdf_report():
         abs_body = pred_abs.json()
         assert abs_body["prediction_status"] == "ABSTAINED"
         assert abs_body["predicted_class"] is None
+        assert abs_body["calibrated_probability"] is None
+        assert abs_body["model_score"] is None
         assert "MISSING_REQUIRED_FEATURES" in abs_body["abstention_reasons"]
         assert abs_body["input_quality"]["missing_count"] == 11
         assert abs_body["input_quality"]["expected_feature_count"] == 13
@@ -69,8 +72,10 @@ def test_cleveland_schema_labels_missing_fraction_and_pdf_report():
         assert ok_body["prediction_timestamp_utc"]
         assert ok_body["input_quality"]["missing_fraction"] == 0.0
         assert ok_body["ood_assessment"]["isolation_forest_score"] is not None
+        pol_path = PROJECT_ROOT / "saved_models" / "heart_disease_cleveland" / "reliability" / "reliability_policy.json"
+        expected_cal = json.loads(pol_path.read_text(encoding="utf-8"))["calibration_method"]
         assert ok_body["ood_assessment"]["is_ood_flagged"] is False
-        assert ok_body["calibration"]["method"] == "isotonic"
+        assert ok_body["calibration"]["method"] == expected_cal
         assert len(ok_body["explanation"]["feature_contributions"]) > 0
 
         # 4. Generate and parse downloadable PDF assessment report via pypdf
@@ -98,4 +103,5 @@ def test_cleveland_schema_labels_missing_fraction_and_pdf_report():
         assert "SHIFTGUARD" in extracted
         assert abs_body["request_id"] in extracted
         assert "No prediction issued" in extracted
+        assert "Withheld" in extracted
         assert "Page 1 of" in extracted

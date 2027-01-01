@@ -67,8 +67,9 @@ def evaluate_conformal_sets(
     conformal: BinarySplitConformalCalibrator,
     y_eval: np.ndarray,
     eval_pos_probs: np.ndarray,
+    accepted_mask: np.ndarray | None = None,
 ) -> dict[str, Any]:
-    """Evaluate empirical marginal & class-conditional coverage, singleton rate, and empty rate."""
+    """Evaluate empirical marginal, class-conditional, and selective-abstention conformal metrics."""
     ye = np.asarray(y_eval, dtype=int)
     out = conformal.predict_sets(eval_pos_probs)
     sets = out["prediction_sets"]
@@ -77,16 +78,33 @@ def evaluate_conformal_sets(
 
     cov_pos = float(covered[ye == 1].mean()) if (ye == 1).any() else None
     cov_neg = float(covered[ye == 0].mean()) if (ye == 0).any() else None
+    interaction: dict[str, Any] | None = None
+    if accepted_mask is not None:
+        acc = np.asarray(accepted_mask, dtype=bool)
+        abst = ~acc
+        interaction = {
+            "accepted_count": int(acc.sum()),
+            "accepted_coverage": round(float(covered[acc].mean()), 4) if acc.any() else None,
+            "accepted_avg_set_size": round(float(sizes[acc].mean()), 4) if acc.any() else None,
+            "accepted_singleton_rate": round(float(out["singleton_mask"][acc].mean()), 4) if acc.any() else None,
+            "abstained_count": int(abst.sum()),
+            "abstained_coverage": round(float(covered[abst].mean()), 4) if abst.any() else None,
+            "abstained_ambiguous_two_class_rate": round(float(out["ambiguous_mask"][abst].mean()), 4) if abst.any() else None,
+        }
+
     return {
         "n_samples": int(len(ye)),
+        "n_calibration": int(conformal.n_calibration),
         "target_coverage": round(1.0 - conformal.alpha, 4),
         "empirical_coverage": round(float(covered.mean()), 4),
         "coverage_class_0": round(cov_neg, 4) if cov_neg is not None else None,
         "coverage_class_1": round(cov_pos, 4) if cov_pos is not None else None,
+        "class_coverage_gap": round(abs(cov_pos - cov_neg), 4) if (cov_pos is not None and cov_neg is not None) else None,
         "avg_set_size": round(float(sizes.mean()), 4),
         "singleton_rate": round(float(out["singleton_mask"].mean()), 4),
         "ambiguous_two_class_rate": round(float(out["ambiguous_mask"].mean()), 4),
         "empty_set_rate": round(float(out["empty_mask"].mean()), 4),
         "qhat": conformal.qhat,
+        "abstention_interaction": interaction,
         "exchangeability_assumption_note": "Coverage guarantees assume exchangeability with the calibration split and can break under hospital/population distribution shift.",
     }

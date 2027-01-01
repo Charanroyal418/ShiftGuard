@@ -7,10 +7,10 @@
 
 | Task | Model | Selected Calibrator | Uncal Brier | Cal Brier | Uncal ECE | Cal ECE | Uncal LogLoss | Cal LogLoss |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `heart_disease_cleveland` | `random_forest` | `isotonic` | 0.134186 | 0.132046 | 0.14859 | 0.112782 | 0.419372 | 0.388997 |
+| `heart_disease_cleveland` | `random_forest` | `platt_sigmoid` | 0.134186 | 0.127804 | 0.14859 | 0.11178 | 0.419372 | 0.385895 |
 | `heart_disease_multisite` | `logistic_regression` | `uncalibrated` | 0.123618 | 0.123618 | 0.098174 | 0.098174 | 0.383778 | 0.383778 |
 | `heart_disease_harmonized_external` | `soft_voting_ensemble` | `isotonic` | 0.153058 | 0.149734 | 0.068382 | 0.070552 | 0.476987 | 0.468349 |
-| `z_alizadeh_sani_cad` | `soft_voting_ensemble` | `platt_sigmoid` | 0.106417 | 0.110119 | 0.112965 | 0.143949 | 0.342711 | 0.348692 |
+| `z_alizadeh_sani_cad` | `soft_voting_ensemble` | `platt_sigmoid` | 0.106417 | 0.108925 | 0.112965 | 0.143929 | 0.342711 | 0.344091 |
 | `ecg_abnormality_ptbxl` | `xgboost` | `isotonic` | 0.091797 | 0.088475 | 0.042996 | 0.023182 | 0.289879 | 0.283314 |
 | `echo_post_mi_survival_baseline` | `decision_tree` | `temperature_scaling` | 0.220716 | 0.244224 | 0.300595 | 0.370665 | 4.778461 | 0.767212 |
 
@@ -18,11 +18,11 @@
 
 | Task | Baseline Acc Risk | Combined Policy Coverage | Combined Balanced Acc | Combined Error Risk | Conformal Cov (90% Target) | OOD AUROC |
 | :--- | ---: | ---: | ---: | ---: | :--- | :--- |
-| `heart_disease_cleveland` | 0.1304 | 0.6087 | 0.892857 | 0.1071 | 0.913 (size=1.3043) | 1.0 (SYNTHETIC_2.5SD_SHIFT) |
+| `heart_disease_cleveland` | 0.1304 | 0.6739 | 0.870833 | 0.129 | 0.8913 (size=1.1957) | 1.0 (SYNTHETIC_2.5SD_SHIFT) |
 | `heart_disease_multisite` | 0.2143 | 0.5195 | 0.963492 | 0.0375 | 0.9221 (size=1.2468) | 1.0 (SYNTHETIC_2.5SD_SHIFT) |
 | `heart_disease_harmonized_external` | 0.2171 | 0.6316 | 0.885257 | 0.1146 | 0.9539 (size=1.5789) | 0.5823 (GENUINE_EXTERNAL_TEHRAN_OOD) |
-| `z_alizadeh_sani_cad` | 0.1087 | 0.8913 | 0.857759 | 0.0976 | 0.913 (size=1.1087) | 1.0 (SYNTHETIC_2.5SD_SHIFT) |
-| `ecg_abnormality_ptbxl` | 0.1306 | 0.5601 | 0.972916 | 0.0292 | 0.9031 (size=1.0541) | 0.9973 (SYNTHETIC_2.5SD_SHIFT) |
+| `z_alizadeh_sani_cad` | 0.1087 | 0.7391 | 0.85 | 0.0882 | 0.913 (size=1.1087) | 1.0 (SYNTHETIC_2.5SD_SHIFT) |
+| `ecg_abnormality_ptbxl` | 0.1306 | 0.5573 | 0.97277 | 0.0294 | 0.9031 (size=1.0541) | 0.9973 (SYNTHETIC_2.5SD_SHIFT) |
 | `echo_post_mi_survival_baseline` | 0.3333 | 0.6667 | 0.714286 | 0.5 | deferred_insufficient_calibration_samples | 1.0 (SYNTHETIC_2.5SD_SHIFT) |
 
 ## 3. Blocked & Deferred Tasks

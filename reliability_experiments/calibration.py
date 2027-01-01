@@ -209,20 +209,23 @@ def fit_and_compare_calibrators(
     random_state: int = 42,
 ) -> dict[str, Any]:
     """Fit calibrators on OOF(train) ONLY, compare on validation, and select best without test leakage."""
+    yt = np.asarray(y_train, dtype=int)
+    min_cls = int(min((yt == 0).sum(), (yt == 1).sum())) if len(yt) else 0
+    # Use 5 OOF folds for compact cohorts (< 600 train rows) when minority support permits for smoother OOF scores
+    eff_folds = max(int(oof_cv_folds), 5) if (len(yt) < 600 and min_cls >= 15 and train_groups is None) else int(oof_cv_folds)
     oof_scores = compute_oof_training_scores(
         estimator,
         X_train,
         y_train,
-        n_folds=oof_cv_folds,
+        n_folds=eff_folds,
         train_groups=train_groups,
         random_state=random_state,
     )
-    yt = np.asarray(y_train, dtype=int)
     calibrators: dict[str, BinaryCalibrator] = {"uncalibrated": BinaryCalibrator(method_name="uncalibrated")}
 
-    # 1. Platt / Sigmoid calibration on OOF logits
+    # 1. Mildly regularized Platt / Sigmoid calibration on OOF logits (prevents small-n slope blowup)
     if len(np.unique(yt)) == 2 and len(np.unique(oof_scores)) > 1:
-        lr = LogisticRegression(C=1e6, solver="lbfgs", max_iter=1000)
+        lr = LogisticRegression(C=10.0, solver="lbfgs", max_iter=1000)
         lr.fit(_probs_to_logits(oof_scores).reshape(-1, 1), yt)
         calibrators["platt_sigmoid"] = BinaryCalibrator(method_name="platt_sigmoid", fitted_model=lr)
 
@@ -238,8 +241,13 @@ def fit_and_compare_calibrators(
             method_name="temperature_scaling", temperature=float(opt.x)
         )
 
-    # 3. Isotonic regression only when sufficient calibration samples exist
-    if len(yt) >= min_samples_for_isotonic and len(np.unique(oof_scores)) > 5:
+    # 3. Isotonic regression only when sufficient training AND validation samples exist
+    isotonic_eligible = (
+        len(yt) >= min_samples_for_isotonic
+        and len(y_val) >= 35
+        and len(np.unique(oof_scores)) > 8
+    )
+    if isotonic_eligible:
         iso = IsotonicRegression(y_min=EPS, y_max=1.0 - EPS, out_of_bounds="clip")
         iso.fit(oof_scores, yt)
         calibrators["isotonic"] = BinaryCalibrator(method_name="isotonic", fitted_model=iso)
@@ -250,7 +258,7 @@ def fit_and_compare_calibrators(
         val_comparisons[cname] = evaluate_calibration_metrics(y_val, val_p, n_bins=n_ece_bins)
 
     # Select calibrator strictly on validation Brier score, guarding small validation sets (n < 100)
-    # against overfitting Platt/temperature scaling without meaningful validation improvement.
+    # against overfitting Platt/temperature scaling/isotonic without meaningful validation improvement.
     best_name = min(
         val_comparisons.keys(),
         key=lambda k: (val_comparisons[k]["brier_score"], val_comparisons[k]["ece_positive_class"]),
@@ -259,13 +267,15 @@ def fit_and_compare_calibrators(
         uncal = val_comparisons["uncalibrated"]
         best_m = val_comparisons[best_name]
         brier_gain = float(uncal["brier_score"]) - float(best_m["brier_score"])
+        min_req_gain = 0.015 if len(y_val) < 25 else 0.005
         ece_worsened = float(best_m["ece_positive_class"]) > float(uncal["ece_positive_class"]) + 0.02
-        if brier_gain < 0.005 or ece_worsened:
+        if brier_gain < min_req_gain or ece_worsened:
             best_name = "uncalibrated"
     return {
         "protocol": "calibrators_fitted_on_train_oof_only_evaluated_and_selected_on_validation",
         "oof_samples": int(len(yt)),
-        "isotonic_eligible": len(yt) >= min_samples_for_isotonic,
+        "oof_folds_used": eff_folds,
+        "isotonic_eligible": isotonic_eligible,
         "selected_method": best_name,
         "selected_calibrator": calibrators[best_name],
         "all_calibrators": calibrators,

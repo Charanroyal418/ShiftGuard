@@ -12,10 +12,16 @@ export function ReliabilityPanel({ data }: { data: ReliabilityEvaluateResponse }
   const thresholds = data.thresholds ?? {};
   const isAccepted = data.prediction_status === "ACCEPTED";
 
+  const totalExpected = data.expected_feature_count ?? 0;
+  const missCount =
+    data.missing_count ?? (data.missing_features ? data.missing_features.length : null);
   const missPct =
-    data.missing_fraction !== null && data.missing_fraction !== undefined
+    totalExpected > 0 && missCount !== null
+      ? Math.round((missCount / totalExpected) * 100)
+      : data.missing_fraction !== null && data.missing_fraction !== undefined
       ? Math.round(data.missing_fraction * 100)
       : 0;
+  const completenessPct = Math.max(0, 100 - missPct);
   const maxMissPct = Math.round((thresholds.max_missing_fraction_allowed ?? 0.35) * 100);
   const infoPassed =
     !data.abstention_reasons.includes("MISSING_REQUIRED_FEATURES") &&
@@ -64,14 +70,14 @@ export function ReliabilityPanel({ data }: { data: ReliabilityEvaluateResponse }
           </div>
           <p className="mt-2 text-xs leading-relaxed text-slateMuted">
             {infoPassed
-              ? `${100 - missPct}% of expected patient items were provided and fall within realistic ranges.`
+              ? `${completenessPct}% of expected patient items were provided and fall within realistic ranges.`
               : `${missPct}% of required items are missing or invalid (limit: ${maxMissPct}%).`}
           </p>
         </div>
 
         <div className="rounded-xl border border-borderSubtle bg-surface p-5 shadow-card">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-navy">Uncertainty Check</h3>
+            <h3 className="text-sm font-semibold text-navy">Uncertainty Level</h3>
             <StatusBadge
               status={uncertaintyPassed ? "pass" : "warning"}
               label={uncertaintyPassed ? `${uncertainty.level} uncertainty` : "Too uncertain"}
@@ -101,7 +107,7 @@ export function ReliabilityPanel({ data }: { data: ReliabilityEvaluateResponse }
 
         <div className="rounded-xl border border-borderSubtle bg-surface p-5 shadow-card">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-navy">Result Status</h3>
+            <h3 className="text-sm font-semibold text-navy">When a Result Cannot Be Given</h3>
             <StatusBadge
               status={isAccepted ? "accepted" : "abstained"}
               label={isAccepted ? "Result accepted" : "Result withheld"}

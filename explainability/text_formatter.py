@@ -26,31 +26,31 @@ def format_plain_language_explanation(explanation: dict[str, Any]) -> str:
         )
 
     if status == "ABSTAINED":
-        reason_str = ", ".join(reasons) if reasons else "configured policy threshold"
+        reason_str = ", ".join(reasons) if reasons else "configured safety checks"
         details = rel_exp.get("details") or []
         trigger_texts = [d["explanation"] for d in details if d.get("comparison", "").startswith("ABSTAIN")]
         trigger_clause = " ".join(trigger_texts)
         return (
-            f"The reliability layer withheld a class prediction for '{task_id}' because of {reason_str}. "
+            f"ShiftGuard could not issue a result for '{task_id}' ({reason_str}). "
             f"{trigger_clause} "
-            "Research summary only; abstention does not establish health status or urgency."
+            "No outcome or factor breakdown was released; withholding uncertain or unusual cases avoids misleading guesses."
         ).strip()
 
-    # ACCEPTED prediction: describe observed model contributions conservatively
+    # ACCEPTED prediction: describe observed model contributions conservatively in plain language
     pred_lbl = explanation.get("predicted_label") or f"class {explanation.get('predicted_class')}"
     contribs = explanation.get("feature_contributions") or []
     pos_feats = [f"{c['feature']} ({c['contribution']:+.4f})" for c in contribs if c["contribution"] > 0][:3]
     neg_feats = [f"{c['feature']} ({c['contribution']:+.4f})" for c in contribs if c["contribution"] < 0][:3]
 
     parts = [
-        f"For task '{task_id}', the input passed configured research reliability checks and the model assigned '{pred_lbl}' "
+        f"For task '{task_id}', the input passed reliability screening and the model produced '{pred_lbl}' "
         f"(explanation scale: {explanation.get('output_scale', 'model_score')})."
     ]
     if pos_feats:
-        parts.append(f"Positive contributions toward class 1 were observed for {', '.join(pos_feats)}.")
+        parts.append(f"Factors increasing the model's score: {', '.join(pos_feats)}.")
     if neg_feats:
-        parts.append(f"Negative contributions toward class 0 were observed for {', '.join(neg_feats)}.")
+        parts.append(f"Factors lowering the model's score: {', '.join(neg_feats)}.")
     parts.append(
-        "These values describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis."
+        "Important: These contributions describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis."
     )
     return " ".join(parts)

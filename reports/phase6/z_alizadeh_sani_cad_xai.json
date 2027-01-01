@@ -1,6 +1,6 @@
 {
-  "experiment_id": "XAI-F1FCCA24",
-  "timestamp_utc": "2026-12-30T16:10:23Z",
+  "experiment_id": "XAI-39715F9F",
+  "timestamp_utc": "2027-01-01T03:55:39Z",
   "task_id": "z_alizadeh_sani_cad",
   "mode": "quick",
   "model_name": "soft_voting_ensemble",
@@ -974,8 +974,8 @@
     "n_evaluated": 15,
     "explainer_method": "shap_permutation",
     "output_scale": "probability",
-    "runtime_total_sec": 1.1595,
-    "runtime_ms_per_sample": 77.3,
+    "runtime_total_sec": 6.4775,
+    "runtime_ms_per_sample": 431.833,
     "additivity_max_abs_error": 0.0,
     "additivity_mean_abs_error": 0.0,
     "grouped_conservation_max_diff": 3.578e-06,
@@ -990,426 +990,8 @@
     ]
   },
   "local_examples": {
-    "accepted_example": {
-      "task_id": "z_alizadeh_sani_cad",
-      "model_version": "opt-v3-b552a4bf",
-      "explainer_version": "shiftguard-xai-v1.0",
-      "prediction_status": "ACCEPTED",
-      "predicted_class": 1,
-      "predicted_label": "Cad (>=50% stenosis)",
-      "raw_model_output": 0.821761,
-      "calibrated_probability": 0.949384,
-      "baseline_output": 0.543493,
-      "explanation_method": "shap_permutation",
-      "explained_output": "positive_class_1 (probability)",
-      "output_scale": "probability",
-      "feature_contributions": [
-        {
-          "feature": "Typical Chest Pain",
-          "contribution": 0.246668,
-          "abs_contribution": 0.246668,
-          "direction": "toward_positive_class",
-          "raw_value": 1,
-          "unit": "unspecified",
-          "description": "",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__Typical Chest Pain",
-              "component_type": "scaled_numeric",
-              "contribution": 0.246668
-            }
-          ]
-        },
-        {
-          "feature": "Age",
-          "contribution": 0.118198,
-          "abs_contribution": 0.118198,
-          "direction": "toward_positive_class",
-          "raw_value": 72,
-          "unit": "years",
-          "description": "Patient age",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__Age",
-              "component_type": "scaled_numeric",
-              "contribution": 0.118198
-            }
-          ]
-        },
-        {
-          "feature": "HTN",
-          "contribution": 0.051103,
-          "abs_contribution": 0.051103,
-          "direction": "toward_positive_class",
-          "raw_value": 1,
-          "unit": "unspecified",
-          "description": "",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__HTN",
-              "component_type": "scaled_numeric",
-              "contribution": 0.051103
-            }
-          ]
-        },
-        {
-          "feature": "Region RWMA",
-          "contribution": -0.045367,
-          "abs_contribution": 0.045367,
-          "direction": "away_from_positive_class",
-          "raw_value": 0,
-          "unit": "ordinal count/score",
-          "description": "Regional wall motion abnormality segments on TTE",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__Region RWMA",
-              "component_type": "scaled_numeric",
-              "contribution": -0.045367
-            }
-          ]
-        },
-        {
-          "feature": "ESR",
-          "contribution": 0.025371,
-          "abs_contribution": 0.025371,
-          "direction": "toward_positive_class",
-          "raw_value": 20,
-          "unit": "unspecified",
-          "description": "",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__ESR",
-              "component_type": "scaled_numeric",
-              "contribution": 0.025371
-            }
-          ]
-        },
-        {
-          "feature": "FH",
-          "contribution": -0.020474,
-          "abs_contribution": 0.020474,
-          "direction": "away_from_positive_class",
-          "raw_value": 0,
-          "unit": "unspecified",
-          "description": "",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__FH",
-              "component_type": "scaled_numeric",
-              "contribution": -0.020474
-            }
-          ]
-        },
-        {
-          "feature": "BP",
-          "contribution": -0.018721,
-          "abs_contribution": 0.018721,
-          "direction": "away_from_positive_class",
-          "raw_value": 110,
-          "unit": "mmHg",
-          "description": "Resting systolic blood pressure",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__BP",
-              "component_type": "scaled_numeric",
-              "contribution": -0.018721
-            }
-          ]
-        },
-        {
-          "feature": "TG",
-          "contribution": -0.013896,
-          "abs_contribution": 0.013896,
-          "direction": "away_from_positive_class",
-          "raw_value": 90,
-          "unit": "unspecified",
-          "description": "",
-          "is_engineered": false,
-          "transformed_components": [
-            {
-              "name": "num__TG",
-              "component_type": "scaled_numeric",
-              "contribution": -0.013896
-            }
-          ]
-        }
-      ],
-      "grouped_conservation_diff": 6.4e-07,
-      "reliability_explanation": {
-        "prediction_status": "ACCEPTED",
-        "policy_version": "shiftguard-rel-v1.0",
-        "reason_codes": [],
-        "details": [
-          {
-            "reason_code": "UNCERTAINTY_WITHIN_THRESHOLD",
-            "measured_score": 0.289006,
-            "threshold": 0.8593,
-            "comparison": "PASS (score <= threshold)",
-            "explanation": "Normalized predictive entropy (0.2890) is within the validation research threshold (0.8593)."
-          },
-          {
-            "reason_code": "IN_DISTRIBUTION_WITHIN_THRESHOLD",
-            "measured_score": 4.851845,
-            "threshold": 10.509407,
-            "comparison": "PASS (distance <= threshold)",
-            "explanation": "Ledoit-Wolf Mahalanobis distance (4.852) is within the validation 95th-percentile threshold (10.509)."
-          },
-          {
-            "reason_code": "ISOLATION_FOREST_WITHIN_THRESHOLD",
-            "measured_score": 0.370843,
-            "threshold": 0.522928,
-            "comparison": "PASS (score <= threshold)",
-            "explanation": "Isolation Forest anomaly score (0.3708) is within the validation 95th-percentile cutoff (0.5229)."
-          },
-          {
-            "reason_code": "MISSINGNESS_WITHIN_LIMIT",
-            "measured_score": "0.0%",
-            "threshold": "<= 35%",
-            "comparison": "PASS (missing <= limit)",
-            "explanation": "Missing feature fraction (0.0%) is within the 35% policy limit."
-          }
-        ],
-        "next_steps": [
-          "Passed configured research checks only; interpret outputs alongside independent domain review."
-        ],
-        "uncertainty_and_calibration_glossary": {
-          "raw_score": {
-            "value": 0.821761,
-            "available": true,
-            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
-            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
-            "direction": "Higher values shift the model toward positive class 1.",
-            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
-          },
-          "calibrated_probability": {
-            "value": 0.949384,
-            "available": true,
-            "note": "Calibration method: platt_sigmoid.",
-            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
-            "range": "[0.0, 1.0]",
-            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
-            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
-          },
-          "predictive_entropy_norm": {
-            "value": 0.289006,
-            "available": true,
-            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
-            "range": "[0.0, 1.0]",
-            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
-            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
-          },
-          "probability_margin": {
-            "value": 0.898768,
-            "available": true,
-            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
-            "range": "[0.0, 1.0]",
-            "direction": "Lower margin corresponds to higher predictive uncertainty.",
-            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
-          },
-          "ensemble_disagreement": {
-            "value": null,
-            "available": false,
-            "note": "Computed in Phase 5 full-mode evaluations only.",
-            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
-            "range": "[0.0, 0.5] (binary)",
-            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
-            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
-          },
-          "ood_mahalanobis_distance": {
-            "value": 4.851845,
-            "available": true,
-            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
-            "range": "[0.0, +inf)",
-            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
-            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
-          },
-          "ood_isolation_forest_score": {
-            "value": 0.370843,
-            "available": true,
-            "definition": "Negated Isolation Forest sample score (-score_samples) trained on in-distribution covariates.",
-            "range": "Real-valued (higher = more isolated / anomalous)",
-            "direction": "Scores above the 95th validation percentile flag anomaly alongside Mahalanobis.",
-            "limitations": "Non-parametric density isolation; paired via logical AND with Mahalanobis OOD detection."
-          },
-          "input_quality_status": {
-            "value": "PASS",
-            "available": true,
-            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
-            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
-            "direction": "PASS indicates all schema and plausibility checks succeeded.",
-            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
-          },
-          "conformal_prediction_set": {
-            "value": [
-              1
-            ],
-            "available": true,
-            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
-            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
-            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
-            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
-          }
-        }
-      },
-      "counterfactual_exploration": null,
-      "modality_status": "Tabular clinical feature attribution mapped to original variables.",
-      "limitations": [
-        "Attributions describe statistical model behavior on transformed features, not causal physiology.",
-        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
-      ],
-      "research_use_only": true,
-      "plain_language_summary": "For task 'z_alizadeh_sani_cad', the input passed configured research reliability checks and the model assigned 'Cad (>=50% stenosis)' (explanation scale: probability). Positive contributions toward class 1 were observed for Typical Chest Pain (+0.2467), Age (+0.1182), HTN (+0.0511). Negative contributions toward class 0 were observed for Region RWMA (-0.0454), FH (-0.0205), BP (-0.0187). These values describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis.",
-      "deidentified_record_index": "z_alizadeh_sani_cad_test_0000"
-    },
-    "abstained_example": {
-      "task_id": "z_alizadeh_sani_cad",
-      "model_version": "opt-v3-b552a4bf",
-      "explainer_version": "shiftguard-xai-v1.0",
-      "prediction_status": "ABSTAINED",
-      "predicted_class": null,
-      "predicted_label": null,
-      "raw_model_output": 0.4343,
-      "calibrated_probability": 0.389783,
-      "baseline_output": null,
-      "explanation_method": "none_withheld",
-      "explained_output": "none (prediction withheld or task unsupported)",
-      "output_scale": null,
-      "feature_contributions": [],
-      "reliability_explanation": {
-        "prediction_status": "ABSTAINED",
-        "policy_version": "shiftguard-rel-v1.0",
-        "reason_codes": [
-          "HIGH_UNCERTAINTY"
-        ],
-        "details": [
-          {
-            "reason_code": "HIGH_UNCERTAINTY",
-            "measured_score": 0.964659,
-            "threshold": 0.8593,
-            "comparison": "ABSTAIN (score > threshold)",
-            "explanation": "Normalized predictive entropy (0.9647) exceeded the validation research threshold (0.8593)."
-          },
-          {
-            "reason_code": "IN_DISTRIBUTION_WITHIN_THRESHOLD",
-            "measured_score": 6.402764,
-            "threshold": 10.509407,
-            "comparison": "PASS (distance <= threshold)",
-            "explanation": "Ledoit-Wolf Mahalanobis distance (6.403) is within the validation 95th-percentile threshold (10.509)."
-          },
-          {
-            "reason_code": "ISOLATION_FOREST_WITHIN_THRESHOLD",
-            "measured_score": 0.398837,
-            "threshold": 0.522928,
-            "comparison": "PASS (score <= threshold)",
-            "explanation": "Isolation Forest anomaly score (0.3988) is within the validation 95th-percentile cutoff (0.5229)."
-          },
-          {
-            "reason_code": "MISSINGNESS_WITHIN_LIMIT",
-            "measured_score": "0.0%",
-            "threshold": "<= 35%",
-            "comparison": "PASS (missing <= limit)",
-            "explanation": "Missing feature fraction (0.0%) is within the 35% policy limit."
-          }
-        ],
-        "next_steps": [
-          "Model uncertainty exceeded the validation entropy threshold. Seek independent domain review rather than relying on an automated score."
-        ],
-        "uncertainty_and_calibration_glossary": {
-          "raw_score": {
-            "value": 0.4343,
-            "available": true,
-            "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
-            "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
-            "direction": "Higher values shift the model toward positive class 1.",
-            "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
-          },
-          "calibrated_probability": {
-            "value": 0.389783,
-            "available": true,
-            "note": "Calibration method: platt_sigmoid.",
-            "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
-            "range": "[0.0, 1.0]",
-            "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
-            "limitations": "Not calibrated under hospital or population distribution shift; never means a patient is medically safe."
-          },
-          "predictive_entropy_norm": {
-            "value": 0.964659,
-            "available": true,
-            "definition": "Normalized Shannon entropy H(p)/ln(2) where H(p) = -p log(p) - (1-p) log(1-p).",
-            "range": "[0.0, 1.0]",
-            "direction": "Higher values indicate greater predictive uncertainty (1.0 at p=0.50).",
-            "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
-          },
-          "probability_margin": {
-            "value": 0.220434,
-            "available": true,
-            "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
-            "range": "[0.0, 1.0]",
-            "direction": "Lower margin corresponds to higher predictive uncertainty.",
-            "limitations": "Depends on calibration quality; uninformative when input is out-of-distribution."
-          },
-          "ensemble_disagreement": {
-            "value": null,
-            "available": false,
-            "note": "Computed in Phase 5 full-mode evaluations only.",
-            "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
-            "range": "[0.0, 0.5] (binary)",
-            "direction": "Higher values indicate structural sensitivity across resampled training folds.",
-            "limitations": "Available only when full bootstrap ensemble mode was executed; omitted in quick inference."
-          },
-          "ood_mahalanobis_distance": {
-            "value": 6.402764,
-            "available": true,
-            "definition": "Regularized Ledoit-Wolf Mahalanobis distance from the training feature distribution centroid.",
-            "range": "[0.0, +inf)",
-            "direction": "Higher values indicate stronger departure from the multivariate training distribution.",
-            "limitations": "Assumes roughly elliptical standardized structure; flags unfamiliar records rather than medical correctness."
-          },
-          "ood_isolation_forest_score": {
-            "value": 0.398837,
-            "available": true,
-            "definition": "Negated Isolation Forest sample score (-score_samples) trained on in-distribution covariates.",
-            "range": "Real-valued (higher = more isolated / anomalous)",
-            "direction": "Scores above the 95th validation percentile flag anomaly alongside Mahalanobis.",
-            "limitations": "Non-parametric density isolation; paired via logical AND with Mahalanobis OOD detection."
-          },
-          "input_quality_status": {
-            "value": "PASS",
-            "available": true,
-            "definition": "Deterministic schema, missingness fraction, physiological bounds, and ECG noise-flag assessment.",
-            "range": "PASS | FLAGGED | INVALID | INVALID_SCHEMA",
-            "direction": "PASS indicates all schema and plausibility checks succeeded.",
-            "limitations": "Rule-based plausibility screening does not verify laboratory instrument accuracy."
-          },
-          "conformal_prediction_set": {
-            "value": [
-              0,
-              1
-            ],
-            "available": true,
-            "definition": "Split-conformal set prediction targeting 90% marginal coverage calibrated on validation.",
-            "range": "Subset of {0, 1}: [], [0], [1], or [0, 1]",
-            "direction": "[0, 1] indicates both classes remain plausible at alpha=0.10.",
-            "limitations": "Finite-sample guarantee assumes exchangeability with validation and breaks under population shift."
-          }
-        }
-      },
-      "counterfactual_exploration": null,
-      "modality_status": "Tabular clinical feature attribution mapped to original variables.",
-      "limitations": [
-        "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
-      ],
-      "research_use_only": true,
-      "plain_language_summary": "The reliability layer withheld a class prediction for 'z_alizadeh_sani_cad' because of HIGH_UNCERTAINTY. Normalized predictive entropy (0.9647) exceeded the validation research threshold (0.8593). Research summary only; abstention does not establish health status or urgency.",
-      "deidentified_record_index": "z_alizadeh_sani_cad_test_0005"
-    },
+    "accepted_example": null,
+    "abstained_example": null,
     "invalid_input_example": {
       "task_id": "z_alizadeh_sani_cad",
       "model_version": "opt-v3-b552a4bf",
@@ -1454,7 +1036,7 @@
           "calibrated_probability": {
             "value": null,
             "available": false,
-            "note": "Calibration method: platt_sigmoid.",
+            "note": "Probability Adjustment method: platt_sigmoid.",
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
             "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
@@ -1478,8 +1060,9 @@
           },
           "ensemble_disagreement": {
             "value": null,
+            "ensemble_std": null,
             "available": false,
-            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "note": "Available for forest/voting ensembles or full bootstrap reliability mode.",
             "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
             "range": "[0.0, 0.5] (binary)",
             "direction": "Higher values indicate structural sensitivity across resampled training folds.",
@@ -1533,7 +1116,6 @@
   "plots": {
     "global_importance": "reports\\phase6\\plots\\z_alizadeh_sani_cad_global_importance.png",
     "shap_beeswarm": "reports\\phase6\\plots\\z_alizadeh_sani_cad_shap_beeswarm.png",
-    "local_waterfall": "reports\\phase6\\plots\\z_alizadeh_sani_cad_local_contributions.png",
     "pdp_ice": "reports\\phase6\\plots\\z_alizadeh_sani_cad_pdp_ice.png"
   }
 }

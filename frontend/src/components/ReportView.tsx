@@ -26,7 +26,15 @@ export function ReportView({ session }: ReportViewProps) {
   const isUnusual = Boolean(
     prediction.ood_assessment?.is_ood_combined ?? prediction.ood_assessment?.is_ood_flagged,
   );
-  const missingPct = Math.round((prediction.input_quality?.missing_fraction ?? 0) * 100);
+  const expectedCount = prediction.input_quality?.expected_feature_count ?? 0;
+  const missingCount =
+    prediction.input_quality?.missing_count ??
+    prediction.input_quality?.missing_features?.length ??
+    null;
+  const missingPct =
+    expectedCount > 0 && missingCount !== null
+      ? Math.round((missingCount / expectedCount) * 100)
+      : Math.round((prediction.input_quality?.missing_fraction ?? 0) * 100);
   const submittedEntries = Object.entries(session.submittedFeatures ?? {});
 
   const exportJson = () => {
@@ -234,21 +242,21 @@ export function ReportView({ session }: ReportViewProps) {
           <div>
             Task / Version: {session.taskId} · {prediction.model_version ?? "N/A"}
           </div>
-          <div>Calibration: {getCalibrationFriendlyLabel(prediction.calibration?.method)}</div>
+          <div>Probability Adjustment: {getCalibrationFriendlyLabel(prediction.calibration?.method)}</div>
           <div>
-            Entropy (norm):{" "}
+            Uncertainty Level (Entropy):{" "}
             {prediction.uncertainty?.entropy_norm?.toFixed(4) ?? "N/A"} (limit{" "}
             {prediction.uncertainty?.entropy_threshold_norm?.toFixed(2) ?? "N/A"})
           </div>
           <div>
-            Mahalanobis distance:{" "}
+            Unusual Input Check (Mahalanobis):{" "}
             {prediction.ood_assessment?.mahalanobis_distance?.toFixed(3) ?? "N/A"}
           </div>
           <div>
             Pre-gate raw score:{" "}
-            {prediction.model_score !== null && prediction.model_score !== undefined
+            {isAccepted && prediction.model_score !== null && prediction.model_score !== undefined
               ? prediction.model_score.toFixed(4)
-              : "N/A"}
+              : "Withheld"}
           </div>
         </div>
       </details>

@@ -1,6 +1,6 @@
 {
-  "experiment_id": "XAI-E315C64E",
-  "timestamp_utc": "2026-12-30T16:10:34Z",
+  "experiment_id": "XAI-6111D9F7",
+  "timestamp_utc": "2027-01-01T03:56:22Z",
   "task_id": "echo_post_mi_survival_baseline",
   "mode": "quick",
   "model_name": "decision_tree",
@@ -449,8 +449,8 @@
     "n_evaluated": 11,
     "explainer_method": "shap_tree_explainer",
     "output_scale": "probability",
-    "runtime_total_sec": 0.0005,
-    "runtime_ms_per_sample": 0.045,
+    "runtime_total_sec": 0.0017,
+    "runtime_ms_per_sample": 0.155,
     "additivity_max_abs_error": 0.0,
     "additivity_mean_abs_error": 0.0,
     "grouped_conservation_max_diff": 6.67e-07,
@@ -478,6 +478,8 @@
       "explanation_method": "shap_tree_explainer",
       "explained_output": "positive_class_1 (probability)",
       "output_scale": "probability",
+      "additivity_max_abs_error": 0.0,
+      "additivity_mean_abs_error": 0.0,
       "feature_contributions": [
         {
           "feature": "wall_motion_score",
@@ -624,6 +626,88 @@
           ]
         }
       ],
+      "top_positive_features": [
+        {
+          "feature": "lvdd",
+          "contribution": 0.056224,
+          "abs_contribution": 0.056224,
+          "direction": "toward_positive_class",
+          "raw_value": 4.57,
+          "unit": "cm per UCI donor spec",
+          "description": "Left ventricular end-diastolic dimension",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__lvdd",
+              "component_type": "scaled_numeric",
+              "contribution": 0.056224
+            },
+            {
+              "name": "num__missingindicator_lvdd",
+              "component_type": "missing_indicator",
+              "contribution": 0.0
+            }
+          ]
+        }
+      ],
+      "top_negative_features": [
+        {
+          "feature": "wall_motion_score",
+          "contribution": -0.219168,
+          "abs_contribution": 0.219168,
+          "direction": "away_from_positive_class",
+          "raw_value": 13.0,
+          "unit": "unspecified",
+          "description": "",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__wall_motion_score",
+              "component_type": "scaled_numeric",
+              "contribution": -0.219168
+            }
+          ]
+        },
+        {
+          "feature": "wall_motion_index",
+          "contribution": -0.140422,
+          "abs_contribution": 0.140422,
+          "direction": "away_from_positive_class",
+          "raw_value": 1.08,
+          "unit": "index",
+          "description": "Wall motion score divided by evaluated segments",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__wall_motion_index",
+              "component_type": "scaled_numeric",
+              "contribution": -0.140422
+            }
+          ]
+        },
+        {
+          "feature": "epss",
+          "contribution": -0.029967,
+          "abs_contribution": 0.029967,
+          "direction": "away_from_positive_class",
+          "raw_value": 13.0,
+          "unit": "cm/mm per UCI donor spec",
+          "description": "E-point septal separation",
+          "is_engineered": false,
+          "transformed_components": [
+            {
+              "name": "num__epss",
+              "component_type": "scaled_numeric",
+              "contribution": -0.029967
+            },
+            {
+              "name": "num__missingindicator_epss",
+              "component_type": "missing_indicator",
+              "contribution": 0.0
+            }
+          ]
+        }
+      ],
       "grouped_conservation_diff": 3.33e-07,
       "reliability_explanation": {
         "prediction_status": "ACCEPTED",
@@ -642,7 +726,7 @@
             "measured_score": 1.349017,
             "threshold": 3.730215,
             "comparison": "PASS (distance <= threshold)",
-            "explanation": "Ledoit-Wolf Mahalanobis distance (1.349) is within the validation 95th-percentile threshold (3.730)."
+            "explanation": "Unusual Input Check: Mahalanobis distance (1.349) is within the validation 95th-percentile threshold (3.730)."
           },
           {
             "reason_code": "ISOLATION_FOREST_WITHIN_THRESHOLD",
@@ -674,7 +758,7 @@
           "calibrated_probability": {
             "value": 0.059351,
             "available": true,
-            "note": "Calibration method: temperature_scaling.",
+            "note": "Probability Adjustment method: temperature_scaling.",
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
             "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
@@ -698,8 +782,9 @@
           },
           "ensemble_disagreement": {
             "value": null,
+            "ensemble_std": null,
             "available": false,
-            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "note": "Available for forest/voting ensembles or full bootstrap reliability mode.",
             "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
             "range": "[0.0, 0.5] (binary)",
             "direction": "Higher values indicate structural sensitivity across resampled training folds.",
@@ -746,7 +831,7 @@
         "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
       ],
       "research_use_only": true,
-      "plain_language_summary": "For task 'echo_post_mi_survival_baseline', the input passed configured research reliability checks and the model assigned 'did_not_survive_1_year_post_mi' (explanation scale: probability). Positive contributions toward class 1 were observed for lvdd (+0.0562). Negative contributions toward class 0 were observed for wall_motion_score (-0.2192), wall_motion_index (-0.1404), epss (-0.0300). These values describe statistical model behavior rather than causal medical mechanisms or clinical diagnosis.",
+      "plain_language_summary": "For task 'echo_post_mi_survival_baseline', the input passed reliability screening and the model produced 'did_not_survive_1_year_post_mi' (explanation scale: probability). Factors increasing the model's score: lvdd (+0.0562). Factors lowering the model's score: wall_motion_score (-0.2192), wall_motion_index (-0.1404), epss (-0.0300). Important: These contributions describe how the statistical model weighed inputs, NOT medical causation or clinical certainty.",
       "deidentified_record_index": "echo_post_mi_survival_baseline_test_0000"
     },
     "abstained_example": {
@@ -756,8 +841,8 @@
       "prediction_status": "ABSTAINED",
       "predicted_class": null,
       "predicted_label": null,
-      "raw_model_output": 0.5,
-      "calibrated_probability": 0.5,
+      "raw_model_output": null,
+      "calibrated_probability": null,
       "baseline_output": null,
       "explanation_method": "none_withheld",
       "explained_output": "none (prediction withheld or task unsupported)",
@@ -782,7 +867,7 @@
             "measured_score": 3.893147,
             "threshold": 3.730215,
             "comparison": "CAUTION (Mahalanobis > cutoff; IF within cutoff)",
-            "explanation": "Ledoit-Wolf Mahalanobis distance (3.893) exceeded 3.730, but Isolation Forest remained within distribution (Logical-AND OOD=False)."
+            "explanation": "Unusual Input Check: Ledoit-Wolf Mahalanobis distance (3.893) exceeded 3.730, while Isolation Forest remained within distribution."
           },
           {
             "reason_code": "ISOLATION_FOREST_WITHIN_THRESHOLD",
@@ -804,17 +889,17 @@
         ],
         "uncertainty_and_calibration_glossary": {
           "raw_score": {
-            "value": 0.5,
-            "available": true,
+            "value": null,
+            "available": false,
             "definition": "Unadjusted probability or margin emitted directly by the Phase 4 trained estimator.",
             "range": "[0.0, 1.0] for probability models (unbounded margin for decision_function).",
             "direction": "Higher values shift the model toward positive class 1.",
             "limitations": "Raw ML outputs are often over- or under-confident and cannot be interpreted as clinical risk."
           },
           "calibrated_probability": {
-            "value": 0.5,
-            "available": true,
-            "note": "Calibration method: temperature_scaling.",
+            "value": null,
+            "available": false,
+            "note": "Probability Adjustment method: temperature_scaling.",
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
             "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
@@ -829,8 +914,8 @@
             "limitations": "Measures probability ambiguity near the boundary; can remain deceptively low on unfamiliar OOD inputs."
           },
           "probability_margin": {
-            "value": 0.0,
-            "available": true,
+            "value": null,
+            "available": false,
             "definition": "Absolute gap |2p - 1| between the top two predicted class probabilities.",
             "range": "[0.0, 1.0]",
             "direction": "Lower margin corresponds to higher predictive uncertainty.",
@@ -838,8 +923,9 @@
           },
           "ensemble_disagreement": {
             "value": null,
+            "ensemble_std": null,
             "available": false,
-            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "note": "Available for forest/voting ensembles or full bootstrap reliability mode.",
             "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
             "range": "[0.0, 0.5] (binary)",
             "direction": "Higher values indicate structural sensitivity across resampled training folds.",
@@ -885,7 +971,7 @@
         "Academic research prototype only \u2014 explanations describe statistical model behavior, NOT causal medical truth, clinical validation, or diagnosis. Never use to rule out acute myocardial infarction or delay urgent medical care."
       ],
       "research_use_only": true,
-      "plain_language_summary": "The reliability layer withheld a class prediction for 'echo_post_mi_survival_baseline' because of HIGH_UNCERTAINTY. Normalized predictive entropy (1.0000) exceeded the validation research threshold (0.9932). Research summary only; abstention does not establish health status or urgency.",
+      "plain_language_summary": "ShiftGuard could not issue a result for 'echo_post_mi_survival_baseline' (HIGH_UNCERTAINTY). Normalized predictive entropy (1.0000) exceeded the validation research threshold (0.9932). No outcome or factor breakdown was released; withholding uncertain or unusual cases avoids misleading guesses.",
       "deidentified_record_index": "echo_post_mi_survival_baseline_test_0001"
     },
     "invalid_input_example": {
@@ -932,7 +1018,7 @@
           "calibrated_probability": {
             "value": null,
             "available": false,
-            "note": "Calibration method: temperature_scaling.",
+            "note": "Probability Adjustment method: temperature_scaling.",
             "definition": "Post-hoc calibrated positive-class probability fitted exclusively on out-of-fold training scores.",
             "range": "[0.0, 1.0]",
             "direction": "Approximates empirical event frequency in the in-distribution reference cohort.",
@@ -956,8 +1042,9 @@
           },
           "ensemble_disagreement": {
             "value": null,
+            "ensemble_std": null,
             "available": false,
-            "note": "Computed in Phase 5 full-mode evaluations only.",
+            "note": "Available for forest/voting ensembles or full bootstrap reliability mode.",
             "definition": "Fraction of bootstrap-trained ensemble members disagreeing on predicted class label.",
             "range": "[0.0, 0.5] (binary)",
             "direction": "Higher values indicate structural sensitivity across resampled training folds.",

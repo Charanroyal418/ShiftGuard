@@ -182,7 +182,11 @@ export interface ExplainResponse {
   explanation_method: string;
   explained_output: string;
   output_scale: string | null;
+  additivity_max_abs_error?: number | null;
+  additivity_mean_abs_error?: number | null;
   feature_contributions: FeatureContributionItem[];
+  top_positive_features?: FeatureContributionItem[];
+  top_negative_features?: FeatureContributionItem[];
   grouped_conservation_diff?: number;
   reliability_explanation?: ReliabilityExplanation;
   modality_status?: string;
@@ -239,6 +243,8 @@ export interface PredictionResponse {
   uncertainty: {
     entropy_norm?: number | null;
     entropy_threshold_norm?: number | null;
+    ensemble_std?: number | null;
+    ensemble_disagreement_rate?: number | null;
     conformal_set?: number[] | null;
   };
   ood_assessment: {
@@ -248,6 +254,7 @@ export interface PredictionResponse {
     isolation_forest_threshold?: number | null;
     is_ood_mahalanobis?: boolean;
     is_ood_isolation_forest?: boolean;
+    is_ood_severe_mahalanobis?: boolean;
     is_ood_combined?: boolean;
     is_ood_flagged?: boolean;
   };
@@ -280,6 +287,8 @@ export interface ReliabilityEvaluateResponse {
   calibrated_probability: number | null;
   calibration_method?: string | null;
   uncertainty_score: number | null;
+  ensemble_std?: number | null;
+  ensemble_disagreement_rate?: number | null;
   ood_score: number | null;
   isolation_forest_score?: number | null;
   ood_details?: {
@@ -289,6 +298,7 @@ export interface ReliabilityEvaluateResponse {
     isolation_forest_threshold?: number | null;
     is_ood_mahalanobis?: boolean;
     is_ood_isolation_forest?: boolean;
+    is_ood_severe_mahalanobis?: boolean;
     is_ood_combined?: boolean;
   };
   missing_fraction: number | null;

@@ -180,8 +180,10 @@ def build_explainer_adapter(
 
     if isinstance(estimator, (RandomForestClassifier, DecisionTreeClassifier, ExtraTreesClassifier)):
         method, scale = "shap_tree_explainer", "probability"
-    elif isinstance(estimator, (GradientBoostingClassifier, HistGradientBoostingClassifier)) or (
-        XGBClassifier is not None and isinstance(estimator, XGBClassifier)
+    elif (
+        isinstance(estimator, (GradientBoostingClassifier, HistGradientBoostingClassifier))
+        or (XGBClassifier is not None and isinstance(estimator, XGBClassifier))
+        or type(estimator).__name__ in {"LGBMClassifier", "CatBoostClassifier"}
     ):
         method, scale = "shap_tree_explainer", "log_odds"
     elif isinstance(estimator, LogisticRegression):

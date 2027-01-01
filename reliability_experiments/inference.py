@@ -17,7 +17,7 @@ from model_training.task_registry import get_task_spec
 from reliability_experiments.calibration import BinaryCalibrator
 from reliability_experiments.conformal import BinarySplitConformalCalibrator
 from reliability_experiments.ood import OODDetectorBundle, assess_raw_input_quality
-from reliability_experiments.uncertainty import binary_predictive_entropy
+from reliability_experiments.uncertainty import binary_predictive_entropy, compute_native_ensemble_uncertainty
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -193,10 +193,13 @@ class ReliabilityEngine:
         raw_scores_by_idx: dict[int, float] = {}
         ent_norm_by_idx: dict[int, float] = {}
         ent_nats_by_idx: dict[int, float] = {}
+        ens_std_by_idx: dict[int, float] = {}
+        ens_disagree_by_idx: dict[int, float] = {}
         ood_dist_by_idx: dict[int, float] = {}
         iso_score_by_idx: dict[int, float] = {}
         ood_maha_flag_by_idx: dict[int, bool] = {}
         ood_iso_flag_by_idx: dict[int, bool] = {}
+        ood_severe_flag_by_idx: dict[int, bool] = {}
         ood_flag_by_idx: dict[int, bool] = {}
         conformal_by_idx: dict[int, list[int]] = {}
 
@@ -207,6 +210,7 @@ class ReliabilityEngine:
             raw_scores = proba_mat[:, 1] if proba_mat is not None else bundle.decision_score(X_t)
             cal_probs = artifacts.calibrator.predict_positive_proba(raw_scores) if raw_scores is not None else None
             unc = binary_predictive_entropy(cal_probs) if cal_probs is not None else None
+            native_ens = compute_native_ensemble_uncertainty(bundle.estimator, X_t)
             ood_out = artifacts.ood_detector.detect(X_t)
             conformal_sets = (
                 artifacts.conformal_calibrator.predict_sets(cal_probs)["prediction_sets"]
@@ -221,10 +225,14 @@ class ReliabilityEngine:
                 if unc is not None:
                     ent_norm_by_idx[orig_i] = float(unc["entropy_norm"][pos_idx])
                     ent_nats_by_idx[orig_i] = float(unc["entropy_nats"][pos_idx])
+                if native_ens is not None:
+                    ens_std_by_idx[orig_i] = float(native_ens["ensemble_std"][pos_idx])
+                    ens_disagree_by_idx[orig_i] = float(native_ens["ensemble_disagreement_rate"][pos_idx])
                 ood_dist_by_idx[orig_i] = float(ood_out["mahalanobis_distance"][pos_idx])
                 iso_score_by_idx[orig_i] = float(ood_out["isolation_forest_score"][pos_idx])
                 ood_maha_flag_by_idx[orig_i] = bool(ood_out["is_ood_mahalanobis"][pos_idx])
                 ood_iso_flag_by_idx[orig_i] = bool(ood_out["is_ood_isolation_forest"][pos_idx])
+                ood_severe_flag_by_idx[orig_i] = bool(ood_out.get("is_ood_severe_mahalanobis", np.zeros(len(valid_indices), dtype=bool))[pos_idx])
                 ood_flag_by_idx[orig_i] = bool(ood_out["is_ood_combined"][pos_idx])
                 if conformal_sets is not None:
                     conformal_by_idx[orig_i] = conformal_sets[pos_idx]
@@ -255,6 +263,8 @@ class ReliabilityEngine:
                         "raw_score": None,
                         "uncertainty_score": None,
                         "uncertainty_nats": None,
+                        "ensemble_std": None,
+                        "ensemble_disagreement_rate": None,
                         "ood_score": None,
                         "isolation_forest_score": None,
                         "ood_details": {
@@ -264,6 +274,7 @@ class ReliabilityEngine:
                             "isolation_forest_threshold": round(iso_thr, 6),
                             "is_ood_mahalanobis": False,
                             "is_ood_isolation_forest": False,
+                            "is_ood_severe_mahalanobis": False,
                             "is_ood_combined": False,
                         },
                         "conformal_prediction_set": None,
@@ -294,8 +305,9 @@ class ReliabilityEngine:
             reasons = list(dict.fromkeys(reasons))
             abstained = len(reasons) > 0
 
-            cal_p_i = round(cal_probs_by_idx[i], 6) if i in cal_probs_by_idx else None
-            raw_s_i = round(raw_scores_by_idx[i], 6) if i in raw_scores_by_idx else None
+            # Never emit a class or misleading accepted probability when abstained
+            cal_p_i = None if abstained else (round(cal_probs_by_idx[i], 6) if i in cal_probs_by_idx else None)
+            raw_s_i = None if abstained else (round(raw_scores_by_idx[i], 6) if i in raw_scores_by_idx else None)
             pred_cls = None if abstained or cal_p_i is None else int(cal_p_i >= dec_thr)
             pred_lbl = bundle.label_mapping.get(str(pred_cls)) if pred_cls is not None else None
 
@@ -313,6 +325,8 @@ class ReliabilityEngine:
                     "raw_score": raw_s_i,
                     "uncertainty_score": round(ent_norm_by_idx[i], 6) if i in ent_norm_by_idx else None,
                     "uncertainty_nats": round(ent_nats_by_idx[i], 6) if i in ent_nats_by_idx else None,
+                    "ensemble_std": round(ens_std_by_idx[i], 6) if i in ens_std_by_idx else None,
+                    "ensemble_disagreement_rate": round(ens_disagree_by_idx[i], 6) if i in ens_disagree_by_idx else None,
                     "ood_score": round(ood_dist_by_idx[i], 6) if i in ood_dist_by_idx else None,
                     "isolation_forest_score": round(iso_score_by_idx[i], 6) if i in iso_score_by_idx else None,
                     "ood_details": {
@@ -322,9 +336,10 @@ class ReliabilityEngine:
                         "isolation_forest_threshold": round(iso_thr, 6),
                         "is_ood_mahalanobis": ood_maha_flag_by_idx.get(i, False),
                         "is_ood_isolation_forest": ood_iso_flag_by_idx.get(i, False),
+                        "is_ood_severe_mahalanobis": ood_severe_flag_by_idx.get(i, False),
                         "is_ood_combined": ood_flag_by_idx.get(i, False),
                     },
-                    "conformal_prediction_set": conformal_by_idx.get(i),
+                    "conformal_prediction_set": None if abstained else conformal_by_idx.get(i),
                     "input_quality_status": q_info["input_quality_status"],
                     "missing_fraction": q_info.get("missing_fraction"),
                     "missing_count": q_info.get("missing_count"),

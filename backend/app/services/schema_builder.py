@@ -347,7 +347,7 @@ def load_model_performance_report(task_id: str, project_root: Path | None = None
             "ood_detection": rel_data.get("ood_detection"),
             "conformal_prediction": rel_data.get("conformal_prediction"),
             "policy_ablation_test": rel_data.get("policy_ablation_test"),
-            "robustness_test": rel_data.get("robustness_test"),
+            "robustness_test": rel_data.get("robustness_stress_tests") or rel_data.get("robustness_test"),
         }
         if rel_data
         else None,

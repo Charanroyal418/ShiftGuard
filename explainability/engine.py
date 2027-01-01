@@ -178,14 +178,16 @@ class ExplanationEngine:
 
         # Compute SHAP values strictly on ACCEPTED records (never leak or compute attributions for INVALID/ABSTAINED records)
         accepted_idx = [i for i, r in enumerate(rel_list) if r["prediction_status"] == "ACCEPTED"]
-        shap_by_idx: dict[int, tuple[np.ndarray, float]] = {}
+        shap_by_idx: dict[int, tuple[np.ndarray, float, float, float]] = {}
         if accepted_idx:
             raw_cols = rel_arts.model_bundle.raw_input_columns
             df_acc = coerce_raw_df_to_fitted_schema(df.iloc[accepted_idx][raw_cols], rel_arts.model_bundle.preprocessor)
             X_t = np.asarray(rel_arts.model_bundle.preprocessor.transform(df_acc), dtype=np.float32)
             shap_out = xai_arts.adapter.explain_matrix(rel_arts.model_bundle.estimator, X_t)
+            add_max = float(shap_out.get("additivity_max_abs_error", 0.0))
+            add_mean = float(shap_out.get("additivity_mean_abs_error", 0.0))
             for pos, orig_i in enumerate(accepted_idx):
-                shap_by_idx[orig_i] = (shap_out["shap_values"][pos], float(shap_out["base_value"]))
+                shap_by_idx[orig_i] = (shap_out["shap_values"][pos], float(shap_out["base_value"]), add_max, add_mean)
 
         responses: list[dict[str, Any]] = []
         for idx, rel_row in enumerate(rel_list):
@@ -194,10 +196,13 @@ class ExplanationEngine:
                 responses.append(self._format_non_accepted(task_id, rel_row, rel_arts.policy, rel_row.get("model_version") or model_version))
                 continue
 
-            sv_row, base_val = shap_by_idx[idx]
+            sv_row, base_val, add_max, add_mean = shap_by_idx[idx]
             raw_rec = df.iloc[idx].to_dict()
             grouped = group_attributions_to_original(sv_row, xai_arts.feature_mapping, raw_record=raw_rec, top_k=top_k)
             rel_exp = explain_reliability_decision(rel_row, rel_arts.policy)
+            ranked = grouped["ranked_features"]
+            pos_contribs = [c for c in ranked if float(c.get("contribution", 0.0)) > 0]
+            neg_contribs = [c for c in ranked if float(c.get("contribution", 0.0)) < 0]
 
             cf_res = None
             if include_counterfactual and counterfactual_ref_df is not None:
@@ -231,7 +236,11 @@ class ExplanationEngine:
                 "explanation_method": xai_arts.adapter.explainer_method,
                 "explained_output": xai_arts.adapter.explained_output,
                 "output_scale": xai_arts.adapter.output_scale,
-                "feature_contributions": grouped["ranked_features"],
+                "additivity_max_abs_error": add_max,
+                "additivity_mean_abs_error": add_mean,
+                "feature_contributions": ranked,
+                "top_positive_features": pos_contribs,
+                "top_negative_features": neg_contribs,
                 "grouped_conservation_diff": grouped["grouping_conservation_diff"],
                 "reliability_explanation": rel_exp,
                 "counterfactual_exploration": cf_res,

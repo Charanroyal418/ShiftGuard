@@ -18,7 +18,12 @@ from model_training.artifacts import load_trained_artifact
 from reliability_experiments.calibration import evaluate_calibration_metrics, fit_and_compare_calibrators
 from reliability_experiments.conformal import evaluate_conformal_sets, fit_binary_conformal
 from reliability_experiments.inference import save_reliability_artifacts
-from reliability_experiments.ood import assess_raw_input_quality, evaluate_ood_separation, fit_ood_detectors
+from reliability_experiments.ood import (
+    assess_raw_input_quality,
+    assess_ood_threshold_stability,
+    evaluate_ood_separation,
+    fit_ood_detectors,
+)
 from reliability_experiments.robustness import reconstruct_raw_test_dataframe, run_robustness_suite
 from reliability_experiments.selective_prediction import (
     evaluate_available_subgroups,
@@ -28,6 +33,7 @@ from reliability_experiments.selective_prediction import (
 from reliability_experiments.uncertainty import (
     binary_predictive_entropy,
     compute_ensemble_disagreement,
+    compute_native_ensemble_uncertainty,
     summarize_uncertainty_distributions,
     train_bootstrap_ensemble,
 )
@@ -116,7 +122,7 @@ def run_task_reliability(
         y_test, (test_cal_probs >= bundle.selected_threshold).astype(int), test_cal_probs
     )
 
-    ensemble_info: dict[str, Any] = {"status": "skipped_in_quick_mode", "mean_disagreement_rate": None, "mean_std": None}
+    ensemble_info: dict[str, Any] = {"status": "not_ensemble_and_quick_mode", "mean_disagreement_rate": None, "mean_std": None}
     if mode_cfg.get("run_ensemble_disagreement") and int(mode_cfg.get("ensemble_members", 0)) > 1:
         members = train_bootstrap_ensemble(
             bundle.estimator,
@@ -128,11 +134,20 @@ def run_task_reliability(
         )
         ens_out = compute_ensemble_disagreement(members, X_test)
         ensemble_info = {
-            "status": "computed",
+            "status": "computed_bootstrap",
             "n_members": len(members),
             "mean_disagreement_rate": round(float(np.mean(ens_out["ensemble_disagreement_rate"])), 4),
             "mean_std": round(float(np.mean(ens_out["ensemble_std"])), 4),
         }
+    else:
+        native_ens = compute_native_ensemble_uncertainty(bundle.estimator, X_test)
+        if native_ens is not None:
+            ensemble_info = {
+                "status": "computed_native_members",
+                "n_members": int(native_ens["n_members"]),
+                "mean_disagreement_rate": round(float(np.mean(native_ens["ensemble_disagreement_rate"])), 4),
+                "mean_std": round(float(np.mean(native_ens["ensemble_std"])), 4),
+            }
 
     # 3. OOD detection (fitted strictly on X_train, thresholds strictly on X_val)
     ood_detector = fit_ood_detectors(
@@ -144,6 +159,13 @@ def run_task_reliability(
         iso_quantile=float(ood_cfg["isolation_forest_quantile"]),
         random_state=seed,
     )
+    ood_stability = assess_ood_threshold_stability(
+        ood_detector,
+        X_val,
+        maha_quantile=float(ood_cfg["mahalanobis_quantile"]),
+        iso_quantile=float(ood_cfg["isolation_forest_quantile"]),
+        random_state=seed,
+    )
     id_ood_out = ood_detector.detect(X_test)
 
     # Synthetic OOD covariate stress benchmark (always labeled SYNTHETIC_SHIFT_STRESS_TEST)
@@ -151,12 +173,29 @@ def run_task_reliability(
     X_syn_ood = X_test + rng.normal(loc=2.5, scale=0.8, size=X_test.shape)
     syn_ood_out = ood_detector.detect(X_syn_ood)
     ood_benchmarks = {
-        "synthetic_covariate_shift": evaluate_ood_separation(
-            id_ood_out["mahalanobis_distance"],
-            syn_ood_out["mahalanobis_distance"],
-            ood_detector.mahalanobis_threshold,
-            shift_label="SYNTHETIC_2.5SD_SHIFT",
-        )
+        "validation_threshold_stability": ood_stability,
+        "synthetic_covariate_shift": {
+            **evaluate_ood_separation(
+                id_ood_out["mahalanobis_distance"],
+                syn_ood_out["mahalanobis_distance"],
+                ood_detector.mahalanobis_threshold,
+                shift_label="SYNTHETIC_2.5SD_SHIFT",
+            ),
+            "isolation_forest": evaluate_ood_separation(
+                id_ood_out["isolation_forest_score"],
+                syn_ood_out["isolation_forest_score"],
+                ood_detector.iso_threshold,
+                shift_label="SYNTHETIC_2.5SD_SHIFT_IF",
+            ),
+            "combined_gate": evaluate_ood_separation(
+                id_ood_out["combined_ood_score"],
+                syn_ood_out["combined_ood_score"],
+                1.0,
+                shift_label="SYNTHETIC_2.5SD_SHIFT_COMBINED",
+                id_flags=id_ood_out["is_ood_combined"],
+                ood_flags=syn_ood_out["is_ood_combined"],
+            ),
+        },
     }
 
     # Genuine external OOD evaluation when external cohort is present
@@ -164,12 +203,28 @@ def run_task_reliability(
     if data["external_data"] is not None:
         X_ext, y_ext = data["external_data"]
         ext_ood_out = ood_detector.detect(X_ext)
-        ood_benchmarks["genuine_external_tehran_cohort"] = evaluate_ood_separation(
-            id_ood_out["mahalanobis_distance"],
-            ext_ood_out["mahalanobis_distance"],
-            ood_detector.mahalanobis_threshold,
-            shift_label="GENUINE_EXTERNAL_TEHRAN_OOD",
-        )
+        ood_benchmarks["genuine_external_tehran_cohort"] = {
+            **evaluate_ood_separation(
+                id_ood_out["mahalanobis_distance"],
+                ext_ood_out["mahalanobis_distance"],
+                ood_detector.mahalanobis_threshold,
+                shift_label="GENUINE_EXTERNAL_TEHRAN_OOD",
+            ),
+            "isolation_forest": evaluate_ood_separation(
+                id_ood_out["isolation_forest_score"],
+                ext_ood_out["isolation_forest_score"],
+                ood_detector.iso_threshold,
+                shift_label="GENUINE_EXTERNAL_TEHRAN_OOD_IF",
+            ),
+            "combined_gate": evaluate_ood_separation(
+                id_ood_out["combined_ood_score"],
+                ext_ood_out["combined_ood_score"],
+                1.0,
+                shift_label="GENUINE_EXTERNAL_TEHRAN_OOD_COMBINED",
+                id_flags=id_ood_out["is_ood_combined"],
+                ood_flags=ext_ood_out["is_ood_combined"],
+            ),
+        }
         ext_raw_s = bundle.predict_proba(X_ext)[:, 1]
         ext_cal_p = selected_calibrator.predict_positive_proba(ext_raw_s)
         ext_cal_metrics = {
@@ -177,29 +232,8 @@ def run_task_reliability(
             "calibrated": evaluate_calibration_metrics(y_ext, ext_cal_p, n_bins=int(cal_cfg["n_ece_bins"])),
         }
 
-    # 4. Split Conformal Prediction (using validation split not used to train base model)
-    conf_cfg = config["conformal"]
-    conformal_cal = fit_binary_conformal(
-        y_val,
-        val_cal_probs,
-        alpha=float(conf_cfg["alpha"]),
-        min_samples=int(conf_cfg["min_calibration_samples"]),
-    )
-    conformal_eval = None
-    if conformal_cal is not None:
-        conformal_eval = {"id_test": evaluate_conformal_sets(conformal_cal, y_test, test_cal_probs)}
-        if data["external_data"] is not None:
-            X_ext, y_ext = data["external_data"]
-            ext_cal_p = selected_calibrator.predict_positive_proba(bundle.predict_proba(X_ext)[:, 1])
-            conformal_eval["genuine_external_shift"] = evaluate_conformal_sets(conformal_cal, y_ext, ext_cal_p)
-    else:
-        conformal_eval = {
-            "status": "deferred_insufficient_calibration_samples",
-            "n_val": int(len(y_val)),
-            "min_required": int(conf_cfg["min_calibration_samples"]),
-        }
-
-    # 5. Selective prediction policy selection strictly on validation
+    # 5 (order adjusted cleanly so conformal can report accepted vs abstained interaction too):
+    # Reconstruct exact raw held-out test dataframe & selective prediction threshold strictly from validation
     sel_policy_res = select_uncertainty_abstention_threshold(
         y_val,
         val_cal_probs,
@@ -209,7 +243,6 @@ def run_task_reliability(
     )
     chosen_ent_thr = float(sel_policy_res["entropy_threshold_norm"])
 
-    # Reconstruct exact raw held-out test dataframe for raw input quality checks, subgroup analysis, and stress tests
     raw_test_df = reconstruct_raw_test_dataframe(
         task_id, data["raw_input_columns"], X_test, bundle.preprocessor, root_dir=root
     )
@@ -225,6 +258,32 @@ def run_task_reliability(
     else:
         qual_pass = np.ones(len(y_test), dtype=bool)
 
+    combined_accept = (
+        (test_unc["entropy_norm"] <= chosen_ent_thr) & (~id_ood_out["is_ood_combined"]) & qual_pass
+    )
+
+    # 4. Split Conformal Prediction (using validation split not used to train base model)
+    conf_cfg = config["conformal"]
+    conformal_cal = fit_binary_conformal(
+        y_val,
+        val_cal_probs,
+        alpha=float(conf_cfg["alpha"]),
+        min_samples=int(conf_cfg["min_calibration_samples"]),
+    )
+    conformal_eval = None
+    if conformal_cal is not None:
+        conformal_eval = {"id_test": evaluate_conformal_sets(conformal_cal, y_test, test_cal_probs, accepted_mask=combined_accept)}
+        if data["external_data"] is not None:
+            X_ext, y_ext = data["external_data"]
+            ext_cal_p = selected_calibrator.predict_positive_proba(bundle.predict_proba(X_ext)[:, 1])
+            conformal_eval["genuine_external_shift"] = evaluate_conformal_sets(conformal_cal, y_ext, ext_cal_p)
+    else:
+        conformal_eval = {
+            "status": "deferred_insufficient_calibration_samples",
+            "n_val": int(len(y_val)),
+            "min_required": int(conf_cfg["min_calibration_samples"]),
+        }
+
     # 6. Five-stage reliability ablation on previously evaluated test set (explicitly disclosed!)
     ablation = evaluate_policy_ablation_stages(
         y_eval=y_test,
@@ -237,10 +296,6 @@ def run_task_reliability(
         n_ece_bins=int(cal_cfg["n_ece_bins"]),
     )
 
-    # Combined accepted mask for subgroup evaluation
-    combined_accept = (
-        (test_unc["entropy_norm"] <= chosen_ent_thr) & (~id_ood_out["is_ood_combined"]) & qual_pass
-    )
     subgroups = evaluate_available_subgroups(
         task_id, raw_test_df, y_test, test_cal_probs, bundle.selected_threshold, combined_accept
     )
